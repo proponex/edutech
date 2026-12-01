@@ -1,5 +1,7 @@
-import { createClient } from '@/lib/supabase/client';
+import { createClient as createBrowserClient } from '@/lib/supabase/client';
+import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { TeacherService } from '@/lib/teacher-service';
+import { calculateCalendarExpiry } from '@/lib/monetization-service';
 import {
   DURATION_28_DAYS_MS,
   calculateSubscriptionCountdown,
@@ -23,7 +25,26 @@ import {
   SubscribedSubjectProgress,
 } from '@/types';
 
-const supabase = createClient();
+const browserClient = createBrowserClient();
+
+function getSupabaseClient(): typeof browserClient {
+  if (typeof window === 'undefined' && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return createSupabaseClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      { auth: { autoRefreshToken: false, persistSession: false } }
+    ) as unknown as typeof browserClient;
+  }
+  return browserClient;
+}
+
+const supabase: typeof browserClient = new Proxy(browserClient, {
+  get(_target, prop) {
+    const client = getSupabaseClient();
+    const val = (client as any)[prop];
+    return typeof val === 'function' ? val.bind(client) : val;
+  },
+});
 
 
 export const StudentService = {
@@ -559,19 +580,21 @@ export const StudentService = {
     let isAnyExpired = false;
 
     for (const sub of data) {
-      // Auto-heal missing expires_at or starts_at to enforce exact 28 days
-      if (!sub.expires_at) {
-        const startMs = new Date(sub.starts_at || sub.created_at || now.toISOString()).getTime();
-        sub.starts_at = sub.starts_at || new Date(startMs).toISOString();
-        sub.expires_at = new Date(startMs + DURATION_28_DAYS_MS).toISOString();
-        sub.duration = '28_days';
+      // Auto-heal missing expires_at or starts_at using dynamic calendar expiry based on explicit plan duration
+      if (!sub.expires_at && sub.duration) {
+        const startDate = new Date(sub.starts_at || sub.created_at || now.toISOString());
+        const subDuration = sub.duration as any;
+        const calcExpiry = calculateCalendarExpiry(startDate, subDuration);
+        sub.starts_at = sub.starts_at || startDate.toISOString();
+        sub.expires_at = calcExpiry.toISOString();
+        sub.duration = subDuration;
         try {
           await supabase
             .from('channel_subscriptions')
             .update({
               starts_at: sub.starts_at,
               expires_at: sub.expires_at,
-              duration: '28_days',
+              duration: sub.duration,
               updated_at: now.toISOString(),
             })
             .eq('id', sub.id);
@@ -869,6 +892,133 @@ export const StudentService = {
     } catch (err) {
       console.error('Error getting student active subscriptions:', err);
       return [];
+    }
+  },
+
+  /**
+   * Fetch both active and expired subscriptions separately for complete subscription management.
+   */
+  async getStudentSubscriptionsSummary(studentId: string): Promise<{
+    active: {
+      subscription: ChannelSubscription;
+      channel: ChannelItem | null;
+      teacher: Profile | null;
+      progress: { total: number; completed: number; percentage: number };
+    }[];
+    expired: {
+      subscription: ChannelSubscription;
+      channel: ChannelItem | null;
+      teacher: Profile | null;
+      expiredAt?: string;
+    }[];
+  }> {
+    try {
+      const { data, error } = await supabase
+        .from('channel_subscriptions')
+        .select('*')
+        .eq('student_id', studentId)
+        .order('created_at', { ascending: false });
+
+      if (error || !data || data.length === 0) {
+        return { active: [], expired: [] };
+      }
+
+      const now = new Date();
+      const activeList: any[] = [];
+      const expiredList: any[] = [];
+
+      for (const sub of data) {
+        if (!sub.expires_at && sub.duration) {
+          const startDate = new Date(sub.starts_at || sub.created_at || now.toISOString());
+          const subDuration = sub.duration as any;
+          const calcExpiry = calculateCalendarExpiry(startDate, subDuration);
+          sub.starts_at = sub.starts_at || startDate.toISOString();
+          sub.expires_at = calcExpiry.toISOString();
+          sub.duration = subDuration;
+          try {
+            await supabase
+              .from('channel_subscriptions')
+              .update({
+                starts_at: sub.starts_at,
+                expires_at: sub.expires_at,
+                duration: sub.duration,
+                updated_at: now.toISOString(),
+              })
+              .eq('id', sub.id);
+          } catch {}
+        }
+
+        const isPast = new Date(sub.expires_at) <= now;
+        if (isPast && sub.status === 'active') {
+          try {
+            await supabase
+              .from('channel_subscriptions')
+              .update({ status: 'expired', updated_at: now.toISOString() })
+              .eq('id', sub.id);
+          } catch {}
+          sub.status = 'expired';
+        }
+
+        if (sub.status === 'active' && !isPast) {
+          activeList.push(sub);
+        } else {
+          expiredList.push(sub);
+        }
+      }
+
+      const [activeResolved, expiredResolved] = await Promise.all([
+        Promise.all(
+          activeList.map(async (sub) => {
+            const ch = await TeacherService.getChannelById(sub.channel_id);
+            let teacher: Profile | null = null;
+            if (ch?.teacher_id) {
+              try {
+                const [{ data: tProf }, { data: tData }] = await Promise.all([
+                  supabase.from('profiles').select('*').eq('id', ch.teacher_id).single(),
+                  supabase.from('teachers').select('*').eq('id', ch.teacher_id).single(),
+                ]);
+                if (tProf) teacher = { ...tProf, ...(tData || {}) } as Profile;
+              } catch {}
+            }
+            const prog = await this.getStudentProgress(studentId, sub.channel_id);
+            return {
+              subscription: sub as ChannelSubscription,
+              channel: ch,
+              teacher,
+              progress: prog.overall,
+            };
+          })
+        ),
+        Promise.all(
+          expiredList.map(async (sub) => {
+            const ch = await TeacherService.getChannelById(sub.channel_id);
+            let teacher: Profile | null = null;
+            if (ch?.teacher_id) {
+              try {
+                const [{ data: tProf }, { data: tData }] = await Promise.all([
+                  supabase.from('profiles').select('*').eq('id', ch.teacher_id).single(),
+                  supabase.from('teachers').select('*').eq('id', ch.teacher_id).single(),
+                ]);
+                if (tProf) teacher = { ...tProf, ...(tData || {}) } as Profile;
+              } catch {}
+            }
+            return {
+              subscription: sub as ChannelSubscription,
+              channel: ch,
+              teacher,
+              expiredAt: sub.expires_at,
+            };
+          })
+        ),
+      ]);
+
+      return {
+        active: activeResolved,
+        expired: expiredResolved,
+      };
+    } catch (err) {
+      console.error('Error fetching student subscriptions summary:', err);
+      return { active: [], expired: [] };
     }
   },
 

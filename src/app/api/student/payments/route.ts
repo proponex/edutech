@@ -12,16 +12,17 @@ export async function GET() {
   }
 
   try {
-    const [history, activeSubs] = await Promise.all([
+    const [history, subsSummary] = await Promise.all([
       PaymentService.getStudentPaymentHistory(auth.user.id),
-      StudentService.getStudentActiveSubscriptions(auth.user.id),
+      StudentService.getStudentSubscriptionsSummary(auth.user.id),
     ]);
 
     return NextResponse.json(
       {
         success: true,
         payments: history,
-        subscriptions: activeSubs || [],
+        subscriptions: subsSummary.active || [],
+        expiredSubscriptions: subsSummary.expired || [],
       },
       {
         headers: {

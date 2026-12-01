@@ -55,10 +55,13 @@ export const PaymentService = {
 
     // If scope is explicitly provided, use MonetizationService authoritative price
     if (params.scope) {
+      if (!params.duration) {
+        throw new Error('Subscription duration is required to determine pricing.');
+      }
       const authPrice = await MonetizationService.getAuthoritativePrice({
         channelId: params.itemId,
         scope: params.scope,
-        duration: params.duration || '1_month',
+        duration: params.duration,
         subjectName: params.subjectName,
         unitId: params.unitId,
       });
@@ -167,7 +170,13 @@ export const PaymentService = {
   }> {
     const supabase = getAdminClient();
     const scope = params.scope || (params.itemType === 'chapter' ? 'chapter' : 'channel');
-    const duration = params.duration || '1_month';
+    if ((params.itemType === 'course' || params.itemType === 'chapter') && !params.duration) {
+      throw new Error('Subscription duration is required for course or chapter subscriptions.');
+    }
+    const duration = params.duration!;
+    if (duration && !['1_month', '6_months', '12_months', '1_year', '28_days'].includes(duration) && !/^\d+_(days|months|years)$/.test(duration)) {
+      throw new Error(`Invalid subscription duration: "${duration}".`);
+    }
 
     // 1. Check for active enrollment (Renewal policy: active enrollments are permitted to renew/extend)
     let isRenewal = false;
@@ -306,6 +315,7 @@ export const PaymentService = {
           student_total_paise: pricing.amountPaise,
           scope,
           duration,
+          plan_name: pricing.title,
           subject_name: params.subjectName || null,
           unit_id: params.unitId || null,
           is_renewal: isRenewal,
@@ -348,6 +358,7 @@ export const PaymentService = {
     expiresAt?: string;
     startsAt?: string;
     durationDays?: number;
+    duration?: string;
   }> {
     const supabase = getAdminClient();
 
@@ -441,18 +452,22 @@ export const PaymentService = {
       })
       .eq('id', order.id);
 
-    // 8. Grant Entitlement using MonetizationService with 28-day channel subscription duration
+    // 8. Grant Entitlement using MonetizationService with dynamic teacher-controlled duration
     let grantedEntitlement: any = null;
+    let purchasedDuration: SubscriptionDuration = '1_month';
     if (order.item_type === 'course' || order.metadata?.scope) {
       const scope: MonetizationScope = order.metadata?.scope || 'channel';
-      const duration: SubscriptionDuration =
-        scope === 'channel' ? '28_days' : (order.metadata?.duration || '28_days');
+      const rawDuration = order.metadata?.duration;
+      purchasedDuration =
+        (rawDuration === '12_months' || rawDuration === '6_months' || rawDuration === '1_month' || rawDuration === '28_days')
+          ? rawDuration
+          : '1_month';
 
       grantedEntitlement = await MonetizationService.grantEntitlement({
         studentId: order.student_id,
         channelId: order.item_id,
         scope,
-        duration,
+        duration: purchasedDuration,
         subjectName: order.metadata?.subject_name || order.subject_name,
         unitId: order.metadata?.unit_id || null,
         orderId: order.id,
@@ -490,11 +505,11 @@ export const PaymentService = {
 
     return {
       success: true,
-      message: 'Payment verified successfully. 28-day channel subscription unlocked!',
+      message: 'Payment verified successfully. Channel subscription unlocked!',
       orderId: order.id,
       expiresAt: grantedEntitlement?.expires_at,
       startsAt: grantedEntitlement?.starts_at,
-      durationDays: 28,
+      duration: purchasedDuration,
     };
   },
 
@@ -612,7 +627,11 @@ export const PaymentService = {
           // Grant entitlement using MonetizationService
           if (order.item_type === 'course' || order.metadata?.scope) {
             const scope: MonetizationScope = order.metadata?.scope || 'channel';
-            const duration: SubscriptionDuration = order.metadata?.duration || '1_month';
+            const rawDuration = order.metadata?.duration;
+            const duration: SubscriptionDuration =
+              (rawDuration === '12_months' || rawDuration === '6_months')
+                ? rawDuration
+                : '28_days';
 
             await MonetizationService.grantEntitlement({
               studentId: order.student_id,
@@ -853,7 +872,7 @@ export const PaymentService = {
       const { data: orders, error } = await supabase
         .from('payment_orders')
         .select(`
-          id, razorpay_order_id, item_type, item_id, package_type, amount_paise, currency, status, created_at,
+          id, razorpay_order_id, item_type, item_id, package_type, amount_paise, currency, status, metadata, created_at,
           payment_transactions(razorpay_payment_id, status, method, verified_at)
         `)
         .eq('student_id', studentId)
@@ -896,6 +915,8 @@ export const PaymentService = {
           status: o.status,
           method: trans?.method || null,
           paidAt: trans?.verified_at || o.created_at,
+          duration: o.metadata?.duration || null,
+          planTitle: o.metadata?.item_title || o.metadata?.plan_name || null,
         };
       });
     } catch {

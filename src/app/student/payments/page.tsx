@@ -34,10 +34,18 @@ interface ActiveSubscriptionItem {
   progress: { total: number; completed: number; percentage: number };
 }
 
+interface ExpiredSubscriptionItem {
+  subscription: ChannelSubscription;
+  channel: ChannelItem | null;
+  teacher: Profile | null;
+  expiredAt?: string;
+}
+
 export default function StudentPaymentsPage() {
   const router = useRouter();
   const [payments, setPayments] = useState<StudentPaymentHistoryItem[]>([]);
   const [subscriptions, setSubscriptions] = useState<ActiveSubscriptionItem[]>([]);
+  const [expiredSubscriptions, setExpiredSubscriptions] = useState<ExpiredSubscriptionItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -58,6 +66,7 @@ export default function StudentPaymentsPage() {
       }
       setPayments(data.payments || []);
       setSubscriptions(data.subscriptions || []);
+      setExpiredSubscriptions(data.expiredSubscriptions || []);
     } catch (err: any) {
       setError(err.message || 'Error loading transactions.');
     } finally {
@@ -104,7 +113,7 @@ export default function StudentPaymentsPage() {
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1035] font-display flex items-center gap-2.5">
               <span>My Subscriptions &amp; Purchases</span>
               <span className="text-xs px-2.5 py-1 rounded-full bg-[#EEE8FF] text-[#6244A6] font-bold border border-[#DCCFFF]">
-                28-Day Cycle Access
+                Channel Subscriptions
               </span>
             </h1>
             <p className="text-xs sm:text-sm text-[#5F5875] mt-1">
@@ -188,8 +197,8 @@ export default function StudentPaymentsPage() {
                   </h3>
                   <p className="text-xs sm:text-sm text-[#5F5875] max-w-xl leading-relaxed">
                     {isExpired
-                      ? 'Your 28-day cycle has expired. Complete payment now to reactivate instant streaming and quiz access.'
-                      : 'Renew now to add 28 full days to your existing cycle. Early renewal never loses remaining days.'}
+                      ? 'Your subscription cycle has expired. Complete payment now to reactivate instant streaming and quiz access.'
+                      : 'Renew now to extend your existing plan duration. Early renewal never loses remaining days.'}
                   </p>
                 </div>
               </div>
@@ -204,7 +213,7 @@ export default function StudentPaymentsPage() {
                         : 'bg-[#6244A6] hover:bg-[#7E22CE] shadow-purple-600/20'
                     }`}
                   >
-                    <span>{isExpired ? 'Pay Now & Reactivate' : 'Renew Now (+28 Days)'}</span>
+                    <span>{isExpired ? 'Pay Now & Reactivate' : 'Renew Subscription'}</span>
                     <ArrowRight className="w-4 h-4 ml-1.5" />
                   </Button>
                 </Link>
@@ -226,7 +235,7 @@ export default function StudentPaymentsPage() {
                 </span>
               </h2>
               <p className="text-xs text-[#5F5875]">
-                Each subject or channel subscription remains active for 28 days from payment date.
+                Each channel subscription provides verified access for the full plan duration purchased from the educator.
               </p>
             </div>
             <Link href="/student?tab=channels">
@@ -300,6 +309,15 @@ export default function StudentPaymentsPage() {
                             <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#EEE8FF] text-[#6244A6] border border-[#DCCFFF]">
                               {subscription.package_type ? subscription.package_type.replace(/_/g, ' ') : 'Full Channel'}
                             </span>
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                              {subscription.duration === '12_months' || subscription.duration === '1_year'
+                                ? 'Yearly Plan'
+                                : subscription.duration === '6_months'
+                                ? '6 Months Plan'
+                                : subscription.duration === '28_days'
+                                ? '28 Days Plan'
+                                : 'Monthly Plan'}
+                            </span>
                             <LiveCountdownBadge expiresAt={subscription.expires_at} variant="pill" />
                           </div>
                           <h3 className="text-base font-extrabold text-[#1E1035] truncate">
@@ -317,6 +335,15 @@ export default function StudentPaymentsPage() {
                         <div className="flex items-center justify-between text-xs">
                           <span className="text-[#5F5875] font-medium flex items-center gap-1.5">
                             <Calendar className="w-3.5 h-3.5 text-[#6244A6]" />
+                            <span>Activated:</span>
+                          </span>
+                          <span className="font-bold text-[#1E1035]">
+                            {subscription.starts_at ? new Date(subscription.starts_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Active'}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs pt-1 border-t border-[#DCCFFF]/60">
+                          <span className="text-[#5F5875] font-medium flex items-center gap-1.5">
+                            <Clock className="w-3.5 h-3.5 text-[#6244A6]" />
                             <span>Valid until:</span>
                           </span>
                           <span className="font-bold text-[#1E1035]">
@@ -396,6 +423,101 @@ export default function StudentPaymentsPage() {
             </div>
           )}
         </div>
+
+        {/* ========================================================================= */}
+        {/* SECTION: EXPIRED SUBSCRIPTIONS (SEPARATE VIEW)                            */}
+        {/* ========================================================================= */}
+        {expiredSubscriptions.length > 0 && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#1E1035] font-display flex items-center gap-2">
+                  <span>Expired Subscriptions</span>
+                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200">
+                    {expiredSubscriptions.length}
+                  </span>
+                </h2>
+                <p className="text-xs text-[#5F5875]">
+                  Previous subscription cycles. Renew at any time to restore full course access.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {expiredSubscriptions.map(({ subscription, channel, teacher, expiredAt }) => {
+                if (!channel) return null;
+                const expiredFormatted = expiredAt
+                  ? new Date(expiredAt).toLocaleDateString('en-IN', {
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                    })
+                  : 'Cycle Ended';
+
+                return (
+                  <div
+                    key={subscription.id}
+                    className="border border-rose-200 bg-white rounded-3xl p-6 shadow-xs flex flex-col justify-between space-y-4 opacity-90"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-start gap-4">
+                        <div className="w-14 h-14 rounded-2xl overflow-hidden bg-rose-50 border border-rose-200 shrink-0 flex items-center justify-center grayscale">
+                          {channel.photo_url ? (
+                            <Image
+                              src={channel.photo_url}
+                              alt={channel.name}
+                              width={56}
+                              height={56}
+                              className="w-full h-full object-cover"
+                              unoptimized
+                            />
+                          ) : (
+                            <Tv className="w-6 h-6 text-rose-400" />
+                          )}
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200">
+                              Expired
+                            </span>
+                            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#EEE8FF] text-[#5F5875]">
+                              {subscription.package_type ? subscription.package_type.replace(/_/g, ' ') : 'Channel'}
+                            </span>
+                          </div>
+                          <h3 className="text-base font-extrabold text-[#1E1035] truncate">
+                            {channel.name}
+                          </h3>
+                          <p className="text-xs text-[#5F5875] truncate">
+                            By {teacher?.name || 'Educator'}
+                            {subscription.subject_name ? ` • ${subscription.subject_name}` : ''}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="p-3 rounded-2xl bg-rose-50/50 border border-rose-100 text-xs flex items-center justify-between">
+                        <span className="text-[#5F5875]">Access ended:</span>
+                        <span className="font-bold text-rose-700">{expiredFormatted}</span>
+                      </div>
+                    </div>
+
+                    <div className="pt-2 border-t border-rose-100 flex items-center gap-2">
+                      <Link href={`/channels/${channel.id}?action=subscribe`} className="w-full">
+                        <Button
+                          size="sm"
+                          className="w-full font-bold shadow-xs bg-[#6244A6] hover:bg-[#7E22CE] text-white rounded-xl py-2 cursor-pointer"
+                        >
+                          <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
+                          <span>Subscribe Again</span>
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* ========================================================================= */}
         {/* SECTION 2: PURCHASE HISTORY & INVOICES TABLE                             */}
@@ -490,8 +612,19 @@ export default function StudentPaymentsPage() {
                           </div>
                         </td>
 
-                        <td className="py-4 px-4 text-[#5F5875] capitalize font-medium">
-                          {p.packageType ? p.packageType.replace(/_/g, ' ') : 'Standard'}
+                        <td className="py-4 px-4 text-[#5F5875] font-medium">
+                          <div className="capitalize font-semibold text-[#1E1035]">
+                            {p.packageType ? p.packageType.replace(/_/g, ' ') : 'Standard'}
+                          </div>
+                          <div className="text-[11px] text-[#6244A6] font-bold">
+                            {p.duration === '12_months' || p.duration === '1_year'
+                              ? '1 Year Plan'
+                              : p.duration === '6_months'
+                              ? '6 Months Plan'
+                              : p.duration === '28_days'
+                              ? '28 Days Plan'
+                              : 'Monthly Plan'}
+                          </div>
                         </td>
 
                         <td className="py-4 px-4 font-extrabold text-[#1E1035]">

@@ -54,31 +54,35 @@ export const DEFAULT_PRICING: Record<MonetizationScope, Record<SubscriptionDurat
  * Accurately handles leap years, variable month lengths (28, 29, 30, 31),
  * month-end clamping (e.g. Jan 31 + 1 month => Feb 28 or 29), and timezone consistency.
  */
-export function calculateCalendarExpiry(baseDate: Date, duration: SubscriptionDuration): Date {
-  if (duration === '28_days') {
-    return new Date(baseDate.getTime() + DURATION_28_DAYS_MS);
+export function calculateCalendarExpiry(baseDate: Date, duration: SubscriptionDuration | string): Date {
+  // Handle custom days (e.g. '28_days', '90_days', '30_days')
+  if (typeof duration === 'string' && /^\d+_days$/.test(duration)) {
+    const days = parseInt(duration, 10);
+    return new Date(baseDate.getTime() + days * 86400000);
   }
-  const result = new Date(baseDate.getTime());
-  const initialDay = result.getDate();
+
+  // Handle month-based calendar calculations (1_month, 6_months, 12_months, 1_year)
   let monthsToAdd = 1;
   if (duration === '6_months') monthsToAdd = 6;
-  if (duration === '12_months') monthsToAdd = 12;
+  else if (duration === '12_months' || duration === '1_year') monthsToAdd = 12;
+  else if (typeof duration === 'string' && /^\d+_months$/.test(duration)) {
+    monthsToAdd = parseInt(duration, 10);
+  }
 
-  const targetYear = result.getFullYear();
-  const targetMonth = result.getMonth() + monthsToAdd;
+  const year = baseDate.getUTCFullYear();
+  const month = baseDate.getUTCMonth();
+  const day = baseDate.getUTCDate();
+  const hours = baseDate.getUTCHours();
+  const minutes = baseDate.getUTCMinutes();
+  const seconds = baseDate.getUTCSeconds();
+  const ms = baseDate.getUTCMilliseconds();
 
-  // Find max days in the target month to prevent Javascript date month-skip bug
-  const testMonthDate = new Date(Date.UTC(targetYear, targetMonth, 1));
-  const daysInTargetMonth = new Date(
-    Date.UTC(testMonthDate.getUTCFullYear(), testMonthDate.getUTCMonth() + 1, 0)
-  ).getUTCDate();
+  const targetMonth = month + monthsToAdd;
+  // Day 0 of next month returns the exact last calendar day of targetMonth
+  const daysInTargetMonth = new Date(Date.UTC(year, targetMonth + 1, 0)).getUTCDate();
+  const clampedDay = Math.min(day, daysInTargetMonth);
 
-  const clampedDay = Math.min(initialDay, daysInTargetMonth);
-  result.setFullYear(testMonthDate.getUTCFullYear());
-  result.setMonth(testMonthDate.getUTCMonth());
-  result.setDate(clampedDay);
-
-  return result;
+  return new Date(Date.UTC(year, targetMonth, clampedDay, hours, minutes, seconds, ms));
 }
 
 /**
@@ -817,7 +821,13 @@ export const MonetizationService = {
 
     const now = new Date();
 
-    // 1. Check for existing entitlement to extend
+    // Dynamic teacher-controlled duration: mandatory, never invent a fallback
+    if (!params.duration) {
+      throw new Error('Subscription duration is required to grant an entitlement.');
+    }
+    const effectiveDuration: SubscriptionDuration = params.duration;
+
+    // 1. Check for existing entitlement to extend (Subscription Renewal)
     let existingQuery = supabase
       .from('content_entitlements')
       .select('*')
@@ -840,29 +850,24 @@ export const MonetizationService = {
     let baseExpiryDate = now;
 
     if (existing && existing.status === 'active' && new Date(existing.expires_at) > now) {
-      // Active entitlement exists: extend from current expiry!
+      // Active entitlement renewal: extend from CURRENT expiry timestamp!
       baseExpiryDate = new Date(existing.expires_at);
       startsAt = new Date(existing.starts_at);
     }
 
-    const is28DayChannel =
-      params.duration === '28_days' ||
-      (params.scope === 'channel' && (params.duration === '1_month' || !params.duration));
-
-    const newExpiresAt = is28DayChannel
-      ? new Date(baseExpiryDate.getTime() + DURATION_28_DAYS_MS)
-      : calculateCalendarExpiry(baseExpiryDate, params.duration);
+    // Dynamic calendar-based expiry calculation (1 month = +1 calendar month, 12 months = +1 calendar year, etc.)
+    const newExpiresAt = calculateCalendarExpiry(baseExpiryDate, effectiveDuration);
 
     let savedEntitlement: any;
 
     try {
       if (existing && existing.status === 'active' && new Date(existing.expires_at) > now) {
-        // Extend existing
-        const { data: updated } = await supabase
+        // Extend existing entitlement
+        const { data: updated, error: updateErr } = await supabase
           .from('content_entitlements')
           .update({
             expires_at: newExpiresAt.toISOString(),
-            duration: params.duration,
+            duration: effectiveDuration,
             order_id: params.orderId || existing.order_id,
             transaction_id: params.transactionId || existing.transaction_id,
             updated_at: new Date().toISOString(),
@@ -871,10 +876,13 @@ export const MonetizationService = {
           .select()
           .single();
 
+        if (updateErr) {
+          console.error('[MonetizationService] Failed to extend content_entitlement:', updateErr.message);
+        }
         savedEntitlement = updated;
       } else {
-        // Insert new
-        const { data: inserted } = await supabase
+        // Insert new entitlement
+        const { data: inserted, error: insertErr } = await supabase
           .from('content_entitlements')
           .insert({
             student_id: params.studentId,
@@ -883,7 +891,7 @@ export const MonetizationService = {
             scope: params.scope,
             subject_name: params.subjectName || null,
             unit_id: params.unitId || null,
-            duration: params.duration,
+            duration: effectiveDuration,
             order_id: params.orderId || null,
             transaction_id: params.transactionId || null,
             starts_at: startsAt.toISOString(),
@@ -893,13 +901,16 @@ export const MonetizationService = {
           .select()
           .single();
 
+        if (insertErr) {
+          console.error('[MonetizationService] Failed to insert content_entitlement:', insertErr.message);
+        }
         savedEntitlement = inserted;
       }
     } catch (e: any) {
-      console.warn('[MonetizationService] Table content_entitlements error, writing fallback:', e.message);
+      console.error('[MonetizationService] content_entitlements critical error:', e.message);
     }
 
-    // 2. Sync channel_subscriptions for backwards compatibility
+    // 2. Sync channel_subscriptions for backwards compatibility and primary access control
     try {
       const packageType: SubscriptionPackageType =
         params.scope === 'channel'
@@ -908,29 +919,40 @@ export const MonetizationService = {
           ? 'class_subject'
           : 'class_subject';
 
-      const { data: existingSub } = await supabase
+      // Find existing subscription matching the same channel+student+scope combination
+      let subQuery = supabase
         .from('channel_subscriptions')
         .select('*')
         .eq('student_id', params.studentId)
-        .eq('channel_id', params.channelId)
-        .maybeSingle();
+        .eq('channel_id', params.channelId);
 
-      const subStartsAt =
-        existingSub && existingSub.status === 'active' && existingSub.expires_at && new Date(existingSub.expires_at) > now
-          ? (existingSub.starts_at ? new Date(existingSub.starts_at) : startsAt)
-          : startsAt;
+      // For subject scope, also match by subject_name
+      if (params.scope === 'subject' && params.subjectName) {
+        subQuery = subQuery.eq('subject_name', params.subjectName);
+      }
 
-      const effectiveDuration = is28DayChannel ? '28_days' : params.duration;
+      const { data: existingSub } = await subQuery.order('created_at', { ascending: false }).limit(1).maybeSingle();
+
+      let subStartsAt = startsAt;
+      let subBaseExpiry = now;
+
+      if (existingSub && existingSub.status === 'active' && existingSub.expires_at && new Date(existingSub.expires_at) > now) {
+        // Active channel subscription renewal: extend from existing expiry!
+        subBaseExpiry = new Date(existingSub.expires_at);
+        subStartsAt = existingSub.starts_at ? new Date(existingSub.starts_at) : startsAt;
+      }
+
+      const subExpiresAt = calculateCalendarExpiry(subBaseExpiry, effectiveDuration);
 
       if (existingSub) {
-        await supabase
+        const { error: subUpdateErr } = await supabase
           .from('channel_subscriptions')
           .update({
             status: 'active',
             package_type: packageType,
             subject_name: params.subjectName || null,
             starts_at: subStartsAt.toISOString(),
-            expires_at: newExpiresAt.toISOString(),
+            expires_at: subExpiresAt.toISOString(),
             duration: effectiveDuration,
             unit_id: params.unitId || null,
             order_id: params.orderId || existingSub.order_id,
@@ -938,15 +960,19 @@ export const MonetizationService = {
             updated_at: new Date().toISOString(),
           })
           .eq('id', existingSub.id);
+
+        if (subUpdateErr) {
+          console.error('[MonetizationService] channel_subscriptions update error:', subUpdateErr.message);
+        }
       } else {
-        await supabase.from('channel_subscriptions').insert({
+        const { error: subInsertErr } = await supabase.from('channel_subscriptions').insert({
           student_id: params.studentId,
           channel_id: params.channelId,
           package_type: packageType,
           subject_name: params.subjectName || null,
           status: 'active',
           starts_at: subStartsAt.toISOString(),
-          expires_at: newExpiresAt.toISOString(),
+          expires_at: subExpiresAt.toISOString(),
           duration: effectiveDuration,
           unit_id: params.unitId || null,
           order_id: params.orderId || null,
@@ -954,6 +980,10 @@ export const MonetizationService = {
           created_at: now.toISOString(),
           updated_at: now.toISOString(),
         });
+
+        if (subInsertErr) {
+          console.error('[MonetizationService] channel_subscriptions insert error:', subInsertErr.message);
+        }
       }
 
       // Record in payments table if migrated
@@ -1081,7 +1111,7 @@ export const MonetizationService = {
     teacherOrders.forEach((o: any) => {
       const amt = Number(o.amount_paise);
       const scope: MonetizationScope = o.metadata?.scope || 'channel';
-      const duration: SubscriptionDuration = o.metadata?.duration || '1_month';
+      const duration: string = o.metadata?.duration || '';
 
       if (scope === 'channel') channelPaise += amt;
       else if (scope === 'subject') subjectPaise += amt;
@@ -1266,7 +1296,7 @@ export const MonetizationService = {
       const meta = ord?.metadata || {};
       const tid = meta.teacher_id || '';
       const scope: MonetizationScope = meta.scope || 'channel';
-      const duration: SubscriptionDuration = meta.duration || '1_month';
+      const duration: string = meta.duration || '';
 
       const comm = calculateCommission(amt);
       const ent = ord ? orderEntitlementMap[ord.id] : null;

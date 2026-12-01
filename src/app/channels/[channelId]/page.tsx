@@ -350,7 +350,7 @@ function ChannelDetailContent() {
 
       // If free item, enrollment was granted directly on backend
       if (orderData.isFree) {
-        setSubscriptionSuccess('Enrollment successful! 28-day channel access unlocked.');
+        setSubscriptionSuccess('Enrollment successful! Channel access unlocked.');
         const subStatus = await StudentService.getSubscriptionStatus(currentUser.id, channelId);
         setSubscriptionStatus(subStatus);
         setSubscription(subStatus.hasActiveSubscription ? subStatus.subscription : null);
@@ -399,7 +399,7 @@ function ChannelDetailContent() {
 
             const expiryFormatted = verifyData?.expiresAt
               ? new Date(verifyData.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-              : '28 days';
+              : 'active';
             setSubscriptionSuccess(`Payment Successful! Channel access active until ${expiryFormatted}.`);
             const subStatus = await StudentService.getSubscriptionStatus(currentUser.id, channelId);
             setSubscriptionStatus(subStatus);
@@ -411,6 +411,7 @@ function ChannelDetailContent() {
             setTimeout(() => {
               setIsPackageModalOpen(false);
               setSubscriptionSuccess(null);
+              router.refresh();
             }, 1500);
           } catch (vErr: any) {
             setPaymentError(vErr.message || 'Payment verification failed.');
@@ -606,7 +607,7 @@ function ChannelDetailContent() {
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                   <div className="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-800 text-xs font-bold shadow-sm">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Active (28-Day Access)</span>
+                    <span>Active Subscription</span>
                   </div>
                   <LiveCountdownBadge expiresAt={subscriptionStatus?.expiresAt || subscription?.expires_at} variant="digital" />
                   <Button
@@ -615,7 +616,7 @@ function ChannelDetailContent() {
                     onClick={() => setIsPackageModalOpen(true)}
                     className="text-xs font-bold"
                   >
-                    Renew (+28 Days)
+                    Renew Subscription
                   </Button>
                 </div>
               ) : isSubscriptionExpired ? (
@@ -654,7 +655,7 @@ function ChannelDetailContent() {
                   }}
                   className="w-full sm:w-auto font-extrabold px-6 shadow-md shadow-primary-500/20 cursor-pointer"
                 >
-                  Subscribe (28 Days)
+                  Subscribe
                 </Button>
               )}
             </div>
@@ -872,7 +873,7 @@ function ChannelDetailContent() {
               <div>
                 <h3 className="text-sm font-bold">Subscription Expired</h3>
                 <p className="text-xs text-amber-800 dark:text-amber-300 mt-0.5">
-                  Your 28-day access to this channel expired{subscriptionStatus?.expiresAt ? ` on ${new Date(subscriptionStatus.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}. Paid lectures, quizzes, and homework are locked until renewed.
+                  Your subscription to this channel expired{subscriptionStatus?.expiresAt ? ` on ${new Date(subscriptionStatus.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}. Paid lectures, quizzes, and homework are locked until renewed.
                 </p>
               </div>
             </div>
@@ -1346,13 +1347,13 @@ function ChannelDetailContent() {
                 Select your preferred learning plan. Choose full channel access, class-specific curriculum, or targeted subject mastery.
               </p>
 
-              {/* Duration Selector Tabs with explicit 28-day duration */}
+              {/* Duration Selector Tabs with dynamic plan duration */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="text-[11px] font-bold text-neutral-500 uppercase tracking-wider block">
-                    Access Duration: <span className="text-primary-600 dark:text-primary-400 font-extrabold">{selectedDuration === '1_month' || (selectedDuration as string) === '28_days' ? '28 Days' : selectedDuration === '6_months' ? '6 Months' : '12 Months'}</span>
+                    Access Duration: <span className="text-primary-600 dark:text-primary-400 font-extrabold">{selectedDuration === '1_month' ? '1 Month' : selectedDuration === '6_months' ? '6 Months' : '1 Year'}</span>
                   </label>
-                  <span className="text-[10px] text-neutral-400 font-medium">Standard 28-day cycle</span>
+                  <span className="text-[10px] text-neutral-400 font-medium">Calendar-based cycle</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {(['1_month', '6_months', '12_months'] as SubscriptionDuration[]).map((dur) => (
@@ -1366,7 +1367,7 @@ function ChannelDetailContent() {
                           : 'border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:border-neutral-300'
                       }`}
                     >
-                      {dur === '1_month' ? '28 Days' : dur === '6_months' ? '6 Months' : '12 Months'}
+                      {dur === '1_month' ? '1 Month' : dur === '6_months' ? '6 Months' : '1 Year'}
                     </button>
                   ))}
                 </div>

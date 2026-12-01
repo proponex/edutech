@@ -58,89 +58,75 @@ export async function GET(req: NextRequest) {
     );
 
     // 2. Parallel fetch student-isolated resources
-    const promises: Promise<any>[] = [
+    const promises: PromiseLike<any>[] = [
       // Direct notifications table (for this student only or system-wide broadcast)
-      Promise.resolve(
-        supabase
-          .from('notifications')
-          .select('*')
-          .or(`user_id.eq.${userId},user_id.is.null`)
-          .order('created_at', { ascending: false })
-          .limit(20)
-      ),
+      supabase
+        .from('notifications')
+        .select('*')
+        .or(`user_id.eq.${userId},user_id.is.null`)
+        .order('created_at', { ascending: false })
+        .limit(20),
 
       // Parent link requests (strictly for this student)
-      Promise.resolve(
-        supabase
-          .from('parent_students')
-          .select('id, student_id, is_active, created_at, parents:parent_id(name, email)')
-          .eq('student_id', userId)
-          .order('created_at', { ascending: false })
-          .limit(5)
-      ),
+      supabase
+        .from('parent_students')
+        .select('id, student_id, is_active, created_at, parents:parent_id(name, email)')
+        .eq('student_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(5),
     ];
 
     // Subscribed channel specific queries
     if (subscribedChannelIds.length > 0) {
       // Teacher messages: addressed to this student OR channel-wide notice in a subscribed channel
       promises.push(
-        Promise.resolve(
-          supabase
-            .from('teacher_messages')
-            .select('id, title, content, created_at, channel_id, action_type, student_id, channels:channel_id(name)')
-            .or(`student_id.eq.${userId},and(student_id.is.null,channel_id.in.(${subscribedChannelIds.join(',')}))`)
-            .order('created_at', { ascending: false })
-            .limit(10)
-        )
+        supabase
+          .from('teacher_messages')
+          .select('id, title, content, created_at, channel_id, action_type, student_id, channels:channel_id(name)')
+          .or(`student_id.eq.${userId},and(student_id.is.null,channel_id.in.(${subscribedChannelIds.join(',')}))`)
+          .order('created_at', { ascending: false })
+          .limit(10)
       );
 
       // New video lectures in subscribed channels only
       promises.push(
-        Promise.resolve(
-          supabase
-            .from('videos')
-            .select('id, title, created_at, channel_id, channels:channel_id(name)')
-            .in('channel_id', subscribedChannelIds)
-            .eq('is_published', true)
-            .order('created_at', { ascending: false })
-            .limit(10)
-        )
+        supabase
+          .from('videos')
+          .select('id, title, created_at, channel_id, channels:channel_id(name)')
+          .in('channel_id', subscribedChannelIds)
+          .eq('is_published', true)
+          .order('created_at', { ascending: false })
+          .limit(10)
       );
 
       // Live sessions in subscribed channels only
       promises.push(
-        Promise.resolve(
-          supabase
-            .from('live_sessions')
-            .select('id, title, status, created_at, channel_id, channels:channel_id(name)')
-            .in('channel_id', subscribedChannelIds)
-            .order('created_at', { ascending: false })
-            .limit(10)
-        )
+        supabase
+          .from('live_sessions')
+          .select('id, title, status, created_at, channel_id, channels:channel_id(name)')
+          .in('channel_id', subscribedChannelIds)
+          .order('created_at', { ascending: false })
+          .limit(10)
       );
 
       // Quizzes in subscribed channels only
       promises.push(
-        Promise.resolve(
-          supabase
-            .from('quizzes')
-            .select('id, title, created_at, channel_id, channels:channel_id(name)')
-            .in('channel_id', subscribedChannelIds)
-            .order('created_at', { ascending: false })
-            .limit(10)
-        )
+        supabase
+          .from('quizzes')
+          .select('id, title, created_at, channel_id, channels:channel_id(name)')
+          .in('channel_id', subscribedChannelIds)
+          .order('created_at', { ascending: false })
+          .limit(10)
       );
     } else {
       // Direct teacher messages addressed specifically to this student
       promises.push(
-        Promise.resolve(
-          supabase
-            .from('teacher_messages')
-            .select('id, title, content, created_at, channel_id, action_type, student_id, channels:channel_id(name)')
-            .eq('student_id', userId)
-            .order('created_at', { ascending: false })
-            .limit(10)
-        )
+        supabase
+          .from('teacher_messages')
+          .select('id, title, content, created_at, channel_id, action_type, student_id, channels:channel_id(name)')
+          .eq('student_id', userId)
+          .order('created_at', { ascending: false })
+          .limit(10)
       );
     }
 

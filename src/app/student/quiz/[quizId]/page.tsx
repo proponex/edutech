@@ -57,6 +57,25 @@ function QuizPageContent() {
           router.push('/student');
           return;
         }
+
+        // Subscription authorization check for students
+        if (!profileData || profileData.role === 'student') {
+          const subStatus = await StudentService.getSubscriptionStatus(session.user.id, quizData.channel_id);
+          try {
+            const pricingRes = await fetch(`/api/monetization/pricing?channelId=${quizData.channel_id}`);
+            if (pricingRes.ok) {
+              const pricingData = await pricingRes.json();
+              const isPaid = Boolean(pricingData?.channelPricing?.is_paid);
+              if (isPaid && !subStatus.hasActiveSubscription) {
+                router.push(`/channels/${quizData.channel_id}?action=subscribe`);
+                return;
+              }
+            }
+          } catch {
+            // Non-blocking fallback
+          }
+        }
+
         setQuiz(quizData);
 
         // Check for existing attempt

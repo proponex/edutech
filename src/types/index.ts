@@ -749,6 +749,8 @@ export interface StudentPaymentHistoryItem {
   status: string;
   method?: string | null;
   paidAt: string;
+  duration?: string | null;
+  planTitle?: string | null;
 }
 
 export interface AdminPaymentAnalytics {

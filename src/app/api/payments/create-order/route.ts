@@ -35,6 +35,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if ((item_type === 'course' || item_type === 'chapter') && !duration) {
+      return NextResponse.json(
+        { error: 'Missing required parameter: duration is mandatory for course/chapter subscriptions.' },
+        { status: 400 }
+      );
+    }
+
     const orderResult = await PaymentService.createPaymentOrder({
       studentId: auth.user.id,
       itemType: item_type as any,
@@ -43,7 +50,7 @@ export async function POST(req: NextRequest) {
       classId: class_id,
       subjectName: subject_name,
       scope: scope || (item_type === 'chapter' ? 'chapter' : 'channel'),
-      duration: duration || '1_month',
+      duration,
       unitId: unit_id || null,
     });
 

@@ -1,4 +1,5 @@
-import { createClient } from '@/lib/supabase/client';
+import { createClient as createBrowserClient } from '@/lib/supabase/client';
+import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import {
   BoardItem,
   ClassItem,
@@ -16,7 +17,26 @@ import {
   Profile,
 } from '@/types';
 
-const supabase = createClient();
+const browserClient = createBrowserClient();
+
+function getSupabaseClient(): typeof browserClient {
+  if (typeof window === 'undefined' && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return createSupabaseClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      { auth: { autoRefreshToken: false, persistSession: false } }
+    ) as unknown as typeof browserClient;
+  }
+  return browserClient;
+}
+
+const supabase: typeof browserClient = new Proxy(browserClient, {
+  get(_target, prop) {
+    const client = getSupabaseClient();
+    const val = (client as any)[prop];
+    return typeof val === 'function' ? val.bind(client) : val;
+  },
+});
 
 // ==============================================================================
 // DEFAULT ACADEMIC REFERENCE DATA (FALLBACK & SEED)
