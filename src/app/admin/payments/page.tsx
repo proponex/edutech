@@ -234,20 +234,20 @@ export default function AdminPaymentsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b-2 border-[#111111]/15 dark:border-neutral-800">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg border-2 border-[#111111] bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300">
               Razorpay Connected
             </span>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary-100 text-primary-900 dark:bg-primary-950/80 dark:text-primary-300 border border-primary-300 dark:border-primary-800">
+            <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg border-2 border-[#111111] bg-[#EEE8FF] text-[#111111] dark:bg-neutral-800 dark:text-white">
               20% Platform Commission Active
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white">
             Payment Analytics & Transactions
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1">
             Real-time ledger of Channel, Subject, and Chapter paid subscriptions, 20% platform commissions, educator payouts, and student entitlements.
           </p>
         </div>
@@ -285,7 +285,7 @@ export default function AdminPaymentsPage() {
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-xs text-red-700 dark:text-red-300 flex items-center gap-2">
+        <div className="p-4 rounded-xl border-2 border-red-600 bg-red-50 dark:bg-red-950/40 text-xs font-bold text-red-800 dark:text-red-300 flex items-center gap-2">
           <AlertCircle className="w-4 h-4" />
           <span>{error}</span>
         </div>
@@ -298,39 +298,39 @@ export default function AdminPaymentsPage() {
           value={`₹${totalCapturedRevenueRupees}`}
           subtitle={`${data?.successfulPaymentsCount || 0} successful orders`}
           icon={CreditCard}
-          iconColor="text-emerald-600 dark:text-emerald-400"
-          iconBgColor="bg-emerald-50 dark:bg-emerald-950/80 border-emerald-200 dark:border-emerald-800"
+          iconColor="text-emerald-700 dark:text-emerald-400"
+          iconBgColor="bg-emerald-100 dark:bg-emerald-950/80"
         />
         <StatCard
           title="Platform Commission (20%)"
           value={`₹${platformCommissionRupees}`}
           subtitle={`Net: ₹${netPlatformRevenueRupees} after refunds`}
           icon={Percent}
-          iconColor="text-primary-600 dark:text-primary-400"
-          iconBgColor="bg-primary-50 dark:bg-primary-950/80 border-primary-200 dark:border-primary-800"
+          iconColor="text-[#744AC8] dark:text-[#C8B8F0]"
+          iconBgColor="bg-[#EEE8FF] dark:bg-neutral-800"
         />
         <StatCard
           title="Teacher Allocations (80%)"
           value={`₹${teacherEarningsRupees}`}
           subtitle="Educator earnings share"
           icon={Wallet}
-          iconColor="text-indigo-600 dark:text-indigo-400"
-          iconBgColor="bg-indigo-50 dark:bg-indigo-950/80 border-indigo-200 dark:border-indigo-800"
+          iconColor="text-indigo-700 dark:text-indigo-400"
+          iconBgColor="bg-indigo-100 dark:bg-indigo-950/80"
         />
         <StatCard
           title="Active Paid Entitlements"
           value={(data?.activeEntitlementsCount || 0).toString()}
           subtitle={`${data?.refundsTotalPaise ? `₹${refundsTotalRupees} refunded` : '0 active refunds'}`}
           icon={ShieldCheck}
-          iconColor="text-amber-600 dark:text-amber-400"
-          iconBgColor="bg-amber-50 dark:bg-amber-950/80 border-amber-200 dark:border-amber-800"
+          iconColor="text-amber-700 dark:text-amber-400"
+          iconBgColor="bg-amber-100 dark:bg-amber-950/80"
         />
       </div>
 
       {/* Revenue Trend Chart */}
       {data && data.dailyRevenue && data.dailyRevenue.length > 0 && (
-        <Card className="shadow-sm border-neutral-200 dark:border-neutral-800">
-          <CardContent className="p-4">
+        <Card>
+          <CardContent className="p-5">
             <SimpleTrendChart
               data={data.dailyRevenue.map((d) => ({
                 date: d.date,
@@ -347,25 +347,25 @@ export default function AdminPaymentsPage() {
       {/* Filters & Search Bar */}
       <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
         <div className="relative w-full md:w-80">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-neutral-400" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#111111] dark:text-neutral-400 z-10" />
           <input
             type="text"
             placeholder="Search student, teacher, order or ID..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 focus:outline-none focus:ring-1 focus:ring-primary-500"
+            className="neo-input w-full pl-9 pr-3 py-2 text-xs text-[#111111] dark:text-neutral-100"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
-          <div className="flex items-center gap-1.5 text-xs text-neutral-500">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
             <Filter className="w-3.5 h-3.5" />
             <span>Scope:</span>
           </div>
           <select
             value={selectedScope}
             onChange={(e) => setSelectedScope(e.target.value)}
-            className="text-xs py-1.5 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900"
+            className="neo-input text-xs py-1.5 px-2.5 text-[#111111] dark:text-neutral-100"
           >
             <option value="all">All Levels</option>
             <option value="channel">Channel Only</option>
@@ -373,13 +373,13 @@ export default function AdminPaymentsPage() {
             <option value="chapter">Chapter (Unit) Only</option>
           </select>
 
-          <div className="flex items-center gap-1.5 text-xs text-neutral-500 ml-2">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 ml-2">
             <span>Status:</span>
           </div>
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="text-xs py-1.5 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900"
+            className="neo-input text-xs py-1.5 px-2.5 text-[#111111] dark:text-neutral-100"
           >
             <option value="all">All Statuses</option>
             <option value="captured">Captured</option>
@@ -390,25 +390,25 @@ export default function AdminPaymentsPage() {
       </div>
 
       {/* Live Transactions Table */}
-      <Card className="shadow-sm border-neutral-200 dark:border-neutral-800">
-        <CardHeader className="pb-3 border-b border-neutral-100 dark:border-neutral-800 flex flex-row items-center justify-between">
+      <Card className="overflow-hidden">
+        <CardHeader className="pb-3 border-b-2 border-[#111111]/15 dark:border-neutral-800 flex flex-row items-center justify-between">
           <div>
-            <CardTitle className="text-sm font-bold flex items-center gap-2">
-              <Receipt className="w-4 h-4 text-primary-500" />
+            <CardTitle className="text-sm font-black font-display tracking-tight flex items-center gap-2">
+              <Receipt className="w-4 h-4 text-[#744AC8]" />
               <span>Financial Ledger & Paid Entitlements</span>
             </CardTitle>
-            <CardDescription className="text-xs text-neutral-500 mt-0.5">
+            <CardDescription className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
               Live database records detailing student payments, educator allocations, 20% platform cut, and entitlement statuses.
             </CardDescription>
           </div>
-          <span className="text-xs text-neutral-400 font-mono">
+          <span className="text-xs text-[#111111] dark:text-neutral-300 font-mono font-bold">
             {filteredTransactions.length} records found
           </span>
         </CardHeader>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-neutral-50 dark:bg-neutral-900/60 text-neutral-500 dark:text-neutral-400 text-[11px] uppercase tracking-wider font-semibold border-b border-neutral-200 dark:border-neutral-800">
+              <thead className="bg-white dark:bg-neutral-900/60 text-[#111111] dark:text-neutral-200 text-[11px] uppercase tracking-wider font-extrabold border-b-2 border-[#111111]">
                 <tr>
                   <th className="py-3 px-3">Date</th>
                   <th className="py-3 px-3">Student</th>
@@ -423,21 +423,21 @@ export default function AdminPaymentsPage() {
                   <th className="py-3 px-3 text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/80">
+              <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80">
                 {loading ? (
                   Array.from({ length: 4 }).map((_, i) => (
                     <tr key={i} className="animate-pulse">
                       <td colSpan={11} className="py-4 px-4">
-                        <div className="h-6 bg-neutral-100 dark:bg-neutral-800 rounded w-full" />
+                        <div className="h-6 rounded-lg bg-neutral-100 dark:bg-neutral-800 w-full" />
                       </td>
                     </tr>
                   ))
                 ) : filteredTransactions.length === 0 ? (
                   <tr>
-                    <td colSpan={11} className="py-12 text-center text-neutral-400">
-                      <Receipt className="w-8 h-8 mx-auto mb-2 opacity-40" />
-                      <p className="font-semibold text-sm">No transaction records match filter</p>
-                      <p className="text-xs text-neutral-500 mt-1">
+                    <td colSpan={11} className="py-12 text-center text-neutral-500">
+                      <Receipt className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                      <p className="font-black font-display text-sm text-[#111111] dark:text-white">No transaction records match filter</p>
+                      <p className="text-xs text-neutral-600 mt-1">
                         Try adjusting search term, scope level, or status filters.
                       </p>
                     </td>
@@ -469,23 +469,23 @@ export default function AdminPaymentsPage() {
                     return (
                       <tr
                         key={tx.id}
-                        className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/40 transition-colors"
+                        className="hover:bg-[#FBF9F2] dark:hover:bg-neutral-900/40 transition-colors"
                       >
-                        <td className="py-3 px-3 text-neutral-500 whitespace-nowrap text-xs">
+                        <td className="py-3 px-3 text-neutral-600 dark:text-neutral-400 whitespace-nowrap text-xs font-medium">
                           {dateStr}
                         </td>
 
                         <td className="py-3 px-3">
-                          <p className="font-semibold text-neutral-900 dark:text-white truncate max-w-[140px]">
+                          <p className="font-bold text-[#111111] dark:text-white truncate max-w-[140px]">
                             {tx.studentName}
                           </p>
-                          <p className="text-[11px] text-neutral-400 font-mono truncate max-w-[140px]">
+                          <p className="text-[11px] text-neutral-500 font-mono truncate max-w-[140px]">
                             {tx.studentEmail}
                           </p>
                         </td>
 
                         <td className="py-3 px-3">
-                          <p className="font-medium text-neutral-800 dark:text-neutral-200 truncate max-w-[120px]">
+                          <p className="font-bold text-[#111111] dark:text-neutral-200 truncate max-w-[120px]">
                             {tx.teacherName}
                           </p>
                         </td>
@@ -494,35 +494,35 @@ export default function AdminPaymentsPage() {
                           <div className="flex items-center gap-1.5">
                             <Badge
                               variant="outline"
-                              className={`text-[9px] uppercase font-bold px-1.5 py-0 ${
+                              className={`text-[9px] uppercase font-extrabold px-1.5 py-0 ${
                                 tx.scope === 'channel'
-                                  ? 'border-purple-200 text-purple-700 bg-purple-50 dark:bg-purple-950/40'
+                                  ? 'text-[#744AC8] bg-[#EEE8FF] dark:bg-purple-950/40'
                                   : tx.scope === 'subject'
-                                  ? 'border-blue-200 text-blue-700 bg-blue-50 dark:bg-blue-950/40'
-                                  : 'border-emerald-200 text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40'
+                                  ? 'text-blue-800 bg-blue-50 dark:bg-blue-950/40'
+                                  : 'text-emerald-800 bg-emerald-50 dark:bg-emerald-950/40'
                               }`}
                             >
                               {tx.scope}
                             </Badge>
-                            <span className="text-xs text-neutral-800 dark:text-neutral-200 truncate max-w-[120px]">
+                            <span className="text-xs font-medium text-[#111111] dark:text-neutral-200 truncate max-w-[120px]">
                               {tx.contentTitle}
                             </span>
                           </div>
                         </td>
 
-                        <td className="py-3 px-3 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                        <td className="py-3 px-3 text-xs font-bold text-[#111111] dark:text-neutral-300">
                           {durationLabel}
                         </td>
 
-                        <td className="py-3 px-3 font-bold text-neutral-900 dark:text-white whitespace-nowrap">
+                        <td className="py-3 px-3 font-black text-[#111111] dark:text-white whitespace-nowrap">
                           ₹{grossRupees}
                         </td>
 
-                        <td className="py-3 px-3 font-semibold text-primary-600 dark:text-primary-400 whitespace-nowrap">
+                        <td className="py-3 px-3 font-bold text-[#744AC8] dark:text-[#C8B8F0] whitespace-nowrap">
                           ₹{platformRupees}
                         </td>
 
-                        <td className="py-3 px-3 font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                        <td className="py-3 px-3 font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
                           ₹{teacherRupees}
                         </td>
 
@@ -535,7 +535,7 @@ export default function AdminPaymentsPage() {
                                 ? 'error'
                                 : 'warning'
                             }
-                            className="text-[10px] font-bold uppercase tracking-wider"
+                            className="text-[10px] font-extrabold uppercase tracking-wider"
                           >
                             {tx.paymentStatus}
                           </Badge>
@@ -544,7 +544,7 @@ export default function AdminPaymentsPage() {
                         <td className="py-3 px-3">
                           <Badge
                             variant={tx.entitlementStatus === 'active' ? 'success' : 'outline'}
-                            className="text-[10px] font-bold uppercase tracking-wider"
+                            className="text-[10px] font-extrabold uppercase tracking-wider"
                           >
                             {tx.entitlementStatus}
                           </Badge>
@@ -558,7 +558,7 @@ export default function AdminPaymentsPage() {
                             className="h-7 w-7 p-0"
                             title="View Transaction Details"
                           >
-                            <Eye className="w-3.5 h-3.5 text-neutral-500 hover:text-primary-600" />
+                            <Eye className="w-3.5 h-3.5 text-[#111111] dark:text-neutral-300 hover:text-[#744AC8]" />
                           </Button>
                         </td>
                       </tr>
@@ -574,23 +574,23 @@ export default function AdminPaymentsPage() {
       {/* Transaction Details Modal */}
       {selectedTx && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-2xl bg-white dark:bg-neutral-900 rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 p-6 max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-2xl neo-container p-6 max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setSelectedTx(null)}
-              className="absolute top-4 right-4 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 p-1"
+              className="absolute top-4 right-4 rounded-lg text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] p-1.5"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2.5 rounded-xl bg-primary-50 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800 text-primary-600">
+              <div className="p-2.5 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border-2 border-[#111111] text-[#111111] dark:text-white">
                 <Receipt className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
+                <h3 className="text-lg font-black font-display tracking-tight text-[#111111] dark:text-white">
                   Transaction Audit & Financial Details
                 </h3>
-                <p className="text-xs text-neutral-500 font-mono">
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 font-mono">
                   ID: {selectedTx.id}
                 </p>
               </div>
@@ -598,64 +598,64 @@ export default function AdminPaymentsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
               {/* Financial Allocation Box */}
-              <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700/80 space-y-2">
-                <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">
+              <div className="p-4 neo-card-secondary space-y-2">
+                <span className="text-[11px] font-extrabold text-neutral-500 uppercase tracking-wider">
                   Financial Reconciliation
                 </span>
                 <div className="flex justify-between items-center text-sm pt-1">
                   <span className="text-neutral-600 dark:text-neutral-400">Gross Sale Amount:</span>
-                  <span className="font-extrabold text-neutral-900 dark:text-white">
+                  <span className="font-black text-[#111111] dark:text-white">
                     ₹{(selectedTx.grossAmountPaise / 100).toFixed(2)}
                   </span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-primary-600 dark:text-primary-400 font-medium">
+                  <span className="text-[#744AC8] dark:text-[#C8B8F0] font-bold">
                     Platform Commission (20%):
                   </span>
-                  <span className="font-bold text-primary-600 dark:text-primary-400">
+                  <span className="font-bold text-[#744AC8] dark:text-[#C8B8F0]">
                     ₹{(selectedTx.platformCommissionPaise / 100).toFixed(2)}
                   </span>
                 </div>
-                <div className="flex justify-between items-center text-sm border-t border-neutral-200 dark:border-neutral-700 pt-1.5">
-                  <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                <div className="flex justify-between items-center text-sm border-t-2 border-[#111111]/15 dark:border-neutral-700 pt-1.5">
+                  <span className="text-emerald-700 dark:text-emerald-400 font-bold">
                     Educator Net Share (80%):
                   </span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="font-bold text-emerald-700 dark:text-emerald-400">
                     ₹{(selectedTx.teacherSharePaise / 100).toFixed(2)}
                   </span>
                 </div>
-                <p className="text-[10px] text-neutral-400 pt-1">
+                <p className="text-[10px] text-neutral-500 pt-1">
                   Exact minor unit reconciliation: {selectedTx.platformCommissionPaise} + {selectedTx.teacherSharePaise} = {selectedTx.grossAmountPaise} paise.
                 </p>
               </div>
 
               {/* Entitlement & Scope Box */}
-              <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700/80 space-y-2">
-                <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">
+              <div className="p-4 neo-card-secondary space-y-2">
+                <span className="text-[11px] font-extrabold text-neutral-500 uppercase tracking-wider">
                   Purchased Entitlement
                 </span>
-                <div className="text-xs space-y-1 pt-1">
+                <div className="text-xs space-y-1.5 pt-1">
                   <div className="flex justify-between">
-                    <span className="text-neutral-500">Access Level:</span>
-                    <Badge variant="outline" className="uppercase text-[10px] font-bold">
+                    <span className="text-neutral-600 dark:text-neutral-400">Access Level:</span>
+                    <Badge variant="outline" className="uppercase text-[10px] font-extrabold">
                       {selectedTx.scope}
                     </Badge>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-neutral-500">Item Title:</span>
-                    <span className="font-semibold text-neutral-800 dark:text-neutral-200 truncate max-w-[180px]">
+                    <span className="text-neutral-600 dark:text-neutral-400">Item Title:</span>
+                    <span className="font-bold text-[#111111] dark:text-neutral-200 truncate max-w-[180px]">
                       {selectedTx.contentTitle}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-neutral-500">Duration:</span>
-                    <span className="font-medium text-neutral-700 dark:text-neutral-300">
+                    <span className="text-neutral-600 dark:text-neutral-400">Duration:</span>
+                    <span className="font-bold text-[#111111] dark:text-neutral-300">
                       {selectedTx.duration.replace('_', ' ')}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-neutral-500">Expiry Date:</span>
-                    <span className="font-mono text-neutral-700 dark:text-neutral-300">
+                    <span className="text-neutral-600 dark:text-neutral-400">Expiry Date:</span>
+                    <span className="font-mono font-semibold text-[#111111] dark:text-neutral-300">
                       {selectedTx.expiresAt
                         ? new Date(selectedTx.expiresAt).toLocaleDateString('en-IN', {
                             year: 'numeric',
@@ -671,52 +671,52 @@ export default function AdminPaymentsPage() {
 
             {/* Student & Teacher Identities */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-              <div className="p-3.5 rounded-xl border border-neutral-100 dark:border-neutral-800 space-y-1">
-                <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider flex items-center gap-1.5">
+              <div className="p-3.5 rounded-xl border-2 border-[#111111] bg-white dark:bg-neutral-800 space-y-1">
+                <span className="text-[11px] font-extrabold text-neutral-500 uppercase tracking-wider flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5" />
                   <span>Student Information</span>
                 </span>
-                <p className="text-sm font-bold text-neutral-900 dark:text-white pt-1">
+                <p className="text-sm font-black font-display text-[#111111] dark:text-white pt-1">
                   {selectedTx.studentName}
                 </p>
-                <p className="text-xs text-neutral-500 font-mono">{selectedTx.studentEmail}</p>
-                <p className="text-[10px] text-neutral-400 font-mono">ID: {selectedTx.studentId}</p>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 font-mono">{selectedTx.studentEmail}</p>
+                <p className="text-[10px] text-neutral-500 font-mono">ID: {selectedTx.studentId}</p>
               </div>
 
-              <div className="p-3.5 rounded-xl border border-neutral-100 dark:border-neutral-800 space-y-1">
-                <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider flex items-center gap-1.5">
+              <div className="p-3.5 rounded-xl border-2 border-[#111111] bg-white dark:bg-neutral-800 space-y-1">
+                <span className="text-[11px] font-extrabold text-neutral-500 uppercase tracking-wider flex items-center gap-1.5">
                   <Wallet className="w-3.5 h-3.5" />
                   <span>Educator Payee</span>
                 </span>
-                <p className="text-sm font-bold text-neutral-900 dark:text-white pt-1">
+                <p className="text-sm font-black font-display text-[#111111] dark:text-white pt-1">
                   {selectedTx.teacherName}
                 </p>
-                <p className="text-[10px] text-neutral-400 font-mono">ID: {selectedTx.teacherId}</p>
+                <p className="text-[10px] text-neutral-500 font-mono">ID: {selectedTx.teacherId}</p>
               </div>
             </div>
 
             {/* Payment Provider Identifiers */}
-            <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-800 text-xs font-mono space-y-1">
+            <div className="p-3.5 bg-white dark:bg-neutral-800/40 rounded-xl border-2 border-[#111111] text-xs font-mono space-y-1">
               <div className="flex justify-between">
-                <span className="text-neutral-500">Razorpay Payment ID:</span>
-                <span className="text-neutral-900 dark:text-white font-bold">{selectedTx.razorpayPaymentId || 'N/A'}</span>
+                <span className="text-neutral-600 dark:text-neutral-400">Razorpay Payment ID:</span>
+                <span className="text-[#111111] dark:text-white font-bold">{selectedTx.razorpayPaymentId || 'N/A'}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-500">Razorpay Order ID:</span>
-                <span className="text-neutral-700 dark:text-neutral-300">{selectedTx.razorpayOrderId || 'N/A'}</span>
+                <span className="text-neutral-600 dark:text-neutral-400">Razorpay Order ID:</span>
+                <span className="text-[#111111] dark:text-neutral-300">{selectedTx.razorpayOrderId || 'N/A'}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-500">Internal Order ID:</span>
-                <span className="text-neutral-700 dark:text-neutral-300">{selectedTx.orderId}</span>
+                <span className="text-neutral-600 dark:text-neutral-400">Internal Order ID:</span>
+                <span className="text-[#111111] dark:text-neutral-300">{selectedTx.orderId}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-500">Recorded At:</span>
-                <span className="text-neutral-700 dark:text-neutral-300">{new Date(selectedTx.createdAt).toLocaleString('en-IN')}</span>
+                <span className="text-neutral-600 dark:text-neutral-400">Recorded At:</span>
+                <span className="text-[#111111] dark:text-neutral-300">{new Date(selectedTx.createdAt).toLocaleString('en-IN')}</span>
               </div>
             </div>
 
             <div className="mt-6 flex justify-end">
-              <Button onClick={() => setSelectedTx(null)} size="sm">
+              <Button variant="outline" onClick={() => setSelectedTx(null)} size="sm">
                 Close
               </Button>
             </div>

@@ -242,11 +242,11 @@ export function AcademicCurriculumSelector({
   return (
     <div className="space-y-6">
       {/* 1. Academic Selectors Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-700/60">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 neo-card-secondary bg-white dark:bg-neutral-800/40">
         {/* Class */}
         <div className="space-y-1.5">
-          <Label className="text-xs font-bold text-neutral-500 uppercase tracking-wider flex items-center gap-1.5">
-            <GraduationCap className="w-3.5 h-3.5 text-emerald-600" />
+          <Label className="text-xs font-extrabold text-[#111111] uppercase tracking-wider font-display flex items-center gap-1.5">
+            <GraduationCap className="w-3.5 h-3.5 text-emerald-700" />
             Class
           </Label>
           <select
@@ -255,7 +255,7 @@ export function AcademicCurriculumSelector({
               setSelectedClassId(e.target.value);
               emitChange({ classId: e.target.value });
             }}
-            className="w-full h-10 px-3 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-sm font-semibold text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-emerald-500 outline-none"
+            className="neo-input w-full h-10 px-3 text-sm font-bold"
           >
             {channelClasses.map(c => (
               <option key={c.id} value={c.id}>
@@ -267,8 +267,8 @@ export function AcademicCurriculumSelector({
 
         {/* Board */}
         <div className="space-y-1.5">
-          <Label className="text-xs font-bold text-neutral-500 uppercase tracking-wider flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-emerald-600" />
+          <Label className="text-xs font-extrabold text-[#111111] uppercase tracking-wider font-display flex items-center gap-1.5">
+            <Layers className="w-3.5 h-3.5 text-emerald-700" />
             Board
           </Label>
           <select
@@ -277,7 +277,7 @@ export function AcademicCurriculumSelector({
               setSelectedBoardId(e.target.value);
               emitChange({ boardId: e.target.value });
             }}
-            className="w-full h-10 px-3 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-sm font-semibold text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-emerald-500 outline-none"
+            className="neo-input w-full h-10 px-3 text-sm font-bold"
           >
             {channelBoards.map(b => (
               <option key={b.id} value={b.id}>
@@ -289,8 +289,8 @@ export function AcademicCurriculumSelector({
 
         {/* Subject */}
         <div className="space-y-1.5">
-          <Label className="text-xs font-bold text-neutral-500 uppercase tracking-wider flex items-center gap-1.5">
-            <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
+          <Label className="text-xs font-extrabold text-[#111111] uppercase tracking-wider font-display flex items-center gap-1.5">
+            <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
             Subject
           </Label>
           <select
@@ -299,7 +299,7 @@ export function AcademicCurriculumSelector({
               setSelectedSubject(e.target.value);
               emitChange({ subjectName: e.target.value });
             }}
-            className="w-full h-10 px-3 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-sm font-semibold text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-emerald-500 outline-none"
+            className="neo-input w-full h-10 px-3 text-sm font-bold"
           >
             {channelSubjects.map(s => (
               <option key={s} value={s}>
@@ -311,18 +311,18 @@ export function AcademicCurriculumSelector({
       </div>
 
       {/* 2. Scope & Selection Highlight Banner */}
-      <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="p-3.5 bg-white dark:bg-emerald-950/40 rounded-xl border-2 border-[#111111] flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2">
-          <span className="font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
+          <span className="font-black text-emerald-800 dark:text-emerald-300 uppercase tracking-wider font-display">
             Selected Scope:
           </span>
           <Badge
-            className={`font-semibold rounded-lg ${
+            className={`font-bold rounded-xl border-2 border-[#111111] ${
               selectedScope === 'unit'
-                ? 'bg-blue-600 text-white'
+                ? 'bg-[#111111] text-white'
                 : selectedScope === 'topic'
-                ? 'bg-emerald-600 text-white'
-                : 'bg-purple-600 text-white'
+                ? 'bg-emerald-700 text-white'
+                : 'bg-[#9677D9] text-white'
             }`}
           >
             {selectedScope === 'unit'
@@ -352,14 +352,14 @@ export function AcademicCurriculumSelector({
       {/* 3. Expandable Mind-Map / Curriculum Tree */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <Label className="font-bold text-sm text-neutral-800 dark:text-neutral-200 flex items-center gap-2">
-            <FolderTree className="w-4 h-4 text-emerald-600" />
+          <Label className="font-black text-sm text-[#111111] dark:text-neutral-200 font-display flex items-center gap-2">
+            <FolderTree className="w-4 h-4 text-emerald-700" />
             Curriculum Structure ({selectedSubject})
           </Label>
           <button
             type="button"
             onClick={() => setShowAddUnit(true)}
-            className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
+            className="text-xs font-extrabold text-[#6B45B8] hover:underline flex items-center gap-1 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Custom Unit
@@ -368,18 +368,19 @@ export function AcademicCurriculumSelector({
 
         {/* Add Unit Input Modal/Inline */}
         {showAddUnit && (
-          <div className="p-3 rounded-xl bg-neutral-100 dark:bg-neutral-800 flex items-center gap-2">
+          <div className="p-3 bg-white rounded-xl border-2 border-[#111111] dark:bg-neutral-800 flex items-center gap-2">
             <Input
               placeholder="e.g. Unit 5: Modern Physics & Semiconductors"
               value={newUnitTitle}
               onChange={e => setNewUnitTitle(e.target.value)}
-              className="h-9 text-xs rounded-lg"
+              className="h-9 text-xs"
             />
             <Button
               type="button"
               size="sm"
+              variant="primary"
               onClick={handleAddUnit}
-              className="h-9 bg-emerald-600 text-white rounded-lg px-3 text-xs"
+              className="h-9 px-3 text-xs"
             >
               Add Unit
             </Button>
@@ -396,11 +397,11 @@ export function AcademicCurriculumSelector({
         )}
 
         {loadingUnits ? (
-          <div className="py-8 text-center text-xs text-neutral-400 animate-pulse">
+          <div className="py-8 text-center text-xs font-bold text-[#434343] animate-pulse">
             Loading curriculum tree...
           </div>
         ) : units.length === 0 ? (
-          <div className="p-6 text-center rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 text-neutral-500 text-xs">
+          <div className="p-6 text-center rounded-xl border-2 border-dashed border-[#111111] bg-white text-[#434343] text-xs font-bold">
             No curriculum units found. Click &quot;Add Custom Unit&quot; above to create your first unit.
           </div>
         ) : (
@@ -413,10 +414,10 @@ export function AcademicCurriculumSelector({
               return (
                 <div
                   key={unit.id}
-                  className={`rounded-2xl border transition-all ${
+                  className={`rounded-xl border-2 border-[#111111] transition-all ${
                     isUnitSelected
-                      ? 'border-blue-500 dark:border-blue-600 bg-blue-50/40 dark:bg-blue-950/20 ring-1 ring-blue-500/20'
-                      : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900'
+                      ? 'bg-[#FAF8FF] dark:bg-blue-950/20 shadow-[3px_3px_0_#A394C5]'
+                      : 'bg-white dark:bg-neutral-900'
                   }`}
                 >
                   {/* Unit Row */}
@@ -425,21 +426,21 @@ export function AcademicCurriculumSelector({
                       <button
                         type="button"
                         onClick={() => toggleExpandUnit(unit.id)}
-                        className="p-1 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 rounded-md"
+                        className="w-8 h-8 rounded-lg border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#EEE8FF] flex items-center justify-center shrink-0 cursor-pointer"
                       >
                         {isExpanded ? (
-                          <ChevronDown className="w-4 h-4" />
+                          <ChevronDown className="w-4 h-4 stroke-[2.5]" />
                         ) : (
-                          <ChevronRight className="w-4 h-4" />
+                          <ChevronRight className="w-4 h-4 stroke-[2.5]" />
                         )}
                       </button>
 
                       <div className="truncate">
-                        <span className="font-bold text-sm text-neutral-900 dark:text-neutral-100 font-heading">
+                        <span className="font-black text-sm text-[#111111] dark:text-neutral-100 font-display">
                           Unit {unit.unit_number || uIdx + 1}: {unit.title}
                         </span>
                         {unit.description && (
-                          <p className="text-[11px] text-neutral-500 truncate">{unit.description}</p>
+                          <p className="text-[11px] font-medium text-[#434343] truncate">{unit.description}</p>
                         )}
                       </div>
                     </div>
@@ -450,11 +451,7 @@ export function AcademicCurriculumSelector({
                         size="sm"
                         variant={isUnitSelected ? 'primary' : 'outline'}
                         onClick={() => handleSelectUnit(unit)}
-                        className={`text-xs h-8 px-3 rounded-lg font-semibold ${
-                          isUnitSelected
-                            ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                            : 'border-neutral-300 dark:border-neutral-700'
-                        }`}
+                        className="text-xs h-8 px-3"
                       >
                         {isUnitSelected ? (
                           <>
@@ -470,7 +467,7 @@ export function AcademicCurriculumSelector({
 
                   {/* Topics List (Expanded) */}
                   {isExpanded && (
-                    <div className="px-4 pb-4 pt-1 border-t border-neutral-100 dark:border-neutral-800/80 space-y-2.5 ml-6 pl-4 border-l-2 border-dashed border-emerald-300 dark:border-emerald-800">
+                    <div className="px-4 pb-4 pt-2 border-t-2 border-[#111111]/15 dark:border-neutral-800/80 space-y-2.5 ml-6 pl-4 border-l-2 border-dashed border-[#9677D9] dark:border-emerald-800">
                       {topics.map((topic, tIdx) => {
                         const isTopicSelected = selectedTopicId === topic.id && selectedScope === 'topic';
                         const isTopicExpanded = Boolean(expandedTopics[topic.id]);
@@ -479,10 +476,10 @@ export function AcademicCurriculumSelector({
                         return (
                           <div
                             key={topic.id}
-                            className={`p-3 rounded-xl border transition-all ${
+                            className={`p-3 rounded-xl border-2 border-[#111111] transition-all ${
                               isTopicSelected
-                                ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/30'
-                                : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-800/40'
+                                ? 'bg-emerald-50/70 dark:bg-emerald-950/30 shadow-[2px_2px_0_#111111]'
+                                : 'bg-white dark:bg-neutral-800/40'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
@@ -491,16 +488,16 @@ export function AcademicCurriculumSelector({
                                   <button
                                     type="button"
                                     onClick={() => toggleExpandTopic(topic.id)}
-                                    className="p-1 text-neutral-400"
+                                    className="w-7 h-7 rounded-lg border border-[#111111]/40 bg-white hover:bg-[#EEE8FF] text-[#111111] flex items-center justify-center shrink-0 cursor-pointer"
                                   >
                                     {isTopicExpanded ? (
-                                      <ChevronDown className="w-3.5 h-3.5" />
+                                      <ChevronDown className="w-4 h-4 stroke-[2.5]" />
                                     ) : (
-                                      <ChevronRight className="w-3.5 h-3.5" />
+                                      <ChevronRight className="w-4 h-4 stroke-[2.5]" />
                                     )}
                                   </button>
                                 )}
-                                <span className="font-semibold text-xs text-neutral-800 dark:text-neutral-200 truncate">
+                                <span className="font-bold text-xs text-[#111111] dark:text-neutral-200 truncate">
                                   {tIdx + 1}. {topic.title}
                                 </span>
                               </div>
@@ -508,13 +505,9 @@ export function AcademicCurriculumSelector({
                               <Button
                                 type="button"
                                 size="sm"
-                                variant={isTopicSelected ? 'primary' : 'ghost'}
+                                variant={isTopicSelected ? 'primary' : 'outline'}
                                 onClick={() => handleSelectTopic(unit, topic)}
-                                className={`text-[11px] h-7 px-2.5 rounded-lg font-semibold ${
-                                  isTopicSelected
-                                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                                    : 'text-neutral-600 hover:bg-neutral-200 dark:hover:bg-neutral-700'
-                                }`}
+                                className="text-[11px] h-7 px-2.5"
                               >
                                 {isTopicSelected ? 'Selected' : 'Select Topic'}
                               </Button>
@@ -522,7 +515,7 @@ export function AcademicCurriculumSelector({
 
                             {/* Sub-topics list (Expanded) */}
                             {isTopicExpanded && subTopics.length > 0 && (
-                              <div className="mt-2 ml-4 pl-3 border-l border-neutral-300 dark:border-neutral-700 space-y-1.5 pt-1">
+                              <div className="mt-2 ml-4 pl-3 border-l-2 border-[#111111]/30 dark:border-neutral-700 space-y-1.5 pt-1">
                                 {subTopics.map((st) => {
                                   const isSubSelected = selectedSubTopicId === st.id && selectedScope === 'sub_topic';
                                   return (
@@ -530,7 +523,7 @@ export function AcademicCurriculumSelector({
                                       key={st.id}
                                       className="flex items-center justify-between text-xs py-1"
                                     >
-                                      <span className="text-neutral-600 dark:text-neutral-400 truncate pr-2">
+                                      <span className="text-[#434343] dark:text-neutral-400 font-medium truncate pr-2">
                                         • {st.title}
                                       </span>
                                       <Button
@@ -538,11 +531,7 @@ export function AcademicCurriculumSelector({
                                         size="sm"
                                         variant={isSubSelected ? 'primary' : 'ghost'}
                                         onClick={() => handleSelectSubTopic(unit, topic, st)}
-                                        className={`text-[10px] h-6 px-2 rounded-md ${
-                                          isSubSelected
-                                            ? 'bg-purple-600 text-white'
-                                            : 'text-neutral-500 hover:text-neutral-900'
-                                        }`}
+                                        className="text-[10px] h-6 px-2"
                                       >
                                         {isSubSelected ? 'Sub-topic Selected' : 'Select'}
                                       </Button>
@@ -562,13 +551,14 @@ export function AcademicCurriculumSelector({
                             placeholder="e.g. Electric Dipole Moment"
                             value={newTopicTitle}
                             onChange={e => setNewTopicTitle(e.target.value)}
-                            className="h-8 text-xs rounded-lg"
+                            className="h-8 text-xs"
                           />
                           <Button
                             type="button"
                             size="sm"
+                            variant="primary"
                             onClick={() => handleAddTopic(unit.id)}
-                            className="h-8 bg-emerald-600 text-white text-xs px-2.5 rounded-lg"
+                            className="h-8 text-xs px-2.5"
                           >
                             Save
                           </Button>
@@ -586,7 +576,7 @@ export function AcademicCurriculumSelector({
                         <button
                           type="button"
                           onClick={() => setAddingTopicToUnitId(unit.id)}
-                          className="text-[11px] font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 pt-1"
+                          className="text-[11px] font-extrabold text-[#6B45B8] hover:underline flex items-center gap-1 pt-1 cursor-pointer"
                         >
                           <Plus className="w-3 h-3" />
                           Add Topic to Unit {unit.unit_number || uIdx + 1}

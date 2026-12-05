@@ -398,10 +398,10 @@ export default function VideoWatchPage() {
   // Loading State
   if (loading) {
     return (
-      <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 flex flex-col">
+      <div className="min-h-screen dashboard-background flex flex-col">
         <Header />
         <div className="flex-1 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 text-primary-500 animate-spin" />
+          <Loader2 className="w-8 h-8 text-[#9677D9] animate-spin" />
         </div>
       </div>
     );
@@ -438,36 +438,36 @@ export default function VideoWatchPage() {
     const platformFeeRupees = (platformFeePaise / 100).toLocaleString('en-IN');
 
     return (
-      <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 flex flex-col text-neutral-900 dark:text-neutral-100">
+      <div className="min-h-screen dashboard-background flex flex-col text-[#111111] dark:text-neutral-100">
         <Header />
 
         <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
           <div className="flex items-center justify-between">
             <button
               onClick={() => router.back()}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider font-display text-[#434343] hover:text-[#111111] dark:hover:text-white transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
               Back
             </button>
             <Badge variant="outline" className="text-xs flex items-center gap-1.5 py-1 px-3">
-              <Lock className="w-3.5 h-3.5 text-amber-500" />
+              <Lock className="w-3.5 h-3.5 text-amber-600" />
               Paid Educational Content
             </Badge>
           </div>
 
-          <div className="bg-white dark:bg-neutral-900 rounded-3xl p-6 sm:p-10 shadow-xl border border-neutral-200/80 dark:border-neutral-800 space-y-8">
+          <div className="neo-container p-6 sm:p-10 space-y-8">
             {/* Header info */}
             <div className="text-center space-y-3 max-w-xl mx-auto">
-              <div className="w-16 h-16 rounded-2xl bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400 mx-auto flex items-center justify-center shadow-inner">
+              <div className="w-16 h-16 rounded-2xl bg-[#EEE8FF] border-2 border-[#111111] dark:bg-primary-950/60 text-[#111111] dark:text-primary-400 mx-auto flex items-center justify-center shadow-[3px_3px_0_#111111]">
                 <Lock className="w-8 h-8" />
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-neutral-950 dark:text-white">
+              <h1 className="text-2xl sm:text-4xl font-black tracking-tight font-display text-[#111111] dark:text-white">
                 {playbackAccess.title || 'Premium Lesson Locked'}
               </h1>
-              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
+              <p className="text-xs sm:text-sm font-medium text-[#434343] dark:text-neutral-400 leading-relaxed">
                 This lesson is part of educator{' '}
-                <strong className="text-neutral-900 dark:text-white">
+                <strong className="text-[#111111] dark:text-white">
                   {playbackAccess.teacherName || 'Verified Educator'}
                 </strong>
                 &apos;s curriculum. Choose your preferred subscription level and duration to unlock instant access.
@@ -476,7 +476,7 @@ export default function VideoWatchPage() {
 
             {/* Level Selector: Chapter, Subject, Channel */}
             <div className="space-y-3">
-              <label className="text-xs font-bold uppercase tracking-wider text-neutral-400 block text-center">
+              <label className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] block text-center">
                 Select Monetization Level
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -485,33 +485,33 @@ export default function VideoWatchPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedScope('chapter')}
-                    className={`p-4 rounded-2xl text-left border-2 transition-all flex flex-col justify-between ${
+                    className={`p-4 rounded-xl text-left border-2 border-[#111111] transition-all flex flex-col justify-between cursor-pointer ${
                       selectedScope === 'chapter'
-                        ? 'border-primary-500 bg-primary-50/50 dark:bg-primary-950/30 ring-2 ring-primary-500/20'
-                        : 'border-neutral-200 dark:border-neutral-800 hover:border-neutral-300'
+                        ? 'bg-[#FAF8FF] dark:bg-primary-950/30 shadow-[4px_4px_0_#A394C5]'
+                        : 'bg-white dark:bg-neutral-900 hover:bg-[#FAF8FF]'
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#6B45B8] dark:text-primary-400 font-display">
                           Chapter Level
                         </span>
                         {selectedScope === 'chapter' && (
-                          <CheckCircle2 className="w-4 h-4 text-primary-500" />
+                          <CheckCircle2 className="w-4 h-4 text-[#6B45B8]" />
                         )}
                       </div>
-                      <h4 className="text-sm font-bold text-neutral-900 dark:text-white truncate">
+                      <h4 className="text-sm font-black text-[#111111] dark:text-white font-display truncate">
                         {opts.chapter.title || 'Selected Chapter'}
                       </h4>
-                      <p className="text-[11px] text-neutral-500 mt-1">
+                      <p className="text-[11px] font-medium text-[#434343] mt-1">
                         Access to all videos in this chapter only.
                       </p>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-neutral-200/60 dark:border-neutral-800/60 text-xs text-neutral-900 dark:text-white">
-                      <div className="font-bold">
+                    <div className="mt-3 pt-3 border-t-2 border-[#111111]/15 dark:border-neutral-800/60 text-xs text-[#111111] dark:text-white">
+                      <div className="font-black font-display">
                         From ₹{((opts.chapter.student_monthly_paise || Math.round((opts.chapter.monthly_paise || 14900) * 1.2)) / 100).toLocaleString('en-IN')}/mo
                       </div>
-                      <div className="text-[10px] text-neutral-500 dark:text-neutral-400">
+                      <div className="text-[10px] font-semibold text-[#434343] dark:text-neutral-400">
                         Ask ₹{((opts.chapter.monthly_paise || 14900) / 100).toLocaleString('en-IN')} + 20% fee
                       </div>
                     </div>
@@ -523,33 +523,33 @@ export default function VideoWatchPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedScope('subject')}
-                    className={`p-4 rounded-2xl text-left border-2 transition-all flex flex-col justify-between ${
+                    className={`p-4 rounded-xl text-left border-2 border-[#111111] transition-all flex flex-col justify-between cursor-pointer ${
                       selectedScope === 'subject'
-                        ? 'border-primary-500 bg-primary-50/50 dark:bg-primary-950/30 ring-2 ring-primary-500/20'
-                        : 'border-neutral-200 dark:border-neutral-800 hover:border-neutral-300'
+                        ? 'bg-[#FAF8FF] dark:bg-primary-950/30 shadow-[4px_4px_0_#A394C5]'
+                        : 'bg-white dark:bg-neutral-900 hover:bg-[#FAF8FF]'
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#6B45B8] dark:text-primary-400 font-display">
                           Subject Level
                         </span>
                         {selectedScope === 'subject' && (
-                          <CheckCircle2 className="w-4 h-4 text-primary-500" />
+                          <CheckCircle2 className="w-4 h-4 text-[#6B45B8]" />
                         )}
                       </div>
-                      <h4 className="text-sm font-bold text-neutral-900 dark:text-white truncate">
+                      <h4 className="text-sm font-black text-[#111111] dark:text-white font-display truncate">
                         {opts.subject.title || 'Subject Access'}
                       </h4>
-                      <p className="text-[11px] text-neutral-500 mt-1">
+                      <p className="text-[11px] font-medium text-[#434343] mt-1">
                         Access to all chapters & videos in this subject.
                       </p>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-neutral-200/60 dark:border-neutral-800/60 text-xs text-neutral-900 dark:text-white">
-                      <div className="font-bold">
+                    <div className="mt-3 pt-3 border-t-2 border-[#111111]/15 dark:border-neutral-800/60 text-xs text-[#111111] dark:text-white">
+                      <div className="font-black font-display">
                         From ₹{((opts.subject.student_monthly_paise || Math.round((opts.subject.monthly_paise || 29900) * 1.2)) / 100).toLocaleString('en-IN')}/mo
                       </div>
-                      <div className="text-[10px] text-neutral-500 dark:text-neutral-400">
+                      <div className="text-[10px] font-semibold text-[#434343] dark:text-neutral-400">
                         Ask ₹{((opts.subject.monthly_paise || 29900) / 100).toLocaleString('en-IN')} + 20% fee
                       </div>
                     </div>
@@ -561,33 +561,33 @@ export default function VideoWatchPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedScope('channel')}
-                    className={`p-4 rounded-2xl text-left border-2 transition-all flex flex-col justify-between ${
+                    className={`p-4 rounded-xl text-left border-2 border-[#111111] transition-all flex flex-col justify-between cursor-pointer ${
                       selectedScope === 'channel'
-                        ? 'border-primary-500 bg-primary-50/50 dark:bg-primary-950/30 ring-2 ring-primary-500/20'
-                        : 'border-neutral-200 dark:border-neutral-800 hover:border-neutral-300'
+                        ? 'bg-[#FAF8FF] dark:bg-primary-950/30 shadow-[4px_4px_0_#A394C5]'
+                        : 'bg-white dark:bg-neutral-900 hover:bg-[#FAF8FF]'
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#6B45B8] dark:text-primary-400 font-display">
                           Full Channel
                         </span>
                         {selectedScope === 'channel' && (
-                          <CheckCircle2 className="w-4 h-4 text-primary-500" />
+                          <CheckCircle2 className="w-4 h-4 text-[#6B45B8]" />
                         )}
                       </div>
-                      <h4 className="text-sm font-bold text-neutral-900 dark:text-white truncate">
+                      <h4 className="text-sm font-black text-[#111111] dark:text-white font-display truncate">
                         {opts.channel.title || 'Complete Channel'}
                       </h4>
-                      <p className="text-[11px] text-neutral-500 mt-1">
+                      <p className="text-[11px] font-medium text-[#434343] mt-1">
                         Unrestricted access to all subjects, chapters & videos.
                       </p>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-neutral-200/60 dark:border-neutral-800/60 text-xs text-neutral-900 dark:text-white">
-                      <div className="font-bold">
+                    <div className="mt-3 pt-3 border-t-2 border-[#111111]/15 dark:border-neutral-800/60 text-xs text-[#111111] dark:text-white">
+                      <div className="font-black font-display">
                         From ₹{((opts.channel.student_monthly_paise || Math.round((opts.channel.monthly_paise || 49900) * 1.2)) / 100).toLocaleString('en-IN')}/mo
                       </div>
-                      <div className="text-[10px] text-neutral-500 dark:text-neutral-400">
+                      <div className="text-[10px] font-semibold text-[#434343] dark:text-neutral-400">
                         Ask ₹{((opts.channel.monthly_paise || 49900) / 100).toLocaleString('en-IN')} + 20% fee
                       </div>
                     </div>
@@ -598,17 +598,17 @@ export default function VideoWatchPage() {
 
             {/* Duration Selector: 1 Month, 6 Months, 12 Months */}
             <div className="space-y-3">
-              <label className="text-xs font-bold uppercase tracking-wider text-neutral-400 block text-center">
+              <label className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] block text-center">
                 Select Access Duration
               </label>
               <div className="grid grid-cols-3 gap-3 max-w-lg mx-auto">
                 <button
                   type="button"
                   onClick={() => setSelectedDuration('1_month')}
-                  className={`py-3 px-4 rounded-2xl border text-center font-bold text-xs transition-all ${
+                  className={`py-3 px-4 rounded-xl border-2 border-[#111111] text-center font-extrabold text-xs transition-all cursor-pointer ${
                     selectedDuration === '1_month'
-                      ? 'border-primary-500 bg-primary-500 text-white shadow-md'
-                      : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300'
+                      ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                      : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-300 hover:bg-[#FAF8FF]'
                   }`}
                 >
                   1 Month
@@ -616,10 +616,10 @@ export default function VideoWatchPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedDuration('6_months')}
-                  className={`py-3 px-4 rounded-2xl border text-center font-bold text-xs transition-all ${
+                  className={`py-3 px-4 rounded-xl border-2 border-[#111111] text-center font-extrabold text-xs transition-all cursor-pointer ${
                     selectedDuration === '6_months'
-                      ? 'border-primary-500 bg-primary-500 text-white shadow-md'
-                      : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300'
+                      ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                      : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-300 hover:bg-[#FAF8FF]'
                   }`}
                 >
                   6 Months
@@ -627,10 +627,10 @@ export default function VideoWatchPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedDuration('12_months')}
-                  className={`py-3 px-4 rounded-2xl border text-center font-bold text-xs transition-all ${
+                  className={`py-3 px-4 rounded-xl border-2 border-[#111111] text-center font-extrabold text-xs transition-all cursor-pointer ${
                     selectedDuration === '12_months'
-                      ? 'border-primary-500 bg-primary-500 text-white shadow-md'
-                      : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300'
+                      ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                      : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-300 hover:bg-[#FAF8FF]'
                   }`}
                 >
                   12 Months (Best Value)
@@ -639,30 +639,30 @@ export default function VideoWatchPage() {
             </div>
 
             {/* Price Summary & Checkout Action */}
-            <div className="p-6 rounded-3xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-center space-y-4 max-w-md mx-auto">
+            <div className="p-6 neo-card-secondary bg-white dark:bg-neutral-950 text-center space-y-4 max-w-md mx-auto">
               <div>
-                <p className="text-xs text-neutral-500 font-medium">Total Payable</p>
-                <div className="text-3xl sm:text-4xl font-extrabold text-neutral-950 dark:text-white font-display mt-1">
+                <p className="text-xs text-[#434343] font-bold uppercase tracking-wider">Total Payable</p>
+                <div className="text-3xl sm:text-4xl font-black text-[#111111] dark:text-white font-display mt-1">
                   ₹{priceRupees}
                 </div>
 
                 {/* Itemized Fee Breakdown Badge */}
-                <div className="mt-3 p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs space-y-1.5 text-left">
-                  <div className="flex items-center justify-between text-neutral-600 dark:text-neutral-400">
+                <div className="mt-3 p-3 rounded-xl bg-white dark:bg-neutral-900 border-2 border-[#111111] text-xs space-y-1.5 text-left">
+                  <div className="flex items-center justify-between text-[#434343] dark:text-neutral-400">
                     <span>Teacher Content Fee:</span>
-                    <span className="font-semibold text-neutral-900 dark:text-white">₹{teacherBaseRupees}</span>
+                    <span className="font-bold text-[#111111] dark:text-white">₹{teacherBaseRupees}</span>
                   </div>
-                  <div className="flex items-center justify-between text-neutral-600 dark:text-neutral-400">
+                  <div className="flex items-center justify-between text-[#434343] dark:text-neutral-400">
                     <span>Platform Service Fee (+20%):</span>
-                    <span className="font-semibold text-primary-600 dark:text-primary-400">+₹{platformFeeRupees}</span>
+                    <span className="font-bold text-[#6B45B8] dark:text-primary-400">+₹{platformFeeRupees}</span>
                   </div>
-                  <div className="pt-1.5 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between font-bold text-neutral-900 dark:text-white">
+                  <div className="pt-1.5 border-t-2 border-[#111111] flex items-center justify-between font-black text-[#111111] dark:text-white">
                     <span>Total Amount Payable:</span>
                     <span>₹{priceRupees}</span>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-neutral-400 mt-2">
+                <p className="text-[11px] font-medium text-[#434343] mt-2">
                   Includes full access for{' '}
                   {selectedDuration === '1_month'
                     ? '1 Month'
@@ -674,14 +674,14 @@ export default function VideoWatchPage() {
               </div>
 
               {checkoutError && (
-                <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-xs text-red-600 dark:text-red-300 flex items-center gap-2 text-left">
+                <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border-2 border-[#111111] text-xs font-bold text-red-700 dark:text-red-300 flex items-center gap-2 text-left">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{checkoutError}</span>
                 </div>
               )}
 
               {checkoutSuccess && (
-                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-600 dark:text-emerald-300 flex items-center gap-2 text-left">
+                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-[#111111] text-xs font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-2 text-left">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{checkoutSuccess}</span>
                 </div>
@@ -692,7 +692,7 @@ export default function VideoWatchPage() {
                 size="lg"
                 onClick={handlePurchaseSubscription}
                 disabled={checkoutLoading}
-                className="w-full flex items-center justify-center gap-2 font-bold shadow-lg"
+                className="w-full flex items-center justify-center gap-2"
               >
                 {checkoutLoading ? (
                   <>
@@ -716,15 +716,17 @@ export default function VideoWatchPage() {
   // Error State
   if (error || !video) {
     return (
-      <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 flex flex-col">
+      <div className="min-h-screen dashboard-background flex flex-col">
         <Header />
-        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-4">
-          <AlertCircle className="w-12 h-12 text-red-500" />
-          <h2 className="text-xl font-bold text-neutral-900 dark:text-white">Error</h2>
-          <p className="text-sm text-neutral-500">{error || 'Video not found'}</p>
-          <Button variant="outline" onClick={() => router.back()}>
-            Go Back
-          </Button>
+        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
+          <div className="neo-container p-8 space-y-4 max-w-sm">
+            <AlertCircle className="w-12 h-12 text-red-600 mx-auto" />
+            <h2 className="text-xl font-black text-[#111111] dark:text-white font-display">Error</h2>
+            <p className="text-sm font-medium text-[#434343]">{error || 'Video not found'}</p>
+            <Button variant="outline" onClick={() => router.back()}>
+              Go Back
+            </Button>
+          </div>
         </div>
       </div>
     );
@@ -732,7 +734,7 @@ export default function VideoWatchPage() {
 
   // AUTHORIZED VIDEO PLAYER SCREEN
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 flex flex-col text-neutral-900 dark:text-neutral-100">
+    <div className="min-h-screen dashboard-background flex flex-col text-[#111111] dark:text-neutral-100">
       <Header />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -740,7 +742,7 @@ export default function VideoWatchPage() {
         <div className="flex items-center justify-between">
           <button
             onClick={() => router.back()}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider font-display text-[#434343] hover:text-[#111111] dark:hover:text-white transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
             Back
@@ -762,7 +764,8 @@ export default function VideoWatchPage() {
         </div>
 
         {/* Video Player Section */}
-        <div className="w-full bg-black rounded-3xl overflow-hidden shadow-2xl border border-neutral-200 dark:border-neutral-800">
+        <div className="w-full neo-container bg-black">
+          <div className="w-full overflow-hidden">
           {video.mux_playback_id && video.mux_status === 'ready' ? (
             <MuxVideoPlayer
               playbackId={video.mux_playback_id}
@@ -803,18 +806,19 @@ export default function VideoWatchPage() {
               onRefreshStatus={handleRefreshStatus}
             />
           )}
+          </div>
         </div>
 
         {/* Video Information */}
-        <div className="bg-white dark:bg-neutral-900 rounded-3xl p-6 sm:p-8 shadow-sm border border-neutral-200/80 dark:border-neutral-800/80 space-y-4">
+        <div className="neo-container p-6 sm:p-8 space-y-4">
           <div className="space-y-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950 dark:text-white font-display">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111] dark:text-white font-display">
               {video.title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-neutral-500 font-medium">
+            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#434343] font-semibold">
               {channel && (
-                <span className="text-primary-600 dark:text-primary-400 font-bold">
+                <span className="text-[#6B45B8] dark:text-primary-400 font-extrabold">
                   {channel.name}
                 </span>
               )}
@@ -824,8 +828,8 @@ export default function VideoWatchPage() {
           </div>
 
           {video.description && (
-            <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800">
-              <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed whitespace-pre-wrap">
+            <div className="pt-4 border-t-2 border-[#111111]/15 dark:border-neutral-800">
+              <p className="text-sm font-medium text-[#434343] dark:text-neutral-300 leading-relaxed whitespace-pre-wrap">
                 {video.description}
               </p>
             </div>

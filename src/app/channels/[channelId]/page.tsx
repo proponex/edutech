@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useMemo, Suspense } from 'react';
+import React, { useEffect, useState, useMemo, useRef, useCallback, Suspense } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   ChevronLeft,
+  ChevronRight,
   ChevronDown,
   ChevronUp,
   Play,
@@ -64,7 +65,7 @@ function ChannelDetailContent() {
   const [channel, setChannel] = useState<ChannelItem | null>(null);
   const [teacher, setTeacher] = useState<Profile | null>(null);
   const [units, setUnits] = useState<UnitItem[]>([]);
-  const [demoVideo, setDemoVideo] = useState<VideoContentItem | null>(null);
+  const [demoVideos, setDemoVideos] = useState<VideoContentItem[]>([]);
   const [videos, setVideos] = useState<VideoContentItem[]>([]);
 
   const [quizzes, setQuizzes] = useState<QuizItem[]>([]);
@@ -87,9 +88,103 @@ function ChannelDetailContent() {
     daysRemaining?: number;
   } | null>(null);
 
-  // Video Playing States
-  const [isPlayingDemo, setIsPlayingDemo] = useState(false);
+  // Video Playing & Swipeable Stacked Demo Cards States
+  const [playingDemoVideoId, setPlayingDemoVideoId] = useState<string | null>(null);
   const [activePlayableVideo, setActivePlayableVideo] = useState<VideoContentItem | null>(null);
+  const [activeDemoIndex, setActiveDemoIndex] = useState(0);
+  const [demoDragOffsetPx, setDemoDragOffsetPx] = useState(0);
+  const [isDraggingDemo, setIsDraggingDemo] = useState(false);
+  const [isDemoHovered, setIsDemoHovered] = useState(false);
+  const [swipeExit, setSwipeExit] = useState<{ dir: -1 | 1; targetIdx: number } | null>(null);
+  const swipeExitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const demoWheelCooldownRef = useRef<number>(0);
+  const demoDragRef = useRef<{
+    active: boolean;
+    pointerId: number | null;
+    startX: number;
+    startY: number;
+    intent: 'undecided' | 'horizontal' | 'vertical';
+  }>({
+    active: false,
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    intent: 'undecided',
+  });
+  const suppressDemoPlayClickRef = useRef(false);
+
+  const demoSlides = useMemo(
+    () =>
+      activePlayableVideo && !demoVideos.some((v) => v.id === activePlayableVideo.id)
+        ? [activePlayableVideo, ...demoVideos]
+        : demoVideos,
+    [activePlayableVideo, demoVideos]
+  );
+  const safeDemoIdx = demoSlides.length > 0 ? Math.max(0, Math.min(activeDemoIndex, demoSlides.length - 1)) : 0;
+
+  const triggerCardSwipeTo = useCallback(
+    (targetIdx: number, dir: -1 | 1) => {
+      if (demoSlides.length <= 1 || swipeExit) return;
+      const wrappedTarget = ((targetIdx % demoSlides.length) + demoSlides.length) % demoSlides.length;
+      if (wrappedTarget === safeDemoIdx) return;
+
+      setPlayingDemoVideoId(null);
+      setDemoDragOffsetPx(0);
+      setIsDraggingDemo(false);
+      setSwipeExit({ dir, targetIdx: wrappedTarget });
+
+      if (swipeExitTimerRef.current) clearTimeout(swipeExitTimerRef.current);
+      swipeExitTimerRef.current = setTimeout(() => {
+        setActiveDemoIndex(wrappedTarget);
+        setSwipeExit(null);
+      }, 220);
+    },
+    [demoSlides.length, safeDemoIdx, swipeExit]
+  );
+
+  // Automatically swap demo video cards at a regular interval when idle
+  useEffect(() => {
+    const subActive = Boolean(
+      subscriptionStatus?.hasActiveSubscription ||
+        (subscription &&
+          subscription.status === 'active' &&
+          (!subscription.expires_at || new Date(subscription.expires_at).getTime() > Date.now()))
+    );
+    if (
+      subActive ||
+      demoSlides.length <= 1 ||
+      playingDemoVideoId ||
+      isDraggingDemo ||
+      isDemoHovered ||
+      swipeExit
+    ) {
+      return;
+    }
+
+    const timer = setInterval(() => {
+      triggerCardSwipeTo(safeDemoIdx + 1, -1);
+    }, 4000);
+
+    return () => clearInterval(timer);
+  }, [
+    subscriptionStatus?.hasActiveSubscription,
+    subscription,
+    demoSlides.length,
+    playingDemoVideoId,
+    isDraggingDemo,
+    isDemoHovered,
+    swipeExit,
+    safeDemoIdx,
+    triggerCardSwipeTo,
+  ]);
+
+  useEffect(() => {
+    return () => {
+      if (swipeExitTimerRef.current) {
+        clearTimeout(swipeExitTimerRef.current);
+      }
+    };
+  }, []);
 
   // Package Modal & Locked Alert Modal
   const [isPackageModalOpen, setIsPackageModalOpen] = useState(false);
@@ -186,7 +281,7 @@ function ChannelDetailContent() {
           setChannel(details.channel);
           setTeacher(details.teacher);
           setUnits(details.units);
-          setDemoVideo(details.demoVideo);
+          setDemoVideos(details.demoVideos || (details.demoVideo ? [details.demoVideo] : []));
           setVideos(details.videos);
 
           setQuizzes(details.quizzes);
@@ -234,7 +329,12 @@ function ChannelDetailContent() {
           const targetVideo = details.videos.find((v) => v.id === videoIdParam);
           if (targetVideo) {
             setActivePlayableVideo(targetVideo);
-            setIsPlayingDemo(true);
+            setPlayingDemoVideoId(targetVideo.id);
+            const demoList = details.demoVideos || (details.demoVideo ? [details.demoVideo] : []);
+            const foundDemoIdx = demoList.findIndex((d) => d.id === targetVideo.id);
+            if (foundDemoIdx >= 0) {
+              setActiveDemoIndex(foundDemoIdx);
+            }
           }
         }
       } catch (err) {
@@ -286,8 +386,25 @@ function ChannelDetailContent() {
     );
 
     if (isUnlocked && currentUser) {
-      // If quiz, redirect to the actual quiz UI player
+      // If quiz, enter fullscreen before navigating to locked quiz mode (when not already completed)
       if (type === 'quiz') {
+        const alreadyCompleted = studentProgress.progressMap[contentId] === 'completed';
+        if (!alreadyCompleted && typeof document !== 'undefined') {
+          try {
+            const docEl = document.documentElement as HTMLElement & {
+              webkitRequestFullscreen?: () => Promise<void> | void;
+            };
+            if (!document.fullscreenElement) {
+              if (docEl.requestFullscreen) {
+                await docEl.requestFullscreen();
+              } else if (docEl.webkitRequestFullscreen) {
+                await docEl.webkitRequestFullscreen();
+              }
+            }
+          } catch {
+            // /student/quiz/[quizId] also enforces fullscreen start gate if requestFullscreen is blocked
+          }
+        }
         router.push(`/student/quiz/${contentId}`);
         return;
       }
@@ -458,13 +575,13 @@ function ChannelDetailContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+      <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100">
         <Header />
         <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-10">
           <div className="animate-pulse space-y-6">
-            <div className="h-40 bg-neutral-200 dark:bg-neutral-800 rounded-3xl" />
-            <div className="h-80 bg-neutral-200 dark:bg-neutral-800 rounded-3xl" />
-            <div className="h-64 bg-neutral-200 dark:bg-neutral-800 rounded-3xl" />
+            <div className="h-40 rounded-2xl bg-white dark:bg-neutral-800 border-2 border-[#111111]" />
+            <div className="h-80 rounded-2xl bg-white dark:bg-neutral-800 border-2 border-[#111111]" />
+            <div className="h-64 rounded-2xl bg-white dark:bg-neutral-800 border-2 border-[#111111]" />
           </div>
         </main>
       </div>
@@ -473,16 +590,18 @@ function ChannelDetailContent() {
 
   if (!channel) {
     return (
-      <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+      <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100">
         <Header />
         <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-16 text-center space-y-4">
-          <h1 className="text-2xl font-bold">Channel Not Found</h1>
-          <p className="text-sm text-neutral-500">
-            The teacher channel you requested does not exist or is currently inactive.
-          </p>
-          <Link href="/student">
-            <Button variant="outline">Return to Student Dashboard</Button>
-          </Link>
+          <div className="neo-container p-8 space-y-4">
+            <h1 className="text-3xl font-black text-[#111111] dark:text-white font-display">Channel Not Found</h1>
+            <p className="text-sm font-medium text-[#434343] dark:text-neutral-400">
+              The teacher channel you requested does not exist or is currently inactive.
+            </p>
+            <Link href="/student">
+              <Button variant="outline">Return to Student Dashboard</Button>
+            </Link>
+          </div>
         </main>
       </div>
     );
@@ -490,7 +609,111 @@ function ChannelDetailContent() {
 
   const isSubscribed = Boolean(subscriptionStatus?.hasActiveSubscription || (subscription && subscription.status === 'active' && (!subscription.expires_at || new Date(subscription.expires_at) > new Date())));
   const isSubscriptionExpired = Boolean(subscriptionStatus?.isExpired || (subscription && subscription.expires_at && new Date(subscription.expires_at) <= new Date()));
-  const displayedDemo = activePlayableVideo || demoVideo;
+
+  const getDemoThumbUrl = (video: VideoContentItem): string | null => {
+    if (video.thumbnail_url) return video.thumbnail_url;
+    if (video.mux_playback_id) {
+      return `https://image.mux.com/${video.mux_playback_id}/thumbnail.webp?time=0`;
+    }
+    return null;
+  };
+
+  const handleDemoWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (demoSlides.length <= 1 || playingDemoVideoId || swipeExit) return;
+    const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+    if (Math.abs(dx) < 20) return;
+
+    const now = Date.now();
+    if (now - demoWheelCooldownRef.current < 450) return;
+    demoWheelCooldownRef.current = now;
+
+    if (dx > 0) {
+      triggerCardSwipeTo(safeDemoIdx + 1, -1);
+    } else {
+      triggerCardSwipeTo(safeDemoIdx - 1, 1);
+    }
+  };
+
+  const handleDemoPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || demoSlides.length <= 1 || playingDemoVideoId || swipeExit) return;
+    if ((e.target as HTMLElement)?.closest('[data-demo-close]')) return;
+    demoDragRef.current = {
+      active: true,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      intent: e.pointerType === 'touch' ? 'undecided' : 'horizontal',
+    };
+    suppressDemoPlayClickRef.current = false;
+  };
+
+  const handleDemoPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = demoDragRef.current;
+    if (!drag.active) return;
+
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+
+    if (drag.intent === 'undecided') {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      if (Math.abs(dy) > Math.abs(dx)) {
+        drag.active = false;
+        drag.intent = 'vertical';
+        return;
+      }
+      drag.intent = 'horizontal';
+    }
+
+    if (drag.intent !== 'horizontal') return;
+
+    if (Math.abs(dx) > 6 && !isDraggingDemo) {
+      setIsDraggingDemo(true);
+      suppressDemoPlayClickRef.current = true;
+      if (drag.pointerId !== null) {
+        try {
+          e.currentTarget.setPointerCapture?.(drag.pointerId);
+        } catch {
+          // Ignore if capture is unavailable
+        }
+      }
+    }
+
+    setDemoDragOffsetPx(dx);
+  };
+
+  const handleDemoPointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = demoDragRef.current;
+    if (!drag.active) return;
+
+    if (drag.pointerId !== null) {
+      try {
+        if (e.currentTarget.hasPointerCapture?.(drag.pointerId)) {
+          e.currentTarget.releasePointerCapture(drag.pointerId);
+        }
+      } catch {
+        // Ignore if capture was never acquired
+      }
+    }
+
+    const dx = e.clientX - drag.startX;
+    drag.active = false;
+    drag.pointerId = null;
+
+    if (drag.intent === 'horizontal' && Math.abs(dx) >= 50 && demoSlides.length > 1) {
+      const dir: -1 | 1 = dx < 0 ? -1 : 1;
+      const nextIdx = dx < 0 ? safeDemoIdx + 1 : safeDemoIdx - 1;
+      triggerCardSwipeTo(nextIdx, dir);
+    } else {
+      setIsDraggingDemo(false);
+      setDemoDragOffsetPx(0);
+    }
+
+    if (suppressDemoPlayClickRef.current) {
+      setTimeout(() => {
+        suppressDemoPlayClickRef.current = false;
+      }, 60);
+    }
+  };
 
   // Multiple subjects check (Requirement 4: Subject filter only if multiple subjects exist)
   const availableSubjects = channel.specializations && channel.specializations.length > 0
@@ -506,7 +729,7 @@ function ChannelDetailContent() {
       );
 
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 transition-colors">
+    <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100 transition-colors">
       <Header />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -514,7 +737,7 @@ function ChannelDetailContent() {
         <div>
           <Link
             href="/student"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider font-display text-[#434343] hover:text-[#111111] dark:hover:text-white transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
             Back to Student Discovery
@@ -524,23 +747,23 @@ function ChannelDetailContent() {
         {/* ======================================================================= */}
         {/* 1. CHANNEL INFORMATION AT TOP */}
         {/* ======================================================================= */}
-        <div className="relative overflow-hidden rounded-3xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white dark:bg-neutral-900 p-6 sm:p-8 shadow-sm">
+        <div className="relative neo-container p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="flex items-center gap-5">
               {/* Teacher Image / Profile Photo */}
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-primary-500/40 p-1 bg-primary-50 dark:bg-primary-950/40 shrink-0">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-[3px] border-[#111111] p-1 bg-[#EEE8FF] dark:bg-primary-950/40 shrink-0 shadow-[4px_4px_0_#A394C5]">
                 {channel.photo_url || teacher?.photo_url ? (
                   <Image
                     src={channel.photo_url || teacher?.photo_url || ''}
                     alt={channel.name}
                     width={96}
                     height={96}
-                    className="w-full h-full object-cover rounded-xl"
+                    className="w-full h-full object-cover"
                     unoptimized
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-primary-100 dark:bg-primary-950 rounded-xl">
-                    <User className="w-10 h-10 text-primary-700 dark:text-primary-300" />
+                  <div className="w-full h-full flex items-center justify-center bg-[#EEE8FF] dark:bg-primary-950">
+                    <User className="w-10 h-10 text-[#111111] dark:text-primary-300" />
                   </div>
                 )}
               </div>
@@ -548,7 +771,7 @@ function ChannelDetailContent() {
               {/* Channel Meta & Specialist Tags */}
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950 dark:text-white font-display">
+                  <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-[#111111] dark:text-white font-display">
                     {channel.name}
                   </h1>
                 </div>
@@ -558,7 +781,7 @@ function ChannelDetailContent() {
                   {availableSubjects.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-primary-100 dark:bg-primary-950/60 text-primary-900 dark:text-primary-300 border border-primary-200 dark:border-primary-800"
+                      className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#EEE8FF] dark:bg-primary-950/60 text-[#111111] dark:text-primary-300 border-2 border-[#111111] dark:border-primary-800"
                     >
                       {tag}
                     </span>
@@ -576,23 +799,23 @@ function ChannelDetailContent() {
                 </div>
 
                 {/* Subscribers & Rating Counter */}
-                <div className="flex items-center gap-4 text-xs font-medium text-neutral-600 dark:text-neutral-400 pt-1">
+                <div className="flex items-center gap-4 text-xs font-semibold text-[#434343] dark:text-neutral-400 pt-1">
                   <div className="flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5 text-neutral-400" />
+                    <Users className="w-3.5 h-3.5 text-[#111111] dark:text-neutral-400" />
                     <span>
-                      <strong className="text-neutral-900 dark:text-neutral-200">{subscriberCount}</strong>{' '}
+                      <strong className="text-[#111111] dark:text-neutral-200">{subscriberCount}</strong>{' '}
                       {subscriberCount === 1 ? 'Subscriber' : 'Subscribers'}
                     </span>
                   </div>
 
                   {rating !== null ? (
-                    <div className="flex items-center gap-1 text-amber-500 font-bold">
+                    <div className="flex items-center gap-1 text-amber-600 font-extrabold">
                       <Star className="w-3.5 h-3.5 fill-current" />
                       <span>{rating.toFixed(1)} ★</span>
-                      <span className="text-neutral-400 font-normal">({reviews.length})</span>
+                      <span className="text-[#434343] font-semibold">({reviews.length})</span>
                     </div>
                   ) : (
-                    <div className="flex items-center gap-1 text-neutral-400 text-xs">
+                    <div className="flex items-center gap-1 text-[#434343] text-xs font-semibold">
                       <Star className="w-3.5 h-3.5" />
                       <span>5.0 ★</span>
                     </div>
@@ -605,8 +828,8 @@ function ChannelDetailContent() {
             <div className="shrink-0">
               {isSubscribed ? (
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-800 text-xs font-bold shadow-sm">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-200 border-2 border-[#111111] dark:border-emerald-800 text-xs font-extrabold shadow-[2px_2px_0_#111111]">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
                     <span>Active Subscription</span>
                   </div>
                   <LiveCountdownBadge expiresAt={subscriptionStatus?.expiresAt || subscription?.expires_at} variant="digital" />
@@ -621,8 +844,8 @@ function ChannelDetailContent() {
                 </div>
               ) : isSubscriptionExpired ? (
                 <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                  <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-800 text-xs font-bold">
-                    <Clock className="w-4 h-4 text-amber-600 shrink-0" />
+                  <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-950 dark:text-amber-200 border-2 border-[#111111] dark:border-amber-800 text-xs font-extrabold">
+                    <Clock className="w-4 h-4 text-amber-700 shrink-0" />
                     <span>
                       Subscription Expired{subscriptionStatus?.expiresAt || subscription?.expires_at ? ` on ${new Date((subscriptionStatus?.expiresAt || subscription?.expires_at)!).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}` : ''}
                     </span>
@@ -637,7 +860,7 @@ function ChannelDetailContent() {
                       }
                       setIsPackageModalOpen(true);
                     }}
-                    className="w-full sm:w-auto font-extrabold px-6 shadow-md shadow-primary-500/20 cursor-pointer"
+                    className="w-full sm:w-auto px-6 cursor-pointer"
                   >
                     Renew Subscription
                   </Button>
@@ -653,7 +876,7 @@ function ChannelDetailContent() {
                     }
                     setIsPackageModalOpen(true);
                   }}
-                  className="w-full sm:w-auto font-extrabold px-6 shadow-md shadow-primary-500/20 cursor-pointer"
+                  className="w-full sm:w-auto px-6 cursor-pointer"
                 >
                   Subscribe
                 </Button>
@@ -666,32 +889,32 @@ function ChannelDetailContent() {
         {/* REQUIREMENT 4 — POST-SUBSCRIPTION: PROGRESS TRACKING BARS */}
         {/* ======================================================================= */}
         {isSubscribed && (
-          <section className="p-6 rounded-3xl border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm space-y-5">
+          <section className="p-6 neo-container space-y-5">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white flex items-center gap-2 font-display">
-                  <Sparkles className="w-4 h-4 text-primary-500" />
+                <h2 className="text-xl font-black text-[#111111] dark:text-white flex items-center gap-2 font-display">
+                  <Sparkles className="w-5 h-5 text-[#6B45B8]" />
                   Your Curriculum Learning Track
                 </h2>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-0.5">
                   Syllabus milestone and completion progress.
                 </p>
               </div>
 
-              <span className="text-sm font-extrabold text-primary-600 dark:text-primary-400 font-display">
+              <span className="text-sm font-black text-[#111111] bg-[#EEE8FF] border-2 border-[#111111] rounded-lg px-3 py-1 dark:text-primary-400 font-display">
                 {studentProgress.overall.percentage}% Completed
               </span>
             </div>
 
             {/* Overall Progress Bar */}
             <div className="space-y-1.5">
-              <div className="flex justify-between text-xs text-neutral-500">
+              <div className="flex justify-between text-xs font-bold text-[#434343]">
                 <span>Overall Syllabus Progress</span>
                 <span>{studentProgress.overall.completed} of {studentProgress.overall.total} Activities Done</span>
               </div>
-              <div className="w-full h-3 bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden">
+              <div className="w-full h-3.5 rounded-full bg-[#FAF8FF] dark:bg-neutral-800 border-2 border-[#111111] overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-primary-500 to-primary-600 rounded-full transition-all duration-500"
+                  className="h-full rounded-full bg-[#9677D9] transition-all duration-500"
                   style={{ width: `${studentProgress.overall.percentage}%` }}
                 />
               </div>
@@ -699,27 +922,27 @@ function ChannelDetailContent() {
 
             {/* Subject-Wise Progress Bars */}
             {Object.keys(studentProgress.bySubject).length > 0 && (
-              <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+              <div className="pt-3 border-t-2 border-[#111111]/15 dark:border-neutral-800 space-y-3">
+                <span className="text-xs font-black uppercase tracking-wider text-[#111111] font-display">
                   Subject Completion
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {Object.entries(studentProgress.bySubject).map(([subj, data]) => (
                     <div
                       key={subj}
-                      className="p-3 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800 space-y-1.5"
+                      className="p-3.5 neo-card-secondary space-y-1.5"
                     >
-                      <div className="flex justify-between text-xs font-semibold">
-                        <span className="text-neutral-900 dark:text-white">{subj}</span>
-                        <span className="text-primary-600 dark:text-primary-400">{data.percentage}%</span>
+                      <div className="flex justify-between text-xs font-bold">
+                        <span className="text-[#111111] dark:text-white font-display">{subj}</span>
+                        <span className="text-[#6B45B8] dark:text-primary-400 font-black">{data.percentage}%</span>
                       </div>
-                      <div className="w-full h-2 bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
+                      <div className="w-full h-2.5 rounded-full bg-[#FAF8FF] dark:bg-neutral-800 border-2 border-[#111111] overflow-hidden">
                         <div
-                          className="h-full bg-primary-500 rounded-full transition-all duration-300"
+                          className="h-full rounded-full bg-[#9677D9] transition-all duration-300"
                           style={{ width: `${data.percentage}%` }}
                         />
                       </div>
-                      <span className="text-[10px] text-neutral-400 block text-right">
+                      <span className="text-[10px] font-semibold text-[#434343] block text-right">
                         {data.completed} / {data.total} completed
                       </span>
                     </div>
@@ -734,98 +957,297 @@ function ChannelDetailContent() {
         {/* REQUIREMENT 4 — PRE-SUBSCRIPTION: DEMO VIDEOS (REMOVED AFTER SUBSCRIPTION) */}
         {/* ======================================================================= */}
         {!isSubscribed && (
-          <section className="space-y-3">
+          <section className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-neutral-950 dark:text-white flex items-center gap-2 font-display">
-                <Play className="w-4 h-4 text-primary-600 dark:text-primary-400" />
-                Teacher Demo Video
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] dark:text-white flex items-center gap-2 font-display">
+                <Play className="w-5 h-5 text-[#6B45B8] dark:text-primary-400" />
+                {demoSlides.length > 1 ? 'Teacher Demo Videos' : 'Teacher Demo Video'}
               </h2>
-              {displayedDemo?.is_demo && (
-                <Badge variant="success" className="text-xs">
-                  Free Demo Lecture
-                </Badge>
-              )}
             </div>
 
-            <div className="relative aspect-video w-full rounded-3xl overflow-hidden bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-xl flex items-center justify-center">
-              {displayedDemo ? (
-                isPlayingDemo && (displayedDemo.mux_playback_id || displayedDemo.video_url) ? (
-                  <div className="w-full h-full">
-                    {displayedDemo.mux_playback_id && displayedDemo.mux_status === 'ready' ? (
-                      <MuxVideoPlayer
-                        playbackId={displayedDemo.mux_playback_id}
-                        muxStatus={displayedDemo.mux_status}
-                        title={displayedDemo.title}
-                        thumbnailUrl={displayedDemo.thumbnail_url}
-                      />
-                    ) : displayedDemo.mux_status && displayedDemo.mux_status !== 'ready' ? (
-                      <MuxVideoPlayer
-                        playbackId={null}
-                        muxStatus={displayedDemo.mux_status}
-                        title={displayedDemo.title}
-                      />
-                    ) : displayedDemo.video_url ? (
-                      <video
-                        src={displayedDemo.video_url}
-                        controls
-                        autoPlay
-                        className="w-full h-full object-contain"
-                      />
-                    ) : (
-                      <MuxVideoPlayer
-                        playbackId={null}
-                        muxStatus={null}
-                        title={displayedDemo.title}
-                      />
+            {demoSlides.length > 0 ? (
+              <>
+                <div
+                  onMouseEnter={() => setIsDemoHovered(true)}
+                  onMouseLeave={() => setIsDemoHovered(false)}
+                  onWheel={handleDemoWheel}
+                  className={`relative w-full ${
+                    demoSlides.length > 2
+                      ? 'pb-8 sm:pb-9'
+                      : demoSlides.length === 2
+                      ? 'pb-5 sm:pb-6'
+                      : ''
+                  }`}
+                >
+                  <div
+                    onPointerDown={handleDemoPointerDown}
+                    onPointerMove={handleDemoPointerMove}
+                    onPointerUp={handleDemoPointerEnd}
+                    onPointerCancel={handleDemoPointerEnd}
+                    onKeyDown={(e) => {
+                      if (demoSlides.length <= 1) return;
+                      if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        triggerCardSwipeTo(safeDemoIdx - 1, 1);
+                      } else if (e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        triggerCardSwipeTo(safeDemoIdx + 1, -1);
+                      }
+                    }}
+                    tabIndex={demoSlides.length > 1 ? 0 : -1}
+                    aria-roledescription={demoSlides.length > 1 ? 'carousel' : undefined}
+                    aria-label={demoSlides.length > 1 ? 'Swipeable demo video cards' : 'Demo video preview'}
+                    className={`relative w-full aspect-video outline-none ${
+                      demoSlides.length > 1 && !playingDemoVideoId
+                        ? 'cursor-grab active:cursor-grabbing select-none'
+                        : ''
+                    }`}
+                    style={{ touchAction: demoSlides.length > 1 ? 'pan-y' : undefined }}
+                  >
+                    {Array.from(
+                      { length: Math.min(3, demoSlides.length) },
+                      (_, i) => Math.min(2, demoSlides.length - 1) - i
+                    ).map((depth) => {
+                      const cardIdx =
+                        depth === 0
+                          ? safeDemoIdx
+                          : swipeExit && depth === 1
+                          ? swipeExit.targetIdx
+                          : (safeDemoIdx + depth) % demoSlides.length;
+                      const demo = demoSlides[cardIdx];
+                      const isFront = depth === 0;
+                      const isPlayingSlide = isFront && playingDemoVideoId === demo.id;
+                      const thumbUrl = getDemoThumbUrl(demo);
+
+                      const dragProgress = swipeExit
+                        ? 1
+                        : Math.min(1, Math.abs(demoDragOffsetPx) / 180);
+
+                      let cardTransform = 'translate3d(0px, 0px, 0px) scale(1)';
+                      let cardOpacity = 1;
+
+                      if (isFront) {
+                        if (swipeExit) {
+                          cardTransform = `translate3d(${swipeExit.dir * 108}%, 10px, 0px) rotate(${
+                            swipeExit.dir * 7
+                          }deg) scale(0.96)`;
+                          cardOpacity = 0;
+                        } else if (demoDragOffsetPx !== 0) {
+                          cardTransform = `translate3d(${demoDragOffsetPx}px, ${
+                            Math.abs(demoDragOffsetPx) * 0.04
+                          }px, 0px) rotate(${demoDragOffsetPx * 0.025}deg) scale(1)`;
+                        }
+                      } else if (depth === 1) {
+                        const yPx = 14 * (1 - dragProgress);
+                        const sc = 0.96 + 0.04 * dragProgress;
+                        cardTransform = `translate3d(0px, ${yPx.toFixed(1)}px, 0px) scale(${sc.toFixed(4)})`;
+                      } else {
+                        const yPx = 26 - 12 * dragProgress;
+                        const sc = 0.92 + 0.04 * dragProgress;
+                        cardTransform = `translate3d(0px, ${yPx.toFixed(1)}px, 0px) scale(${sc.toFixed(4)})`;
+                      }
+
+                      return (
+                        <div
+                          key={`${demo.id}-depth-${depth}`}
+                          aria-hidden={!isFront}
+                          onClick={() => {
+                            if (!isFront || isPlayingSlide || swipeExit || suppressDemoPlayClickRef.current) {
+                              return;
+                            }
+                            setPlayingDemoVideoId(demo.id);
+                          }}
+                          className={`absolute inset-0 neo-container overflow-hidden bg-neutral-950 ${
+                            isDraggingDemo && isFront
+                              ? ''
+                              : 'transition-[transform,opacity] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none'
+                          } ${isFront ? 'z-30' : depth === 1 ? 'z-20 pointer-events-none' : 'z-10 pointer-events-none'}`}
+                          style={{
+                            transform: cardTransform,
+                            opacity: cardOpacity,
+                          }}
+                        >
+                          <div className="relative w-full h-full rounded-[14px] overflow-hidden">
+                            {isPlayingSlide && (demo.mux_playback_id || demo.video_url) ? (
+                              <div className="relative w-full h-full">
+                                <button
+                                  type="button"
+                                  data-demo-close
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setPlayingDemoVideoId(null);
+                                  }}
+                                  aria-label="Exit demo playback"
+                                  className="absolute top-3 right-3 z-30 p-1.5 rounded-lg bg-[#111111]/85 text-white border border-white/40 hover:bg-[#111111] cursor-pointer transition-colors"
+                                >
+                                  <X className="w-4 h-4" />
+                                </button>
+                                {demo.mux_playback_id && demo.mux_status === 'ready' ? (
+                                  <MuxVideoPlayer
+                                    playbackId={demo.mux_playback_id}
+                                    muxStatus={demo.mux_status}
+                                    title={demo.title}
+                                    thumbnailUrl={demo.thumbnail_url}
+                                  />
+                                ) : demo.mux_status && demo.mux_status !== 'ready' ? (
+                                  <MuxVideoPlayer
+                                    playbackId={null}
+                                    muxStatus={demo.mux_status}
+                                    title={demo.title}
+                                  />
+                                ) : demo.video_url ? (
+                                  <video
+                                    src={demo.video_url}
+                                    controls
+                                    autoPlay
+                                    className="w-full h-full object-contain"
+                                  />
+                                ) : (
+                                  <MuxVideoPlayer
+                                    playbackId={null}
+                                    muxStatus={null}
+                                    title={demo.title}
+                                  />
+                                )}
+                              </div>
+                            ) : (
+                              <div
+                                className={`relative w-full h-full ${
+                                  isFront && !isDraggingDemo ? 'cursor-pointer group' : ''
+                                }`}
+                              >
+                                {thumbUrl ? (
+                                  <Image
+                                    src={thumbUrl}
+                                    alt={demo.title}
+                                    fill
+                                    draggable={false}
+                                    className={`object-cover pointer-events-none transition-transform duration-300 ${
+                                      isFront ? 'opacity-95 group-hover:scale-[1.02]' : 'opacity-70'
+                                    }`}
+                                    unoptimized
+                                  />
+                                ) : demo.video_url ? (
+                                  <video
+                                    src={`${demo.video_url}#t=0.5`}
+                                    muted
+                                    playsInline
+                                    preload="metadata"
+                                    className="w-full h-full object-cover pointer-events-none opacity-95"
+                                  />
+                                ) : (
+                                  <div className="absolute inset-0 bg-gradient-to-tr from-[#18102B] via-[#26164A] to-[#110B22]" />
+                                )}
+
+                                <div
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"
+                                />
+
+                                <div className="absolute top-3 left-3 z-10 max-w-[75%]">
+                                  <span className="inline-block px-3 py-1 rounded-lg bg-[#111111]/85 text-white text-xs font-extrabold border border-white/25 truncate max-w-full">
+                                    {demo.title}
+                                  </span>
+                                </div>
+
+                                {isFront && (
+                                  <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        if (suppressDemoPlayClickRef.current || swipeExit) return;
+                                        setPlayingDemoVideoId(demo.id);
+                                      }}
+                                      aria-label={`Play demo video: ${demo.title}`}
+                                      className="pointer-events-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#B08CFF] hover:bg-[#9677D9] text-[#111111] border-[3px] border-[#111111] shadow-[4px_4px_0_#111111] flex items-center justify-center transition-transform duration-200 group-hover:scale-105 cursor-pointer"
+                                    >
+                                      <Play className="w-8 h-8 sm:w-9 sm:h-9 fill-current translate-x-0.5" />
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+
+                    {demoSlides.length > 1 && !playingDemoVideoId && (
+                      <>
+                        <button
+                          type="button"
+                          data-demo-close
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            triggerCardSwipeTo(safeDemoIdx - 1, 1);
+                          }}
+                          aria-label="Slide to previous demo video"
+                          className="hidden sm:flex items-center justify-center absolute left-3 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-full bg-white/95 hover:bg-[#EEE8FF] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0_#111111] cursor-pointer transition-colors"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          data-demo-close
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            triggerCardSwipeTo(safeDemoIdx + 1, -1);
+                          }}
+                          aria-label="Slide to next demo video"
+                          className="hidden sm:flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-full bg-white/95 hover:bg-[#EEE8FF] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0_#111111] cursor-pointer transition-colors"
+                        >
+                          <ChevronRight className="w-4 h-4" />
+                        </button>
+                      </>
                     )}
                   </div>
-                ) : (
-                  <div className="relative w-full h-full flex items-center justify-center">
-                    {displayedDemo.thumbnail_url ? (
-                      <Image
-                        src={displayedDemo.thumbnail_url}
-                        alt={displayedDemo.title}
-                        fill
-                        className="object-cover opacity-60"
-                        unoptimized
-                      />
-                    ) : (
-                      <div className="absolute inset-0 bg-gradient-to-tr from-neutral-950 via-neutral-900 to-neutral-950 opacity-90" />
-                    )}
+                </div>
 
-                    {/* Play Demo Hero Button */}
-                    <div className="relative z-10 text-center space-y-4 px-4">
-                      <button
-                        type="button"
-                        onClick={() => setIsPlayingDemo(true)}
-                        className="w-20 h-20 rounded-full bg-primary-500 hover:bg-primary-400 text-neutral-950 flex items-center justify-center mx-auto shadow-2xl shadow-primary-500/50 hover:scale-110 transition-all cursor-pointer group"
-                        title="Play Demo Video"
-                      >
-                        <Play className="w-9 h-9 fill-current translate-x-0.5 group-hover:scale-105 transition-transform" />
-                      </button>
-                      <div>
-                        <h3 className="text-lg sm:text-xl font-extrabold text-white">
-                          {displayedDemo.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-neutral-300 max-w-md mx-auto mt-1">
-                          Watch this lecture to experience {channel.name}&apos;s interactive teaching methodology.
-                        </p>
-                      </div>
+                {demoSlides.length >= 1 && (
+                  <div className="flex items-center justify-center">
+                    <div
+                      role="tablist"
+                      aria-label="Demo video slides"
+                      className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border-2 border-[#111111] shadow-[3px_3px_0_#111111]"
+                    >
+                      {demoSlides.map((slide, idx) => {
+                        const activeDotIdx = swipeExit ? swipeExit.targetIdx : safeDemoIdx;
+                        const isCurrent = idx === activeDotIdx;
+                        return (
+                          <button
+                            key={slide.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isCurrent}
+                            disabled={demoSlides.length <= 1}
+                            onClick={() => {
+                              if (demoSlides.length <= 1 || idx === safeDemoIdx || swipeExit) return;
+                              triggerCardSwipeTo(idx, idx > safeDemoIdx ? -1 : 1);
+                            }}
+                            aria-label={`Demo video ${idx + 1}: ${slide.title}`}
+                            className={`w-2.5 h-2.5 rounded-full transition-transform duration-200 ${
+                              demoSlides.length <= 1 ? 'cursor-default' : 'cursor-pointer'
+                            } ${
+                              isCurrent
+                                ? 'bg-[#6244A6] scale-125'
+                                : 'bg-[#D6CCF2] hover:bg-[#9677D9]'
+                            }`}
+                          />
+                        );
+                      })}
                     </div>
                   </div>
-                )
-              ) : (
-                <div className="p-8 text-center text-neutral-400 space-y-2">
-                  <Video className="w-10 h-10 mx-auto opacity-50" />
-                  <p className="text-sm font-semibold">
-                    Teacher has not published a free demo video yet.
-                  </p>
-                  <p className="text-xs text-neutral-500">
-                    You can explore the curriculum units and topics below.
-                  </p>
-                </div>
-              )}
-            </div>
+                )}
+              </>
+            ) : (
+              <div className="neo-container overflow-hidden bg-white p-10 text-center text-[#434343] space-y-2">
+                <Video className="w-10 h-10 mx-auto text-[#6B45B8] opacity-70" />
+                <p className="text-sm font-semibold text-[#111111]">
+                  Teacher has not published a free demo video yet.
+                </p>
+              </div>
+            )}
           </section>
         )}
 
@@ -834,16 +1256,16 @@ function ChannelDetailContent() {
         {/* ======================================================================= */}
         {hasMultipleSubjects && (
           <div className="flex items-center gap-2 flex-wrap pt-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 mr-1">
+            <span className="text-xs font-black uppercase tracking-wider text-[#111111] font-display mr-1">
               Filter Subject:
             </span>
             <button
               type="button"
               onClick={() => setFilterSubject('all')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 border-[#111111] transition-all cursor-pointer ${
                 filterSubject === 'all'
-                  ? 'bg-primary-500 text-neutral-950 shadow-xs'
-                  : 'bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:border-neutral-400'
+                  ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                  : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-300 hover:bg-[#FAF8FF]'
               }`}
             >
               All Subjects
@@ -853,10 +1275,10 @@ function ChannelDetailContent() {
                 key={subj}
                 type="button"
                 onClick={() => setFilterSubject(subj)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 border-[#111111] transition-all cursor-pointer ${
                   filterSubject.toLowerCase() === subj.toLowerCase()
-                    ? 'bg-primary-500 text-neutral-950 shadow-xs'
-                    : 'bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:border-neutral-400'
+                    ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                    : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-300 hover:bg-[#FAF8FF]'
                 }`}
               >
                 {subj}
@@ -867,12 +1289,12 @@ function ChannelDetailContent() {
 
         {/* Expired Subscription Notice Banner */}
         {isSubscriptionExpired && (
-          <div className="p-5 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 text-amber-950 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div className="p-5 neo-card-secondary bg-white dark:bg-amber-950/40 text-amber-950 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <Clock className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+              <Clock className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
               <div>
-                <h3 className="text-sm font-bold">Subscription Expired</h3>
-                <p className="text-xs text-amber-800 dark:text-amber-300 mt-0.5">
+                <h3 className="text-base font-black text-[#111111] font-display">Subscription Expired</h3>
+                <p className="text-xs font-medium text-amber-900 dark:text-amber-300 mt-0.5">
                   Your subscription to this channel expired{subscriptionStatus?.expiresAt ? ` on ${new Date(subscriptionStatus.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}. Paid lectures, quizzes, and homework are locked until renewed.
                 </p>
               </div>
@@ -881,7 +1303,7 @@ function ChannelDetailContent() {
               variant="primary"
               size="sm"
               onClick={() => setIsPackageModalOpen(true)}
-              className="font-bold shrink-0 self-start sm:self-center shadow-sm"
+              className="shrink-0 self-start sm:self-center"
             >
               Renew Subscription
             </Button>
@@ -893,11 +1315,11 @@ function ChannelDetailContent() {
         {/* ======================================================================= */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-neutral-950 dark:text-white flex items-center gap-2 font-display">
-              <Sparkles className="w-4 h-4 text-primary-600 dark:text-primary-400" />
+            <h2 className="text-xl sm:text-2xl font-black text-[#111111] dark:text-white flex items-center gap-2 font-display">
+              <Sparkles className="w-5 h-5 text-[#6B45B8] dark:text-primary-400" />
               {isSubscribed ? 'Curriculum Units & Study Material' : 'Curriculum Units & Syllabus'}
             </h2>
-            <span className="text-xs text-neutral-500">
+            <span className="text-xs font-bold text-[#434343]">
               {filteredUnits.length} {filteredUnits.length === 1 ? 'Unit' : 'Units'}
             </span>
           </div>
@@ -908,7 +1330,7 @@ function ChannelDetailContent() {
               <div
                 className={`space-y-4 transition-all duration-300 ${
                   !isContentExpanded && filteredUnits.length > 1
-                    ? 'max-h-[580px] overflow-hidden'
+                    ? 'max-h-[580px] overflow-hidden pr-2 pb-2'
                     : 'max-h-none'
                 }`}
               >
@@ -925,14 +1347,15 @@ function ChannelDetailContent() {
                   return (
                     <Card
                       key={unit.id}
-                      className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-3xl overflow-hidden shadow-xs"
+                      variant="secondary"
+                      className="overflow-hidden"
                     >
                       {/* Unit Header */}
-                      <div className="p-5 sm:p-6 border-b border-neutral-200/60 dark:border-neutral-800/60 bg-neutral-50/50 dark:bg-neutral-950/40">
+                      <div className="p-5 sm:p-6 rounded-t-[10px] border-b-[3px] border-[#111111] dark:border-neutral-800 bg-white dark:bg-neutral-950/40">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-bold uppercase tracking-wider text-primary-700 dark:text-primary-400">
+                              <span className="text-xs font-black uppercase tracking-wider text-[#6B45B8] dark:text-primary-400 font-display">
                                 Unit {unit.unit_number || uIdx + 1}
                               </span>
                               {unit.subject_name && (
@@ -941,11 +1364,11 @@ function ChannelDetailContent() {
                                 </Badge>
                               )}
                             </div>
-                            <h3 className="text-base sm:text-lg font-extrabold text-neutral-900 dark:text-white font-display">
+                            <h3 className="text-lg sm:text-xl font-black text-[#111111] dark:text-white font-display">
                               {unit.title}
                             </h3>
                             {unit.description && (
-                              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                              <p className="text-xs font-medium text-[#434343] dark:text-neutral-400">
                                 {unit.description}
                               </p>
                             )}
@@ -955,11 +1378,11 @@ function ChannelDetailContent() {
                         {/* Topics inside unit */}
                         {unit.topics && unit.topics.length > 0 && (
                           <div className="flex flex-wrap items-center gap-1.5 pt-3">
-                            <span className="text-[11px] font-semibold text-neutral-400">Topics:</span>
+                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">Topics:</span>
                             {unit.topics.map((t, tIdx) => (
                               <span
                                 key={t.id || tIdx}
-                                className="px-2 py-0.5 rounded-md text-[11px] bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
+                                className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-300 border border-[#111111]/40"
                               >
                                 {t.title}
                               </span>
@@ -979,30 +1402,30 @@ function ChannelDetailContent() {
                             <div
                               key={video.id}
                               onClick={() => handleContentVideoClick(video)}
-                              className={`flex items-center justify-between p-3.5 rounded-2xl border transition-all cursor-pointer ${
+                              className={`flex items-center justify-between p-3.5 rounded-xl border-2 border-[#111111] transition-all cursor-pointer ${
                                 canPlay
-                                  ? 'border-primary-200 dark:border-primary-800/60 bg-primary-50/20 dark:bg-primary-950/10 hover:border-primary-400'
-                                  : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50/40 dark:bg-neutral-950/10 hover:border-neutral-300'
+                                  ? 'bg-white dark:bg-primary-950/10 hover:shadow-[3px_3px_0_#A394C5]'
+                                  : 'bg-white dark:bg-neutral-950/10 hover:bg-[#FAF8FF]'
                               }`}
                             >
                               <div className="flex items-center gap-3 min-w-0">
                                 <div
-                                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                                  className={`w-9 h-9 rounded-lg border-2 border-[#111111] flex items-center justify-center shrink-0 ${
                                     isCompleted
                                       ? 'bg-emerald-500 text-white'
                                       : canPlay
-                                      ? 'bg-primary-500 text-neutral-950 shadow-xs'
-                                      : 'bg-neutral-200 dark:bg-neutral-800 text-neutral-500'
+                                      ? 'bg-[#9677D9] text-white'
+                                      : 'bg-neutral-200 dark:bg-neutral-800 text-[#111111]'
                                   }`}
                                 >
                                   {isCompleted ? <Check className="w-5 h-5" /> : <Video className="w-4 h-4" />}
                                 </div>
                                 <div className="min-w-0">
-                                  <h4 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 truncate">
+                                  <h4 className="text-sm font-black text-[#111111] dark:text-neutral-100 font-display truncate">
                                     {video.title}
                                   </h4>
                                   {video.duration_seconds && (
-                                    <span className="text-[11px] text-neutral-400">
+                                    <span className="text-[11px] font-semibold text-[#434343]">
                                       {Math.floor(video.duration_seconds / 60)} mins
                                     </span>
                                   )}
@@ -1023,13 +1446,13 @@ function ChannelDetailContent() {
                                       Done
                                     </Badge>
                                   ) : (
-                                    <Badge variant="outline" className="text-xs text-primary-600">
+                                    <Badge variant="outline" className="text-xs text-[#6B45B8]">
                                       Watch Lesson
                                     </Badge>
                                   )
                                 ) : (
-                                  <Badge variant="outline" className="flex items-center gap-1 text-xs text-neutral-500">
-                                    <Lock className="w-3 h-3 text-neutral-400" />
+                                  <Badge variant="outline" className="flex items-center gap-1 text-xs text-[#434343]">
+                                    <Lock className="w-3 h-3 text-[#434343]" />
                                     🔒 Locked
                                   </Badge>
                                 )}
@@ -1037,8 +1460,6 @@ function ChannelDetailContent() {
                             </div>
                           );
                         })}
-
-
 
                         {/* Quizzes */}
                         {unitQuizzes.map((quiz) => {
@@ -1048,23 +1469,23 @@ function ChannelDetailContent() {
                             <div
                               key={quiz.id}
                               onClick={() => handleInteractiveContentClick('quiz', quiz.id, unit.id)}
-                              className="flex items-center justify-between p-3.5 rounded-2xl border border-amber-200 dark:border-amber-900/40 bg-amber-50/20 dark:bg-amber-950/10 cursor-pointer"
+                              className="flex items-center justify-between p-3.5 rounded-xl border-2 border-[#111111] bg-white dark:bg-amber-950/10 hover:shadow-[3px_3px_0_#111111] transition-all cursor-pointer"
                             >
                               <div className="flex items-center gap-3">
                                 <div
-                                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                                  className={`w-9 h-9 rounded-lg border-2 border-[#111111] flex items-center justify-center shrink-0 ${
                                     isCompleted
                                       ? 'bg-emerald-500 text-white'
-                                      : 'bg-amber-500 text-neutral-950'
+                                      : 'bg-amber-400 text-[#111111]'
                                   }`}
                                 >
                                   {isCompleted ? <Check className="w-5 h-5" /> : <HelpCircle className="w-4 h-4" />}
                                 </div>
                                 <div>
-                                  <h4 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                                  <h4 className="text-sm font-black text-[#111111] dark:text-neutral-100 font-display">
                                     🧪 Interactive Quiz — {quiz.title}
                                   </h4>
-                                  <span className="text-[11px] text-neutral-500">
+                                  <span className="text-[11px] font-semibold text-[#434343]">
                                     Total Marks: {quiz.total_marks} marks
                                   </span>
                                 </div>
@@ -1075,12 +1496,12 @@ function ChannelDetailContent() {
                                     ✓ Submitted
                                   </Badge>
                                 ) : (
-                                  <Badge variant="outline" className="text-xs text-amber-600">
+                                  <Badge variant="outline" className="text-xs text-amber-800">
                                     Take Quiz
                                   </Badge>
                                 )
                               ) : (
-                                <Badge variant="outline" className="flex items-center gap-1 text-xs text-neutral-500">
+                                <Badge variant="outline" className="flex items-center gap-1 text-xs text-[#434343]">
                                   <Lock className="w-3 h-3" />
                                   🔒 Locked
                                 </Badge>
@@ -1097,24 +1518,24 @@ function ChannelDetailContent() {
                             <div
                               key={hw.id}
                               onClick={() => handleInteractiveContentClick('homework', hw.id, unit.id)}
-                              className="flex items-center justify-between p-3.5 rounded-2xl border border-blue-200 dark:border-blue-900/40 bg-blue-50/20 dark:bg-blue-950/10 cursor-pointer"
+                              className="flex items-center justify-between p-3.5 rounded-xl border-2 border-[#111111] bg-white dark:bg-blue-950/10 hover:shadow-[3px_3px_0_#A394C5] transition-all cursor-pointer"
                             >
                               <div className="flex items-center gap-3">
                                 <div
-                                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                                  className={`w-9 h-9 rounded-lg border-2 border-[#111111] flex items-center justify-center shrink-0 ${
                                     isCompleted
                                       ? 'bg-emerald-500 text-white'
-                                      : 'bg-blue-500 text-white'
+                                      : 'bg-[#111111] text-white'
                                   }`}
                                 >
                                   {isCompleted ? <Check className="w-5 h-5" /> : <FileText className="w-4 h-4" />}
                                 </div>
                                 <div>
-                                  <h4 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                                  <h4 className="text-sm font-black text-[#111111] dark:text-neutral-100 font-display">
                                     📝 Homework Assignment — {hw.title}
                                   </h4>
                                   {hw.due_date && (
-                                    <span className="text-[11px] text-neutral-500">
+                                    <span className="text-[11px] font-semibold text-[#434343]">
                                       Due by: {hw.due_date}
                                     </span>
                                   )}
@@ -1126,12 +1547,12 @@ function ChannelDetailContent() {
                                     ✓ Completed
                                   </Badge>
                                 ) : (
-                                  <Badge variant="outline" className="text-xs text-blue-600">
+                                  <Badge variant="outline" className="text-xs text-[#6B45B8]">
                                     Open Task
                                   </Badge>
                                 )
                               ) : (
-                                <Badge variant="outline" className="flex items-center gap-1 text-xs text-neutral-500">
+                                <Badge variant="outline" className="flex items-center gap-1 text-xs text-[#434343]">
                                   <Lock className="w-3 h-3" />
                                   🔒 Locked
                                 </Badge>
@@ -1147,12 +1568,12 @@ function ChannelDetailContent() {
 
               {/* Merge / Fade Bottom Overlay with Expand Button */}
               {!isContentExpanded && filteredUnits.length > 1 ? (
-                <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-neutral-50 dark:from-neutral-950 via-neutral-50/90 dark:via-neutral-950/90 to-transparent flex items-end justify-center pb-4 pointer-events-auto">
+                <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#FBF9F2] dark:from-neutral-950 via-[#FBF9F2]/90 dark:via-neutral-950/90 to-transparent flex items-end justify-center pb-4 pointer-events-auto">
                   <Button
                     variant="outline"
                     size="md"
                     onClick={() => setIsContentExpanded(true)}
-                    className="flex items-center gap-2 font-bold shadow-xl border-neutral-300 dark:border-neutral-700 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md cursor-pointer hover:scale-105 transition-all"
+                    className="flex items-center gap-2 cursor-pointer"
                   >
                     <span>Expand Full Syllabus ({filteredUnits.length} Units)</span>
                     <ChevronDown className="w-4 h-4" />
@@ -1164,7 +1585,7 @@ function ChannelDetailContent() {
                     variant="ghost"
                     size="sm"
                     onClick={() => setIsContentExpanded(false)}
-                    className="text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
+                    className="text-xs text-[#434343] hover:text-[#111111] dark:hover:text-white"
                   >
                     <ChevronUp className="w-4 h-4 mr-1.5" />
                     Collapse Units
@@ -1173,8 +1594,8 @@ function ChannelDetailContent() {
               ) : null}
             </div>
           ) : (
-            <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-12 text-center rounded-3xl">
-              <p className="text-xs text-neutral-500">
+            <Card variant="secondary" className="p-12 text-center">
+              <p className="text-xs font-bold text-[#434343]">
                 Teacher has not published units for this subject yet.
               </p>
             </Card>
@@ -1184,17 +1605,17 @@ function ChannelDetailContent() {
         {/* ======================================================================= */}
         {/* REQUIREMENT 4: “FROM TEACHER” SECTION */}
         {/* ======================================================================= */}
-        <section className="p-6 rounded-3xl border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm space-y-4">
+        <section className="p-6 neo-container space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-primary-100 dark:bg-primary-950/80 text-primary-700 dark:text-primary-300 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-[#EEE8FF] dark:bg-primary-950/80 border-2 border-[#111111] text-[#111111] dark:text-primary-300 flex items-center justify-center">
                 <MessageSquare className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white font-display">
+                <h3 className="text-lg sm:text-xl font-black text-[#111111] dark:text-white font-display">
                   From Teacher
                 </h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="text-xs font-medium text-[#434343] dark:text-neutral-400">
                   Direct activities, concept instructions, and tasks assigned to you.
                 </p>
               </div>
@@ -1206,12 +1627,12 @@ function ChannelDetailContent() {
           </div>
 
           {teacherMessages.length === 0 ? (
-            <div className="p-8 text-center rounded-2xl bg-neutral-50/50 dark:bg-neutral-950/40 border border-dashed border-neutral-200 dark:border-neutral-800 space-y-1">
-              <Clock className="w-6 h-6 text-neutral-400 mx-auto mb-1" />
-              <p className="text-xs font-semibold text-neutral-600 dark:text-neutral-300">
+            <div className="p-8 rounded-2xl text-center bg-white dark:bg-neutral-950/40 border-2 border-dashed border-[#111111] dark:border-neutral-800 space-y-1">
+              <Clock className="w-6 h-6 text-[#111111] mx-auto mb-1" />
+              <p className="text-xs font-extrabold text-[#111111] dark:text-neutral-300 font-display">
                 No active teacher instructions at the moment
               </p>
-              <p className="text-[11px] text-neutral-400">
+              <p className="text-[11px] font-medium text-[#434343]">
                 Activities sent by {channel.name} will appear here for you to review and mark as completed.
               </p>
             </div>
@@ -1223,35 +1644,35 @@ function ChannelDetailContent() {
                 return (
                   <div
                     key={msg.id}
-                    className={`p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                    className={`p-4 rounded-xl border-2 border-[#111111] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                       isDone
-                        ? 'border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/20 dark:bg-emerald-950/10'
-                        : 'border-primary-200 dark:border-primary-800/60 bg-primary-50/20 dark:bg-primary-950/10'
+                        ? 'bg-white dark:bg-emerald-950/10'
+                        : 'bg-white dark:bg-primary-950/10'
                     }`}
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <h4 className="text-sm font-bold text-neutral-900 dark:text-white">
+                        <h4 className="text-sm font-black text-[#111111] dark:text-white font-display">
                           {msg.title}
                         </h4>
-                        <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300">
+                        <span className="text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-lg bg-[#EEE8FF] border border-[#111111] dark:bg-neutral-800 text-[#111111] dark:text-neutral-300">
                           {msg.action_type || 'Instruction'}
                         </span>
                       </div>
-                      <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                      <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 leading-relaxed">
                         {msg.content}
                       </p>
                     </div>
 
                     <div className="shrink-0 self-end sm:self-center">
                       {msg.action_type === 'message' ? (
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 text-xs font-medium border border-neutral-200 dark:border-neutral-700">
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-300 text-xs font-bold border-2 border-[#111111] dark:border-neutral-700">
                           <MessageSquare className="w-4 h-4" />
                           Message
                         </div>
                       ) : isDone ? (
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-300 dark:border-emerald-800">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 text-xs font-extrabold border-2 border-[#111111] dark:border-emerald-800">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                           ✓ Task Done
                         </div>
                       ) : (
@@ -1259,7 +1680,7 @@ function ChannelDetailContent() {
                           variant="primary"
                           size="sm"
                           onClick={() => handleMarkProcessComplete(msg.id)}
-                          className="flex items-center gap-1.5 text-xs shadow-xs"
+                          className="flex items-center gap-1.5 text-xs"
                         >
                           <Check className="w-3.5 h-3.5" />
                           Mark as Done
@@ -1277,31 +1698,31 @@ function ChannelDetailContent() {
         {/* REVIEWS SECTION */}
         {/* ======================================================================= */}
         <section className="space-y-4">
-          <h2 className="text-lg font-bold text-neutral-950 dark:text-white font-display">
+          <h2 className="text-xl sm:text-2xl font-black text-[#111111] dark:text-white font-display">
             Student Reviews ({reviews.length})
           </h2>
           {reviews.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {reviews.map((rev) => (
-                <Card key={rev.id} className="p-5 border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-2xl space-y-2">
+                <Card key={rev.id} variant="secondary" className="p-5 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-sm text-neutral-900 dark:text-white">
+                    <span className="font-black text-sm text-[#111111] dark:text-white font-display">
                       {rev.student_name || 'Enrolled Student'}
                     </span>
-                    <div className="flex items-center gap-1 text-amber-500 font-bold text-xs">
+                    <div className="flex items-center gap-1 text-amber-600 font-extrabold text-xs">
                       <Star className="w-3.5 h-3.5 fill-current" />
                       <span>{rev.rating.toFixed(1)}</span>
                     </div>
                   </div>
-                  <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 leading-relaxed">
                     &ldquo;{rev.review_text}&rdquo;
                   </p>
                 </Card>
               ))}
             </div>
           ) : (
-            <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 rounded-2xl text-center">
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+            <Card variant="secondary" className="p-6 text-center">
+              <p className="text-xs font-medium text-[#434343] dark:text-neutral-400">
                 Reviews will appear here once students start learning.
               </p>
             </Card>
@@ -1314,21 +1735,21 @@ function ChannelDetailContent() {
       {/* ========================================================================= */}
       {isPackageModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col">
+          <div className="neo-container w-full max-w-xl flex flex-col overflow-hidden">
             {/* Header */}
-            <div className="px-6 py-5 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+            <div className="px-6 py-5 rounded-t-[14px] border-b-[3px] border-[#111111] dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between">
               <div>
                 <Badge variant="primary" className="text-[10px] uppercase font-bold tracking-wider mb-1">
                   Subscription / Package Options
                 </Badge>
-                <h3 className="text-lg font-extrabold text-neutral-900 dark:text-white font-display">
+                <h3 className="text-xl font-black text-[#111111] dark:text-white font-display">
                   Unlock {channel.name}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsPackageModalOpen(false)}
-                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 cursor-pointer"
+                className="p-1.5 rounded-xl border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#EEE8FF] dark:hover:text-neutral-200 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1337,23 +1758,23 @@ function ChannelDetailContent() {
             {/* Body: 3 Package Options */}
             <div className="p-6 space-y-4 overflow-y-auto max-h-[70vh]">
               {subscriptionSuccess && (
-                <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 text-xs font-semibold flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+                <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-[#111111] dark:border-emerald-800 text-emerald-950 dark:text-emerald-200 text-xs font-bold flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" />
                   {subscriptionSuccess}
                 </div>
               )}
 
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs font-medium text-[#434343] dark:text-neutral-400">
                 Select your preferred learning plan. Choose full channel access, class-specific curriculum, or targeted subject mastery.
               </p>
 
               {/* Duration Selector Tabs with dynamic plan duration */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-[11px] font-bold text-neutral-500 uppercase tracking-wider block">
-                    Access Duration: <span className="text-primary-600 dark:text-primary-400 font-extrabold">{selectedDuration === '1_month' ? '1 Month' : selectedDuration === '6_months' ? '6 Months' : '1 Year'}</span>
+                  <label className="text-[11px] font-extrabold text-[#111111] uppercase tracking-wider font-display block">
+                    Access Duration: <span className="text-[#6B45B8] dark:text-primary-400 font-black">{selectedDuration === '1_month' ? '1 Month' : selectedDuration === '6_months' ? '6 Months' : '1 Year'}</span>
                   </label>
-                  <span className="text-[10px] text-neutral-400 font-medium">Calendar-based cycle</span>
+                  <span className="text-[10px] text-[#434343] font-semibold">Calendar-based cycle</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {(['1_month', '6_months', '12_months'] as SubscriptionDuration[]).map((dur) => (
@@ -1361,10 +1782,10 @@ function ChannelDetailContent() {
                       key={dur}
                       type="button"
                       onClick={() => setSelectedDuration(dur)}
-                      className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all ${
+                      className={`py-2 px-3 rounded-xl border-2 border-[#111111] text-xs font-extrabold transition-all cursor-pointer ${
                         selectedDuration === dur
-                          ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 shadow-sm'
-                          : 'border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:border-neutral-300'
+                          ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                          : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-300 hover:bg-[#FAF8FF]'
                       }`}
                     >
                       {dur === '1_month' ? '1 Month' : dur === '6_months' ? '6 Months' : '1 Year'}
@@ -1377,30 +1798,30 @@ function ChannelDetailContent() {
                 {/* 1. Entire Channel */}
                 <div
                   onClick={() => setSelectedScope('channel')}
-                  className={`p-4 rounded-2xl border-2 transition-all cursor-pointer ${
+                  className={`p-4 rounded-xl border-2 border-[#111111] transition-all cursor-pointer ${
                     selectedScope === 'channel'
-                      ? 'border-primary-500 bg-primary-50/50 dark:bg-primary-950/30 shadow-md shadow-primary-500/10'
-                      : 'border-neutral-200 dark:border-neutral-800 hover:border-neutral-300'
+                      ? 'bg-[#FAF8FF] dark:bg-primary-950/30 shadow-[4px_4px_0_#A394C5]'
+                      : 'bg-white hover:bg-[#FAF8FF]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div
-                        className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                        className={`w-4 h-4 rounded-full border-2 border-[#111111] flex items-center justify-center ${
                           selectedScope === 'channel'
-                            ? 'border-primary-500 bg-primary-500'
-                            : 'border-neutral-400'
+                            ? 'bg-[#9677D9]'
+                            : 'bg-white'
                         }`}
                       >
                         {selectedScope === 'channel' && (
                           <div className="w-1.5 h-1.5 rounded-full bg-white" />
                         )}
                       </div>
-                      <span className="font-extrabold text-sm text-neutral-900 dark:text-white">
+                      <span className="font-black text-sm text-[#111111] dark:text-white font-display">
                         Entire Channel Subscription
                       </span>
                     </div>
-                    <span className="font-extrabold text-base text-primary-700 dark:text-primary-400">
+                    <span className="font-black text-base text-[#6B45B8] dark:text-primary-400 font-display">
                       ₹{(() => {
                         const p = monetizationPricing?.channelPricing;
                         if (!p) return '1,199';
@@ -1420,7 +1841,7 @@ function ChannelDetailContent() {
                       })()}
                     </span>
                   </div>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 pl-6">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-1 pl-6">
                     Full access to all current and upcoming subjects, units, videos, and materials in this channel (includes 20% platform fee).
                   </p>
                 </div>
@@ -1428,30 +1849,30 @@ function ChannelDetailContent() {
                 {/* 2. Particular Subject */}
                 <div
                   onClick={() => setSelectedScope('subject')}
-                  className={`p-4 rounded-2xl border-2 transition-all cursor-pointer ${
+                  className={`p-4 rounded-xl border-2 border-[#111111] transition-all cursor-pointer ${
                     selectedScope === 'subject'
-                      ? 'border-primary-500 bg-primary-50/50 dark:bg-primary-950/30 shadow-md shadow-primary-500/10'
-                      : 'border-neutral-200 dark:border-neutral-800 hover:border-neutral-300'
+                      ? 'bg-[#FAF8FF] dark:bg-primary-950/30 shadow-[4px_4px_0_#A394C5]'
+                      : 'bg-white hover:bg-[#FAF8FF]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div
-                        className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                        className={`w-4 h-4 rounded-full border-2 border-[#111111] flex items-center justify-center ${
                           selectedScope === 'subject'
-                            ? 'border-primary-500 bg-primary-500'
-                            : 'border-neutral-400'
+                            ? 'bg-[#9677D9]'
+                            : 'bg-white'
                         }`}
                       >
                         {selectedScope === 'subject' && (
                           <div className="w-1.5 h-1.5 rounded-full bg-white" />
                         )}
                       </div>
-                      <span className="font-extrabold text-sm text-neutral-900 dark:text-white">
+                      <span className="font-black text-sm text-[#111111] dark:text-white font-display">
                         Subject Subscription
                       </span>
                     </div>
-                    <span className="font-extrabold text-base text-primary-700 dark:text-primary-400">
+                    <span className="font-black text-base text-[#6B45B8] dark:text-primary-400 font-display">
                       ₹{(() => {
                         const match = monetizationPricing?.subjectPricing?.find((s) => s.subject_name === selectedSubject);
                         if (!match) return '599';
@@ -1471,20 +1892,20 @@ function ChannelDetailContent() {
                       })()}
                     </span>
                   </div>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 pl-6">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-1 pl-6">
                     Targeted access to all units and lessons for a specific subject only.
                   </p>
 
                   {/* Subject selector when subject scope chosen */}
                   {selectedScope === 'subject' && monetizationPricing?.subjectPricing && monetizationPricing.subjectPricing.length > 0 && (
                     <div className="mt-3 pl-6" onClick={(e) => e.stopPropagation()}>
-                      <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">
+                      <label className="text-[10px] font-extrabold text-[#111111] uppercase tracking-wider font-display block mb-1">
                         Select Subject:
                       </label>
                       <select
                         value={selectedSubject}
                         onChange={(e) => setSelectedSubject(e.target.value)}
-                        className="w-full text-xs py-1.5 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900"
+                        className="neo-input w-full text-xs py-1.5 px-2.5"
                       >
                         {monetizationPricing.subjectPricing.map((s, idx) => (
                           <option key={s.subject_name || idx} value={s.subject_name || ''}>
@@ -1499,27 +1920,27 @@ function ChannelDetailContent() {
 
               {/* Error notice if checkout fails */}
               {paymentError && (
-                <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-xs text-red-700 dark:text-red-300">
-                  <p className="font-semibold">Payment Notice</p>
+                <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border-2 border-[#111111] dark:border-red-800 text-xs text-red-800 dark:text-red-300">
+                  <p className="font-bold">Payment Notice</p>
                   <p className="mt-0.5">{paymentError}</p>
                 </div>
               )}
 
               {/* Razorpay Trust Badge */}
-              <div className="p-3 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-400 flex items-center justify-between gap-2">
+              <div className="p-3 rounded-xl bg-white border-2 border-[#111111] dark:bg-neutral-800 text-[11px] text-[#111111] dark:text-neutral-300 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span className="font-medium">Secured by Razorpay • 256-bit SSL</span>
+                  <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span className="font-bold">Secured by Razorpay • 256-bit SSL</span>
                 </div>
-                <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300">
+                <span className="text-[10px] uppercase font-black tracking-wider px-1.5 py-0.5 rounded-md bg-[#EEE8FF] border border-[#111111] dark:bg-neutral-700 text-[#111111] dark:text-neutral-300">
                   Instant Activation
                 </span>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-950/30 flex items-center justify-between gap-3">
-              <span className="text-xs text-neutral-700 dark:text-neutral-300 font-bold">
+            <div className="px-6 py-4 rounded-b-[14px] border-t-[3px] border-[#111111] dark:border-neutral-800 bg-white dark:bg-neutral-950/30 flex items-center justify-between gap-3">
+              <span className="text-xs text-[#111111] dark:text-neutral-300 font-black font-display">
                 Total: ₹{(currentPlanPricePaise / 100).toLocaleString('en-IN')}
               </span>
               <div className="flex items-center gap-2">
@@ -1542,7 +1963,7 @@ function ChannelDetailContent() {
                   onClick={handleConfirmPackageSelection}
                   disabled={processingSubscribe}
                   isLoading={processingSubscribe}
-                  className="font-bold px-5"
+                  className="px-5"
                 >
                   {isSubscriptionExpired ? 'Renew Now' : 'Pay Now'} (₹{(currentPlanPricePaise / 100).toLocaleString('en-IN')})
                 </Button>
@@ -1559,8 +1980,8 @@ function ChannelDetailContent() {
 export default function ChannelDetailPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-neutral-50 dark:bg-neutral-950">
-        <div className="w-12 h-12 rounded-full border-4 border-primary-500 border-t-transparent animate-spin" />
+      <div className="min-h-screen flex items-center justify-center dashboard-background">
+        <div className="w-12 h-12 rounded-full border-4 border-[#9677D9] border-t-[#111111] animate-spin" />
       </div>
     }>
       <ChannelDetailContent />

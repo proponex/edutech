@@ -1112,16 +1112,19 @@ export const MonetizationService = {
       const amt = Number(o.amount_paise);
       const scope: MonetizationScope = o.metadata?.scope || 'channel';
       const duration: string = o.metadata?.duration || '';
-
-      if (scope === 'channel') channelPaise += amt;
-      else if (scope === 'subject') subjectPaise += amt;
-      else if (scope === 'chapter') chapterPaise += amt;
-
-      if (duration === '1_month') monthlyPaise += amt;
-      else if (duration === '6_months') sixMonthPaise += amt;
-      else if (duration === '12_months') yearlyPaise += amt;
-
       const comm = calculateCommission(amt);
+      const teacherShareAmt =
+        earningsMap[o.id]?.teacher_share_paise != null
+          ? Number(earningsMap[o.id].teacher_share_paise)
+          : comm.teacherSharePaise;
+
+      if (scope === 'channel') channelPaise += teacherShareAmt;
+      else if (scope === 'subject') subjectPaise += teacherShareAmt;
+      else if (scope === 'chapter') chapterPaise += teacherShareAmt;
+
+      if (duration === '1_month') monthlyPaise += teacherShareAmt;
+      else if (duration === '6_months') sixMonthPaise += teacherShareAmt;
+      else if (duration === '12_months') yearlyPaise += teacherShareAmt;
 
       recentTransactions.push({
         id: o.id,
@@ -1135,7 +1138,7 @@ export const MonetizationService = {
         duration,
         grossAmountPaise: amt,
         platformCommissionPaise: comm.platformCommissionPaise,
-        teacherSharePaise: comm.teacherSharePaise,
+        teacherSharePaise: teacherShareAmt,
         status: o.status,
         createdAt: o.created_at,
         expiresAt: o.metadata?.expires_at,

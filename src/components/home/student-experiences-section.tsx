@@ -67,14 +67,14 @@ export function StudentExperiencesSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-[#3D1E6D] text-xs font-black border border-[#DCCFFF] shadow-xs">
-            <MessageSquareQuote className="w-3.5 h-3.5 text-[#6244A6]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-[#111111] text-xs font-extrabold uppercase tracking-wider border-2 border-[#111111] shadow-[3px_3px_0_#111111]">
+            <MessageSquareQuote className="w-3.5 h-3.5 text-[#111111]" />
             <span>STUDENT &amp; PARENT STORIES</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#1E1035] tracking-tight">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-tight">
             Hear from the Families We Serve
           </h2>
-          <p className="text-base sm:text-lg text-[#5F5875] leading-relaxed">
+          <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-medium">
             Real experiences from students and parents who made EduTech part of their daily learning routine.
           </p>
         </div>
@@ -83,31 +83,31 @@ export function StudentExperiencesSection() {
           {EXPERIENCES.map((item) => (
             <div
               key={item.id}
-              className="rounded-3xl bg-white border border-[#DCCFFF] hover:border-[#6244A6] p-7 sm:p-8 flex flex-col justify-between shadow-xl shadow-violet-950/5 hover:shadow-2xl hover:shadow-violet-900/15 hover:-translate-y-1.5 transition-all duration-300 group"
+              className="neo-container bg-white p-7 sm:p-8 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-200 group"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1 text-amber-400 text-sm">
+                  <div className="flex items-center gap-1 text-amber-500 text-sm font-black">
                     <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
                   </div>
-                  <span className="text-[11px] font-black text-[#3D1E6D] bg-[#EEE8FF] px-3 py-1 rounded-full border border-[#DCCFFF]">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#111111] bg-[#EEE8FF] px-3 py-1 rounded-lg border border-[#111111]">
                     {item.role}
                   </span>
                 </div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3D1E6D] bg-[#F8F6FF] px-3 py-1.5 rounded-xl border border-[#DCCFFF]/80">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#6244A6] shrink-0" />
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] bg-[#FBF9F2] px-3 py-1.5 rounded-lg border border-[#111111]">
+                  <span className="w-2 h-2 rounded-full bg-[#6244A6] shrink-0" />
                   <span>{item.outcome}</span>
                 </div>
-                <p className="text-sm text-[#1E1035] leading-relaxed">
+                <p className="text-sm text-[#111111] leading-relaxed font-medium">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
-              <div className="pt-6 mt-6 border-t border-[#DCCFFF]/60 flex items-center justify-between">
+              <div className="pt-5 mt-6 border-t-2 border-[#111111] flex items-center justify-between">
                 <div>
-                  <h4 className="font-display text-sm font-black text-[#1E1035]">{item.name}</h4>
-                  <p className="text-xs text-[#5F5875] font-semibold">{item.board}</p>
+                  <h4 className="font-display text-sm font-black text-[#111111]">{item.name}</h4>
+                  <p className="text-xs text-neutral-600 font-bold">{item.board}</p>
                 </div>
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#4C268F] to-[#2A174E] text-white flex items-center justify-center shrink-0 font-bold text-xs shadow-md">
+                <div className="w-10 h-10 rounded-xl bg-[#111111] text-white border-2 border-[#111111] shadow-[3px_3px_0_#A394C5] flex items-center justify-center shrink-0 font-black font-display text-xs">
                   {item.initial}
                 </div>
               </div>

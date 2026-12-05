@@ -146,9 +146,9 @@ export function StudentParentLinkingSection({
       {/* FEEDBACK BANNER */}
       {message && (
         <div
-          className={`p-3.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2.5 animate-in fade-in duration-200 ${message.type === 'success'
-              ? 'bg-emerald-50 text-emerald-900 border border-emerald-300'
-              : 'bg-red-50 text-red-900 border border-red-300'
+          className={`p-3.5 rounded-xl border-2 border-[#111111] text-xs sm:text-sm flex items-center gap-2.5 animate-in fade-in duration-200 ${message.type === 'success'
+              ? 'bg-emerald-50 text-[#111111] shadow-[4px_4px_0_#059669]'
+              : 'bg-red-50 text-[#111111] shadow-[4px_4px_0_#DC2626]'
             }`}
         >
           {message.type === 'success' ? (
@@ -156,52 +156,52 @@ export function StudentParentLinkingSection({
           ) : (
             <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
           )}
-          <span className="font-semibold">{message.text}</span>
+          <span className="font-bold">{message.text}</span>
         </div>
       )}
 
       {/* TOP SECTION: LEFT CORNER (STUDENT ID) & RIGHT SIDE (PARENT REQUESTS) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch pb-2">
         {/* ======================================================================= */}
         {/* LEFT CORNER: STUDENT ID (READ-ONLY, CANNOT BE CHANGED) */}
         {/* ======================================================================= */}
         <div className="lg:col-span-5 flex flex-col">
-          <Card className="h-full border border-[#E9DDF8] bg-white rounded-3xl shadow-xs hover:shadow-sm transition-shadow flex flex-col justify-between overflow-hidden">
+          <Card className="h-full flex flex-col justify-between">
             <CardContent className="p-5 sm:p-6 flex flex-col justify-between h-full space-y-4">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#F3E8FF] text-[#9333EA] flex items-center justify-center shrink-0 shadow-2xs font-bold">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl border-2 border-[#111111] bg-[#EEE8FF] text-[#111111] flex items-center justify-center shrink-0 font-bold">
                       <IdCard className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#17133A] block">
+                      <span className="font-display text-xs font-black uppercase tracking-wider text-[#111111] block">
                         Student ID
                       </span>
-                      <span className="text-[11px] text-[#68647D]">
+                      <span className="text-[11px] text-[#434343]">
                         Official Student Identifier
                       </span>
                     </div>
                   </div>
                   <Badge
                     variant="outline"
-                    className="text-[10px] bg-white text-[#68647D] font-bold border-[#E9DDF8]"
+                    className="text-[10px] bg-white text-[#111111] font-extrabold"
                   >
                     Cannot be changed
                   </Badge>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAF9FF] border border-[#E9DDF8] flex items-center justify-between gap-3 shadow-inner">
+                <div className="p-4 rounded-xl bg-white border-2 border-[#111111] flex items-center justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#68647D]/60 block mb-0.5">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#434343] block mb-0.5">
                       Permanent Unique ID
                     </span>
                     <span
                       id="student-dashboard-id-display"
-                      className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#17133A] font-mono truncate block select-all"
+                      className="text-xl sm:text-2xl font-black tracking-tight text-[#111111] font-mono truncate block select-all"
                     >
                       {loading && !studentId ? (
-                        <span className="inline-block w-40 h-7 bg-[#E9DDF8] animate-pulse rounded-md" />
+                        <span className="inline-block w-40 h-7 bg-[#E3D8FF] animate-pulse rounded-lg" />
                       ) : (
                         studentId || 'Generating...'
                       )}
@@ -211,8 +211,8 @@ export function StudentParentLinkingSection({
                     size="sm"
                     onClick={handleCopyId}
                     disabled={!studentId || loading}
-                    className={`font-bold shrink-0 flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs shadow-xs cursor-pointer ${copied ? 'bg-emerald-600 text-white' : 'bg-[#9333EA] hover:bg-[#7E22CE] text-white'
-                      }`}
+                    variant={copied ? 'success' : 'secondary'}
+                    className="font-extrabold shrink-0 flex items-center gap-1.5 px-3 py-2 text-xs cursor-pointer"
                     id="copy-student-id-button"
                     title="Copy Student ID"
                   >
@@ -231,8 +231,8 @@ export function StudentParentLinkingSection({
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#E9DDF8]">
-                <p className="text-xs text-[#68647D] leading-relaxed">
+              <div className="pt-2 border-t-2 border-[#111111]/15">
+                <p className="text-xs text-[#434343] leading-relaxed">
                   Share this permanent ID with your parents so they can request connection to follow your syllabus progress.
                 </p>
               </div>
@@ -244,66 +244,66 @@ export function StudentParentLinkingSection({
         {/* RIGHT SIDE: PARENT REQUESTS (ACCEPT/REJECT INLINE, NO SEPARATE PAGE) */}
         {/* ======================================================================= */}
         <div className="lg:col-span-7 flex flex-col">
-          <Card className="h-full border border-[#E9DDF8] bg-white rounded-3xl shadow-xs hover:shadow-sm transition-shadow flex flex-col justify-between overflow-hidden">
+          <Card className="h-full flex flex-col justify-between">
             <CardContent className="p-5 sm:p-6 flex flex-col justify-between h-full space-y-4">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#F3E8FF] text-[#9333EA] flex items-center justify-center shrink-0 font-bold">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl border-2 border-[#111111] bg-[#EEE8FF] text-[#111111] flex items-center justify-center shrink-0 font-bold">
                       <Users className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-extrabold text-[#17133A] font-display">
+                      <h3 className="font-display text-sm sm:text-base font-black text-[#111111]">
                         Parent Requests
                       </h3>
-                      <span className="text-[11px] text-[#68647D]">
+                      <span className="text-[11px] text-[#434343]">
                         Approve or decline connection requests
                       </span>
                     </div>
                   </div>
 
                   {pendingRequests.length > 0 ? (
-                    <Badge className="text-xs font-bold animate-pulse bg-[#F3E8FF] text-[#9333EA] border-0">
+                    <Badge className="text-xs font-extrabold bg-[#EEE8FF] text-[#111111]">
                       {pendingRequests.length} Pending
                     </Badge>
                   ) : linkedParents.length > 0 ? (
-                    <Badge className="text-[11px] font-semibold bg-emerald-100 text-emerald-800 border-0">
+                    <Badge variant="success" className="text-[11px] font-extrabold">
                       {linkedParents.length} Connected
                     </Badge>
                   ) : (
-                    <Badge variant="outline" className="text-[10px] text-[#68647D] border-[#E9DDF8]">
+                    <Badge variant="outline" className="text-[10px] text-[#111111]">
                       0 Pending
                     </Badge>
                   )}
                 </div>
 
                 {loading ? (
-                  <div className="h-28 bg-[#FAF9FF] rounded-2xl animate-pulse" />
+                  <div className="h-28 bg-white border-2 border-[#111111]/20 rounded-xl animate-pulse" />
                 ) : pendingRequests.length > 0 ? (
                   <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
                     {pendingRequests.map((req) => (
                       <div
                         key={req.id}
-                        className="p-3.5 rounded-2xl border border-[#E9DDF8] bg-[#FAF9FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+                        className="p-3.5 rounded-xl border-2 border-[#111111] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-xl bg-[#9333EA] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-2xs">
+                          <div className="w-9 h-9 rounded-lg border-2 border-[#111111] bg-[#9677D9] text-white font-black text-xs flex items-center justify-center shrink-0">
                             {req.parent?.name?.charAt(0).toUpperCase() || 'P'}
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-bold text-sm text-[#17133A] truncate">
+                              <span className="font-display font-black text-sm text-[#111111] truncate">
                                 {req.parent?.name || 'Parent'}
                               </span>
-                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#E9DDF8] text-[#68647D]">
+                              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-white border border-[#111111] text-[#111111]">
                                 {req.relationship_type || 'Guardian'}
                               </span>
-                              <span className="text-[10px] text-amber-600 font-medium flex items-center gap-1">
+                              <span className="text-[10px] text-amber-700 font-bold flex items-center gap-1">
                                 <Clock className="w-3 h-3" />
                                 Awaiting approval
                               </span>
                             </div>
-                            <p className="text-[11px] text-[#68647D] truncate mt-0.5">
+                            <p className="text-[11px] text-[#434343] truncate mt-0.5">
                               {req.parent?.email ? `${req.parent.email} • ` : ''}
                               Requested{' '}
                               {new Date(req.created_at).toLocaleDateString(undefined, {
@@ -321,7 +321,7 @@ export function StudentParentLinkingSection({
                             size="sm"
                             onClick={() => handleRespond(req.id, 'reject')}
                             disabled={actionInProgress === req.id}
-                            className="text-xs font-semibold text-red-600 hover:bg-red-50 border-red-200 rounded-xl px-2.5 py-1.5 cursor-pointer"
+                            className="text-xs font-extrabold text-red-600 px-2.5 py-1.5 cursor-pointer"
                             title="Reject connection request"
                           >
                             <XCircle className="w-3.5 h-3.5 mr-1" />
@@ -331,7 +331,7 @@ export function StudentParentLinkingSection({
                             size="sm"
                             onClick={() => handleRespond(req.id, 'accept')}
                             disabled={actionInProgress === req.id}
-                            className="text-xs font-bold rounded-xl px-3 py-1.5 cursor-pointer shadow-xs bg-[#9333EA] hover:bg-[#7E22CE] text-white"
+                            className="text-xs font-extrabold px-3 py-1.5 cursor-pointer"
                             title="Accept connection"
                           >
                             <CheckCircle className="w-3.5 h-3.5 mr-1" />
@@ -343,35 +343,35 @@ export function StudentParentLinkingSection({
                   </div>
                 ) : linkedParents.length > 0 ? (
                   <div className="space-y-2">
-                    <div className="p-3.5 rounded-2xl border border-emerald-200 bg-emerald-50/40 flex items-center justify-between">
+                    <div className="p-3.5 rounded-xl border-2 border-[#111111] bg-white flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-emerald-100 border-2 border-[#111111] text-emerald-700 flex items-center justify-center font-black text-xs shrink-0">
                           {linkedParents[0].name?.charAt(0).toUpperCase() || 'P'}
                         </div>
                         <div>
-                          <span className="text-xs font-bold text-[#17133A] block">
+                          <span className="font-display text-xs font-black text-[#111111] block">
                             Linked: {linkedParents[0].name}
                           </span>
-                          <span className="text-[11px] text-[#68647D]">
+                          <span className="text-[11px] text-[#434343]">
                             {linkedParents[0].relationship_type || 'Guardian'} • Active access to curriculum analytics
                           </span>
                         </div>
                       </div>
-                      <Badge className="text-[10px] bg-emerald-100 text-emerald-800 border-0">
+                      <Badge variant="success" className="text-[10px]">
                         Active
                       </Badge>
                     </div>
                     {linkedParents.length > 1 && (
-                      <p className="text-[11px] text-[#68647D] pl-1">
+                      <p className="text-[11px] text-[#434343] pl-1">
                         +{linkedParents.length - 1} more linked guardian(s)
                       </p>
                     )}
                   </div>
                 ) : (
-                  <div className="p-4 rounded-2xl border border-dashed border-[#E9DDF8] bg-[#FAF9FF]/50 flex items-center gap-3">
-                    <ShieldCheck className="w-6 h-6 text-[#68647D]/50 shrink-0" />
-                    <div className="text-xs text-[#68647D]">
-                      <span className="font-semibold text-[#17133A] block">
+                  <div className="p-4 rounded-xl border-2 border-dashed border-[#111111] bg-white flex items-center gap-3">
+                    <ShieldCheck className="w-6 h-6 text-[#111111] shrink-0" />
+                    <div className="text-xs text-[#434343]">
+                      <span className="font-display font-black text-[#111111] block">
                         No pending parent connection requests
                       </span>
                       When your parent enters your Student ID in their dashboard, their connection request will appear here for your immediate approval.
@@ -380,9 +380,9 @@ export function StudentParentLinkingSection({
                 )}
               </div>
 
-              <div className="flex items-center justify-between text-[11px] text-[#68647D] pt-2 border-t border-[#E9DDF8]">
+              <div className="flex items-center justify-between text-[11px] text-[#434343] pt-2 border-t-2 border-[#111111]/15">
                 <span>Student approval required before parents can view analytics</span>
-                <span className="font-semibold text-[#9333EA]">Secure Parent Linking</span>
+                <span className="font-extrabold text-[#111111]">Secure Parent Linking</span>
               </div>
             </CardContent>
           </Card>

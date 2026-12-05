@@ -12,10 +12,10 @@ export function StatusBadge({ status, type = 'general' }: StatusBadgeProps) {
     const isSuspended = s === 'suspended';
     return (
       <span
-        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#111111] text-[11px] font-extrabold uppercase tracking-wider ${
           isSuspended
-            ? 'bg-red-100 text-red-800 dark:bg-red-950/80 dark:text-red-300 border border-red-200 dark:border-red-800'
-            : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+            ? 'bg-red-100 text-red-900 dark:bg-red-950/80 dark:text-red-300'
+            : 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300'
         }`}
       >
         <span
@@ -32,15 +32,15 @@ export function StatusBadge({ status, type = 'general' }: StatusBadgeProps) {
     const isPublished = s === 'published' || s === 'true';
     return (
       <span
-        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#111111] text-[11px] font-extrabold uppercase tracking-wider ${
           isPublished
-            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-            : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700'
+            ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300'
+            : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-300'
         }`}
       >
         <span
           className={`w-1.5 h-1.5 rounded-full ${
-            isPublished ? 'bg-emerald-600' : 'bg-neutral-400'
+            isPublished ? 'bg-emerald-600' : 'bg-neutral-500'
           }`}
         />
         {isPublished ? 'Published' : 'Draft'}
@@ -55,13 +55,13 @@ export function StatusBadge({ status, type = 'general' }: StatusBadgeProps) {
 
     return (
       <span
-        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#111111] text-[11px] font-extrabold uppercase tracking-wider ${
           isReady
-            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+            ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300'
             : isProcessing
-            ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200 dark:border-amber-800 animate-pulse'
+            ? 'bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 animate-pulse'
             : isErrored
-            ? 'bg-red-100 text-red-800 dark:bg-red-950/80 dark:text-red-300 border border-red-200 dark:border-red-800'
+            ? 'bg-red-100 text-red-900 dark:bg-red-950/80 dark:text-red-300'
             : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-300'
         }`}
       >
@@ -76,7 +76,7 @@ export function StatusBadge({ status, type = 'general' }: StatusBadgeProps) {
   }
 
   return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 capitalize">
+    <span className="inline-flex items-center px-2 py-0.5 rounded-lg border border-[#111111] text-[11px] font-bold uppercase tracking-wider bg-[#EEE8FF] text-[#111111] dark:bg-neutral-800 dark:text-neutral-200 capitalize">
       {status || 'N/A'}
     </span>
   );

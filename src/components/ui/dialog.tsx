@@ -71,23 +71,23 @@ export function Dialog({
     };
 
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-hidden">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden">
         <div
           className="fixed inset-0 bg-neutral-950/60 backdrop-blur-sm transition-opacity"
           onClick={handleClose}
         />
         <div
-          className={`relative w-full ${maxWidths[maxWidth]} max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-2xl z-10 animate-in fade-in zoom-in-95 duration-200 overflow-hidden`}
+          className={`relative w-full ${maxWidths[maxWidth]} max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col neo-container overflow-hidden dark:bg-neutral-900 dark:border-neutral-200 z-10 animate-in fade-in zoom-in-95 duration-200`}
           role="dialog"
           aria-modal="true"
         >
-          <div className="shrink-0 flex items-start justify-between gap-4 px-6 py-4 sm:px-6 sm:py-5 border-b border-neutral-100 dark:border-neutral-800/80 bg-white dark:bg-neutral-900 z-10">
+          <div className="shrink-0 flex items-start justify-between gap-4 px-6 py-4 sm:px-6 sm:py-5 rounded-t-[14px] border-b-[3px] border-[#111111] dark:border-neutral-700 bg-white dark:bg-neutral-900 z-10">
             <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white leading-tight">
+              <h3 className="font-display text-lg sm:text-xl font-black text-[#111111] dark:text-white leading-tight tracking-tight">
                 {title}
               </h3>
               {description && (
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-normal">
+                <p className="text-xs text-[#434343] dark:text-neutral-300 mt-1 leading-normal">
                   {description}
                 </p>
               )}
@@ -95,10 +95,10 @@ export function Dialog({
             <button
               type="button"
               onClick={handleClose}
-              className="shrink-0 rounded-lg p-1.5 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="shrink-0 rounded-xl border-2 border-[#111111] bg-white hover:bg-[#F8F6FF] p-1.5 text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
               aria-label="Close dialog"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4 stroke-[2.5]" />
             </button>
           </div>
 
@@ -113,7 +113,7 @@ export function Dialog({
   // Otherwise render compound context wrapper
   return (
     <DialogContext.Provider value={{ open: isCurrentlyOpen, onClose: handleClose }}>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-hidden">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden">
         <div
           className="fixed inset-0 bg-neutral-950/60 backdrop-blur-sm transition-opacity"
           onClick={handleClose}
@@ -134,7 +134,7 @@ export function DialogContent({
   const ctx = useContext(DialogContext);
   return (
     <div
-      className={`relative w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-2xl z-10 animate-in fade-in zoom-in-95 duration-200 overflow-hidden ${className}`}
+      className={`relative w-full max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col neo-container overflow-hidden dark:bg-neutral-900 dark:border-neutral-200 z-10 animate-in fade-in zoom-in-95 duration-200 ${className}`}
       role="dialog"
       aria-modal="true"
     >
@@ -142,10 +142,10 @@ export function DialogContent({
         <button
           type="button"
           onClick={ctx.onClose}
-          className="absolute top-4 right-4 z-20 rounded-full p-2 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+          className="absolute top-4 right-4 z-20 rounded-xl border-2 border-[#111111] bg-white hover:bg-[#F8F6FF] p-1.5 text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
           aria-label="Close dialog"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4 stroke-[2.5]" />
         </button>
       )}
       {children}
@@ -161,8 +161,8 @@ export function DialogHeader({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`shrink-0 border-b border-neutral-100 dark:border-neutral-800/80 z-10 ${className}`}>
-      {children}
+    <div className={`shrink-0 rounded-t-[14px] border-b-[3px] border-[#111111] dark:border-neutral-700 z-10 ${className}`}>
+      <div className="pr-10">{children}</div>
     </div>
   );
 }
@@ -175,7 +175,7 @@ export function DialogTitle({
   children: React.ReactNode;
 }) {
   return (
-    <h3 className={`text-lg font-bold text-neutral-900 dark:text-white leading-tight ${className}`}>
+    <h3 className={`font-display text-lg sm:text-xl font-black text-[#111111] dark:text-white leading-tight tracking-tight ${className}`}>
       {children}
     </h3>
   );
@@ -189,7 +189,7 @@ export function DialogDescription({
   children: React.ReactNode;
 }) {
   return (
-    <p className={`text-xs text-neutral-500 dark:text-neutral-400 mt-1 ${className}`}>
+    <p className={`text-xs text-[#434343] dark:text-neutral-300 mt-1 ${className}`}>
       {children}
     </p>
   );
@@ -203,7 +203,7 @@ export function DialogFooter({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`shrink-0 border-t border-neutral-100 dark:border-neutral-800/80 ${className}`}>
+    <div className={`shrink-0 rounded-b-[14px] border-t-[3px] border-[#111111] dark:border-neutral-700 ${className}`}>
       {children}
     </div>
   );

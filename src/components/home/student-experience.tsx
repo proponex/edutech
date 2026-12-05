@@ -54,17 +54,17 @@ const STUDENT_TOOLS = [
 
 export function StudentExperienceSection() {
   return (
-    <section id="for-students" className="py-16 sm:py-20 bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 transition-colors">
+    <section id="for-students" className="py-16 sm:py-20 bg-white dark:bg-neutral-900 border-t-4 border-[#111111] dark:border-neutral-800 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <Badge variant="primary" className="mx-auto">
             Student-Centric Learning
           </Badge>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-white font-display">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#111111] dark:text-white font-display">
             The Complete Student Experience
           </h2>
-          <p className="text-sm sm:text-base text-neutral-500 dark:text-neutral-400">
+          <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 font-medium">
             From daily video tuition to late-night doubt solving, every tool a student needs to excel academically.
           </p>
         </div>
@@ -76,12 +76,12 @@ export function StudentExperienceSection() {
             return (
               <Card
                 key={tool.title}
-                className="border-neutral-200 dark:border-neutral-800 hover:border-primary-400 dark:hover:border-primary-500/60 shadow-sm hover:shadow-md transition-all group"
+                className="hover:-translate-y-0.5 transition-transform group"
               >
                 <CardContent className="p-7 space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-950/80 border border-primary-300 dark:border-primary-800 flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Icon className="w-6 h-6 text-primary-700 dark:text-primary-400" />
+                    <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] dark:bg-primary-950/80 border-2 border-[#111111] dark:border-primary-700 shadow-[3px_3px_0_#111111] flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <Icon className="w-6 h-6 text-[#111111] dark:text-primary-400" />
                     </div>
                     <Badge variant="neutral" className="text-[11px]">
                       {tool.badge}
@@ -89,10 +89,10 @@ export function StudentExperienceSection() {
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-bold text-neutral-900 dark:text-white font-display">
+                    <h3 className="text-lg font-black text-[#111111] dark:text-white font-display">
                       {tool.title}
                     </h3>
-                    <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2 leading-relaxed">
+                    <p className="text-sm text-neutral-700 dark:text-neutral-300 mt-2 leading-relaxed">
                       {tool.description}
                     </p>
                   </div>

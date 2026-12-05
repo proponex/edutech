@@ -166,7 +166,7 @@ export function ClassSelectorSection() {
   return (
     <section
       id="programs"
-      className="py-16 bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 transition-colors"
+      className="py-16 bg-white dark:bg-neutral-900 border-t-4 border-[#111111] dark:border-neutral-800 transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Heading */}
@@ -174,26 +174,26 @@ export function ClassSelectorSection() {
           <Badge variant="secondary" className="mx-auto">
             Academic Curriculum
           </Badge>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-white font-display">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#111111] dark:text-white font-display">
             Select Your Grade Level
           </h2>
-          <p className="text-sm sm:text-base text-neutral-500 dark:text-neutral-400">
+          <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 font-medium">
             Explore active disciplines, syllabus units, and learning roadmaps tailored for your class.
           </p>
         </div>
 
         {/* Horizontal Class Selector Tabs (No Horizontal Scrollbar Required) */}
         <div className="w-full">
-          <div className="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-13 gap-1.5 w-full">
+          <div className="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-13 gap-2 w-full">
             {loading ? (
               Array.from({ length: 13 }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-11 bg-neutral-100 dark:bg-neutral-800 rounded-2xl animate-pulse"
+                  className="h-11 rounded-xl bg-neutral-100 dark:bg-neutral-800 border-2 border-[#111111]/20 animate-pulse"
                 />
               ))
             ) : classes.length === 0 ? (
-              <p className="text-sm text-neutral-500 text-center py-4 col-span-full">
+              <p className="text-sm text-neutral-600 text-center py-4 col-span-full font-medium">
                 No active classes configured. Admin can activate classes in the Admin Portal.
               </p>
             ) : (
@@ -204,10 +204,10 @@ export function ClassSelectorSection() {
                     key={cls.id}
                     type="button"
                     onClick={() => handleClassClick(cls)}
-                    className={`py-2.5 px-1 sm:px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-1 text-center truncate ${
+                    className={`py-2.5 px-1 sm:px-2 rounded-xl border-2 border-[#111111] text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1 text-center truncate ${
                       isSelected
-                        ? 'bg-primary-500 text-neutral-950 shadow-md shadow-primary-500/20 ring-2 ring-primary-400 font-bold'
-                        : 'border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300 hover:border-neutral-300 dark:hover:border-neutral-700'
+                        ? 'bg-[#A394C5] text-[#111111] shadow-[3px_3px_0_#111111]'
+                        : 'bg-[#FBF9F2] dark:bg-neutral-950 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] dark:border-neutral-700'
                     }`}
                     title={cls.name}
                   >
@@ -215,7 +215,7 @@ export function ClassSelectorSection() {
                     <span className="xl:hidden truncate">
                       {cls.name === 'Kindergarten' ? 'KG' : cls.name.replace('Class ', '')}
                     </span>
-                    {!isAuthenticated && <Lock className="w-2.5 h-2.5 opacity-40 shrink-0" />}
+                    {!isAuthenticated && <Lock className="w-2.5 h-2.5 opacity-60 shrink-0" />}
                   </button>
                 );
               })
@@ -225,15 +225,15 @@ export function ClassSelectorSection() {
 
         {/* DYNAMIC PROGRAMS / SUBJECTS SECTION */}
         <div className="pt-4 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-100 dark:border-neutral-800/80 pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-[#111111] dark:border-neutral-800 pb-6">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-primary-700 dark:text-primary-400">
                 Grade Subjects & Catalog
               </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white font-display mt-1">
+              <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111] dark:text-white font-display mt-1">
                 {selectedClass ? `${selectedClass.name} Programs` : 'Class Programs'}
               </h3>
-              <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+              <p className="text-sm text-neutral-700 dark:text-neutral-300 mt-1 font-medium">
                 Curriculum subjects and syllabus units calibrated for{' '}
                 {selectedClass ? selectedClass.name : 'your grade'}.
               </p>
@@ -256,20 +256,20 @@ export function ClassSelectorSection() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="h-56 rounded-2xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-6 animate-pulse"
+                  className="h-56 rounded-2xl bg-white dark:bg-neutral-900 border-2 border-[#111111]/20 p-6 animate-pulse"
                 />
               ))}
             </div>
           ) : subjects.length === 0 ? (
             /* Empty State */
-            <div className="text-center py-16 px-4 rounded-3xl border border-dashed border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-950/40 max-w-2xl mx-auto space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-400 mx-auto">
+            <div className="neo-container text-center py-14 px-6 bg-white dark:bg-neutral-950/60 max-w-2xl mx-auto space-y-4">
+              <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] dark:bg-neutral-800 border-2 border-[#111111] shadow-[3px_3px_0_#111111] flex items-center justify-center text-[#111111] dark:text-neutral-300 mx-auto">
                 <BookOpen className="w-6 h-6" />
               </div>
-              <h4 className="text-lg font-bold text-neutral-900 dark:text-white">
+              <h4 className="text-lg font-black font-display text-[#111111] dark:text-white">
                 No subjects currently listed for {selectedClass?.name}
               </h4>
-              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed max-w-md mx-auto">
+              <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-md mx-auto">
                 The academic catalog for {selectedClass?.name} is being calibrated for the upcoming session.
                 Sign up today to receive notifications when curriculum modules are published.
               </p>
@@ -284,12 +284,12 @@ export function ClassSelectorSection() {
               {subjects.map((subj) => (
                 <Card
                   key={subj.id}
-                  className="flex flex-col justify-between border-neutral-200 dark:border-neutral-800 hover:border-primary-400 dark:hover:border-primary-500/60 hover:shadow-lg transition-all group"
+                  className="flex flex-col justify-between hover:-translate-y-0.5 transition-transform group"
                 >
                   <CardContent className="p-6 sm:p-7 space-y-5">
                     {/* Header */}
                     <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-950/80 border border-primary-300 dark:border-primary-800 flex items-center justify-center text-primary-800 dark:text-primary-300 group-hover:scale-105 transition-transform">
+                      <div className="w-10 h-10 rounded-xl bg-[#EEE8FF] dark:bg-primary-950/80 border-2 border-[#111111] dark:border-primary-700 shadow-[3px_3px_0_#111111] flex items-center justify-center text-[#111111] dark:text-primary-300 group-hover:scale-105 transition-transform">
                         <BookOpen className="w-5 h-5" />
                       </div>
                       <Badge variant="secondary" className="text-xs">
@@ -299,25 +299,25 @@ export function ClassSelectorSection() {
 
                     {/* Subject Title & Description */}
                     <div>
-                      <h4 className="text-xl font-bold text-neutral-900 dark:text-white font-display">
+                      <h4 className="text-xl font-black text-[#111111] dark:text-white font-display">
                         {subj.name}
                       </h4>
-                      <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-2 leading-relaxed line-clamp-3">
+                      <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 mt-2 leading-relaxed line-clamp-3">
                         {subj.description ||
                           `Comprehensive syllabus and tuition track for ${subj.name} in ${selectedClass?.name}.`}
                       </p>
                     </div>
 
                     {/* Units Badge & Preview */}
-                    <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800/80 space-y-2">
+                    <div className="pt-3 border-t-2 border-[#111111] dark:border-neutral-800 space-y-2">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="flex items-center gap-1.5 font-semibold text-neutral-700 dark:text-neutral-300">
-                          <Layers className="w-3.5 h-3.5 text-primary-500" />
+                        <span className="flex items-center gap-1.5 font-bold text-[#111111] dark:text-neutral-200">
+                          <Layers className="w-3.5 h-3.5 text-primary-600" />
                           {subj.units_count && subj.units_count > 0
                             ? `${subj.units_count} Syllabus Units`
                             : 'Standard Syllabus'}
                         </span>
-                        <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
+                        <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-extrabold uppercase tracking-wider flex items-center gap-1">
                           <Check className="w-3 h-3" />
                           Active
                         </span>
@@ -328,14 +328,14 @@ export function ClassSelectorSection() {
                           {subj.syllabus_units.slice(0, 3).map((u) => (
                             <li
                               key={u.id}
-                              className="text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5 truncate"
+                              className="text-xs text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5 truncate font-medium"
                             >
-                              <span className="w-1.5 h-1.5 rounded-full bg-primary-400 shrink-0" />
+                              <span className="w-1.5 h-1.5 bg-[#111111] dark:bg-primary-400 shrink-0" />
                               <span className="truncate">{u.title}</span>
                             </li>
                           ))}
                           {subj.syllabus_units.length > 3 && (
-                            <li className="text-[11px] text-neutral-400 italic">
+                            <li className="text-[11px] text-neutral-500 font-bold">
                               + {subj.syllabus_units.length - 3} more units
                             </li>
                           )}
@@ -349,7 +349,7 @@ export function ClassSelectorSection() {
                       variant="primary"
                       size="md"
                       onClick={(e) => handleActionClick(e, subj.name)}
-                      className="w-full flex items-center justify-center gap-2 group-hover:shadow-md group-hover:shadow-primary-500/20 cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 cursor-pointer"
                     >
                       Enroll in {subj.name}
                       <ArrowRight className="w-4 h-4" />

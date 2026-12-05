@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import { createClient } from '@/lib/supabase/client';
 import { performFullLogout } from '@/lib/auth-logout';
+import { buildStudentWeeklyTrend } from '@/lib/learning-trends';
+import { LearningAnalysisCharts } from '@/components/shared/LearningAnalysisCharts';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Card, CardContent } from '@/components/ui/card';
@@ -26,7 +28,6 @@ import {
   LogOut,
   Copy,
   Check,
-  BarChart3,
   GraduationCap,
   User,
   RefreshCw,
@@ -53,8 +54,8 @@ function ParentDashboardContent() {
   const [loading, setLoading] = useState(true);
 
   // Parent Data
-  const [activeTab, setActiveTab] = useState<'overview' | 'children' | 'analysis'>(
-    tabParam === 'children' || tabParam === 'analysis' ? tabParam : 'overview'
+  const [activeTab, setActiveTab] = useState<'overview' | 'analysis'>(
+    tabParam === 'analysis' ? 'analysis' : 'overview'
   );
   const [requests, setRequests] = useState<ParentStudentRelation[]>([]);
   const [children, setChildren] = useState<
@@ -94,12 +95,13 @@ function ParentDashboardContent() {
   // Copied student ID state
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Synchronize tab parameter
+  // Synchronize tab and child query parameters
   useEffect(() => {
-    if (tabParam === 'children' || tabParam === 'analysis' || tabParam === 'overview') {
-      setActiveTab(tabParam);
+    setActiveTab(tabParam === 'analysis' ? 'analysis' : 'overview');
+    if (childParam) {
+      setSelectedChildId(childParam);
     }
-  }, [tabParam]);
+  }, [tabParam, childParam]);
 
   // Load Parent Profile
   useEffect(() => {
@@ -135,6 +137,17 @@ function ParentDashboardContent() {
     }
 
     loadProfile();
+
+    const handleParentProfileUpdated = (event: Event) => {
+      const updated = (event as CustomEvent<Profile>).detail;
+      if (updated) {
+        setProfile(updated);
+      }
+    };
+    window.addEventListener('parent-profile-updated', handleParentProfileUpdated);
+    return () => {
+      window.removeEventListener('parent-profile-updated', handleParentProfileUpdated);
+    };
   }, [supabase, router]);
 
   // Fetch Parent Requests & Linked Children
@@ -299,15 +312,15 @@ function ParentDashboardContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+      <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100">
         <Header />
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="animate-pulse space-y-6">
-            <div className="h-10 w-64 bg-neutral-200 dark:bg-neutral-800 rounded-xl" />
-            <div className="h-28 w-full bg-neutral-200 dark:bg-neutral-800 rounded-3xl" />
+            <div className="h-10 w-64 rounded-xl bg-white dark:bg-neutral-800 border-2 border-[#111111]" />
+            <div className="h-28 w-full neo-container" />
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {[1, 2, 3].map((n) => (
-                <div key={n} className="h-32 bg-neutral-200 dark:bg-neutral-800 rounded-2xl" />
+                <div key={n} className="h-32 neo-card-secondary" />
               ))}
             </div>
           </div>
@@ -317,28 +330,19 @@ function ParentDashboardContent() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 transition-colors">
+    <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100 transition-colors">
       <Header />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* ======================================================================= */}
         {/* TOP GREETING & HEADER BAR */}
         {/* ======================================================================= */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-neutral-200 dark:border-neutral-800">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b-[3px] border-[#111111] dark:border-neutral-800">
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <Badge variant="primary" className="text-xs font-semibold uppercase tracking-wider">
-                Parent Portal
-              </Badge>
-              <Badge variant="success" className="text-xs font-semibold flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3" />
-                Verified Access
-              </Badge>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950 dark:text-white font-display">
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#111111] dark:text-white font-display">
               Welcome back{profile?.name ? `, ${profile.name}` : ''}!
             </h1>
-            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
+            <p className="text-xs sm:text-sm font-medium text-[#434343] dark:text-neutral-400 mt-0.5">
               Monitor your children&apos;s learning progress, enrolled courses, and academic achievements.
             </p>
           </div>
@@ -348,7 +352,7 @@ function ParentDashboardContent() {
               variant="primary"
               size="md"
               onClick={() => setIsAddChildOpen(true)}
-              className="flex items-center gap-2 font-bold shadow-md shadow-primary-500/20 cursor-pointer"
+              className="flex items-center gap-2 cursor-pointer"
               id="add-child-button"
             >
               <Plus className="w-4 h-4" />
@@ -359,9 +363,9 @@ function ParentDashboardContent() {
               variant="outline"
               size="md"
               onClick={handleLogout}
-              className="flex items-center gap-2 rounded-2xl border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:text-red-600 dark:hover:text-red-400 hover:border-red-300 dark:hover:border-red-800 hover:bg-red-50/50 dark:hover:bg-red-950/30 px-4 py-2 text-sm font-semibold transition-all shadow-sm cursor-pointer"
+              className="flex items-center gap-2 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50/50 dark:hover:bg-red-950/30 px-4 py-2 text-sm cursor-pointer"
             >
-              <LogOut className="w-4 h-4 text-neutral-500 hover:text-red-600 dark:hover:text-red-400" />
+              <LogOut className="w-4 h-4 text-[#111111] hover:text-red-600 dark:hover:text-red-400" />
               <span>Sign Out</span>
             </Button>
           </div>
@@ -370,77 +374,20 @@ function ParentDashboardContent() {
         {/* NOTIFICATION MESSAGE */}
         {notification && (
           <div
-            className={`p-4 rounded-2xl text-sm flex items-center gap-3 animate-in fade-in duration-150 ${
+            className={`p-4 rounded-xl border-2 border-[#111111] shadow-[4px_4px_0_#111111] text-sm font-bold flex items-center gap-3 animate-in fade-in duration-150 ${
               notification.type === 'success'
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-800'
-                : 'bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200 border border-red-300 dark:border-red-800'
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-200'
+                : 'bg-red-50 dark:bg-red-950/40 text-red-950 dark:text-red-200'
             }`}
           >
             {notification.type === 'success' ? (
-              <CheckCircle className="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <CheckCircle className="w-5 h-5 shrink-0 text-emerald-700 dark:text-emerald-400" />
             ) : (
-              <AlertCircle className="w-5 h-5 shrink-0 text-red-600 dark:text-red-400" />
+              <AlertCircle className="w-5 h-5 shrink-0 text-red-700 dark:text-red-400" />
             )}
             <span>{notification.text}</span>
           </div>
         )}
-
-        {/* ======================================================================= */}
-        {/* DASHBOARD TAB NAVIGATION BAR */}
-        {/* ======================================================================= */}
-        <div className="flex items-center gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-2 overflow-x-auto">
-          <button
-            onClick={() => {
-              setActiveTab('overview');
-              router.push('/parent?tab=overview');
-            }}
-            className={`px-4 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
-              activeTab === 'overview'
-                ? 'bg-primary-500 text-neutral-950 shadow-sm shadow-primary-500/20'
-                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800'
-            }`}
-          >
-            <BarChart3 className="w-4 h-4" />
-            <span>Overview</span>
-          </button>
-
-          <button
-            onClick={() => {
-              setActiveTab('children');
-              router.push('/parent?tab=children');
-            }}
-            className={`px-4 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
-              activeTab === 'children'
-                ? 'bg-primary-500 text-neutral-950 shadow-sm shadow-primary-500/20'
-                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800'
-            }`}
-          >
-            <Users className="w-4 h-4" />
-            <span>My Children</span>
-            <Badge variant="secondary" className="text-[10px] ml-1">
-              {children.length}
-            </Badge>
-          </button>
-
-          <button
-            onClick={() => {
-              setActiveTab('analysis');
-              router.push(
-                selectedChildId
-                  ? `/parent?tab=analysis&child=${selectedChildId}`
-                  : '/parent?tab=analysis'
-              );
-            }}
-            className={`px-4 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
-              activeTab === 'analysis'
-                ? 'bg-primary-500 text-neutral-950 shadow-sm shadow-primary-500/20'
-                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800'
-            }`}
-          >
-            <TrendingUp className="w-4 h-4" />
-            <span>Child Analysis</span>
-          </button>
-        </div>
 
         {/* ======================================================================= */}
         {/* VIEW 1: OVERVIEW TAB */}
@@ -448,71 +395,54 @@ function ParentDashboardContent() {
         {activeTab === 'overview' && (
           <div className="space-y-8">
             {/* STATS OVERVIEW CARDS */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <Card className="p-5 rounded-2xl border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <Card variant="secondary" className="p-5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] dark:text-neutral-400 font-display">
                     Linked Children
                   </span>
-                  <Users className="w-4 h-4 text-primary-500" />
+                  <Users className="w-4 h-4 text-[#6B45B8]" />
                 </div>
                 <div className="mt-3">
-                  <span className="text-3xl font-extrabold text-neutral-900 dark:text-white">
+                  <span className="text-3xl font-black text-[#111111] dark:text-white font-display">
                     {children.length}
                   </span>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-0.5">
                     {children.length === 1 ? '1 active connection' : `${children.length} active connections`}
                   </p>
                 </div>
               </Card>
 
-              <Card className="p-5 rounded-2xl border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
+              <Card variant="secondary" className="p-5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] dark:text-neutral-400 font-display">
                     Enrolled Courses
                   </span>
-                  <BookOpen className="w-4 h-4 text-primary-500" />
+                  <BookOpen className="w-4 h-4 text-[#6B45B8]" />
                 </div>
                 <div className="mt-3">
-                  <span className="text-3xl font-extrabold text-neutral-900 dark:text-white">
+                  <span className="text-3xl font-black text-[#111111] dark:text-white font-display">
                     {totalEnrolled}
                   </span>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-0.5">
                     Across all linked children
                   </p>
                 </div>
               </Card>
 
-              <Card className="p-5 rounded-2xl border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
+              <Card variant="secondary" className="p-5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] dark:text-neutral-400 font-display">
                     Average Progress
                   </span>
-                  <TrendingUp className="w-4 h-4 text-emerald-500" />
+                  <TrendingUp className="w-4 h-4 text-emerald-600" />
                 </div>
                 <div className="mt-3">
-                  <span className="text-3xl font-extrabold text-neutral-900 dark:text-white">
+                  <span className="text-3xl font-black text-[#111111] dark:text-white font-display">
                     {overallAvgProgress}%
                   </span>
-                  <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
+                  <p className="text-xs text-emerald-700 dark:text-emerald-400 font-bold mt-0.5">
                     Curriculum completion
-                  </p>
-                </div>
-              </Card>
-
-              <Card className="p-5 rounded-2xl border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
-                    Pending Requests
-                  </span>
-                  <Clock className="w-4 h-4 text-amber-500" />
-                </div>
-                <div className="mt-3">
-                  <span className="text-3xl font-extrabold text-neutral-900 dark:text-white">
-                    {pendingRequests.length}
-                  </span>
-                  <p className="text-xs text-amber-600 dark:text-amber-400 font-medium mt-0.5">
-                    Awaiting student approval
                   </p>
                 </div>
               </Card>
@@ -522,35 +452,35 @@ function ParentDashboardContent() {
             {pendingRequests.length > 0 && (
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-neutral-950 dark:text-white flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-amber-500" />
+                  <h3 className="text-lg font-black text-[#111111] dark:text-white font-display flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-amber-600" />
                     <span>Connection Requests Awaiting Student Approval</span>
                   </h3>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-3">
                   {pendingRequests.map((req) => (
                     <div
                       key={req.id}
-                      className="p-4 rounded-2xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/40 dark:bg-amber-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-4 neo-card-secondary bg-white dark:bg-amber-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 flex items-center justify-center font-bold text-xs">
+                        <div className="w-9 h-9 rounded-lg bg-amber-200 dark:bg-amber-900/50 border-2 border-[#111111] text-[#111111] dark:text-amber-200 flex items-center justify-center font-black font-display text-xs">
                           {req.student?.name?.charAt(0).toUpperCase() || 'S'}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-bold text-neutral-900 dark:text-white">
+                            <span className="text-sm font-black text-[#111111] dark:text-white font-display">
                               {req.student?.name || 'Student'}
                             </span>
-                            <span className="font-mono text-xs text-neutral-600 dark:text-neutral-400 bg-white dark:bg-neutral-800 px-2 py-0.5 rounded-lg border border-neutral-200 dark:border-neutral-700">
+                            <span className="font-mono text-xs font-bold text-[#111111] dark:text-neutral-400 bg-white dark:bg-neutral-800 px-2 py-0.5 rounded-md border border-[#111111]">
                               {req.student?.student_id_code}
                             </span>
-                            <Badge variant="outline" className="text-[10px] text-amber-700 dark:text-amber-300">
+                            <Badge variant="outline" className="text-[10px] text-amber-800 dark:text-amber-300">
                               Awaiting Approval
                             </Badge>
                           </div>
-                          <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                          <span className="text-xs font-medium text-[#434343] dark:text-neutral-400">
                             Sent on {new Date(req.created_at).toLocaleDateString()} • Student must accept from their Student Dashboard
                           </span>
                         </div>
@@ -560,7 +490,7 @@ function ParentDashboardContent() {
                         variant="outline"
                         size="sm"
                         onClick={() => handleCancelRequest(req.id)}
-                        className="text-xs text-neutral-600 dark:text-neutral-400 hover:text-red-600 border-neutral-300 dark:border-neutral-700 self-end sm:self-center cursor-pointer"
+                        className="text-xs text-[#111111] dark:text-neutral-400 hover:text-red-600 self-end sm:self-center cursor-pointer"
                       >
                         Cancel Request
                       </Button>
@@ -574,23 +504,13 @@ function ParentDashboardContent() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-bold text-neutral-950 dark:text-white font-display">
+                  <h3 className="text-xl font-black text-[#111111] dark:text-white font-display">
                     Connected Children
                   </h3>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400">
                     Select a child to inspect curriculum progress and test scores.
                   </p>
                 </div>
-                {children.length > 0 && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setActiveTab('children')}
-                    className="text-xs font-bold"
-                  >
-                    View All
-                  </Button>
-                )}
               </div>
 
               {children.length > 0 ? (
@@ -598,11 +518,12 @@ function ParentDashboardContent() {
                   {children.map((child) => (
                     <Card
                       key={child.id}
-                      className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-3xl p-6 hover:shadow-lg hover:border-primary-400 dark:hover:border-primary-600 transition-all flex flex-col justify-between space-y-4 group"
+                      variant="secondary"
+                      className="p-6 transition-all flex flex-col justify-between space-y-4 group"
                     >
                       <div className="space-y-4">
                         <div className="flex items-start gap-4">
-                          <div className="w-14 h-14 rounded-2xl overflow-hidden bg-primary-100 dark:bg-primary-950/60 border border-primary-300 dark:border-primary-800 shrink-0 flex items-center justify-center font-bold text-lg text-primary-700 dark:text-primary-300">
+                          <div className="w-14 h-14 rounded-xl overflow-hidden bg-[#EEE8FF] dark:bg-primary-950/60 border-2 border-[#111111] shrink-0 flex items-center justify-center font-black font-display text-lg text-[#111111] dark:text-primary-300">
                             {child.photo_url ? (
                               <Image
                                 src={child.photo_url}
@@ -617,61 +538,61 @@ function ParentDashboardContent() {
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <h4 className="text-base font-extrabold text-neutral-900 dark:text-white truncate">
+                            <h4 className="text-base font-black text-[#111111] dark:text-white font-display truncate">
                               {child.name}
                             </h4>
                             <div className="flex items-center gap-1.5 mt-0.5">
-                              <span className="font-mono text-xs font-bold text-primary-700 dark:text-primary-300 bg-primary-50 dark:bg-primary-950/60 px-2 py-0.5 rounded-md border border-primary-200 dark:border-primary-800">
+                              <span className="font-mono text-xs font-bold text-[#111111] dark:text-primary-300 bg-[#FAF8FF] dark:bg-primary-950/60 px-2 py-0.5 rounded-md border border-[#111111]">
                                 {child.student_id_code}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => handleCopy(child.student_id_code)}
-                                className="p-1 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
+                                className="p-1 text-[#434343] hover:text-[#111111] dark:hover:text-neutral-200 cursor-pointer"
                                 title="Copy Student ID"
                               >
                                 {copiedId === child.student_id_code ? (
-                                  <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                  <Check className="w-3.5 h-3.5 text-emerald-600" />
                                 ) : (
                                   <Copy className="w-3.5 h-3.5" />
                                 )}
                               </button>
                             </div>
-                            <span className="text-xs text-neutral-500 dark:text-neutral-400 block mt-1">
+                            <span className="text-xs font-medium text-[#434343] dark:text-neutral-400 block mt-1">
                               {child.class_name || 'Student'} • {child.relationship_type}
                             </span>
                           </div>
                         </div>
 
                         {/* Progress Bar */}
-                        <div className="p-3.5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800/60 space-y-2">
-                          <div className="flex justify-between text-xs font-semibold">
-                            <span className="text-neutral-600 dark:text-neutral-400">
+                        <div className="p-3.5 rounded-xl bg-white dark:bg-neutral-950 border-2 border-[#111111] space-y-2">
+                          <div className="flex justify-between text-xs font-bold">
+                            <span className="text-[#434343] dark:text-neutral-400">
                               Learning Progress
                             </span>
-                            <span className="text-primary-600 dark:text-primary-400 font-bold">
+                            <span className="text-[#6B45B8] dark:text-primary-400 font-black">
                               {child.overall_progress_percentage}%
                             </span>
                           </div>
-                          <div className="w-full h-2 bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
+                          <div className="w-full h-2.5 rounded-full bg-white dark:bg-neutral-800 border-2 border-[#111111] overflow-hidden">
                             <div
-                              className="h-full bg-primary-500 rounded-full transition-all duration-300"
+                              className="h-full rounded-full bg-[#9677D9] transition-all duration-300"
                               style={{ width: `${Math.max(child.overall_progress_percentage, 3)}%` }}
                             />
                           </div>
-                          <div className="flex justify-between text-[11px] text-neutral-500 pt-0.5">
+                          <div className="flex justify-between text-[11px] font-semibold text-[#434343] pt-0.5">
                             <span>{child.enrolled_courses_count} Enrolled Courses</span>
                             <span>Active Syllabus</span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800">
+                      <div className="pt-2 border-t-2 border-[#111111]/15 dark:border-neutral-800">
                         <Button
                           variant="primary"
                           size="sm"
                           onClick={() => handleViewChildAnalysis(child.student_id)}
-                          className="w-full font-bold shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="w-full flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <span>View Analysis</span>
                           <ArrowRight className="w-4 h-4 ml-1" />
@@ -681,15 +602,15 @@ function ParentDashboardContent() {
                   ))}
                 </div>
               ) : (
-                <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-3xl p-10 text-center space-y-4 max-w-xl mx-auto shadow-sm">
-                  <div className="w-16 h-16 rounded-3xl bg-primary-100 dark:bg-primary-950/80 text-primary-700 dark:text-primary-300 flex items-center justify-center mx-auto">
+                <Card className="neo-container p-10 text-center space-y-4 max-w-xl mx-auto">
+                  <div className="w-16 h-16 rounded-2xl bg-[#EEE8FF] border-2 border-[#111111] dark:bg-primary-950/80 text-[#111111] dark:text-primary-300 flex items-center justify-center mx-auto">
                     <Users className="w-8 h-8" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-lg font-bold text-neutral-900 dark:text-white font-display">
+                    <h4 className="text-xl font-black text-[#111111] dark:text-white font-display">
                       No Children Linked Yet
                     </h4>
-                    <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto leading-relaxed">
+                    <p className="text-xs sm:text-sm font-medium text-[#434343] dark:text-neutral-400 max-w-md mx-auto leading-relaxed">
                       Connect your child using their unique Student ID (ED-YYYY-NNNNNN). Once the student approves the request, their course progress and analytics will appear here.
                     </p>
                   </div>
@@ -698,7 +619,6 @@ function ParentDashboardContent() {
                       variant="primary"
                       size="md"
                       onClick={() => setIsAddChildOpen(true)}
-                      className="font-bold shadow-md shadow-primary-500/20"
                     >
                       <Plus className="w-4 h-4 mr-2" />
                       Add Child Now
@@ -711,162 +631,22 @@ function ParentDashboardContent() {
         )}
 
         {/* ======================================================================= */}
-        {/* VIEW 2: MY CHILDREN TAB */}
-        {/* ======================================================================= */}
-        {activeTab === 'children' && (
-          <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-extrabold text-neutral-950 dark:text-white font-display">
-                  My Children
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
-                  Manage all accepted and active child connections.
-                </p>
-              </div>
-
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => setIsAddChildOpen(true)}
-                className="font-bold flex items-center gap-1.5 shadow-sm self-start sm:self-center"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Add Another Child</span>
-              </Button>
-            </div>
-
-            {children.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {children.map((child) => (
-                  <Card
-                    key={child.id}
-                    className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-3xl p-6 shadow-sm hover:shadow-lg hover:border-primary-400 dark:hover:border-primary-600 transition-all flex flex-col justify-between space-y-4"
-                  >
-                    <div className="space-y-4">
-                      <div className="flex items-start gap-4">
-                        <div className="w-14 h-14 rounded-2xl overflow-hidden bg-primary-100 dark:bg-primary-950/60 border border-primary-300 dark:border-primary-800 shrink-0 flex items-center justify-center font-bold text-lg text-primary-700 dark:text-primary-300">
-                          {child.photo_url ? (
-                            <Image
-                              src={child.photo_url}
-                              alt={child.name}
-                              width={56}
-                              height={56}
-                              className="w-full h-full object-cover"
-                              unoptimized
-                            />
-                          ) : (
-                            child.name.charAt(0).toUpperCase()
-                          )}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <h4 className="text-base font-extrabold text-neutral-900 dark:text-white truncate">
-                            {child.name}
-                          </h4>
-                          <div className="flex items-center gap-1.5 mt-0.5">
-                            <span className="font-mono text-xs font-bold text-primary-700 dark:text-primary-300 bg-primary-50 dark:bg-primary-950/60 px-2 py-0.5 rounded-md border border-primary-200 dark:border-primary-800">
-                              {child.student_id_code}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => handleCopy(child.student_id_code)}
-                              className="p-1 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
-                              title="Copy Student ID"
-                            >
-                              {copiedId === child.student_id_code ? (
-                                <Check className="w-3.5 h-3.5 text-emerald-500" />
-                              ) : (
-                                <Copy className="w-3.5 h-3.5" />
-                              )}
-                            </button>
-                          </div>
-                          <span className="text-xs text-neutral-500 dark:text-neutral-400 block mt-1">
-                            {child.class_name || 'Classroom'} • {child.relationship_type}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Progress Stats */}
-                      <div className="p-3.5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800/60 space-y-2">
-                        <div className="flex justify-between text-xs font-semibold">
-                          <span className="text-neutral-600 dark:text-neutral-400">Overall Progress</span>
-                          <span className="text-primary-600 dark:text-primary-400 font-bold">
-                            {child.overall_progress_percentage}%
-                          </span>
-                        </div>
-                        <div className="w-full h-2 bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
-                          <div
-                            className="h-full bg-primary-500 rounded-full transition-all duration-300"
-                            style={{ width: `${Math.max(child.overall_progress_percentage, 3)}%` }}
-                          />
-                        </div>
-                        <div className="flex justify-between text-[11px] text-neutral-500 pt-0.5">
-                          <span>{child.enrolled_courses_count} Enrolled Courses</span>
-                          <span>Active Connection</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800">
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        onClick={() => handleViewChildAnalysis(child.student_id)}
-                        className="w-full font-bold shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
-                      >
-                        <span>View Analysis</span>
-                        <ArrowRight className="w-4 h-4 ml-1" />
-                      </Button>
-                    </div>
-                  </Card>
-                ))}
-              </div>
-            ) : (
-              <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-3xl p-12 text-center space-y-4 max-w-xl mx-auto shadow-sm">
-                <div className="w-16 h-16 rounded-3xl bg-neutral-100 dark:bg-neutral-800 text-neutral-400 flex items-center justify-center mx-auto">
-                  <Users className="w-8 h-8" />
-                </div>
-                <div className="space-y-1">
-                  <h4 className="text-lg font-bold text-neutral-900 dark:text-white font-display">
-                    No Children Linked
-                  </h4>
-                  <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto leading-relaxed">
-                    You have not linked any child accounts yet. Click below to enter your child&apos;s Student ID.
-                  </p>
-                </div>
-                <div className="pt-2">
-                  <Button
-                    variant="primary"
-                    size="md"
-                    onClick={() => setIsAddChildOpen(true)}
-                    className="font-bold shadow-md shadow-primary-500/20"
-                  >
-                    <Plus className="w-4 h-4 mr-2" />
-                    Add Child
-                  </Button>
-                </div>
-              </Card>
-            )}
-          </div>
-        )}
-
-        {/* ======================================================================= */}
-        {/* VIEW 3: CHILD ANALYSIS TAB */}
+        {/* VIEW 2: CHILD ANALYSIS TAB */}
         {/* ======================================================================= */}
         {activeTab === 'analysis' && (
           <div className="space-y-8">
             {/* CHILD SELECTOR BAR */}
             {children.length > 0 ? (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 neo-container">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800 text-primary-700 dark:text-primary-300 flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-xl bg-[#EEE8FF] dark:bg-primary-950/60 border-2 border-[#111111] text-[#111111] dark:text-primary-300 flex items-center justify-center font-bold">
                     <UserCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block">
+                    <span className="text-xs font-extrabold text-[#434343] uppercase tracking-wider font-display block">
                       Currently Viewing Child
                     </span>
-                    <span className="text-base font-extrabold text-neutral-900 dark:text-white">
+                    <span className="text-base font-black text-[#111111] dark:text-white font-display">
                       {children.find((c) => c.student_id === selectedChildId)?.name || 'Select Child'}
                     </span>
                   </div>
@@ -877,10 +657,10 @@ function ParentDashboardContent() {
                     <button
                       key={child.student_id}
                       onClick={() => handleViewChildAnalysis(child.student_id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer border-2 border-[#111111] ${
                         selectedChildId === child.student_id
-                          ? 'bg-primary-500 text-neutral-950 border-primary-500 shadow-xs ring-2 ring-primary-400'
-                          : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700 hover:border-neutral-400'
+                          ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                          : 'bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-300 hover:bg-[#FAF8FF]'
                       }`}
                     >
                       {child.name}
@@ -889,19 +669,18 @@ function ParentDashboardContent() {
                 </div>
               </div>
             ) : (
-              <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-2xl p-8 text-center space-y-3">
-                <Users className="w-10 h-10 text-neutral-400 mx-auto" />
-                <h4 className="text-base font-bold text-neutral-900 dark:text-white">
+              <Card variant="secondary" className="p-8 text-center space-y-3">
+                <Users className="w-10 h-10 text-[#111111] mx-auto" />
+                <h4 className="text-lg font-black text-[#111111] dark:text-white font-display">
                   No accepted children to analyze.
                 </h4>
-                <p className="text-xs text-neutral-500 max-w-sm mx-auto">
+                <p className="text-xs font-medium text-[#434343] max-w-sm mx-auto">
                   Once your child accepts your connection request, their learning metrics will appear here.
                 </p>
                 <Button
                   variant="primary"
                   size="sm"
                   onClick={() => setIsAddChildOpen(true)}
-                  className="font-bold"
                 >
                   <Plus className="w-4 h-4 mr-1.5" />
                   Add Child
@@ -912,21 +691,21 @@ function ParentDashboardContent() {
             {/* ANALYTICS CONTENT */}
             {analyticsLoading ? (
               <div className="space-y-6">
-                <div className="h-28 bg-neutral-100 dark:bg-neutral-800/60 rounded-3xl animate-pulse" />
+                <div className="h-28 neo-container animate-pulse" />
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                   {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="h-24 bg-neutral-100 dark:bg-neutral-800/60 rounded-2xl animate-pulse" />
+                    <div key={i} className="h-24 neo-card-secondary animate-pulse" />
                   ))}
                 </div>
-                <div className="h-64 bg-neutral-100 dark:bg-neutral-800/60 rounded-3xl animate-pulse" />
+                <div className="h-64 neo-container animate-pulse" />
               </div>
             ) : analyticsError ? (
-              <Card className="border border-red-200 dark:border-red-900/60 bg-red-50/40 dark:bg-red-950/20 rounded-3xl p-8 text-center space-y-3">
-                <AlertCircle className="w-10 h-10 text-red-500 mx-auto" />
-                <h4 className="text-base font-bold text-neutral-900 dark:text-white">
+              <Card className="neo-container bg-white dark:bg-red-950/20 p-8 text-center space-y-3">
+                <AlertCircle className="w-10 h-10 text-red-600 mx-auto" />
+                <h4 className="text-lg font-black text-[#111111] dark:text-white font-display">
                   Unable to load child analytics
                 </h4>
-                <p className="text-xs text-red-600 dark:text-red-400 max-w-md mx-auto">
+                <p className="text-xs font-bold text-red-700 dark:text-red-400 max-w-md mx-auto">
                   {analyticsError}
                 </p>
                 <div className="pt-2">
@@ -934,7 +713,7 @@ function ParentDashboardContent() {
                     variant="outline"
                     size="sm"
                     onClick={() => loadChildAnalytics(selectedChildId)}
-                    className="text-xs font-bold flex items-center gap-1.5 mx-auto"
+                    className="text-xs flex items-center gap-1.5 mx-auto"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     Retry
@@ -944,10 +723,10 @@ function ParentDashboardContent() {
             ) : analytics ? (
               <div className="space-y-8">
                 {/* 1. CHILD PROFILE HEADER */}
-                <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-3xl p-6 sm:p-7 shadow-xs">
+                <Card className="neo-container p-6 sm:p-7">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div className="flex items-start gap-5">
-                      <div className="w-16 h-16 rounded-2xl overflow-hidden bg-primary-100 dark:bg-primary-950/60 border border-primary-300 dark:border-primary-800 flex items-center justify-center font-bold text-2xl text-primary-700 dark:text-primary-300 shrink-0">
+                      <div className="w-16 h-16 rounded-2xl overflow-hidden bg-[#EEE8FF] dark:bg-primary-950/60 border-2 border-[#111111] flex items-center justify-center font-black font-display text-2xl text-[#111111] dark:text-primary-300 shrink-0">
                         {analytics.student.photo_url ? (
                           <Image
                             src={analytics.student.photo_url}
@@ -963,7 +742,7 @@ function ParentDashboardContent() {
                       </div>
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-xl sm:text-2xl font-extrabold text-neutral-950 dark:text-white">
+                          <h3 className="text-2xl sm:text-3xl font-black text-[#111111] dark:text-white font-display">
                             {analytics.student.name}
                           </h3>
                           <Badge variant="success" className="text-[10px]">
@@ -971,22 +750,22 @@ function ParentDashboardContent() {
                           </Badge>
                         </div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-mono text-xs font-bold text-primary-700 dark:text-primary-300 bg-primary-50 dark:bg-primary-950/60 px-2 py-0.5 rounded-md border border-primary-200 dark:border-primary-800">
+                          <span className="font-mono text-xs font-bold text-[#111111] dark:text-primary-300 bg-[#FAF8FF] dark:bg-primary-950/60 px-2 py-0.5 border border-[#111111]">
                             {analytics.student.student_id_code}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleCopy(analytics.student.student_id_code)}
-                            className="p-1 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
+                            className="p-1 text-[#434343] hover:text-[#111111] dark:hover:text-neutral-200 cursor-pointer"
                             title="Copy Student ID"
                           >
                             {copiedId === analytics.student.student_id_code ? (
-                              <Check className="w-3.5 h-3.5 text-emerald-500" />
+                              <Check className="w-3.5 h-3.5 text-emerald-600" />
                             ) : (
                               <Copy className="w-3.5 h-3.5" />
                             )}
                           </button>
-                          <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                          <span className="text-xs font-semibold text-[#434343] dark:text-neutral-400">
                             {analytics.student.class_name || 'Enrolled Student'} • {analytics.student.board_name || 'Curriculum'}
                           </span>
                         </div>
@@ -998,7 +777,7 @@ function ParentDashboardContent() {
                         variant="outline"
                         size="sm"
                         onClick={() => loadChildAnalytics(selectedChildId)}
-                        className="text-xs font-semibold flex items-center gap-1.5"
+                        className="text-xs flex items-center gap-1.5"
                       >
                         <RefreshCw className="w-3.5 h-3.5" />
                         Refresh Data
@@ -1009,71 +788,123 @@ function ParentDashboardContent() {
 
                 {/* 2. LEARNING OVERVIEW METRICS */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <Card className="p-5 rounded-2xl border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
-                    <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                  <Card variant="secondary" className="p-5">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] dark:text-neutral-400 font-display">
                       Enrolled Courses
                     </span>
                     <div className="mt-2 flex items-baseline justify-between">
-                      <span className="text-2xl font-extrabold text-neutral-900 dark:text-white">
+                      <span className="text-2xl font-black text-[#111111] dark:text-white font-display">
                         {analytics.overview.total_courses}
                       </span>
-                      <span className="text-xs text-neutral-500">
+                      <span className="text-xs font-semibold text-[#434343]">
                         {analytics.overview.completed_courses} Completed
                       </span>
                     </div>
                   </Card>
 
-                  <Card className="p-5 rounded-2xl border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
-                    <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                  <Card variant="secondary" className="p-5">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] dark:text-neutral-400 font-display">
                       Overall Progress
                     </span>
                     <div className="mt-2 flex items-baseline justify-between">
-                      <span className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                      <span className="text-2xl font-black text-emerald-700 dark:text-emerald-400 font-display">
                         {analytics.overview.overall_completion_percentage}%
                       </span>
-                      <span className="text-xs text-neutral-500">
+                      <span className="text-xs font-semibold text-[#434343]">
                         {analytics.overview.in_progress_courses} In Progress
                       </span>
                     </div>
                   </Card>
 
-                  <Card className="p-5 rounded-2xl border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
-                    <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                  <Card variant="secondary" className="p-5">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] dark:text-neutral-400 font-display">
                       Lessons Completed
                     </span>
                     <div className="mt-2 flex items-baseline justify-between">
-                      <span className="text-2xl font-extrabold text-neutral-900 dark:text-white">
+                      <span className="text-2xl font-black text-[#111111] dark:text-white font-display">
                         {analytics.overview.total_lessons_completed} / {analytics.overview.total_published_lessons}
                       </span>
-                      <span className="text-xs text-neutral-500">
+                      <span className="text-xs font-semibold text-[#434343]">
                         Published Lessons
                       </span>
                     </div>
                   </Card>
 
-                  <Card className="p-5 rounded-2xl border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
-                    <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                  <Card variant="secondary" className="p-5">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] dark:text-neutral-400 font-display">
                       Assessment Average
                     </span>
                     <div className="mt-2 flex items-baseline justify-between">
-                      <span className="text-2xl font-extrabold text-primary-600 dark:text-primary-400">
+                      <span className="text-2xl font-black text-[#6B45B8] dark:text-primary-400 font-display">
                         {analytics.overview.average_assessment_score}%
                       </span>
-                      <span className="text-xs text-neutral-500">
+                      <span className="text-xs font-semibold text-[#434343]">
                         {analytics.overview.total_assessments_taken} Tests Taken
                       </span>
                     </div>
                   </Card>
                 </div>
 
+                {/* 2b. VISUAL PERFORMANCE CHARTS (MATCHING STUDENT DASHBOARD) */}
+                {(() => {
+                  const totalUnits = analytics.overview.total_published_lessons;
+                  const completedUnits = analytics.overview.total_lessons_completed;
+                  const pendingUnits = Math.max(0, totalUnits - completedUnits);
+
+                  const childBarItems =
+                    analytics.subjects && analytics.subjects.length > 0
+                      ? analytics.subjects.slice(0, 4).map((subj, idx) => ({
+                          key: `${subj.channelId}-${subj.subjectName}-${idx}`,
+                          label: subj.subjectName,
+                          percentage: subj.percentage,
+                          hasItems: subj.totalItems > 0,
+                        }))
+                      : analytics.courses.slice(0, 4).map((course) => ({
+                          key: course.channel_id,
+                          label:
+                            course.subject_name && course.subject_name !== 'General'
+                              ? course.subject_name
+                              : course.channel_name,
+                          percentage: course.progress_percent,
+                          hasItems: course.total_lessons > 0,
+                        }));
+
+                  const childTrendPoints =
+                    analytics.weeklyTrend && analytics.weeklyTrend.length > 0
+                      ? analytics.weeklyTrend
+                      : buildStudentWeeklyTrend(
+                          analytics.assessments.map((a) => a.submitted_at),
+                          totalUnits
+                        );
+
+                  return (
+                    <LearningAnalysisCharts
+                      completedUnits={completedUnits}
+                      pendingUnits={pendingUnits}
+                      overallPercentage={analytics.overview.overall_completion_percentage}
+                      barTitle="Subject Mastery"
+                      barItems={childBarItems}
+                      barEmptyText="No subject mastery records yet for this child."
+                      barFooterText="Calculated across enrolled lessons and quizzes"
+                      trendPoints={childTrendPoints}
+                      trendFooterText={`${completedUnits} lessons completed${
+                        analytics.overview.total_assessments_taken > 0
+                          ? ` · ${analytics.overview.total_assessments_taken} test attempts`
+                          : ''
+                      }`}
+                      trendEmptyFooterText="Progress trend plots automatically as your child completes lessons or tests"
+                    />
+                  );
+                })()}
+
                 {/* 3. ENROLLED COURSES PROGRESS SECTION */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-lg font-bold text-neutral-950 dark:text-white flex items-center gap-2 font-display">
-                      <BookOpen className="w-5 h-5 text-primary-500" />
+                    <h4 className="text-xl font-black text-[#111111] dark:text-white flex items-center gap-2 font-display">
+                      <BookOpen className="w-5 h-5 text-[#6B45B8]" />
                       <span>Enrolled Courses &amp; Progress</span>
                     </h4>
-                    <span className="text-xs text-neutral-500">
+                    <span className="text-xs font-bold text-[#434343]">
                       {analytics.courses.length} {analytics.courses.length === 1 ? 'course' : 'courses'}
                     </span>
                   </div>
@@ -1083,11 +914,12 @@ function ParentDashboardContent() {
                       {analytics.courses.map((course) => (
                         <Card
                           key={course.channel_id}
-                          className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-3xl p-6 shadow-xs flex flex-col justify-between space-y-4"
+                          variant="secondary"
+                          className="p-6 flex flex-col justify-between space-y-4"
                         >
                           <div className="space-y-4">
                             <div className="flex items-start gap-4">
-                              <div className="w-16 h-16 rounded-2xl overflow-hidden bg-primary-100 dark:bg-primary-950/60 border border-primary-300 dark:border-primary-800 shrink-0 flex items-center justify-center font-bold text-primary-700 dark:text-primary-300">
+                              <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#EEE8FF] dark:bg-primary-950/60 border-2 border-[#111111] shrink-0 flex items-center justify-center font-black text-[#111111] dark:text-primary-300">
                                 {course.channel_photo_url ? (
                                   <Image
                                     src={course.channel_photo_url}
@@ -1120,12 +952,12 @@ function ParentDashboardContent() {
                                       : 'Not Started'}
                                   </Badge>
                                   {course.class_name && (
-                                    <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                                    <span className="text-[11px] font-bold text-[#434343] dark:text-neutral-400">
                                       {course.class_name}
                                     </span>
                                   )}
                                 </div>
-                                <h5 className="text-base font-extrabold text-neutral-900 dark:text-white truncate mt-1">
+                                <h5 className="text-base font-black text-[#111111] dark:text-white font-display truncate mt-1">
                                   {course.channel_name}
                                 </h5>
                                 <div className="flex items-center gap-2 mt-1">
@@ -1135,13 +967,13 @@ function ParentDashboardContent() {
                                       alt={course.teacher_name}
                                       width={20}
                                       height={20}
-                                      className="w-5 h-5 rounded-full object-cover"
+                                      className="w-5 h-5 rounded-md border border-[#111111] object-cover"
                                       unoptimized
                                     />
                                   ) : (
-                                    <User className="w-4 h-4 text-neutral-400" />
+                                    <User className="w-4 h-4 text-[#434343]" />
                                   )}
-                                  <span className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                                  <span className="text-xs font-bold text-[#434343] dark:text-neutral-300">
                                     Teacher: {course.teacher_name}
                                   </span>
                                 </div>
@@ -1149,24 +981,24 @@ function ParentDashboardContent() {
                             </div>
 
                             {/* Progress details */}
-                            <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800/60 space-y-2">
+                            <div className="p-4 rounded-xl bg-white dark:bg-neutral-950 border-2 border-[#111111] space-y-2">
                               <div className="flex justify-between text-xs font-bold">
-                                <span className="text-neutral-600 dark:text-neutral-400">
+                                <span className="text-[#434343] dark:text-neutral-400">
                                   Course Progress
                                 </span>
-                                <span className="text-primary-600 dark:text-primary-400 font-extrabold">
+                                <span className="text-[#6B45B8] dark:text-primary-400 font-black">
                                   {course.progress_percent}%
                                 </span>
                               </div>
-                              <div className="w-full h-2.5 bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
+                              <div className="w-full h-2.5 rounded-full bg-white dark:bg-neutral-800 border-2 border-[#111111] overflow-hidden">
                                 <div
-                                  className="h-full bg-primary-500 rounded-full transition-all duration-300"
+                                  className="h-full rounded-full bg-[#9677D9] transition-all duration-300"
                                   style={{ width: `${Math.max(course.progress_percent, 2)}%` }}
                                 />
                               </div>
-                              <div className="flex justify-between items-center text-[11px] text-neutral-500 pt-1">
+                              <div className="flex justify-between items-center text-[11px] font-semibold text-[#434343] pt-1">
                                 <span>
-                                  Lessons completed: <strong>{course.completed_lessons} / {course.total_lessons}</strong>
+                                  Lessons completed: <strong className="text-[#111111]">{course.completed_lessons} / {course.total_lessons}</strong>
                                 </span>
                                 <span>
                                   {course.last_activity_at
@@ -1180,12 +1012,12 @@ function ParentDashboardContent() {
                       ))}
                     </div>
                   ) : (
-                    <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-2xl p-8 text-center space-y-2">
-                      <BookOpen className="w-10 h-10 text-neutral-400 mx-auto" />
-                      <h5 className="text-sm font-bold text-neutral-900 dark:text-white">
+                    <Card variant="secondary" className="p-8 text-center space-y-2">
+                      <BookOpen className="w-10 h-10 text-[#111111] mx-auto" />
+                      <h5 className="text-base font-black text-[#111111] dark:text-white font-display">
                         No enrolled courses yet.
                       </h5>
-                      <p className="text-xs text-neutral-500 max-w-sm mx-auto">
+                      <p className="text-xs font-medium text-[#434343] max-w-sm mx-auto">
                         Course progress and lesson breakdown will appear here once your child enrolls in classroom channels.
                       </p>
                     </Card>
@@ -1195,11 +1027,11 @@ function ParentDashboardContent() {
                 {/* 4. ASSESSMENTS & EXAMS SECTION */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-lg font-bold text-neutral-950 dark:text-white flex items-center gap-2 font-display">
-                      <Award className="w-5 h-5 text-amber-500" />
+                    <h4 className="text-xl font-black text-[#111111] dark:text-white flex items-center gap-2 font-display">
+                      <Award className="w-5 h-5 text-amber-600" />
                       <span>Assessments &amp; Test Records</span>
                     </h4>
-                    <span className="text-xs text-neutral-500">
+                    <span className="text-xs font-bold text-[#434343]">
                       {analytics.assessments.length} {analytics.assessments.length === 1 ? 'record' : 'records'}
                     </span>
                   </div>
@@ -1209,14 +1041,15 @@ function ParentDashboardContent() {
                       {analytics.assessments.map((test, idx) => (
                         <Card
                           key={`${test.quiz_id}-${idx}`}
-                          className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-2xl p-5 shadow-xs space-y-3"
+                          variant="secondary"
+                          className="p-5 space-y-3"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <h5 className="text-sm font-bold text-neutral-900 dark:text-white">
+                              <h5 className="text-sm font-black text-[#111111] dark:text-white font-display">
                                 {test.quiz_title}
                               </h5>
-                              <span className="text-[11px] text-neutral-400 block mt-0.5">
+                              <span className="text-[11px] font-medium text-[#434343] block mt-0.5">
                                 Submitted {new Date(test.submitted_at).toLocaleDateString()}
                               </span>
                             </div>
@@ -1228,12 +1061,12 @@ function ParentDashboardContent() {
                             </Badge>
                           </div>
 
-                          <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950 text-xs flex justify-between items-center text-neutral-600 dark:text-neutral-400">
+                          <div className="p-3 rounded-xl bg-white border-2 border-[#111111] dark:bg-neutral-950 text-xs flex justify-between items-center text-[#434343] dark:text-neutral-400">
                             <span>
-                              Score: <strong className="text-neutral-900 dark:text-white">{test.score} / {test.total_marks}</strong>
+                              Score: <strong className="text-[#111111] dark:text-white">{test.score} / {test.total_marks}</strong>
                             </span>
                             <span>
-                              Correct: <strong className="text-emerald-600 dark:text-emerald-400">{test.correct_count}</strong>
+                              Correct: <strong className="text-emerald-700 dark:text-emerald-400">{test.correct_count}</strong>
                               {test.wrong_count > 0 && ` • Wrong: ${test.wrong_count}`}
                             </span>
                           </div>
@@ -1241,12 +1074,12 @@ function ParentDashboardContent() {
                       ))}
                     </div>
                   ) : (
-                    <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-2xl p-8 text-center space-y-2">
-                      <FileCheck className="w-10 h-10 text-neutral-400 mx-auto" />
-                      <h5 className="text-sm font-bold text-neutral-900 dark:text-white">
+                    <Card variant="secondary" className="p-8 text-center space-y-2">
+                      <FileCheck className="w-10 h-10 text-[#111111] mx-auto" />
+                      <h5 className="text-base font-black text-[#111111] dark:text-white font-display">
                         No assessment attempts recorded.
                       </h5>
-                      <p className="text-xs text-neutral-500 max-w-sm mx-auto">
+                      <p className="text-xs font-medium text-[#434343] max-w-sm mx-auto">
                         Quiz attempts, scores, and accuracy percentages will be tracked here when your child completes assessments.
                       </p>
                     </Card>
@@ -1263,17 +1096,17 @@ function ParentDashboardContent() {
       {/* ======================================================================= */}
       {isAddChildOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
-            <div className="px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+          <div className="neo-container w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-150">
+            <div className="px-6 py-4 rounded-t-[14px] border-b-[3px] border-[#111111] dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-primary-100 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-[#EEE8FF] dark:bg-primary-950/60 border-2 border-[#111111] text-[#111111] dark:text-primary-300 flex items-center justify-center font-bold">
                   <Plus className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-neutral-900 dark:text-white">
+                  <h3 className="text-lg font-black text-[#111111] dark:text-white font-display">
                     Add Your Child
                   </h3>
-                  <p className="text-xs text-neutral-500">
+                  <p className="text-xs font-medium text-[#434343]">
                     Enter child&apos;s unique Student ID
                   </p>
                 </div>
@@ -1285,7 +1118,7 @@ function ParentDashboardContent() {
                   setAddError(null);
                   setAddSuccess(null);
                 }}
-                className="p-1 rounded-lg text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
+                className="p-1.5 rounded-xl border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1293,14 +1126,14 @@ function ParentDashboardContent() {
 
             <form onSubmit={handleAddChildSubmit} className="p-6 space-y-4">
               {addError && (
-                <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200 text-xs flex items-center gap-2 border border-red-300 dark:border-red-800">
+                <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-950 dark:text-red-200 text-xs font-bold flex items-center gap-2 border-2 border-[#111111] dark:border-red-800">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{addError}</span>
                 </div>
               )}
 
               {addSuccess && (
-                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-xs flex items-center gap-2 border border-emerald-300 dark:border-emerald-800">
+                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-200 text-xs font-bold flex items-center gap-2 border-2 border-[#111111] dark:border-emerald-800">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{addSuccess}</span>
                 </div>
@@ -1309,9 +1142,9 @@ function ParentDashboardContent() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="add-student-id-input"
-                  className="text-xs font-bold text-neutral-700 dark:text-neutral-300"
+                  className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300"
                 >
-                  Child&apos;s Student ID <span className="text-red-500">*</span>
+                  Child&apos;s Student ID <span className="text-red-600">*</span>
                 </label>
                 <Input
                   id="add-student-id-input"
@@ -1324,7 +1157,7 @@ function ParentDashboardContent() {
                   className="font-mono text-sm tracking-wide uppercase"
                   autoFocus
                 />
-                <p className="text-[11px] text-neutral-400">
+                <p className="text-[11px] font-medium text-[#434343]">
                   Format: ED-YYYY-NNNNNN. Your child can find their Student ID on their Student Dashboard.
                 </p>
               </div>
@@ -1332,7 +1165,7 @@ function ParentDashboardContent() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="add-relationship-type"
-                  className="text-xs font-bold text-neutral-700 dark:text-neutral-300"
+                  className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300"
                 >
                   Relationship Label
                 </label>
@@ -1341,7 +1174,7 @@ function ParentDashboardContent() {
                   name="relationship_type"
                   value={addRelationshipType}
                   onChange={(e) => setAddRelationshipType(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="neo-input w-full px-3 py-2 text-sm"
                 >
                   <option value="Father">Father</option>
                   <option value="Mother">Mother</option>
@@ -1364,7 +1197,6 @@ function ParentDashboardContent() {
                   variant="primary"
                   size="md"
                   disabled={submittingAdd}
-                  className="font-bold shadow-md shadow-primary-500/20"
                   id="send-connection-request-button"
                 >
                   {submittingAdd ? 'Sending...' : 'Send Connection Request'}
@@ -1385,8 +1217,8 @@ export default function ParentDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-neutral-50 dark:bg-neutral-950">
-          <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-primary-500" />
+        <div className="min-h-screen flex items-center justify-center dashboard-background">
+          <div className="animate-spin h-8 w-8 border-2 border-[#111111] border-t-[#9677D9]" />
         </div>
       }
     >

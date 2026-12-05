@@ -312,18 +312,18 @@ export default function AdminIncomeDashboard() {
   return (
     <div className="space-y-8 font-sans">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b-2 border-[#111111]/15 dark:border-neutral-800">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-50 text-primary-800 dark:bg-primary-950/80 dark:text-primary-300 border border-primary-200 dark:border-primary-800">
-              <ShieldCheck className="w-3.5 h-3.5 text-primary-600" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border-2 border-[#111111] text-xs font-extrabold uppercase tracking-wider bg-[#EEE8FF] text-[#111111] dark:bg-neutral-800 dark:text-white">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#744AC8]" />
               Tab 1 &bull; Financial Overview
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-neutral-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white">
             Income & Financial Ledger
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1">
             Authoritative overview of total platform revenue, 20% platform earnings, and educator payout disbursements.
           </p>
         </div>
@@ -334,7 +334,7 @@ export default function AdminIncomeDashboard() {
             variant="outline"
             onClick={() => loadIncomeData(true)}
             disabled={refreshing || loading}
-            className="flex items-center gap-2 bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-200 text-xs shadow-sm hover:border-primary-300"
+            className="flex items-center gap-2 text-xs"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
             <span>{refreshing ? 'Refreshing...' : 'Refresh Financials'}</span>
@@ -344,14 +344,14 @@ export default function AdminIncomeDashboard() {
 
       {/* Success Notification Banner */}
       {payoutSuccessMsg && (
-        <div className="p-4 rounded-2xl bg-primary-50 dark:bg-primary-950/40 border border-primary-200 dark:border-primary-800 text-primary-900 dark:text-primary-200 flex items-center justify-between shadow-sm animate-in fade-in duration-200">
+        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#059669] text-emerald-900 dark:text-emerald-200 flex items-center justify-between animate-in fade-in duration-200">
           <div className="flex items-center gap-3">
-            <CheckCircle2 className="w-5 h-5 text-primary-600 dark:text-primary-400 shrink-0" />
-            <span className="text-sm font-semibold">{payoutSuccessMsg}</span>
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <span className="text-sm font-bold">{payoutSuccessMsg}</span>
           </div>
           <button
             onClick={() => setPayoutSuccessMsg(null)}
-            className="text-primary-600 hover:text-primary-900 dark:hover:text-white"
+            className="text-emerald-800 hover:text-[#111111] dark:hover:text-white"
           >
             <X className="w-4 h-4" />
           </button>
@@ -361,21 +361,21 @@ export default function AdminIncomeDashboard() {
       {/* 4 MAIN FINANCIAL SUMMARY CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total Income */}
-        <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm rounded-2xl overflow-hidden hover:border-neutral-300 transition-all">
+        <Card variant="secondary" className="transition-all">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                 Card 1 &bull; Total Income
               </span>
-              <div className="w-10 h-10 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 flex items-center justify-center">
+              <div className="w-10 h-10 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border-2 border-[#111111] text-[#111111] dark:text-white flex items-center justify-center">
                 <Wallet className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-4">
-              <span className="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white tracking-tight">
+              <span className="text-2xl sm:text-3xl font-black font-display text-[#111111] dark:text-white tracking-tight">
                 {loading ? '...' : formatRupees(data?.totalIncomePaise || 0)}
               </span>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1 font-medium">
+              <p className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-1 font-medium">
                 Total successful student payments received
               </p>
             </div>
@@ -383,46 +383,46 @@ export default function AdminIncomeDashboard() {
         </Card>
 
         {/* Card 2: Total Platform Income (20%) */}
-        <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm rounded-2xl overflow-hidden hover:border-primary-300 transition-all">
+        <Card variant="secondary" className="transition-all">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                 Card 2 &bull; Total Platform Income
               </span>
-              <div className="w-10 h-10 rounded-xl bg-primary-50 dark:bg-primary-950/80 border border-primary-200 dark:border-primary-800 flex items-center justify-center text-primary-700 dark:text-primary-400">
+              <div className="w-10 h-10 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border-2 border-[#111111] flex items-center justify-center text-[#744AC8] dark:text-[#C8B8F0]">
                 <TrendingUp className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-4">
-              <span className="text-2xl sm:text-3xl font-black text-primary-700 dark:text-primary-400 tracking-tight">
+              <span className="text-2xl sm:text-3xl font-black font-display text-[#744AC8] dark:text-[#C8B8F0] tracking-tight">
                 {loading ? '...' : formatRupees(data?.totalPlatformIncomePaise || 0)}
               </span>
               <div className="flex items-center gap-1.5 mt-1">
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-primary-100 dark:bg-primary-900/60 text-primary-800 dark:text-primary-300">
+                <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border border-[#111111] bg-[#EEE8FF] text-[#111111]">
                   20% Surcharge
                 </span>
-                <span className="text-[11px] text-neutral-500">Platform earnings retained</span>
+                <span className="text-[11px] text-neutral-600 dark:text-neutral-400">Platform earnings retained</span>
               </div>
             </div>
           </CardContent>
         </Card>
 
         {/* Card 3: Pending Money */}
-        <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm rounded-2xl overflow-hidden hover:border-amber-300 transition-all">
+        <Card variant="secondary" className="transition-all">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-400">
                 Card 3 &bull; Pending Money
               </span>
-              <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-800 flex items-center justify-center text-amber-700 dark:text-amber-400">
+              <div className="w-10 h-10 bg-amber-100 dark:bg-amber-950/80 rounded-xl border-2 border-[#111111] flex items-center justify-center text-amber-800 dark:text-amber-400">
                 <Clock className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-4">
-              <span className="text-2xl sm:text-3xl font-black text-amber-700 dark:text-amber-400 tracking-tight">
+              <span className="text-2xl sm:text-3xl font-black font-display text-amber-700 dark:text-amber-400 tracking-tight">
                 {loading ? '...' : formatRupees(data?.pendingMoneyPaise || 0)}
               </span>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1 font-medium">
+              <p className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-1 font-medium">
                 Outstanding payout owed to teachers
               </p>
             </div>
@@ -430,21 +430,21 @@ export default function AdminIncomeDashboard() {
         </Card>
 
         {/* Card 4: Paid Teacher Cost */}
-        <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm rounded-2xl overflow-hidden hover:border-neutral-300 transition-all">
+        <Card variant="secondary" className="transition-all">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                 Card 4 &bull; Paid Teacher Cost
               </span>
-              <div className="w-10 h-10 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 flex items-center justify-center">
+              <div className="w-10 h-10 bg-emerald-100 dark:bg-neutral-800 rounded-xl border-2 border-[#111111] text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-4">
-              <span className="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white tracking-tight">
+              <span className="text-2xl sm:text-3xl font-black font-display text-[#111111] dark:text-white tracking-tight">
                 {loading ? '...' : formatRupees(data?.paidTeacherCostPaise || 0)}
               </span>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1 font-medium">
+              <p className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-1 font-medium">
                 Successfully disbursed to educators
               </p>
             </div>
@@ -452,25 +452,25 @@ export default function AdminIncomeDashboard() {
         </Card>
       </div>
 
-      {/* TWO OVAL-STYLE NAVIGATION BUTTONS (Application Green Theme) */}
+      {/* SECTION NAVIGATION BUTTONS */}
       <div className="flex items-center justify-center sm:justify-start">
-        <div className="inline-flex p-1 rounded-full bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
+        <div className="inline-flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setActiveTab('transactions')}
-            className={`px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer ${
+            className={`px-5 py-2.5 rounded-xl border-2 border-[#111111] text-xs sm:text-sm font-extrabold font-display transition-all duration-150 flex items-center gap-2 cursor-pointer ${
               activeTab === 'transactions'
-                ? 'bg-primary-600 text-white shadow-sm'
-                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] shadow-[2px_2px_0_#111111]'
             }`}
           >
             <CreditCard className="w-4 h-4" />
             <span>Total Transactions</span>
             <span
-              className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+              className={`text-[10px] px-2 py-0.5 rounded-md border font-extrabold ${
                 activeTab === 'transactions'
-                  ? 'bg-primary-700 text-white'
-                  : 'bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300'
+                  ? 'bg-[#9677D9] text-white border-white/20'
+                  : 'bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 border-[#111111]'
               }`}
             >
               {data?.transactions.length || 0}
@@ -480,19 +480,19 @@ export default function AdminIncomeDashboard() {
           <button
             type="button"
             onClick={() => setActiveTab('pending')}
-            className={`px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer ${
+            className={`px-5 py-2.5 rounded-xl border-2 border-[#111111] text-xs sm:text-sm font-extrabold font-display transition-all duration-150 flex items-center gap-2 cursor-pointer ${
               activeTab === 'pending'
-                ? 'bg-primary-600 text-white shadow-sm'
-                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] shadow-[2px_2px_0_#111111]'
             }`}
           >
             <Clock className="w-4 h-4" />
             <span>Pending Payments</span>
             <span
-              className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+              className={`text-[10px] px-2 py-0.5 rounded-md border font-extrabold ${
                 activeTab === 'pending'
-                  ? 'bg-primary-700 text-white'
-                  : 'bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300'
+                  ? 'bg-[#9677D9] text-white border-white/20'
+                  : 'bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 border-[#111111]'
               }`}
             >
               {data?.pendingPayments.filter((p) => p.remainingPendingAmountPaise > 0).length || 0}
@@ -502,19 +502,19 @@ export default function AdminIncomeDashboard() {
           <button
             type="button"
             onClick={() => setActiveTab('withdrawals')}
-            className={`px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer ${
+            className={`px-5 py-2.5 rounded-xl border-2 border-[#111111] text-xs sm:text-sm font-extrabold font-display transition-all duration-150 flex items-center gap-2 cursor-pointer ${
               activeTab === 'withdrawals'
-                ? 'bg-primary-600 text-white shadow-sm'
-                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] shadow-[2px_2px_0_#111111]'
             }`}
           >
             <ArrowDownCircle className="w-4 h-4" />
             <span>Withdrawal Requests</span>
             <span
-              className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+              className={`text-[10px] px-2 py-0.5 rounded-md border font-extrabold ${
                 activeTab === 'withdrawals'
-                  ? 'bg-primary-700 text-white'
-                  : 'bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300'
+                  ? 'bg-[#9677D9] text-white border-white/20'
+                  : 'bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 border-[#111111]'
               }`}
             >
               {withdrawals.filter((w) => w.status === 'pending' || w.status === 'processing').length}
@@ -529,7 +529,7 @@ export default function AdminIncomeDashboard() {
           {/* Search bar and counter */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#111111] dark:text-neutral-400 z-10" />
               <Input
                 placeholder="Search by student, teacher, txn ID, payment ID, channel..."
                 value={searchQuery}
@@ -537,28 +537,28 @@ export default function AdminIncomeDashboard() {
                   setSearchQuery(e.target.value);
                   setTxPage(1);
                 }}
-                className="pl-10 h-10 rounded-xl bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-xs shadow-xs"
+                className="pl-10 h-10 text-xs"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#111111] hover:text-red-600 z-10"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            <div className="text-xs text-neutral-500 dark:text-neutral-400 font-medium">
+            <div className="text-xs text-neutral-600 dark:text-neutral-400 font-bold">
               Showing {filteredTransactions.length} of {data?.transactions.length || 0} transactions
             </div>
           </div>
 
           {/* Transactions Table */}
-          <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs overflow-hidden">
+          <div className="neo-container overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-neutral-50 dark:bg-neutral-800/60 border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase font-black tracking-wider text-[10px]">
+                <thead className="bg-white dark:bg-neutral-800/80 border-b-2 border-[#111111] text-[#111111] dark:text-neutral-200 uppercase font-extrabold tracking-wider text-[10px]">
                   <tr>
                     <th className="py-3.5 px-4">Transaction / Razorpay ID</th>
                     <th className="py-3.5 px-4">Student</th>
@@ -572,10 +572,10 @@ export default function AdminIncomeDashboard() {
                     <th className="py-3.5 px-4 text-center">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/80">
+                <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80">
                   {currentTransactions.length === 0 ? (
                     <tr>
-                      <td colSpan={10} className="py-12 text-center text-neutral-400">
+                      <td colSpan={10} className="py-12 text-center text-neutral-500 font-bold">
                         {loading ? 'Loading transactions...' : 'No transactions found matching your criteria.'}
                       </td>
                     </tr>
@@ -583,62 +583,62 @@ export default function AdminIncomeDashboard() {
                     currentTransactions.map((tx) => (
                       <tr
                         key={tx.id}
-                        className="hover:bg-neutral-50/70 dark:hover:bg-neutral-800/40 transition-colors"
+                        className="hover:bg-[#FBF9F2] dark:hover:bg-neutral-800/40 transition-colors"
                       >
                         {/* Transaction & Razorpay IDs */}
                         <td className="py-3 px-4 font-mono">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-semibold text-neutral-900 dark:text-white truncate max-w-[120px]">
+                            <span className="font-bold text-[#111111] dark:text-white truncate max-w-[120px]">
                               {tx.razorpayPaymentId || tx.transactionId.slice(0, 12)}
                             </span>
                             <button
                               onClick={() => handleCopy(tx.razorpayPaymentId || tx.transactionId, tx.id)}
-                              className="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 p-0.5 rounded cursor-pointer"
+                              className="text-neutral-500 hover:text-[#111111] dark:hover:text-neutral-200 p-0.5 cursor-pointer"
                               title="Copy ID"
                             >
                               {copiedId === tx.id ? (
-                                <Check className="w-3.5 h-3.5 text-primary-600" />
+                                <Check className="w-3.5 h-3.5 text-emerald-600" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
                               )}
                             </button>
                           </div>
-                          <span className="text-[10px] text-neutral-400 block truncate max-w-[140px]">
+                          <span className="text-[10px] text-neutral-500 block truncate max-w-[140px]">
                             Ord: {tx.razorpayOrderId || tx.orderId?.slice(0, 10)}
                           </span>
                         </td>
 
                         {/* Student */}
                         <td className="py-3 px-4">
-                          <p className="font-semibold text-neutral-900 dark:text-white">{tx.studentName}</p>
-                          <p className="text-[10px] text-neutral-400 truncate max-w-[140px]">{tx.studentEmail}</p>
+                          <p className="font-bold text-[#111111] dark:text-white">{tx.studentName}</p>
+                          <p className="text-[10px] text-neutral-500 truncate max-w-[140px]">{tx.studentEmail}</p>
                         </td>
 
                         {/* Teacher & Channel */}
                         <td className="py-3 px-4">
-                          <p className="font-medium text-neutral-900 dark:text-white">{tx.teacherName}</p>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 truncate inline-block max-w-[140px]">
+                          <p className="font-bold text-[#111111] dark:text-white">{tx.teacherName}</p>
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 border border-[#111111] truncate inline-block max-w-[140px]">
                             {tx.channelName}
                           </span>
                         </td>
 
                         {/* Total Amount Paid by Student */}
-                        <td className="py-3 px-4 text-right font-bold text-neutral-900 dark:text-white">
+                        <td className="py-3 px-4 text-right font-black text-[#111111] dark:text-white">
                           {formatRupees(tx.totalAmountPaise)}
                         </td>
 
                         {/* Platform Fee */}
-                        <td className="py-3 px-4 text-right font-semibold text-primary-700 dark:text-primary-400">
+                        <td className="py-3 px-4 text-right font-bold text-[#744AC8] dark:text-[#C8B8F0]">
                           {formatRupees(tx.platformFeePaise)}
                         </td>
 
                         {/* Teacher Earning */}
-                        <td className="py-3 px-4 text-right font-semibold text-neutral-900 dark:text-white">
+                        <td className="py-3 px-4 text-right font-bold text-[#111111] dark:text-white">
                           {formatRupees(tx.teacherEarningPaise)}
                         </td>
 
                         {/* Payment Date */}
-                        <td className="py-3 px-4 text-neutral-500 whitespace-nowrap">
+                        <td className="py-3 px-4 text-neutral-600 dark:text-neutral-400 whitespace-nowrap font-medium">
                           {new Date(tx.paymentDate).toLocaleDateString('en-IN', {
                             day: 'numeric',
                             month: 'short',
@@ -649,12 +649,12 @@ export default function AdminIncomeDashboard() {
                         {/* Payment Status */}
                         <td className="py-3 px-4">
                           {tx.paymentStatus === 'captured' ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-50 dark:bg-primary-950/80 text-primary-800 dark:text-primary-300 border border-primary-200 dark:border-primary-800">
-                              <CheckCircle2 className="w-3 h-3 text-primary-600" />
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#111111] text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-300">
+                              <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                               Captured
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#111111] text-[10px] font-extrabold bg-rose-100 dark:bg-rose-950/80 text-rose-900 dark:text-rose-300">
                               <AlertCircle className="w-3 h-3" />
                               {tx.paymentStatus}
                             </span>
@@ -664,13 +664,13 @@ export default function AdminIncomeDashboard() {
                         {/* Teacher Payout Status */}
                         <td className="py-3 px-4">
                           {tx.teacherPayoutStatus === 'paid_out' ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700">
-                              <CheckCircle2 className="w-3 h-3 text-neutral-700 dark:text-neutral-300" />
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#111111] text-[10px] font-extrabold bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200">
+                              <CheckCircle2 className="w-3 h-3" />
                               Paid Out
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                              <Clock className="w-3 h-3 text-amber-600" />
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#111111] text-[10px] font-extrabold bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300">
+                              <Clock className="w-3 h-3 text-amber-700" />
                               Pending
                             </span>
                           )}
@@ -680,7 +680,7 @@ export default function AdminIncomeDashboard() {
                         <td className="py-3 px-4 text-center">
                           <button
                             onClick={() => setSelectedTx(tx)}
-                            className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg border border-[#111111]/40 text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] transition-colors cursor-pointer"
                             title="View Transaction Details"
                           >
                             <Eye className="w-4 h-4" />
@@ -695,11 +695,11 @@ export default function AdminIncomeDashboard() {
 
             {/* Pagination Controls */}
             {totalTxPages > 1 && (
-              <div className="py-3 px-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
-                <span className="text-xs text-neutral-500">
+              <div className="py-3 px-4 border-t-2 border-[#111111]/15 dark:border-neutral-800 flex items-center justify-between">
+                <span className="text-xs font-bold text-neutral-600 dark:text-neutral-400">
                   Page {txPage} of {totalTxPages}
                 </span>
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1.5">
                   <Button
                     size="sm"
                     variant="outline"
@@ -732,20 +732,20 @@ export default function AdminIncomeDashboard() {
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-neutral-900 dark:text-white">
+              <h2 className="text-lg font-black font-display tracking-tight text-[#111111] dark:text-white">
                 Teacher Payout Disbursements
               </h2>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs text-neutral-600 dark:text-neutral-400">
                 Grouped educator balances awaiting external bank or UPI settlement.
               </p>
             </div>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+            <span className="text-xs font-extrabold px-3 py-1 bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 rounded-xl border-2 border-[#111111]">
               Total Pending: {formatRupees(data?.pendingMoneyPaise || 0)}
             </span>
           </div>
 
           {data?.pendingPayments.length === 0 ? (
-            <div className="p-12 text-center border rounded-2xl bg-white dark:bg-neutral-900 text-neutral-400">
+            <div className="p-12 text-center neo-container text-neutral-500 font-bold">
               No educators found in database.
             </div>
           ) : (
@@ -757,74 +757,74 @@ export default function AdminIncomeDashboard() {
                 return (
                   <Card
                     key={teacher.teacherId}
-                    className={`border transition-all rounded-2xl overflow-hidden shadow-xs ${
+                    className={`transition-all ${
                       hasPending
-                        ? 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900'
-                        : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 opacity-90'
+                        ? ''
+                        : 'opacity-90'
                     }`}
                   >
                     <CardContent className="p-6">
                       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                         {/* Teacher Profile & Contact */}
                         <div className="flex items-start gap-4">
-                          <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-950/80 border border-primary-200 dark:border-primary-800 flex items-center justify-center font-bold text-base text-primary-800 dark:text-primary-300 shrink-0 shadow-xs">
+                          <div className="w-12 h-12 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border-2 border-[#111111] flex items-center justify-center font-black text-base text-[#111111] dark:text-white shrink-0">
                             {teacher.teacherName.slice(0, 2).toUpperCase()}
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
-                              <h3 className="text-base font-extrabold text-neutral-900 dark:text-white">
+                              <h3 className="text-base font-black font-display tracking-tight text-[#111111] dark:text-white">
                                 {teacher.teacherName}
                               </h3>
                               {hasPending ? (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 border border-[#111111]">
                                   Payout Due
                                 </span>
                               ) : (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary-50 dark:bg-primary-950 text-primary-800 dark:text-primary-300 border border-primary-200 dark:border-primary-800">
+                                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 border border-[#111111]">
                                   All Settled
                                 </span>
                               )}
                             </div>
-                            <p className="text-xs text-neutral-500 mt-0.5">
-                              {teacher.teacherEmail} {teacher.teacherPhone ? `&bull; ${teacher.teacherPhone}` : ''}
+                            <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
+                              {teacher.teacherEmail} {teacher.teacherPhone ? `• ${teacher.teacherPhone}` : ''}
                             </p>
-                            <p className="text-xs font-medium text-primary-700 dark:text-primary-400 mt-1">
+                            <p className="text-xs font-bold text-[#744AC8] dark:text-[#C8B8F0] mt-1">
                               Channel: {teacher.channelName}
                             </p>
                           </div>
                         </div>
 
                         {/* Earnings Breakdown Pills */}
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-neutral-50 dark:bg-neutral-800/60 p-3.5 rounded-xl border border-neutral-200/80 dark:border-neutral-700/80">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 neo-card-secondary p-3.5">
                           <div>
-                            <span className="text-[10px] font-bold uppercase text-neutral-400 block">
+                            <span className="text-[10px] font-extrabold uppercase text-neutral-500 block">
                               Total Sales
                             </span>
-                            <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300">
+                            <span className="text-xs font-bold text-[#111111] dark:text-neutral-200">
                               {teacher.totalSuccessfulPaymentsCount} student(s)
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] font-bold uppercase text-neutral-400 block">
+                            <span className="text-[10px] font-extrabold uppercase text-neutral-500 block">
                               Total Earned
                             </span>
-                            <span className="text-xs font-bold text-neutral-900 dark:text-white">
+                            <span className="text-xs font-bold text-[#111111] dark:text-white">
                               {formatRupees(teacher.totalTeacherEarningsPaise)}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] font-bold uppercase text-neutral-400 block">
+                            <span className="text-[10px] font-extrabold uppercase text-neutral-500 block">
                               Already Paid
                             </span>
-                            <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300">
+                            <span className="text-xs font-bold text-[#111111] dark:text-neutral-200">
                               {formatRupees(teacher.alreadyPaidAmountPaise)}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400 block">
+                            <span className="text-[10px] font-extrabold uppercase text-amber-800 dark:text-amber-400 block">
                               Remaining Pending
                             </span>
-                            <span className="text-sm font-black text-amber-700 dark:text-amber-400">
+                            <span className="text-sm font-black font-display text-amber-700 dark:text-amber-400">
                               {formatRupees(teacher.remainingPendingAmountPaise)}
                             </span>
                           </div>
@@ -835,11 +835,8 @@ export default function AdminIncomeDashboard() {
                           <Button
                             onClick={() => openPayoutModal(teacher)}
                             disabled={!hasPending}
-                            className={`h-11 px-5 rounded-xl font-bold shadow-sm transition-all text-xs flex items-center justify-center gap-2 cursor-pointer ${
-                              hasPending
-                                ? 'bg-primary-600 hover:bg-primary-700 text-white shadow-primary-600/20'
-                                : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-400 cursor-not-allowed border border-neutral-200 dark:border-neutral-700'
-                            }`}
+                            variant={hasPending ? 'primary' : 'outline'}
+                            className="h-11 px-5 text-xs flex items-center justify-center gap-2"
                           >
                             <CheckCircle2 className="w-4 h-4" />
                             <span>Mark as Paid / Complete Payment</span>
@@ -848,7 +845,7 @@ export default function AdminIncomeDashboard() {
                           <button
                             type="button"
                             onClick={() => openEditBankModal(teacher)}
-                            className="text-[11px] font-semibold text-neutral-500 hover:text-primary-700 dark:hover:text-primary-400 flex items-center justify-center gap-1 py-1 cursor-pointer"
+                            className="text-[11px] font-extrabold text-[#111111] dark:text-neutral-300 hover:text-[#744AC8] flex items-center justify-center gap-1 py-1 cursor-pointer"
                           >
                             <Edit className="w-3 h-3" />
                             <span>Update Bank / UPI Details</span>
@@ -857,16 +854,16 @@ export default function AdminIncomeDashboard() {
                       </div>
 
                       {/* Bank & UPI Details Box */}
-                      <div className="mt-5 pt-4 border-t border-neutral-100 dark:border-neutral-800">
+                      <div className="mt-5 pt-4 border-t-2 border-[#111111]/15 dark:border-neutral-800">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 flex items-center gap-1.5">
+                          <span className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 flex items-center gap-1.5">
                             <Building className="w-3.5 h-3.5" />
                             Banking & UPI Settlement Destination
                           </span>
                           <button
                             type="button"
                             onClick={() => toggleAccountMask(teacher.teacherId)}
-                            className="text-[11px] font-semibold text-primary-700 dark:text-primary-400 hover:underline flex items-center gap-1 cursor-pointer"
+                            className="text-[11px] font-extrabold text-[#744AC8] dark:text-[#C8B8F0] hover:underline flex items-center gap-1 cursor-pointer"
                           >
                             {isUnmasked ? (
                               <>
@@ -882,34 +879,34 @@ export default function AdminIncomeDashboard() {
                           </button>
                         </div>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs bg-neutral-50/70 dark:bg-neutral-800/40 p-3 rounded-xl border border-neutral-200/60 dark:border-neutral-800">
+                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs bg-white dark:bg-neutral-800/40 p-3 rounded-xl border-2 border-[#111111]">
                           <div>
-                            <span className="text-[10px] text-neutral-400 block font-medium">Account Holder</span>
-                            <span className="font-semibold text-neutral-800 dark:text-neutral-200 truncate block">
+                            <span className="text-[10px] text-neutral-500 block font-bold uppercase">Account Holder</span>
+                            <span className="font-bold text-[#111111] dark:text-neutral-200 truncate block">
                               {teacher.bankDetails.accountHolderName || teacher.teacherName}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] text-neutral-400 block font-medium">Bank Name</span>
-                            <span className="font-semibold text-neutral-800 dark:text-neutral-200 truncate block">
+                            <span className="text-[10px] text-neutral-500 block font-bold uppercase">Bank Name</span>
+                            <span className="font-bold text-[#111111] dark:text-neutral-200 truncate block">
                               {teacher.bankDetails.bankName || 'Not Provided'}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] text-neutral-400 block font-medium">Account Number</span>
-                            <span className="font-mono font-bold text-neutral-800 dark:text-neutral-200 truncate block">
+                            <span className="text-[10px] text-neutral-500 block font-bold uppercase">Account Number</span>
+                            <span className="font-mono font-bold text-[#111111] dark:text-neutral-200 truncate block">
                               {maskAccountNumber(teacher.bankDetails.accountNumber, isUnmasked)}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] text-neutral-400 block font-medium">IFSC Code</span>
-                            <span className="font-mono font-bold text-neutral-800 dark:text-neutral-200 truncate block">
+                            <span className="text-[10px] text-neutral-500 block font-bold uppercase">IFSC Code</span>
+                            <span className="font-mono font-bold text-[#111111] dark:text-neutral-200 truncate block">
                               {teacher.bankDetails.ifscCode || 'Not Provided'}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] text-neutral-400 block font-medium">UPI ID</span>
-                            <span className="font-semibold text-neutral-800 dark:text-neutral-200 truncate block">
+                            <span className="text-[10px] text-neutral-500 block font-bold uppercase">UPI ID</span>
+                            <span className="font-bold text-[#111111] dark:text-neutral-200 truncate block">
                               {teacher.bankDetails.upiId || 'Not Provided'}
                             </span>
                           </div>
@@ -929,25 +926,25 @@ export default function AdminIncomeDashboard() {
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-lg font-bold text-neutral-900 dark:text-white">
+              <h2 className="text-lg font-black font-display tracking-tight text-[#111111] dark:text-white">
                 Teacher Withdrawal Requests
               </h2>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs text-neutral-600 dark:text-neutral-400">
                 Review, process, and complete educator withdrawal requests with verified UTR numbers.
               </p>
             </div>
 
             {/* Filter Status Pills */}
-            <div className="inline-flex p-1 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 self-start sm:self-center">
+            <div className="inline-flex flex-wrap gap-1.5 self-start sm:self-center">
               {(['all', 'pending', 'processing', 'completed', 'rejected'] as const).map((st) => (
                 <button
                   key={st}
                   type="button"
                   onClick={() => setWithdrawalFilterStatus(st)}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold capitalize transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl border-2 border-[#111111] text-xs font-extrabold capitalize transition-all cursor-pointer ${
                     withdrawalFilterStatus === st
-                      ? 'bg-primary-600 text-white shadow-xs'
-                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                      ? 'bg-[#111111] text-white shadow-[2px_2px_0_#A394C5]'
+                      : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF]'
                   }`}
                 >
                   {st}
@@ -965,14 +962,14 @@ export default function AdminIncomeDashboard() {
 
             if (filteredWithdrawals.length === 0) {
               return (
-                <Card className="border-dashed border-2 border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-3xl p-12 text-center">
-                  <div className="w-12 h-12 rounded-2xl bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center mx-auto text-neutral-400 mb-3">
+                <Card className="p-12 text-center">
+                  <div className="w-12 h-12 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border-2 border-[#111111] flex items-center justify-center mx-auto text-[#111111] dark:text-white mb-3">
                     <ArrowDownCircle className="w-6 h-6" />
                   </div>
-                  <h3 className="text-sm font-bold text-neutral-900 dark:text-white">
+                  <h3 className="text-sm font-black font-display tracking-tight text-[#111111] dark:text-white">
                     No withdrawal requests in this view
                   </h3>
-                  <p className="text-xs text-neutral-400 mt-1">
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
                     When educators submit withdrawal requests from their Monetization tab, they will appear here.
                   </p>
                 </Card>
@@ -988,38 +985,37 @@ export default function AdminIncomeDashboard() {
                   return (
                     <Card
                       key={item.id}
-                      className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-2xl shadow-xs overflow-hidden"
                     >
                       <CardContent className="p-5 sm:p-6 space-y-4">
                         {/* Top Row: Teacher Details & Status Badge */}
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-neutral-100 dark:border-neutral-800">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-[#111111]/15 dark:border-neutral-800">
                           <div className="flex items-center gap-3">
                             {item.teacher?.photo_url ? (
                               <img
                                 src={item.teacher.photo_url}
                                 alt={item.teacher.name}
-                                className="w-11 h-11 rounded-full object-cover border border-neutral-200 dark:border-neutral-700 shrink-0"
+                                className="w-11 h-11 object-cover rounded-xl border-2 border-[#111111] shrink-0"
                               />
                             ) : (
-                              <div className="w-11 h-11 rounded-full bg-primary-100 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center shrink-0 border border-primary-200 dark:border-primary-800">
+                              <div className="w-11 h-11 bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white font-black flex items-center justify-center shrink-0 rounded-xl border-2 border-[#111111]">
                                 {item.teacher?.name?.charAt(0).toUpperCase() || 'T'}
                               </div>
                             )}
 
                             <div>
                               <div className="flex items-center gap-2">
-                                <h3 className="text-base font-bold text-neutral-900 dark:text-white">
+                                <h3 className="text-base font-black font-display tracking-tight text-[#111111] dark:text-white">
                                   {item.teacher?.name || 'Educator'}
                                 </h3>
-                                <span className="font-mono text-[10px] px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400">
+                                <span className="font-mono text-[10px] px-2 py-0.5 rounded-md border border-[#111111] bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 font-bold">
                                   ID: {item.teacher_id.slice(0, 8)}
                                 </span>
                               </div>
-                              <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-500 mt-1">
+                              <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-600 dark:text-neutral-400 mt-1">
                                 {item.teacher?.email && <span>{item.teacher.email}</span>}
                                 {item.teacher?.phone && <span>• {item.teacher.phone}</span>}
                                 {item.channel?.name && (
-                                  <span className="font-medium text-primary-700 dark:text-primary-400">
+                                  <span className="font-bold text-[#744AC8] dark:text-[#C8B8F0]">
                                     • Channel: {item.channel.name}
                                   </span>
                                 )}
@@ -1030,23 +1026,23 @@ export default function AdminIncomeDashboard() {
                           {/* Status Badge */}
                           <div className="shrink-0 self-start sm:self-center">
                             {item.status === 'completed' ? (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#111111] text-xs font-extrabold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                                 Completed
                               </span>
                             ) : item.status === 'processing' ? (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-300 dark:border-blue-800">
-                                <RefreshCw className="w-3.5 h-3.5 text-blue-600 animate-spin" />
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#111111] text-xs font-extrabold bg-blue-100 dark:bg-blue-950/60 text-blue-900 dark:text-blue-300">
+                                <RefreshCw className="w-3.5 h-3.5 text-blue-700 animate-spin" />
                                 Processing
                               </span>
                             ) : item.status === 'rejected' ? (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-800">
-                                <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#111111] text-xs font-extrabold bg-rose-100 dark:bg-rose-950/60 text-rose-900 dark:text-rose-300">
+                                <AlertCircle className="w-3.5 h-3.5 text-rose-700" />
                                 Rejected
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
-                                <Clock className="w-3.5 h-3.5 text-amber-600" />
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#111111] text-xs font-extrabold bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300">
+                                <Clock className="w-3.5 h-3.5 text-amber-700" />
                                 Pending Review
                               </span>
                             )}
@@ -1054,31 +1050,31 @@ export default function AdminIncomeDashboard() {
                         </div>
 
                         {/* Middle Row: Financials and Payment Destination */}
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-neutral-50 dark:bg-neutral-800/40 p-4 rounded-xl border border-neutral-100 dark:border-neutral-800 text-xs">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 neo-card-secondary p-4 text-xs">
                           <div>
-                            <span className="text-[10px] uppercase font-bold text-neutral-400 block">
+                            <span className="text-[10px] uppercase font-extrabold text-neutral-500 block">
                               Requested Amount
                             </span>
-                            <span className="text-lg font-black text-primary-700 dark:text-primary-400 mt-0.5 block">
+                            <span className="text-lg font-black font-display text-[#744AC8] dark:text-[#C8B8F0] mt-0.5 block">
                               ₹{reqRupees.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                             </span>
-                            <span className="text-[10px] text-neutral-400">
+                            <span className="text-[10px] text-neutral-500 font-semibold">
                               Available: ₹{availRupees.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                             </span>
                           </div>
 
                           <div>
-                            <span className="text-[10px] uppercase font-bold text-neutral-400 block">
+                            <span className="text-[10px] uppercase font-extrabold text-neutral-500 block">
                               Payout Destination ({item.payment_method === 'gpay_number' ? 'GPay Number' : 'UPI ID'})
                             </span>
                             <div className="flex items-center gap-2 mt-1">
-                              <span className="font-mono font-bold text-sm text-neutral-900 dark:text-white">
+                              <span className="font-mono font-bold text-sm text-[#111111] dark:text-white">
                                 {item.payment_address}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => handleCopy(item.payment_address || item.upi_id || item.gpay_number || "", item.id)}
-                                className="p-1 rounded text-neutral-400 hover:text-neutral-700 cursor-pointer"
+                                className="p-1 text-neutral-500 hover:text-[#111111] cursor-pointer"
                                 title="Copy payout destination"
                               >
                                 {copiedId === item.id ? (
@@ -1089,7 +1085,7 @@ export default function AdminIncomeDashboard() {
                               </button>
                             </div>
                             {item.payment_notes && (
-                              <p className="text-[11px] text-neutral-500 italic mt-0.5">
+                              <p className="text-[11px] text-neutral-600 dark:text-neutral-400 italic mt-0.5">
                                 Notes: {item.payment_notes}
                               </p>
                             )}
@@ -1097,14 +1093,14 @@ export default function AdminIncomeDashboard() {
 
                           <div className="flex flex-col justify-between">
                             <div>
-                              <span className="text-[10px] uppercase font-bold text-neutral-400 block">
+                              <span className="text-[10px] uppercase font-extrabold text-neutral-500 block">
                                 QR Code Image
                               </span>
                               {item.qr_code_url ? (
                                 <button
                                   type="button"
                                   onClick={() => setQrModalUrl(item.qr_code_url || null)}
-                                  className="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-800 hover:bg-primary-100 transition-colors cursor-pointer"
+                                  className="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-extrabold bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white rounded-lg border-2 border-[#111111] hover:bg-[#DDD0FF] transition-colors cursor-pointer"
                                 >
                                   <QrCode className="w-3.5 h-3.5" />
                                   View QR Scanner
@@ -1116,7 +1112,7 @@ export default function AdminIncomeDashboard() {
                               )}
                             </div>
 
-                            <span className="text-[10px] text-neutral-400 block pt-1">
+                            <span className="text-[10px] text-neutral-500 font-medium block pt-1">
                               Requested: {new Date(item.requested_at).toLocaleString('en-IN')}
                             </span>
                           </div>
@@ -1124,12 +1120,12 @@ export default function AdminIncomeDashboard() {
 
                         {/* Completed info banner */}
                         {item.status === 'completed' && item.utr_reference && (
-                          <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs flex flex-wrap items-center justify-between gap-2">
+                          <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border-2 border-emerald-600 text-xs flex flex-wrap items-center justify-between gap-2">
                             <span className="text-emerald-900 dark:text-emerald-200">
-                              <strong>Payment Reference / UTR:</strong> <code className="font-mono font-bold bg-white dark:bg-neutral-900 px-2 py-0.5 rounded border border-emerald-200">{item.utr_reference}</code>
+                              <strong>Payment Reference / UTR:</strong> <code className="font-mono font-bold bg-white dark:bg-neutral-900 px-2 py-0.5 rounded-md border border-[#111111]">{item.utr_reference}</code>
                             </span>
                             {item.completed_at && (
-                              <span className="text-emerald-700 dark:text-emerald-300 text-[11px]">
+                              <span className="text-emerald-800 dark:text-emerald-300 text-[11px] font-semibold">
                                 Completed on {new Date(item.completed_at).toLocaleString('en-IN')}
                               </span>
                             )}
@@ -1138,14 +1134,14 @@ export default function AdminIncomeDashboard() {
 
                         {/* Rejection info banner */}
                         {item.status === 'rejected' && item.rejection_reason && (
-                          <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-200">
+                          <div className="p-3 bg-rose-50 dark:bg-rose-950/40 rounded-xl border-2 border-rose-600 text-xs text-rose-900 dark:text-rose-200">
                             <strong>Rejection Reason:</strong> {item.rejection_reason}
                           </div>
                         )}
 
                         {/* Bottom Row: Action Buttons */}
                         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                          <span className="font-mono text-[10px] text-neutral-400">
+                          <span className="font-mono text-[10px] text-neutral-500 font-bold">
                             Req ID: {item.id}
                           </span>
 
@@ -1165,7 +1161,7 @@ export default function AdminIncomeDashboard() {
                                 variant="outline"
                                 size="sm"
                                 onClick={() => handleWithdrawalAction(item.id, 'processing')}
-                                className="text-xs h-8 text-blue-600 dark:text-blue-400 border-blue-200 hover:bg-blue-50"
+                                className="text-xs h-8 text-blue-700 dark:text-blue-400"
                               >
                                 Mark as Processing
                               </Button>
@@ -1181,7 +1177,7 @@ export default function AdminIncomeDashboard() {
                                     setWithdrawalRejectReason('');
                                     setWithdrawalActionError(null);
                                   }}
-                                  className="text-xs h-8 text-rose-600 dark:text-rose-400 border-rose-200 hover:bg-rose-50"
+                                  className="text-xs h-8 text-rose-700 dark:text-rose-400"
                                 >
                                   Reject
                                 </Button>
@@ -1194,7 +1190,7 @@ export default function AdminIncomeDashboard() {
                                     setWithdrawalAdminNotes('');
                                     setWithdrawalActionError(null);
                                   }}
-                                  className="text-xs h-8 bg-primary-600 hover:bg-primary-700 text-white font-bold"
+                                  className="text-xs h-8 font-bold"
                                 >
                                   <Check className="w-3.5 h-3.5 mr-1" />
                                   Mark as Completed
@@ -1215,58 +1211,58 @@ export default function AdminIncomeDashboard() {
 
       {/* CONFIRMATION MODAL: MARK AS PAID / COMPLETE PAYMENT */}
       {payoutModalTeacher && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 sm:p-7 space-y-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="w-full max-w-lg neo-container p-6 sm:p-7 space-y-6">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-primary-700 dark:text-primary-400 block">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#744AC8] dark:text-[#C8B8F0] block">
                   Disbursement Confirmation
                 </span>
-                <h3 className="text-xl font-black text-neutral-900 dark:text-white mt-0.5">
+                <h3 className="text-xl font-black font-display tracking-tight text-[#111111] dark:text-white mt-0.5">
                   Confirm Payout to {payoutModalTeacher.teacherName}
                 </h3>
               </div>
               <button
                 onClick={() => setPayoutModalTeacher(null)}
-                className="p-1 rounded-xl text-neutral-400 hover:text-neutral-700 dark:hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Payout Amount Highlight */}
-            <div className="p-4 rounded-2xl bg-primary-50 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800 text-center">
-              <span className="text-xs font-semibold text-primary-800 dark:text-primary-300 block">
+            <div className="p-4 bg-white dark:bg-neutral-800 rounded-xl border-2 border-[#111111] text-center">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 block">
                 Total Payout Amount
               </span>
-              <span className="text-3xl font-black text-primary-700 dark:text-primary-400 mt-1 block tracking-tight">
+              <span className="text-3xl font-black font-display text-[#111111] dark:text-white mt-1 block tracking-tight">
                 {formatRupees(payoutModalTeacher.remainingPendingAmountPaise)}
               </span>
-              <span className="text-[11px] text-primary-800/80 dark:text-primary-400/80 mt-1 block font-medium">
+              <span className="text-[11px] text-neutral-700 dark:text-neutral-400 mt-1 block font-bold">
                 This will clear {payoutModalTeacher.teacherName}&apos;s pending balance to ₹0.00
               </span>
             </div>
 
             {/* Destination Banking Details Summary */}
-            <div className="space-y-1 text-xs bg-neutral-50 dark:bg-neutral-800/60 p-4 rounded-xl border border-neutral-200 dark:border-neutral-700">
-              <span className="text-[10px] font-bold uppercase text-neutral-400 block mb-1">
+            <div className="space-y-1 text-xs neo-card-secondary p-4">
+              <span className="text-[10px] font-extrabold uppercase text-neutral-500 block mb-1">
                 Settlement Destination
               </span>
-              <p className="text-neutral-700 dark:text-neutral-300">
+              <p className="text-[#111111] dark:text-neutral-300">
                 <strong>Recipient:</strong> {payoutModalTeacher.bankDetails.accountHolderName || payoutModalTeacher.teacherName}
               </p>
               {payoutModalTeacher.bankDetails.bankName && (
-                <p className="text-neutral-700 dark:text-neutral-300">
+                <p className="text-[#111111] dark:text-neutral-300">
                   <strong>Bank:</strong> {payoutModalTeacher.bankDetails.bankName}
                 </p>
               )}
               {payoutModalTeacher.bankDetails.accountNumber && (
-                <p className="text-neutral-700 dark:text-neutral-300 font-mono">
+                <p className="text-[#111111] dark:text-neutral-300 font-mono">
                   <strong>A/C:</strong> {payoutModalTeacher.bankDetails.accountNumber} ({payoutModalTeacher.bankDetails.ifscCode})
                 </p>
               )}
               {payoutModalTeacher.bankDetails.upiId && (
-                <p className="text-neutral-700 dark:text-neutral-300">
+                <p className="text-[#111111] dark:text-neutral-300">
                   <strong>UPI:</strong> {payoutModalTeacher.bankDetails.upiId}
                 </p>
               )}
@@ -1275,7 +1271,7 @@ export default function AdminIncomeDashboard() {
             {/* Form Fields: UTR, Method, Notes */}
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
+                <label className="block text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                   Bank UTR / Payment Reference Number <span className="text-rose-500">*</span>
                 </label>
                 <Input
@@ -1285,20 +1281,20 @@ export default function AdminIncomeDashboard() {
                   className="h-10 text-xs font-mono font-bold"
                   autoFocus
                 />
-                <span className="text-[10px] text-neutral-400 mt-1 block">
+                <span className="text-[10px] text-neutral-500 mt-1 block">
                   Enter the transaction reference from your bank portal or UPI app.
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                     Transfer Method
                   </label>
                   <select
                     value={payoutMethod}
                     onChange={(e) => setPayoutMethod(e.target.value)}
-                    className="w-full h-10 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs px-3 text-neutral-900 dark:text-white"
+                    className="neo-input w-full h-10 text-xs px-3 text-[#111111] dark:text-white"
                   >
                     <option value="bank_transfer">Bank Transfer (NEFT/RTGS)</option>
                     <option value="imps">IMPS Instant</option>
@@ -1308,7 +1304,7 @@ export default function AdminIncomeDashboard() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                     Internal Notes (Optional)
                   </label>
                   <Input
@@ -1321,7 +1317,7 @@ export default function AdminIncomeDashboard() {
               </div>
 
               {payoutError && (
-                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
+                <div className="p-3 bg-rose-50 dark:bg-rose-950/60 rounded-xl border-2 border-rose-600 text-rose-800 dark:text-rose-300 text-xs font-bold flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{payoutError}</span>
                 </div>
@@ -1329,13 +1325,13 @@ export default function AdminIncomeDashboard() {
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-3 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t-2 border-[#111111]/15 dark:border-neutral-800">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setPayoutModalTeacher(null)}
                 disabled={payoutSubmitting}
-                className="rounded-xl text-xs h-10 px-4"
+                className="text-xs h-10 px-4"
               >
                 Cancel
               </Button>
@@ -1344,7 +1340,7 @@ export default function AdminIncomeDashboard() {
                 size="sm"
                 onClick={handleConfirmPayout}
                 disabled={payoutSubmitting || !payoutUtr.trim()}
-                className="rounded-xl text-xs font-bold h-10 px-5 bg-primary-600 hover:bg-primary-700 text-white shadow-sm shadow-primary-600/20"
+                className="text-xs font-bold h-10 px-5"
               >
                 {payoutSubmitting ? 'Recording Payout...' : 'Confirm External Transfer & Mark Paid'}
               </Button>
@@ -1355,21 +1351,21 @@ export default function AdminIncomeDashboard() {
 
       {/* EDIT BANK / UPI DETAILS MODAL */}
       {editBankTeacher && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-md rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="w-full max-w-md neo-container p-6 space-y-5">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-neutral-500 block">
                   Educator Banking Profile
                 </span>
-                <h3 className="text-lg font-black text-neutral-900 dark:text-white mt-0.5">
+                <h3 className="text-lg font-black font-display tracking-tight text-[#111111] dark:text-white mt-0.5">
                   Update Payout Details
                 </h3>
-                <p className="text-xs text-neutral-500">{editBankTeacher.teacherName}</p>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400">{editBankTeacher.teacherName}</p>
               </div>
               <button
                 onClick={() => setEditBankTeacher(null)}
-                className="p-1 rounded-xl text-neutral-400 hover:text-neutral-700 dark:hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1377,7 +1373,7 @@ export default function AdminIncomeDashboard() {
 
             <div className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-semibold mb-1">Account Holder Name</label>
+                <label className="block font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">Account Holder Name</label>
                 <Input
                   value={bankHolderName}
                   onChange={(e) => setBankHolderName(e.target.value)}
@@ -1387,7 +1383,7 @@ export default function AdminIncomeDashboard() {
               </div>
 
               <div>
-                <label className="block font-semibold mb-1">Bank Name</label>
+                <label className="block font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">Bank Name</label>
                 <Input
                   value={bankName}
                   onChange={(e) => setBankName(e.target.value)}
@@ -1397,7 +1393,7 @@ export default function AdminIncomeDashboard() {
               </div>
 
               <div>
-                <label className="block font-semibold mb-1">Account Number</label>
+                <label className="block font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">Account Number</label>
                 <Input
                   value={bankAccountNum}
                   onChange={(e) => setBankAccountNum(e.target.value)}
@@ -1407,7 +1403,7 @@ export default function AdminIncomeDashboard() {
               </div>
 
               <div>
-                <label className="block font-semibold mb-1">IFSC Code</label>
+                <label className="block font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">IFSC Code</label>
                 <Input
                   value={bankIfsc}
                   onChange={(e) => setBankIfsc(e.target.value.toUpperCase())}
@@ -1417,7 +1413,7 @@ export default function AdminIncomeDashboard() {
               </div>
 
               <div>
-                <label className="block font-semibold mb-1">UPI ID (Optional)</label>
+                <label className="block font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">UPI ID (Optional)</label>
                 <Input
                   value={bankUpiId}
                   onChange={(e) => setBankUpiId(e.target.value)}
@@ -1427,7 +1423,7 @@ export default function AdminIncomeDashboard() {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t-2 border-[#111111]/15 dark:border-neutral-800">
               <Button
                 variant="outline"
                 size="sm"
@@ -1441,7 +1437,7 @@ export default function AdminIncomeDashboard() {
                 size="sm"
                 onClick={handleSaveBankDetails}
                 disabled={bankSubmitting}
-                className="text-xs font-bold h-9 bg-primary-600 hover:bg-primary-700 text-white"
+                className="text-xs font-bold h-9"
               >
                 {bankSubmitting ? 'Saving...' : 'Save Bank Details'}
               </Button>
@@ -1452,14 +1448,14 @@ export default function AdminIncomeDashboard() {
 
       {/* WITHDRAWAL ACTION MODAL (COMPLETE WITH UTR OR REJECT) */}
       {withdrawalActionModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 sm:p-7 space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="w-full max-w-lg neo-container p-6 sm:p-7 space-y-5">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-primary-700 dark:text-primary-400 block">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#744AC8] dark:text-[#C8B8F0] block">
                   Withdrawal Request Settlement
                 </span>
-                <h3 className="text-xl font-black text-neutral-900 dark:text-white mt-0.5">
+                <h3 className="text-xl font-black font-display tracking-tight text-[#111111] dark:text-white mt-0.5">
                   {withdrawalActionModal.type === 'completed'
                     ? 'Confirm Payout Completion'
                     : 'Reject Withdrawal Request'}
@@ -1467,36 +1463,36 @@ export default function AdminIncomeDashboard() {
               </div>
               <button
                 onClick={() => setWithdrawalActionModal(null)}
-                className="p-1 rounded-xl text-neutral-400 hover:text-neutral-700 dark:hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Teacher and Amount Summary */}
-            <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700 text-xs space-y-1.5">
+            <div className="p-4 neo-card-secondary text-xs space-y-1.5">
               <div className="flex justify-between">
-                <span className="text-neutral-400">Teacher:</span>
-                <span className="font-bold text-neutral-900 dark:text-white">
+                <span className="text-neutral-500 font-semibold">Teacher:</span>
+                <span className="font-bold text-[#111111] dark:text-white">
                   {withdrawalActionModal.request.teacher?.name} ({withdrawalActionModal.request.teacher_id.slice(0, 8)})
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-400">Requested Amount:</span>
-                <span className="font-extrabold text-primary-700 dark:text-primary-400 text-sm">
+                <span className="text-neutral-500 font-semibold">Requested Amount:</span>
+                <span className="font-black text-[#744AC8] dark:text-[#C8B8F0] text-sm">
                   ₹{(withdrawalActionModal.request.amount_rupees || withdrawalActionModal.request.amount_paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-400">Destination:</span>
-                <span className="font-mono font-bold text-neutral-900 dark:text-white">
+                <span className="text-neutral-500 font-semibold">Destination:</span>
+                <span className="font-mono font-bold text-[#111111] dark:text-white">
                   {withdrawalActionModal.request.payment_address} ({withdrawalActionModal.request.payment_method === 'gpay_number' ? 'GPay' : 'UPI'})
                 </span>
               </div>
             </div>
 
             {withdrawalActionError && (
-              <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300">
+              <div className="p-3 bg-rose-50 dark:bg-rose-950/40 rounded-xl border-2 border-rose-600 text-xs font-bold text-rose-800 dark:text-rose-300">
                 {withdrawalActionError}
               </div>
             )}
@@ -1504,7 +1500,7 @@ export default function AdminIncomeDashboard() {
             {withdrawalActionModal.type === 'completed' ? (
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                     Bank UTR / Transaction Reference Number <span className="text-rose-500">*</span>
                   </label>
                   <Input
@@ -1514,13 +1510,13 @@ export default function AdminIncomeDashboard() {
                     className="h-10 text-xs font-mono font-bold"
                     autoFocus
                   />
-                  <span className="text-[10px] text-neutral-400 mt-1 block">
+                  <span className="text-[10px] text-neutral-500 mt-1 block">
                     This reference confirms the payment transfer to {withdrawalActionModal.request.payment_address}.
                   </span>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                     Internal Notes (Optional)
                   </label>
                   <Input
@@ -1534,7 +1530,7 @@ export default function AdminIncomeDashboard() {
             ) : (
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                     Reason for Rejection <span className="text-rose-500">*</span>
                   </label>
                   <textarea
@@ -1542,17 +1538,17 @@ export default function AdminIncomeDashboard() {
                     placeholder="Explain clearly to the educator why this request is rejected (e.g. incorrect UPI ID, pending bank verification)..."
                     value={withdrawalRejectReason}
                     onChange={(e) => setWithdrawalRejectReason(e.target.value)}
-                    className="w-full p-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs focus:ring-2 focus:ring-primary-500 outline-none"
+                    className="neo-input w-full p-3 text-xs outline-none"
                     autoFocus
                   />
-                  <span className="text-[10px] text-neutral-400 mt-1 block">
+                  <span className="text-[10px] text-neutral-500 mt-1 block">
                     Rejecting releases the reserved amount back to the educator&apos;s available withdrawable balance.
                   </span>
                 </div>
               </div>
             )}
 
-            <div className="flex justify-end gap-3 pt-2">
+            <div className="flex justify-end gap-3 pt-2 border-t-2 border-[#111111]/15 dark:border-neutral-800">
               <Button
                 variant="outline"
                 size="sm"
@@ -1567,11 +1563,8 @@ export default function AdminIncomeDashboard() {
                 size="sm"
                 onClick={() => handleWithdrawalAction(withdrawalActionModal.request.id, withdrawalActionModal.type)}
                 disabled={withdrawalSubmitting}
-                className={`text-xs font-bold h-9 text-white ${
-                  withdrawalActionModal.type === 'completed'
-                    ? 'bg-primary-600 hover:bg-primary-700'
-                    : 'bg-rose-600 hover:bg-rose-700'
-                }`}
+                variant={withdrawalActionModal.type === 'completed' ? 'primary' : 'danger'}
+                className="text-xs font-bold h-9"
               >
                 {withdrawalSubmitting
                   ? 'Processing...'
@@ -1586,22 +1579,22 @@ export default function AdminIncomeDashboard() {
 
       {/* QR CODE FULL VIEW MODAL */}
       {qrModalUrl && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/80 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-neutral-900 rounded-3xl p-6 max-w-sm w-full border border-neutral-200 dark:border-neutral-800 shadow-2xl space-y-4 text-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="neo-container p-6 max-w-sm w-full space-y-4 text-center">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-neutral-900 dark:text-white">
+              <h3 className="text-sm font-black font-display tracking-tight text-[#111111] dark:text-white">
                 Teacher QR Code
               </h3>
               <button
                 type="button"
                 onClick={() => setQrModalUrl(null)}
-                className="p-1 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="relative w-64 h-64 mx-auto rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-700 bg-white p-2">
+            <div className="relative w-64 h-64 mx-auto overflow-hidden rounded-2xl border-2 border-[#111111] bg-white p-2">
               <img
                 src={qrModalUrl}
                 alt="Teacher QR Code"
@@ -1623,55 +1616,55 @@ export default function AdminIncomeDashboard() {
 
       {/* WITHDRAWAL DETAILS MODAL */}
       {selectedWithdrawal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="w-full max-w-lg neo-container p-6 space-y-5">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-neutral-500 block">
                   Withdrawal Record
                 </span>
-                <h3 className="text-lg font-black text-neutral-900 dark:text-white mt-0.5">
+                <h3 className="text-lg font-black font-display tracking-tight text-[#111111] dark:text-white mt-0.5">
                   Request #{selectedWithdrawal.id.slice(0, 14)}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedWithdrawal(null)}
-                className="p-1 rounded-xl text-neutral-400 hover:text-neutral-700 dark:hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/80 dark:border-neutral-700 space-y-2">
+              <div className="p-3.5 neo-card-secondary space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-neutral-400">Teacher:</span>
-                  <span className="font-bold text-neutral-900 dark:text-white">{selectedWithdrawal.teacher?.name}</span>
+                  <span className="text-neutral-500 font-semibold">Teacher:</span>
+                  <span className="font-bold text-[#111111] dark:text-white">{selectedWithdrawal.teacher?.name}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-400">Teacher ID:</span>
-                  <span className="font-mono text-neutral-900 dark:text-white">{selectedWithdrawal.teacher_id}</span>
+                  <span className="text-neutral-500 font-semibold">Teacher ID:</span>
+                  <span className="font-mono text-[#111111] dark:text-white">{selectedWithdrawal.teacher_id}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-400">Channel:</span>
-                  <span className="text-neutral-900 dark:text-white">{selectedWithdrawal.channel?.name || 'N/A'}</span>
+                  <span className="text-neutral-500 font-semibold">Channel:</span>
+                  <span className="text-[#111111] dark:text-white">{selectedWithdrawal.channel?.name || 'N/A'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-400">Email &amp; Phone:</span>
-                  <span className="text-neutral-900 dark:text-white">{selectedWithdrawal.teacher?.email} • {selectedWithdrawal.teacher?.phone || 'N/A'}</span>
+                  <span className="text-neutral-500 font-semibold">Email &amp; Phone:</span>
+                  <span className="text-[#111111] dark:text-white">{selectedWithdrawal.teacher?.email} • {selectedWithdrawal.teacher?.phone || 'N/A'}</span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/80 dark:border-neutral-700">
+              <div className="grid grid-cols-2 gap-3 p-3.5 neo-card-secondary">
                 <div>
-                  <span className="text-[10px] text-neutral-400 uppercase font-bold block">Requested</span>
-                  <span className="text-base font-black text-primary-700 dark:text-primary-400">
+                  <span className="text-[10px] text-neutral-500 uppercase font-extrabold block">Requested</span>
+                  <span className="text-base font-black font-display text-[#744AC8] dark:text-[#C8B8F0]">
                     ₹{(selectedWithdrawal.amount_rupees || selectedWithdrawal.amount_paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-neutral-400 uppercase font-bold block">Status</span>
-                  <span className="text-sm font-bold capitalize text-neutral-900 dark:text-white">
+                  <span className="text-[10px] text-neutral-500 uppercase font-extrabold block">Status</span>
+                  <span className="text-sm font-bold capitalize text-[#111111] dark:text-white">
                     {selectedWithdrawal.status}
                   </span>
                 </div>
@@ -1679,28 +1672,28 @@ export default function AdminIncomeDashboard() {
 
               <div className="space-y-1.5 px-1">
                 <div className="flex justify-between">
-                  <span className="text-neutral-400">Payout Method:</span>
-                  <span className="font-semibold text-neutral-900 dark:text-white capitalize">{selectedWithdrawal.payment_method.replace('_', ' ')}</span>
+                  <span className="text-neutral-500 font-semibold">Payout Method:</span>
+                  <span className="font-bold text-[#111111] dark:text-white capitalize">{selectedWithdrawal.payment_method.replace('_', ' ')}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-400">Destination:</span>
-                  <span className="font-mono font-bold text-neutral-900 dark:text-white">{selectedWithdrawal.payment_address}</span>
+                  <span className="text-neutral-500 font-semibold">Destination:</span>
+                  <span className="font-mono font-bold text-[#111111] dark:text-white">{selectedWithdrawal.payment_address}</span>
                 </div>
                 {selectedWithdrawal.utr_reference && (
                   <div className="flex justify-between">
-                    <span className="text-neutral-400">UTR Reference:</span>
-                    <span className="font-mono font-bold text-emerald-600">{selectedWithdrawal.utr_reference}</span>
+                    <span className="text-neutral-500 font-semibold">UTR Reference:</span>
+                    <span className="font-mono font-bold text-emerald-700">{selectedWithdrawal.utr_reference}</span>
                   </div>
                 )}
                 {selectedWithdrawal.rejection_reason && (
                   <div className="flex justify-between">
-                    <span className="text-neutral-400">Rejection Reason:</span>
-                    <span className="text-rose-600 font-medium">{selectedWithdrawal.rejection_reason}</span>
+                    <span className="text-neutral-500 font-semibold">Rejection Reason:</span>
+                    <span className="text-rose-700 font-bold">{selectedWithdrawal.rejection_reason}</span>
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <span className="text-neutral-400">Submitted:</span>
-                  <span className="text-neutral-600 dark:text-neutral-300">{new Date(selectedWithdrawal.requested_at).toLocaleString('en-IN')}</span>
+                  <span className="text-neutral-500 font-semibold">Submitted:</span>
+                  <span className="text-neutral-700 dark:text-neutral-300">{new Date(selectedWithdrawal.requested_at).toLocaleString('en-IN')}</span>
                 </div>
               </div>
             </div>
@@ -1710,7 +1703,7 @@ export default function AdminIncomeDashboard() {
                 variant="outline"
                 size="sm"
                 onClick={() => setSelectedWithdrawal(null)}
-                className="text-xs rounded-xl"
+                className="text-xs"
               >
                 Close
               </Button>
@@ -1721,88 +1714,88 @@ export default function AdminIncomeDashboard() {
 
       {/* TRANSACTION DETAILS MODAL */}
       {selectedTx && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="w-full max-w-lg neo-container p-6 space-y-5">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-neutral-500 block">
                   Authoritative Transaction Record
                 </span>
-                <h3 className="text-lg font-black text-neutral-900 dark:text-white mt-0.5">
+                <h3 className="text-lg font-black font-display tracking-tight text-[#111111] dark:text-white mt-0.5">
                   Transaction #{selectedTx.transactionId.slice(0, 14)}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedTx(null)}
-                className="p-1 rounded-xl text-neutral-400 hover:text-neutral-700 dark:hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-2.5 text-xs">
-              <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/80 dark:border-neutral-700 space-y-2">
+              <div className="p-3.5 neo-card-secondary space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-neutral-400">Razorpay Payment ID:</span>
-                  <span className="font-mono font-bold text-neutral-900 dark:text-white">
+                  <span className="text-neutral-500 font-semibold">Razorpay Payment ID:</span>
+                  <span className="font-mono font-bold text-[#111111] dark:text-white">
                     {selectedTx.razorpayPaymentId || 'N/A'}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-400">Razorpay Order ID:</span>
-                  <span className="font-mono text-neutral-900 dark:text-white">
+                  <span className="text-neutral-500 font-semibold">Razorpay Order ID:</span>
+                  <span className="font-mono text-[#111111] dark:text-white">
                     {selectedTx.razorpayOrderId || 'N/A'}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-400">Student Name & ID:</span>
-                  <span className="font-medium text-neutral-900 dark:text-white">
+                  <span className="text-neutral-500 font-semibold">Student Name & ID:</span>
+                  <span className="font-bold text-[#111111] dark:text-white">
                     {selectedTx.studentName} ({selectedTx.studentId?.slice(0, 8)})
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-400">Educator & Channel:</span>
-                  <span className="font-medium text-neutral-900 dark:text-white">
+                  <span className="text-neutral-500 font-semibold">Educator & Channel:</span>
+                  <span className="font-bold text-[#111111] dark:text-white">
                     {selectedTx.teacherName} &bull; {selectedTx.channelName}
                   </span>
                 </div>
               </div>
 
               {/* Financial split */}
-              <div className="grid grid-cols-3 gap-2 p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/80 dark:border-neutral-700 text-center">
+              <div className="grid grid-cols-3 gap-2 p-3.5 neo-card-secondary text-center">
                 <div>
-                  <span className="text-[10px] text-neutral-400 block font-bold uppercase">Total Paid</span>
-                  <span className="text-sm font-black text-neutral-900 dark:text-white">
+                  <span className="text-[10px] text-neutral-500 block font-extrabold uppercase">Total Paid</span>
+                  <span className="text-sm font-black font-display text-[#111111] dark:text-white">
                     {formatRupees(selectedTx.totalAmountPaise)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-primary-700 dark:text-primary-400 block font-bold uppercase">Platform Fee</span>
-                  <span className="text-sm font-black text-primary-700 dark:text-primary-400">
+                  <span className="text-[10px] text-[#744AC8] dark:text-[#C8B8F0] block font-extrabold uppercase">Platform Fee</span>
+                  <span className="text-sm font-black font-display text-[#744AC8] dark:text-[#C8B8F0]">
                     {formatRupees(selectedTx.platformFeePaise)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-neutral-700 dark:text-neutral-300 block font-bold uppercase">Teacher Earning</span>
-                  <span className="text-sm font-black text-neutral-900 dark:text-white">
+                  <span className="text-[10px] text-neutral-700 dark:text-neutral-300 block font-extrabold uppercase">Teacher Earning</span>
+                  <span className="text-sm font-black font-display text-[#111111] dark:text-white">
                     {formatRupees(selectedTx.teacherEarningPaise)}
                   </span>
                 </div>
               </div>
 
               <div className="flex justify-between items-center px-1">
-                <span className="text-neutral-400">Payment Status:</span>
-                <span className="font-bold text-primary-700 dark:text-primary-400 uppercase">{selectedTx.paymentStatus}</span>
+                <span className="text-neutral-500 font-semibold">Payment Status:</span>
+                <span className="font-extrabold text-[#744AC8] dark:text-[#C8B8F0] uppercase">{selectedTx.paymentStatus}</span>
               </div>
               <div className="flex justify-between items-center px-1">
-                <span className="text-neutral-400">Educator Payout:</span>
-                <span className="font-bold text-neutral-900 dark:text-white capitalize">
+                <span className="text-neutral-500 font-semibold">Educator Payout:</span>
+                <span className="font-bold text-[#111111] dark:text-white capitalize">
                   {selectedTx.teacherPayoutStatus.replace('_', ' ')}
                 </span>
               </div>
               <div className="flex justify-between items-center px-1">
-                <span className="text-neutral-400">Captured At:</span>
-                <span className="text-neutral-600 dark:text-neutral-300">
+                <span className="text-neutral-500 font-semibold">Captured At:</span>
+                <span className="text-neutral-700 dark:text-neutral-300">
                   {new Date(selectedTx.paymentDate).toLocaleString('en-IN')}
                 </span>
               </div>
@@ -1813,7 +1806,7 @@ export default function AdminIncomeDashboard() {
                 variant="outline"
                 size="sm"
                 onClick={() => setSelectedTx(null)}
-                className="text-xs rounded-xl"
+                className="text-xs"
               >
                 Close
               </Button>

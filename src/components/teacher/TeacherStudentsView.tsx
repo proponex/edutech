@@ -223,8 +223,8 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
             packageType: sub.package_type || 'channel',
             status: sub.status || 'active',
             paymentDate: linkedTx?.created_at || sub.created_at,
-            amountPaidPaise: linkedTx ? Number(linkedTx.amount_paise) : 120000,
-            teacherEarningsPaise: linkedEarn ? Number(linkedEarn.teacher_share_paise) : 100000,
+            amountPaidPaise: linkedTx ? Number(linkedTx.amount_paise) : 0,
+            teacherEarningsPaise: linkedEarn ? Number(linkedEarn.teacher_share_paise) : 0,
             startsAt: sub.starts_at || sub.created_at,
             expiresAt: sub.expires_at,
             daysRemaining: daysRem,
@@ -364,30 +364,24 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
   return (
     <div className="space-y-6 font-sans">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200 dark:border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b-[3px] border-[#111111] dark:border-neutral-800">
         <div>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-50 text-primary-800 dark:bg-primary-950/80 dark:text-primary-300 border border-primary-200 dark:border-primary-800">
-              <Users className="w-3.5 h-3.5 text-primary-600" />
-              Tab 2 &bull; Active Students Directory
-            </span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white font-display">
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#111111] dark:text-white font-display">
             Active Subscribed Students
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+          <p className="text-xs sm:text-sm font-medium text-[#434343] dark:text-neutral-400 mt-1">
             Organized by class and channel. Displays only learners with active subscriptions.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="relative w-64">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#434343]" />
             <Input
               placeholder="Search active students..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-8 h-9 text-xs rounded-xl"
+              className="pl-8 h-9 text-xs"
             />
           </div>
           <Button
@@ -406,14 +400,14 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
       {loading ? (
         <div className="space-y-4">
           {[1, 2].map((i) => (
-            <div key={i} className="h-28 bg-neutral-100 dark:bg-neutral-800/60 rounded-3xl animate-pulse" />
+            <div key={i} className="h-28 neo-container animate-pulse" />
           ))}
         </div>
       ) : groups.length === 0 ? (
-        <Card className="p-12 text-center border-dashed border-2 border-neutral-300 dark:border-neutral-800 rounded-3xl">
-          <Users className="w-10 h-10 text-neutral-400 mx-auto mb-3" />
-          <h3 className="text-lg font-bold text-neutral-900 dark:text-white">No Channels Found</h3>
-          <p className="text-xs text-neutral-500 mt-1">Create a channel in Overview to start enrolling students.</p>
+        <Card className="neo-container p-12 text-center">
+          <Users className="w-10 h-10 text-[#111111] mx-auto mb-3" />
+          <h3 className="text-xl font-black text-[#111111] dark:text-white font-display">No Channels Found</h3>
+          <p className="text-xs font-medium text-[#434343] mt-1">Create a channel in Overview to start enrolling students.</p>
         </Card>
       ) : (
         <div className="space-y-6">
@@ -432,44 +426,48 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
             return (
               <div
                 key={group.channel.id}
-                className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-3xl overflow-hidden shadow-sm"
+                className="neo-container overflow-hidden"
               >
                 {/* Expandable Class/Channel Header */}
                 <button
                   type="button"
                   onClick={() => toggleSection(group.channel.id)}
-                  className="w-full px-6 py-4.5 bg-neutral-50/70 dark:bg-neutral-800/40 hover:bg-neutral-100/60 dark:hover:bg-neutral-800/70 border-b border-neutral-200/80 dark:border-neutral-800 transition-colors flex items-center justify-between cursor-pointer text-left"
+                  className={`w-full px-6 py-4.5 bg-white dark:bg-neutral-800/40 hover:bg-[#EEE8FF] dark:hover:bg-neutral-800/70 transition-colors flex items-center justify-between gap-3 cursor-pointer text-left ${
+                    isExpanded
+                      ? 'rounded-t-[14px] border-b-[3px] border-[#111111] dark:border-neutral-800'
+                      : 'rounded-[14px]'
+                  }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-primary-100 dark:bg-primary-950/80 text-primary-800 dark:text-primary-300 font-bold flex items-center justify-center text-sm">
+                    <div className="w-9 h-9 bg-[#EEE8FF] rounded-xl border-2 border-[#111111] dark:bg-primary-950/80 text-[#111111] dark:text-primary-300 font-bold flex items-center justify-center text-sm">
                       <GraduationCap className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="text-base font-extrabold text-neutral-900 dark:text-white font-display">
+                      <h3 className="text-base sm:text-lg font-black text-[#111111] dark:text-white font-display">
                         Class {group.classLabel} – {group.channel.name} ({group.activeStudents.length} active students)
                       </h3>
-                      <p className="text-[11px] text-neutral-500">
+                      <p className="text-[11px] font-medium text-[#434343]">
                         {group.activeStudents.length} Active {group.activeStudents.length === 1 ? 'Student' : 'Students'}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-950 text-primary-800 dark:text-primary-300 border border-primary-200 dark:border-primary-800">
+                    <span className="text-xs font-extrabold px-3 py-1 bg-white dark:bg-primary-950 text-[#111111] dark:text-primary-300 rounded-xl border-2 border-[#111111]">
                       {group.activeStudents.length} Active
                     </span>
-                    <div className="p-1 rounded-lg text-neutral-400">
-                      {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                    <div className="p-1.5 rounded-lg border border-[#111111]/25 bg-[#FAF8FF] text-[#111111]">
+                      {isExpanded ? <ChevronDown className="w-5 h-5 stroke-[2.5]" /> : <ChevronRight className="w-5 h-5 stroke-[2.5]" />}
                     </div>
                   </div>
                 </button>
 
                 {/* Section Content: Table */}
                 {isExpanded && (
-                  <div className="animate-in fade-in duration-150">
+                  <div className="rounded-b-[14px] overflow-hidden animate-in fade-in duration-150">
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-neutral-50 dark:bg-neutral-800/60 border-b border-neutral-100 dark:border-neutral-800 text-neutral-500 uppercase font-black tracking-wider text-[10px]">
+                        <thead className="bg-white dark:bg-neutral-800/60 border-b-2 border-[#111111] dark:border-neutral-800 text-[#111111] uppercase font-black tracking-wider text-[10px]">
                           <tr>
                             <th className="py-3 px-5 w-16 text-center">S.No</th>
                             <th className="py-3 px-5">Student Name</th>
@@ -477,10 +475,10 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
                             <th className="py-3 px-5 text-center w-24">View</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                        <tbody className="divide-y divide-[#111111]/15 dark:divide-neutral-800">
                           {filteredStudents.length === 0 ? (
                             <tr>
-                              <td colSpan={4} className="py-10 text-center text-neutral-400">
+                              <td colSpan={4} className="py-10 text-center font-bold text-[#434343]">
                                 {searchTerm ? 'No active students matching search.' : 'No active subscribed students in this channel.'}
                               </td>
                             </tr>
@@ -488,43 +486,43 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
                             filteredStudents.map((student, sIdx) => (
                               <tr
                                 key={student.studentId}
-                                className="hover:bg-neutral-50/70 dark:hover:bg-neutral-800/40 transition-colors"
+                                className="hover:bg-[#FAF8FF] dark:hover:bg-neutral-800/40 transition-colors"
                               >
                                 {/* S.No */}
-                                <td className="py-3.5 px-5 text-center font-bold text-neutral-500">
+                                <td className="py-3.5 px-5 text-center font-black text-[#434343]">
                                   {sIdx + 1}
                                 </td>
 
                                 {/* Student Name */}
                                 <td className="py-3.5 px-5">
                                   <div className="flex items-center gap-2.5">
-                                    <div className="w-8 h-8 rounded-full bg-primary-600 text-white font-bold flex items-center justify-center text-xs shrink-0 shadow-xs">
+                                    <div className="w-8 h-8 bg-[#111111] rounded-lg border-2 border-[#111111] text-white font-black font-display flex items-center justify-center text-xs shrink-0">
                                       {student.name.slice(0, 2).toUpperCase()}
                                     </div>
                                     <div>
-                                      <span className="font-bold text-neutral-900 dark:text-white block text-sm">
+                                      <span className="font-black text-[#111111] dark:text-white font-display block text-sm">
                                         {student.name}
                                       </span>
-                                      <span className="text-[10px] text-neutral-400">{student.email || 'No email provided'}</span>
+                                      <span className="text-[10px] font-medium text-[#434343]">{student.email || 'No email provided'}</span>
                                     </div>
                                   </div>
                                 </td>
 
                                 {/* Student ID */}
-                                <td className="py-3.5 px-5 font-mono text-[11px] text-neutral-600 dark:text-neutral-300">
+                                <td className="py-3.5 px-5 font-mono text-[11px] font-bold text-[#111111] dark:text-neutral-300">
                                   {student.studentId}
                                 </td>
 
                                 {/* View Arrow Button */}
                                 <td className="py-3.5 px-5 text-center">
                                   <Button
-                                    size="sm"
-                                    variant="ghost"
+                                    size="icon"
+                                    variant="outline"
                                     onClick={() => setSelectedStudent(student)}
-                                    className="w-8 h-8 p-0 rounded-full text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-950/60 inline-flex items-center justify-center cursor-pointer transition-transform hover:scale-110"
+                                    className="w-9 h-9 inline-flex items-center justify-center cursor-pointer"
                                     title="View Student Profile & Academic Progress"
                                   >
-                                    <ChevronRight className="w-4 h-4" />
+                                    <ChevronRight className="w-5 h-5 stroke-[2.5]" />
                                   </Button>
                                 </td>
                               </tr>
@@ -545,19 +543,19 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
       {/* STUDENT DETAILED PROFILE MODAL */}
       {/* ========================================================================= */}
       {selectedStudent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/70 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 sm:p-7 space-y-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="neo-container overflow-hidden flex flex-col w-full max-w-2xl max-h-[90vh]">
             {/* Modal Header */}
-            <div className="flex items-start justify-between pb-4 border-b border-neutral-100 dark:border-neutral-800">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-primary-600 text-white font-extrabold flex items-center justify-center text-base shrink-0 shadow-sm">
+            <div className="shrink-0 flex items-start justify-between gap-4 px-6 pt-6 pb-4 sm:px-7 sm:pt-7 border-b-[3px] border-[#111111] dark:border-neutral-800 bg-white rounded-t-[14px]">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-12 h-12 bg-[#111111] rounded-xl border-2 border-[#111111] text-white font-black font-display flex items-center justify-center text-base shrink-0 shadow-[3px_3px_0_#A394C5]">
                   {selectedStudent.name.slice(0, 2).toUpperCase()}
                 </div>
-                <div>
-                  <h3 className="text-xl font-extrabold text-neutral-900 dark:text-white">
+                <div className="min-w-0">
+                  <h3 className="text-2xl font-black text-[#111111] dark:text-white font-display truncate">
                     {selectedStudent.name}
                   </h3>
-                  <p className="text-xs text-neutral-400 capitalize">
+                  <p className="text-xs font-medium text-[#434343] capitalize">
                     Active Subscriber &bull; {selectedStudent.className} &bull; {selectedStudent.boardName}
                   </p>
                 </div>
@@ -565,89 +563,91 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
               <button
                 type="button"
                 onClick={() => setSelectedStudent(null)}
-                className="p-1.5 rounded-xl text-neutral-400 hover:text-neutral-700 dark:hover:text-white cursor-pointer"
+                className="shrink-0 p-1.5 rounded-xl border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
+            <div className="flex-1 min-h-0 overflow-y-auto px-6 py-5 sm:px-7 sm:py-6 space-y-6">
+
             {/* 1. STUDENT INFORMATION */}
             <div className="space-y-3">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
+              <span className="text-xs font-black uppercase tracking-wider text-[#111111] font-display flex items-center gap-1.5">
                 <Users className="w-3.5 h-3.5" />
                 Student Information
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/80 dark:border-neutral-700/80 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] text-xs">
                 <div>
-                  <span className="text-[10px] text-neutral-400 uppercase font-bold block">Student ID</span>
-                  <span className="font-mono text-neutral-900 dark:text-white font-semibold">{selectedStudent.studentId}</span>
+                  <span className="text-[10px] text-[#434343] uppercase font-bold block">Student ID</span>
+                  <span className="font-mono text-[#111111] dark:text-white font-bold">{selectedStudent.studentId}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-neutral-400 uppercase font-bold block">Email Address</span>
-                  <span className="text-neutral-900 dark:text-white">{selectedStudent.email || 'Not Provided'}</span>
+                  <span className="text-[10px] text-[#434343] uppercase font-bold block">Email Address</span>
+                  <span className="text-[#111111] dark:text-white font-medium">{selectedStudent.email || 'Not Provided'}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-neutral-400 uppercase font-bold block">Phone Number</span>
-                  <span className="text-neutral-900 dark:text-white">{selectedStudent.phone || 'Not Provided'}</span>
+                  <span className="text-[10px] text-[#434343] uppercase font-bold block">Phone Number</span>
+                  <span className="text-[#111111] dark:text-white font-medium">{selectedStudent.phone || 'Not Provided'}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-neutral-400 uppercase font-bold block">Enrolled Channel</span>
-                  <span className="text-primary-700 dark:text-primary-400 font-bold">{selectedStudent.channelName}</span>
+                  <span className="text-[10px] text-[#434343] uppercase font-bold block">Enrolled Channel</span>
+                  <span className="text-[#6B45B8] dark:text-primary-400 font-black">{selectedStudent.channelName}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-neutral-400 uppercase font-bold block">Grade / Class</span>
-                  <span className="text-neutral-900 dark:text-white">{selectedStudent.className || 'General'}</span>
+                  <span className="text-[10px] text-[#434343] uppercase font-bold block">Grade / Class</span>
+                  <span className="text-[#111111] dark:text-white font-semibold">{selectedStudent.className || 'General'}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-neutral-400 uppercase font-bold block">Educational Board</span>
-                  <span className="text-neutral-900 dark:text-white">{selectedStudent.boardName || 'State Board'}</span>
+                  <span className="text-[10px] text-[#434343] uppercase font-bold block">Educational Board</span>
+                  <span className="text-[#111111] dark:text-white font-semibold">{selectedStudent.boardName || 'State Board'}</span>
                 </div>
               </div>
             </div>
 
             {/* 2. ACADEMIC PERFORMANCE */}
             <div className="space-y-3">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
+              <span className="text-xs font-black uppercase tracking-wider text-[#111111] font-display flex items-center gap-1.5">
                 <TrendingUp className="w-3.5 h-3.5" />
                 Academic Performance &amp; Learning Progress
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-3.5 rounded-2xl bg-primary-50 dark:bg-primary-950/40 border border-primary-200 dark:border-primary-800 text-center">
-                  <span className="text-[10px] font-bold text-primary-700 dark:text-primary-300 uppercase block">Completed</span>
-                  <span className="text-2xl font-black text-neutral-900 dark:text-white">
+                <div className="p-3.5 bg-white dark:bg-primary-950/40 rounded-xl border-2 border-[#111111] text-center">
+                  <span className="text-[10px] font-black text-[#111111] dark:text-primary-300 uppercase block">Completed</span>
+                  <span className="text-2xl font-black text-[#111111] dark:text-white font-display">
                     {selectedStudent.academic.percentageCompleted}%
                   </span>
-                  <span className="text-[10px] text-neutral-400 block mt-0.5">
+                  <span className="text-[10px] font-semibold text-[#434343] block mt-0.5">
                     {selectedStudent.academic.completedItems} / {selectedStudent.academic.totalContentItems} items
                   </span>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/80 dark:border-neutral-700/80 text-center">
-                  <span className="text-[10px] font-bold text-neutral-400 uppercase block">Videos Watched</span>
-                  <span className="text-2xl font-black text-neutral-900 dark:text-white">
+                <div className="p-3.5 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] text-center">
+                  <span className="text-[10px] font-black text-[#434343] uppercase block">Videos Watched</span>
+                  <span className="text-2xl font-black text-[#111111] dark:text-white font-display">
                     {selectedStudent.academic.videosCompleted}
                   </span>
-                  <span className="text-[10px] text-neutral-400 block mt-0.5">
+                  <span className="text-[10px] font-semibold text-[#434343] block mt-0.5">
                     out of {selectedStudent.academic.totalVideos} videos
                   </span>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/80 dark:border-neutral-700/80 text-center">
-                  <span className="text-[10px] font-bold text-neutral-400 uppercase block">Quizzes Done</span>
-                  <span className="text-2xl font-black text-neutral-900 dark:text-white">
+                <div className="p-3.5 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] text-center">
+                  <span className="text-[10px] font-black text-[#434343] uppercase block">Quizzes Done</span>
+                  <span className="text-2xl font-black text-[#111111] dark:text-white font-display">
                     {selectedStudent.academic.quizzesCompleted}
                   </span>
-                  <span className="text-[10px] text-neutral-400 block mt-0.5">
+                  <span className="text-[10px] font-semibold text-[#434343] block mt-0.5">
                     out of {selectedStudent.academic.totalQuizzes} quizzes
                   </span>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/80 dark:border-neutral-700/80 text-center">
-                  <span className="text-[10px] font-bold text-neutral-400 uppercase block">Avg Score</span>
-                  <span className="text-2xl font-black text-neutral-900 dark:text-white">
+                <div className="p-3.5 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] text-center">
+                  <span className="text-[10px] font-black text-[#434343] uppercase block">Avg Score</span>
+                  <span className="text-2xl font-black text-[#111111] dark:text-white font-display">
                     {selectedStudent.academic.averageScore !== null ? `${selectedStudent.academic.averageScore}%` : 'N/A'}
                   </span>
-                  <span className="text-[10px] text-neutral-400 block mt-0.5">
+                  <span className="text-[10px] font-semibold text-[#434343] block mt-0.5">
                     {selectedStudent.academic.averageScore !== null ? 'Graded assessments' : 'No tests taken'}
                   </span>
                 </div>
@@ -655,22 +655,22 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
 
               {/* Subject-Wise & Chapter-Wise Breakdown */}
               {Object.keys(selectedStudent.academic.subjectWiseProgress).length > 0 && (
-                <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/80 dark:border-neutral-700/80 space-y-3">
-                  <span className="text-[11px] font-bold text-neutral-500 uppercase tracking-wider block">
+                <div className="p-4 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] space-y-3">
+                  <span className="text-[11px] font-black text-[#111111] uppercase tracking-wider font-display block">
                     Subject-Wise Syllabus Progress
                   </span>
                   <div className="space-y-2">
                     {Object.entries(selectedStudent.academic.subjectWiseProgress).map(([subj, prog]) => (
                       <div key={subj} className="space-y-1">
-                        <div className="flex justify-between text-xs font-semibold">
+                        <div className="flex justify-between text-xs font-bold">
                           <span>{subj}</span>
-                          <span className="text-primary-700 dark:text-primary-400 font-bold">
+                          <span className="text-[#6B45B8] dark:text-primary-400 font-black">
                             {prog.completed} / {prog.total} ({prog.percentage}%)
                           </span>
                         </div>
-                        <div className="w-full h-1.5 rounded-full bg-neutral-200 dark:bg-neutral-700 overflow-hidden">
+                        <div className="w-full h-2 border border-[#111111] bg-white dark:bg-neutral-700 overflow-hidden">
                           <div
-                            className="h-full bg-primary-600 rounded-full transition-all"
+                            className="h-full bg-[#9677D9] transition-all"
                             style={{ width: `${prog.percentage}%` }}
                           />
                         </div>
@@ -683,7 +683,7 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
 
             {/* 3. SUBSCRIPTION INFORMATION */}
             <div className="space-y-3">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
+              <span className="text-xs font-black uppercase tracking-wider text-[#111111] font-display flex items-center gap-1.5">
                 <CreditCard className="w-3.5 h-3.5" />
                 Subscription &amp; Payment Information
               </span>
@@ -691,37 +691,33 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
                 {selectedStudent.subscriptions.map((sub, i) => (
                   <div
                     key={sub.id || i}
-                    className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/80 dark:border-neutral-700/80 space-y-2 text-xs"
+                    className="p-4 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] space-y-2 text-xs"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-extrabold text-sm text-neutral-900 dark:text-white">
+                      <span className="font-black text-sm text-[#111111] dark:text-white font-display">
                         {sub.subjectName || 'Entire Channel'}
                       </span>
                       <LiveCountdownBadge expiresAt={sub.expiresAt} variant="full" />
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-neutral-200/60 dark:border-neutral-700/60">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t-2 border-[#111111]/15">
                       <div>
-                        <span className="text-[10px] text-neutral-400 block font-bold uppercase">Payment Date</span>
-                        <span className="font-mono text-neutral-900 dark:text-white">
+                        <span className="text-[10px] text-[#434343] block font-bold uppercase">Payment Date</span>
+                        <span className="font-mono font-bold text-[#111111] dark:text-white">
                           {sub.paymentDate ? new Date(sub.paymentDate).toLocaleDateString() : 'Active'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-neutral-400 block font-bold uppercase">Amount Paid</span>
-                        <span className="font-bold text-neutral-900 dark:text-white">
-                          {formatRupees(sub.amountPaidPaise || 120000)}
+                        <span className="text-[10px] text-[#434343] block font-bold uppercase">Your Earning</span>
+                        <span className="font-black text-[#6B45B8] dark:text-primary-400">
+                          {sub.teacherEarningsPaise && sub.teacherEarningsPaise > 0
+                            ? formatRupees(sub.teacherEarningsPaise)
+                            : 'Active'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-neutral-400 block font-bold uppercase">Teacher Earnings</span>
-                        <span className="font-black text-primary-700 dark:text-primary-400">
-                          {formatRupees(sub.teacherEarningsPaise || 100000)}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-[10px] text-neutral-400 block font-bold uppercase">Expires On</span>
-                        <span className="font-mono text-neutral-900 dark:text-white">
+                        <span className="text-[10px] text-[#434343] block font-bold uppercase">Expires On</span>
+                        <span className="font-mono font-bold text-[#111111] dark:text-white">
                           {sub.expiresAt ? new Date(sub.expiresAt).toLocaleDateString() : '28 days'}
                         </span>
                       </div>
@@ -730,14 +726,15 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
                 ))}
               </div>
             </div>
+            </div>
 
             {/* Modal Footer */}
-            <div className="flex justify-end pt-3 border-t border-neutral-100 dark:border-neutral-800">
+            <div className="shrink-0 flex justify-end px-6 py-4 sm:px-7 border-t-[3px] border-[#111111] dark:border-neutral-800 bg-white rounded-b-[14px]">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setSelectedStudent(null)}
-                className="text-xs rounded-xl cursor-pointer"
+                className="text-xs cursor-pointer"
               >
                 Close
               </Button>

@@ -56,11 +56,11 @@ export function GoogleButton({
       type="button"
       onClick={handleGoogleSignIn}
       disabled={loading}
-      className={`w-full py-3 px-4 rounded-2xl bg-white border border-[#DCCFFF] hover:border-[#6244A6] hover:bg-[#F8F6FF] text-[#1E1035] font-bold text-sm shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed group ${className}`}
+      className={`neo-button-secondary w-full py-3 px-4 text-sm flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed group ${className}`}
     >
       {loading ? (
         <>
-          <div className="w-5 h-5 border-2 border-[#6244A6] border-t-transparent rounded-full animate-spin" />
+          <div className="w-5 h-5 border-2 border-[#111111] border-t-transparent rounded-full animate-spin" />
           <span>Connecting to Google…</span>
         </>
       ) : (
@@ -84,7 +84,7 @@ export function GoogleButton({
               d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
             />
           </svg>
-          <span className="group-hover:text-[#130924] transition-colors">{text}</span>
+          <span className="text-[#111111] transition-colors">{text}</span>
         </>
       )}
     </button>

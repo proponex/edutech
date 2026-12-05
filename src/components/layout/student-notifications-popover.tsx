@@ -135,31 +135,29 @@ export function StudentNotificationsPopover({
       aria-modal="true"
       aria-label="Student Notifications and Updates"
       onClick={(e) => e.stopPropagation()}
-      className={`absolute right-0 mt-3 rounded-3xl bg-white/95 dark:bg-[#1A1429]/95 border border-white/80 dark:border-white/10 shadow-[0_20px_50px_rgba(30,16,53,0.18)] p-4 sm:p-5 z-[100] animate-in fade-in zoom-in-95 backdrop-blur-2xl text-[#1E1035] transition-all duration-300 ${
-        viewMode === 'all' ? 'w-[90vw] sm:w-[480px] max-w-[500px]' : 'w-80 sm:w-96'
-      }`}
+      className="absolute right-0 mt-3 neo-container p-4 sm:p-5 z-[100] animate-in fade-in zoom-in-95 text-[#111111] flex flex-col w-[90vw] sm:w-[480px] max-w-[calc(100vw-6.5rem)] h-[min(520px,calc(100vh-6.75rem))] max-h-[calc(100dvh-6.75rem)]"
     >
       {/* Header Bar */}
-      <div className="flex items-center justify-between pb-3.5 border-b border-[#EEE8FF] gap-2">
+      <div className="shrink-0 flex items-center justify-between pb-3.5 border-b-2 border-[#111111] gap-2">
         <div className="flex items-center gap-2 min-w-0">
           {viewMode === 'all' && (
             <button
               type="button"
               onClick={() => setViewMode('recent')}
-              className="p-1 rounded-lg hover:bg-[#EEE8FF] text-[#6244A6] transition-colors cursor-pointer"
+              className="p-1 rounded-lg border-2 border-[#111111] bg-white hover:bg-[#EEE8FF] text-[#111111] transition-colors cursor-pointer"
               title="Back to Recent"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
           )}
-          <div className="w-8 h-8 rounded-xl bg-[#EEE8FF] text-[#6244A6] flex items-center justify-center shrink-0 shadow-2xs font-bold">
+          <div className="w-8 h-8 rounded-xl border-2 border-[#111111] bg-[#EEE8FF] text-[#111111] flex items-center justify-center shrink-0 font-bold">
             <Bell className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-extrabold text-sm sm:text-base text-[#1E1035] truncate leading-tight">
+            <h3 className="font-display font-black text-sm sm:text-base text-[#111111] truncate leading-tight">
               {viewMode === 'all' ? 'All Updates' : 'Notifications'}
             </h3>
-            <span className="text-[10px] font-semibold text-[#5F5875]">
+            <span className="text-[10px] font-semibold text-[#434343]">
               {total > 0 ? `${total} updates available` : 'Stay informed on lessons & tests'}
             </span>
           </div>
@@ -170,7 +168,7 @@ export function StudentNotificationsPopover({
             <button
               type="button"
               onClick={handleMarkAllRead}
-              className="text-[11px] font-bold text-[#6244A6] hover:text-[#130924] px-2 py-1 rounded-lg hover:bg-[#EEE8FF] transition-colors flex items-center gap-1 cursor-pointer"
+              className="text-[11px] font-extrabold text-[#111111] px-2 py-1 rounded-lg border border-[#111111] bg-[#F8F6FF] hover:bg-[#EEE8FF] transition-colors flex items-center gap-1 cursor-pointer"
               title="Mark all notifications as read"
             >
               <CheckCheck className="w-3.5 h-3.5" />
@@ -180,24 +178,24 @@ export function StudentNotificationsPopover({
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-lg hover:bg-[#EEE8FF] text-[#5F5875] hover:text-[#130924] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-lg border-2 border-[#111111] bg-white hover:bg-[#EEE8FF] text-[#111111] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close notifications"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4 stroke-[2.5]" />
           </button>
         </div>
       </div>
 
       {/* View Switcher Toggle Pills */}
-      <div className="pt-2.5 pb-2 flex items-center justify-between gap-2">
-        <div className="inline-flex p-1 rounded-xl bg-[#FAF9FF] border border-[#EEE8FF] text-xs font-bold">
+      <div className="shrink-0 pt-2.5 pb-2 flex items-center justify-between gap-2">
+        <div className="inline-flex p-1 rounded-xl bg-[#FAF9FF] border-2 border-[#111111] text-xs font-extrabold gap-1">
           <button
             type="button"
             onClick={() => setViewMode('recent')}
             className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
               viewMode === 'recent'
-                ? 'bg-white text-[#130924] shadow-2xs font-extrabold border border-[#DCCFFF]'
-                : 'text-[#5F5875] hover:text-[#130924]'
+                ? 'bg-[#111111] text-white'
+                : 'text-[#434343] hover:text-[#111111]'
             }`}
           >
             Recent
@@ -210,14 +208,14 @@ export function StudentNotificationsPopover({
             }}
             className={`px-3 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
               viewMode === 'all'
-                ? 'bg-[#6244A6] text-white shadow-2xs font-extrabold'
-                : 'text-[#5F5875] hover:text-[#130924]'
+                ? 'bg-[#9677D9] text-white border border-[#111111]'
+                : 'text-[#434343] hover:text-[#111111]'
             }`}
           >
             <span>All Updates</span>
             <span
-              className={`text-[9px] px-1.5 py-0.2 rounded-full ${
-                viewMode === 'all' ? 'bg-white/20 text-white' : 'bg-[#EEE8FF] text-[#6244A6]'
+              className={`text-[9px] px-1.5 py-0.2 rounded-full font-black ${
+                viewMode === 'all' ? 'bg-white/20 text-white' : 'bg-[#EEE8FF] text-[#111111]'
               }`}
             >
               {total}
@@ -228,7 +226,7 @@ export function StudentNotificationsPopover({
         <button
           type="button"
           onClick={() => fetchNotifications(page)}
-          className="p-1.5 rounded-lg text-[#5F5875] hover:text-[#6244A6] hover:bg-[#EEE8FF] transition-colors cursor-pointer"
+          className="p-1.5 rounded-lg border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#EEE8FF] transition-colors cursor-pointer"
           title="Refresh updates"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#6244A6]' : ''}`} />
@@ -236,15 +234,11 @@ export function StudentNotificationsPopover({
       </div>
 
       {/* Notifications List Body */}
-      <div
-        className={`space-y-2.5 overflow-y-auto pr-1 transition-all ${
-          viewMode === 'all' ? 'max-h-[50vh] sm:max-h-[55vh]' : 'max-h-72'
-        }`}
-      >
+      <div className="flex-1 min-h-0 space-y-2.5 overflow-y-auto pr-1">
         {loading && notifications.length === 0 ? (
           <div className="py-8 space-y-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-16 rounded-2xl bg-[#F8F6FF] animate-pulse" />
+              <div key={i} className="h-16 rounded-xl border-2 border-[#111111]/20 bg-white animate-pulse" />
             ))}
           </div>
         ) : displayList.length > 0 ? (
@@ -253,36 +247,36 @@ export function StudentNotificationsPopover({
               key={item.id}
               href={item.link || '/student'}
               onClick={onClose}
-              className={`block p-3 sm:p-3.5 rounded-2xl border transition-all duration-200 group relative ${
+              className={`block p-3 sm:p-3.5 rounded-xl border-2 border-[#111111] transition-all duration-150 group relative ${
                 item.is_read
-                  ? 'bg-white/80 border-[#EEE8FF] hover:bg-[#FAF9FF] hover:border-[#DCCFFF]'
-                  : 'bg-gradient-to-r from-[#F8F6FF] to-white border-[#DCCFFF] hover:border-[#6244A6] shadow-2xs'
+                  ? 'bg-white hover:bg-[#FAF9FF]'
+                  : 'bg-white shadow-[3px_3px_0_#111111]'
               }`}
             >
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-white border border-[#EEE8FF] shadow-2xs flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-9 h-9 rounded-xl bg-white border-2 border-[#111111] flex items-center justify-center text-lg shrink-0">
                   {item.icon}
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EEE8FF] text-[#6244A6] border border-[#DCCFFF] truncate max-w-[150px]">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-[#EEE8FF] text-[#111111] border border-[#111111] truncate max-w-[150px]">
                       {item.tag}
                     </span>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="text-[10px] font-semibold text-[#5F5875]">
+                      <span className="text-[10px] font-semibold text-[#434343]">
                         {formatRelativeTime(item.created_at)}
                       </span>
                       {!item.is_read && (
-                        <span className="w-2 h-2 rounded-full bg-[#6244A6] ring-2 ring-white" />
+                        <span className="w-2 h-2 rounded-full bg-[#9677D9] border border-[#111111]" />
                       )}
                     </div>
                   </div>
 
-                  <h4 className="text-xs sm:text-sm font-extrabold text-[#1E1035] group-hover:text-[#6244A6] transition-colors line-clamp-1">
+                  <h4 className="font-display text-xs sm:text-sm font-black text-[#111111] group-hover:text-[#6244A6] transition-colors line-clamp-1">
                     {item.title}
                   </h4>
-                  <p className="text-[11px] sm:text-xs text-[#5F5875] mt-0.5 leading-relaxed line-clamp-2">
+                  <p className="text-[11px] sm:text-xs text-[#434343] mt-0.5 leading-relaxed line-clamp-2">
                     {item.message}
                   </p>
                 </div>
@@ -291,11 +285,11 @@ export function StudentNotificationsPopover({
           ))
         ) : (
           <div className="py-10 text-center space-y-2">
-            <div className="w-10 h-10 rounded-2xl bg-[#EEE8FF] text-[#6244A6] flex items-center justify-center mx-auto">
+            <div className="w-10 h-10 rounded-xl border-2 border-[#111111] bg-[#EEE8FF] text-[#111111] flex items-center justify-center mx-auto">
               <Sparkles className="w-5 h-5" />
             </div>
-            <p className="text-xs font-bold text-[#1E1035]">No notifications at this time</p>
-            <p className="text-[11px] text-[#5F5875]">
+            <p className="text-xs font-extrabold text-[#111111]">No notifications at this time</p>
+            <p className="text-[11px] text-[#434343]">
               You are all caught up with your academic classroom updates.
             </p>
           </div>
@@ -303,7 +297,7 @@ export function StudentNotificationsPopover({
       </div>
 
       {/* Footer / Pagination Section */}
-      <div className="pt-3 mt-1 border-t border-[#EEE8FF]">
+      <div className="shrink-0 pt-3 mt-2 border-t-2 border-[#111111] min-h-[52px] flex flex-col justify-center">
         {viewMode === 'recent' ? (
           <button
             type="button"
@@ -311,7 +305,7 @@ export function StudentNotificationsPopover({
               setViewMode('all');
               fetchNotifications(1);
             }}
-            className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-[#6244A6] hover:text-[#130924] bg-[#EEE8FF]/70 hover:bg-[#EEE8FF] border border-[#DCCFFF] transition-all cursor-pointer flex items-center justify-center gap-2 shadow-2xs group"
+            className="neo-button-secondary w-full py-2 px-4 text-xs flex items-center justify-center gap-2 group cursor-pointer"
           >
             <span>View All Updates ({total})</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -319,7 +313,7 @@ export function StudentNotificationsPopover({
         ) : (
           /* Pagination Controls at Bottom of Popup (10 items per page, 1 2 3 ... 10) */
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5">
-            <span className="text-[11px] font-semibold text-[#5F5875]">
+            <span className="text-[11px] font-bold text-[#434343]">
               Showing {Math.min((page - 1) * 10 + 1, total)}–{Math.min(page * 10, total)} of {total} updates
             </span>
 
@@ -329,7 +323,7 @@ export function StudentNotificationsPopover({
                 type="button"
                 onClick={(e) => handlePageChange(page - 1, e)}
                 disabled={page <= 1 || loading}
-                className="w-7 h-7 rounded-lg border border-[#DCCFFF] bg-white hover:bg-[#EEE8FF] disabled:opacity-35 disabled:cursor-not-allowed transition-all text-[#1E1035] flex items-center justify-center cursor-pointer shadow-2xs"
+                className="w-7 h-7 rounded-lg border-2 border-[#111111] bg-white hover:bg-[#EEE8FF] disabled:opacity-35 disabled:cursor-not-allowed transition-all text-[#111111] flex items-center justify-center cursor-pointer"
                 title="Previous page"
                 aria-label="Previous page"
               >
@@ -343,10 +337,10 @@ export function StudentNotificationsPopover({
                   type="button"
                   onClick={(e) => handlePageChange(p, e)}
                   disabled={loading}
-                  className={`min-w-[28px] h-7 px-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer flex items-center justify-center ${
+                  className={`min-w-[28px] h-7 px-1.5 rounded-lg border-2 border-[#111111] text-xs transition-all duration-150 cursor-pointer flex items-center justify-center ${
                     page === p
-                      ? 'font-black bg-[#6244A6] text-white shadow-xs ring-2 ring-[#6244A6]/20 scale-105'
-                      : 'font-semibold bg-white hover:bg-[#EEE8FF] text-[#1E1035] hover:text-[#130924] border border-[#DCCFFF]'
+                      ? 'font-black bg-[#111111] text-white'
+                      : 'font-bold bg-white hover:bg-[#EEE8FF] text-[#111111]'
                   }`}
                   aria-label={`Go to page ${p}`}
                   aria-current={page === p ? 'page' : undefined}
@@ -360,7 +354,7 @@ export function StudentNotificationsPopover({
                 type="button"
                 onClick={(e) => handlePageChange(page + 1, e)}
                 disabled={page >= totalPages || loading}
-                className="w-7 h-7 rounded-lg border border-[#DCCFFF] bg-white hover:bg-[#EEE8FF] disabled:opacity-35 disabled:cursor-not-allowed transition-all text-[#1E1035] flex items-center justify-center cursor-pointer shadow-2xs"
+                className="w-7 h-7 rounded-lg border-2 border-[#111111] bg-white hover:bg-[#EEE8FF] disabled:opacity-35 disabled:cursor-not-allowed transition-all text-[#111111] flex items-center justify-center cursor-pointer"
                 title="Next page"
                 aria-label="Next page"
               >

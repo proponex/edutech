@@ -406,17 +406,17 @@ export function SubjectManager() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-extrabold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider mb-1">
             <span>Admin</span>
             <ChevronRight className="w-3.5 h-3.5" />
             <span>Academic Catalog</span>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-primary-600 dark:text-primary-400">Subjects</span>
+            <span className="text-[#744AC8] dark:text-[#C8B8F0]">Subjects</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white font-display">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111] dark:text-white font-display">
             Subject Catalog
           </h1>
-          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+          <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
             Organize core disciplines, curriculum mappings, and syllabus units across grades.
           </p>
         </div>
@@ -425,7 +425,7 @@ export function SubjectManager() {
           onClick={openAddModal}
           variant="primary"
           size="md"
-          className="flex items-center gap-2 self-start sm:self-auto shadow-md shadow-primary-500/20"
+          className="flex items-center gap-2 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           Add Subject
@@ -434,7 +434,7 @@ export function SubjectManager() {
 
       {/* Alerts */}
       {actionSuccess && (
-        <div className="p-4 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 text-sm flex items-center justify-between">
+        <div className="p-4 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#059669] bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 text-sm font-bold flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{actionSuccess}</span>
@@ -442,7 +442,7 @@ export function SubjectManager() {
           <button
             type="button"
             onClick={() => setActionSuccess(null)}
-            className="text-emerald-700 hover:text-emerald-900 text-xs font-semibold"
+            className="text-emerald-800 hover:underline text-xs font-extrabold uppercase tracking-wider"
           >
             Dismiss
           </button>
@@ -450,7 +450,7 @@ export function SubjectManager() {
       )}
 
       {error && (
-        <div className="p-4 rounded-xl border border-red-200 dark:border-red-800/60 bg-red-50 dark:bg-red-950/30 text-red-900 dark:text-red-200 text-sm flex items-center justify-between">
+        <div className="p-4 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#dc2626] bg-red-50 dark:bg-red-950/30 text-red-900 dark:text-red-200 text-sm font-bold flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
             <span>{error}</span>
@@ -458,7 +458,7 @@ export function SubjectManager() {
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-red-700 hover:text-red-900 text-xs font-semibold"
+            className="text-red-800 hover:underline text-xs font-extrabold uppercase tracking-wider"
           >
             Dismiss
           </button>
@@ -466,17 +466,17 @@ export function SubjectManager() {
       )}
 
       {/* Class Selector Bar */}
-      <Card className="border-neutral-200 dark:border-neutral-800">
+      <Card variant="secondary">
         <CardContent className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-primary-50 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800 flex items-center justify-center text-primary-700 dark:text-primary-400">
+            <div className="w-9 h-9 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border-2 border-[#111111] flex items-center justify-center text-[#111111] dark:text-white">
               <GraduationCap className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-xs font-semibold uppercase text-neutral-400 tracking-wider">
+              <span className="text-xs font-extrabold uppercase text-neutral-500 tracking-wider">
                 Select Class / Grade
               </span>
-              <h2 className="text-base font-bold text-neutral-900 dark:text-white">
+              <h2 className="text-base font-black font-display tracking-tight text-[#111111] dark:text-white">
                 {selectedClass ? selectedClass.name : 'Loading Classes...'}
               </h2>
             </div>
@@ -484,7 +484,7 @@ export function SubjectManager() {
 
           <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full sm:max-w-xl scrollbar-none">
             {loading ? (
-              <div className="h-9 w-40 bg-neutral-100 dark:bg-neutral-800 rounded-lg animate-pulse" />
+              <div className="h-9 w-40 rounded-xl bg-neutral-100 dark:bg-neutral-800 animate-pulse" />
             ) : (
               <div className="flex items-center gap-1.5 flex-wrap">
                 {classes.map((cls) => {
@@ -494,10 +494,10 @@ export function SubjectManager() {
                       key={cls.id}
                       type="button"
                       onClick={() => setSelectedClassId(cls.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-xl border-2 border-[#111111] text-xs font-extrabold transition-all cursor-pointer ${
                         active
-                          ? 'bg-primary-500 text-neutral-950 shadow-sm font-bold ring-1 ring-primary-400'
-                          : 'bg-neutral-100 dark:bg-neutral-800/80 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700'
+                          ? 'bg-[#111111] text-white shadow-[2px_2px_0_#A394C5]'
+                          : 'bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF]'
                       }`}
                     >
                       {cls.name}
@@ -516,18 +516,18 @@ export function SubjectManager() {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-48 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-6 animate-pulse"
+              className="h-48 neo-card-secondary p-6 animate-pulse"
             />
           ))}
         </div>
       ) : subjects.length === 0 ? (
         /* Empty State */
-        <Card className="border-dashed border-2 border-neutral-300 dark:border-neutral-800 py-12 text-center">
+        <Card className="py-12 text-center">
           <CardContent className="flex flex-col items-center justify-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-400">
+            <div className="w-12 h-12 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border-2 border-[#111111] flex items-center justify-center text-[#111111] dark:text-white">
               <BookOpen className="w-6 h-6" />
             </div>
-            <CardTitle className="text-lg font-bold">
+            <CardTitle className="text-lg font-black font-display tracking-tight">
               No subjects in {selectedClass?.name || 'this class'}
             </CardTitle>
             <CardDescription className="max-w-sm text-xs sm:text-sm">
@@ -544,23 +544,23 @@ export function SubjectManager() {
           {subjects.map((subj, index) => (
             <Card
               key={subj.id}
-              className={`flex flex-col justify-between border transition-all ${
+              className={`flex flex-col justify-between transition-all ${
                 subj.is_active
-                  ? 'border-neutral-200 dark:border-neutral-800 hover:border-primary-400 dark:hover:border-primary-600/60 shadow-sm'
-                  : 'border-neutral-200/60 dark:border-neutral-800/60 opacity-75 bg-neutral-50/50 dark:bg-neutral-900/40'
+                  ? ''
+                  : 'opacity-75'
               }`}
             >
               <CardHeader className="pb-3">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-primary-100 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800 flex items-center justify-center text-primary-700 dark:text-primary-400">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border-2 border-[#111111] flex items-center justify-center text-[#111111] dark:text-white">
                       <BookOpen className="w-4 h-4" />
                     </div>
                     <div>
-                      <CardTitle className="text-base font-bold text-neutral-900 dark:text-white">
+                      <CardTitle className="text-base font-black font-display tracking-tight text-[#111111] dark:text-white">
                         {subj.name}
                       </CardTitle>
-                      <span className="text-[11px] font-mono text-neutral-400">
+                      <span className="text-[11px] font-mono text-neutral-500">
                         /{subj.slug}
                       </span>
                     </div>
@@ -572,7 +572,7 @@ export function SubjectManager() {
                 </div>
 
                 {subj.description ? (
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2 line-clamp-2 leading-relaxed">
                     {subj.description}
                   </p>
                 ) : (
@@ -584,12 +584,12 @@ export function SubjectManager() {
 
               <CardContent className="pt-0 space-y-4">
                 {/* Metrics */}
-                <div className="flex items-center justify-between text-xs py-2 px-3 rounded-xl bg-neutral-50 dark:bg-neutral-800/50 border border-neutral-100 dark:border-neutral-800">
-                  <span className="flex items-center gap-1.5 text-neutral-600 dark:text-neutral-300 font-medium">
-                    <Layers className="w-3.5 h-3.5 text-primary-500" />
+                <div className="flex items-center justify-between text-xs py-2 px-3 bg-white dark:bg-neutral-800/50 rounded-xl border-2 border-[#111111]">
+                  <span className="flex items-center gap-1.5 text-[#111111] dark:text-neutral-200 font-bold">
+                    <Layers className="w-3.5 h-3.5 text-[#744AC8]" />
                     {subj.units_count ?? 0} Syllabus Units
                   </span>
-                  <span className="text-neutral-400 font-mono text-[11px]">
+                  <span className="text-neutral-600 font-mono text-[11px] font-bold">
                     Order #{subj.display_order}
                   </span>
                 </div>
@@ -597,21 +597,21 @@ export function SubjectManager() {
                 {/* Manage Syllabus Link */}
                 <Link
                   href={`/admin/subjects/${subj.id}`}
-                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-primary-200 dark:border-primary-900/60 bg-primary-50/50 dark:bg-primary-950/30 text-primary-800 dark:text-primary-300 text-xs font-semibold hover:bg-primary-100/60 dark:hover:bg-primary-900/40 transition-colors group"
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-[#111111] bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white text-xs font-extrabold hover:bg-[#DDD0FF] shadow-[3px_3px_0_#111111] transition-all group"
                 >
                   <span>Manage Syllabus & Topics</span>
-                  <ChevronRight className="w-4 h-4 text-primary-600 dark:text-primary-400 group-hover:translate-x-0.5 transition-transform" />
+                  <ChevronRight className="w-4 h-4 text-[#111111] dark:text-white group-hover:translate-x-0.5 transition-transform" />
                 </Link>
 
                 {/* Card Actions Footer */}
-                <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
+                <div className="pt-3 border-t-2 border-[#111111]/15 dark:border-neutral-800 flex items-center justify-between">
                   {/* Reorder Buttons */}
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       disabled={index === 0}
                       onClick={() => handleMoveOrder(index, 'up')}
-                      className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                      className="p-1.5 rounded-lg border border-[#111111]/40 text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] disabled:opacity-30 disabled:pointer-events-none transition-colors"
                       title="Move Up"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
@@ -620,7 +620,7 @@ export function SubjectManager() {
                       type="button"
                       disabled={index === subjects.length - 1}
                       onClick={() => handleMoveOrder(index, 'down')}
-                      className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                      className="p-1.5 rounded-lg border border-[#111111]/40 text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] disabled:opacity-30 disabled:pointer-events-none transition-colors"
                       title="Move Down"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
@@ -628,13 +628,13 @@ export function SubjectManager() {
                     <button
                       type="button"
                       onClick={() => toggleActive(subj)}
-                      className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                      className="p-1.5 rounded-lg border border-[#111111]/40 text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] transition-colors"
                       title={subj.is_active ? 'Deactivate' : 'Activate'}
                     >
                       {subj.is_active ? (
-                        <EyeOff className="w-3.5 h-3.5 text-neutral-400" />
+                        <EyeOff className="w-3.5 h-3.5 text-neutral-500" />
                       ) : (
-                        <Eye className="w-3.5 h-3.5 text-emerald-500" />
+                        <Eye className="w-3.5 h-3.5 text-emerald-600" />
                       )}
                     </button>
                   </div>
@@ -680,20 +680,20 @@ export function SubjectManager() {
       >
         <form onSubmit={handleAddSubject} className="space-y-4">
           {formError && (
-            <div className="p-3 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 text-xs flex gap-2">
+            <div className="p-3 rounded-xl border-2 border-red-600 bg-red-50 dark:bg-red-950/30 text-red-800 dark:text-red-300 text-xs font-bold flex gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{formError}</span>
             </div>
           )}
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
               Assigned Grade / Class
             </label>
             <select
               value={formClassId}
               onChange={(e) => setFormClassId(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl text-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-primary-500/50"
+              className="neo-input w-full px-3.5 py-2.5 text-sm text-[#111111] dark:text-neutral-100"
             >
               {classes.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -720,7 +720,7 @@ export function SubjectManager() {
           />
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
               Description (Optional)
             </label>
             <textarea
@@ -728,7 +728,7 @@ export function SubjectManager() {
               value={formDescription}
               onChange={(e) => setFormDescription(e.target.value)}
               placeholder="Brief summary of syllabus scope..."
-              className="w-full px-3.5 py-2 rounded-xl text-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50"
+              className="neo-input w-full px-3.5 py-2 text-sm text-[#111111] dark:text-neutral-100 placeholder:text-neutral-400"
             />
           </div>
 
@@ -747,9 +747,9 @@ export function SubjectManager() {
                   type="checkbox"
                   checked={formIsActive}
                   onChange={(e) => setFormIsActive(e.target.checked)}
-                  className="w-4 h-4 rounded text-primary-600 focus:ring-primary-500"
+                  className="w-4 h-4 accent-[#111111]"
                 />
-                <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                <span className="text-sm font-bold text-[#111111] dark:text-neutral-300">
                   Active (Visible publicly)
                 </span>
               </label>
@@ -757,7 +757,7 @@ export function SubjectManager() {
           </div>
 
           {/* Sticky Modal Action Footer */}
-          <div className="sticky bottom-0 bg-white dark:bg-neutral-900 pt-3 pb-1 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-end gap-2.5 z-10 -mx-1 px-1">
+          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t-[3px] border-[#111111] dark:border-neutral-800 flex items-center justify-end gap-2.5 z-20">
             <Button
               type="button"
               variant="outline"
@@ -783,7 +783,7 @@ export function SubjectManager() {
       >
         <form onSubmit={handleEditSubject} className="space-y-4">
           {formError && (
-            <div className="p-3 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 text-xs flex gap-2">
+            <div className="p-3 rounded-xl border-2 border-red-600 bg-red-50 dark:bg-red-950/30 text-red-800 dark:text-red-300 text-xs font-bold flex gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{formError}</span>
             </div>
@@ -804,14 +804,14 @@ export function SubjectManager() {
           />
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
               Description
             </label>
             <textarea
               rows={2}
               value={formDescription}
               onChange={(e) => setFormDescription(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl text-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-500/50"
+              className="neo-input w-full px-3.5 py-2 text-sm text-[#111111] dark:text-neutral-100"
             />
           </div>
 
@@ -830,9 +830,9 @@ export function SubjectManager() {
                   type="checkbox"
                   checked={formIsActive}
                   onChange={(e) => setFormIsActive(e.target.checked)}
-                  className="w-4 h-4 rounded text-primary-600 focus:ring-primary-500"
+                  className="w-4 h-4 accent-[#111111]"
                 />
-                <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                <span className="text-sm font-bold text-[#111111] dark:text-neutral-300">
                   Active
                 </span>
               </label>
@@ -840,7 +840,7 @@ export function SubjectManager() {
           </div>
 
           {/* Sticky Modal Action Footer */}
-          <div className="sticky bottom-0 bg-white dark:bg-neutral-900 pt-3 pb-1 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-end gap-2.5 z-10 -mx-1 px-1">
+          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t-[3px] border-[#111111] dark:border-neutral-800 flex items-center justify-end gap-2.5 z-20">
             <Button
               type="button"
               variant="outline"
@@ -865,7 +865,7 @@ export function SubjectManager() {
         maxWidth="sm"
       >
         <div className="space-y-4">
-          <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 text-xs text-red-800 dark:text-red-300">
+          <div className="p-3.5 bg-red-50 dark:bg-red-950/30 rounded-xl border-2 border-red-600 text-xs text-red-900 dark:text-red-300">
             <strong>Warning:</strong> Deleting <strong>{selectedSubject?.name}</strong> will also delete all of its syllabus units and learning topics.
           </div>
 

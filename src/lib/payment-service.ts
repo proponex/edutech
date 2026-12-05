@@ -925,6 +925,149 @@ export const PaymentService = {
   },
 
   /**
+   * Fetch single student-owned order details for downloadable PDF invoice generation.
+   * Enforces strict student ownership on order and related entitlement lookup.
+   */
+  async getStudentInvoiceDetails(params: {
+    studentId: string;
+    orderId: string;
+    studentName: string;
+    studentEmail: string;
+  }) {
+    const supabase = getAdminClient();
+    const { studentId, orderId, studentName, studentEmail } = params;
+    const isUuid =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(orderId);
+
+    let query = supabase
+      .from('payment_orders')
+      .select(`
+        id, student_id, razorpay_order_id, item_type, item_id, package_type, subject_name, amount_paise, currency, status, metadata, created_at,
+        payment_transactions(razorpay_payment_id, status, method, verified_at)
+      `)
+      .eq('student_id', studentId);
+
+    if (isUuid) {
+      query = query.or(`id.eq.${orderId},razorpay_order_id.eq.${orderId}`);
+    } else {
+      query = query.eq('razorpay_order_id', orderId);
+    }
+
+    const { data: order, error } = await query.maybeSingle();
+    if (error || !order || order.student_id !== studentId) {
+      return null;
+    }
+
+    const trans = Array.isArray((order as any).payment_transactions)
+      ? (order as any).payment_transactions[0]
+      : (order as any).payment_transactions;
+
+    let channelName = order.item_type === 'course' ? 'Channel Access' : 'Examination Fee';
+    let educatorName: string | null = null;
+    if (order.item_id) {
+      const { data: ch } = await supabase
+        .from('channels')
+        .select('id, name, teacher_id')
+        .eq('id', order.item_id)
+        .maybeSingle();
+      if (ch) {
+        channelName = ch.name || channelName;
+        if (ch.teacher_id) {
+          const { data: teacherProf } = await supabase
+            .from('profiles')
+            .select('name')
+            .eq('id', ch.teacher_id)
+            .maybeSingle();
+          educatorName = teacherProf?.name || null;
+        }
+      }
+    }
+
+    let validFrom: string | null = (order.metadata as any)?.starts_at || null;
+    let validUntil: string | null = (order.metadata as any)?.expires_at || null;
+
+    if (!validUntil && order.item_type === 'course') {
+      const { data: ent } = await supabase
+        .from('content_entitlements')
+        .select('starts_at, expires_at')
+        .eq('student_id', studentId)
+        .eq('order_id', order.id)
+        .maybeSingle();
+      if (ent) {
+        validFrom = ent.starts_at || validFrom;
+        validUntil = ent.expires_at || validUntil;
+      } else {
+        const { data: sub } = await supabase
+          .from('channel_subscriptions')
+          .select('starts_at, expires_at')
+          .eq('student_id', studentId)
+          .eq('order_id', order.id)
+          .maybeSingle();
+        if (sub) {
+          validFrom = sub.starts_at || validFrom;
+          validUntil = sub.expires_at || validUntil;
+        }
+      }
+    }
+
+    const rawDuration = (order.metadata as any)?.duration || '';
+    const durationLabel =
+      rawDuration === '12_months' || rawDuration === '1_year'
+        ? '1 Year Plan'
+        : rawDuration === '6_months'
+        ? '6 Months Plan'
+        : rawDuration === '28_days'
+        ? '28 Days Plan'
+        : rawDuration === '1_month'
+        ? '1 Month Plan'
+        : 'Monthly Plan';
+
+    const rawPackage = order.package_type || (order.metadata as any)?.scope || 'entire_channel';
+    const packageLabel = String(rawPackage)
+      .replace(/_/g, ' ')
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+
+    const subjectName = order.subject_name || (order.metadata as any)?.subject_name || null;
+    const unitTitle = (order.metadata as any)?.unit_title || null;
+    const scopeDetail = unitTitle
+      ? `Chapter: ${unitTitle}${subjectName ? ` (${subjectName})` : ''}`
+      : subjectName
+      ? `Subject: ${subjectName}`
+      : 'Full Channel Syllabus';
+
+    const shortRef = String(order.razorpay_order_id || order.id)
+      .replace(/[^a-zA-Z0-9]/g, '')
+      .slice(-8)
+      .toUpperCase();
+    const dateStamp = new Date(order.created_at).toISOString().slice(0, 10).replace(/-/g, '');
+    const invoiceNumber = `INV-${dateStamp}-${shortRef || 'EDUTECH'}`;
+
+    return {
+      invoiceNumber,
+      orderId: order.id,
+      razorpayOrderId: order.razorpay_order_id || order.id,
+      razorpayPaymentId: trans?.razorpay_payment_id || null,
+      studentName,
+      studentEmail,
+      studentId,
+      channelName,
+      educatorName,
+      itemType: (order.item_type as 'course' | 'exam') || 'course',
+      itemId: order.item_id,
+      packageLabel,
+      scopeDetail,
+      durationLabel,
+      amountPaise: Number(order.amount_paise) || 0,
+      currency: order.currency || 'INR',
+      status: trans?.status === 'captured' ? 'paid' : order.status,
+      paymentMethod: trans?.method || ((order.metadata as any)?.is_free ? 'Free Enrollment' : 'Razorpay Online'),
+      paidAt: trans?.verified_at || order.created_at,
+      validFrom,
+      validUntil,
+    };
+  },
+
+  /**
    * Fetch real database-backed payment analytics for Super Admin Dashboard.
    */
   async getAdminPaymentAnalytics(): Promise<AdminPaymentAnalytics> {

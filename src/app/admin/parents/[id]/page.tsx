@@ -83,17 +83,17 @@ export default function ParentDetailPage({
   if (loading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-8 w-48 bg-neutral-200 dark:bg-neutral-800 rounded-lg" />
-        <div className="h-64 bg-neutral-200 dark:bg-neutral-800 rounded-2xl" />
+        <div className="h-8 w-48 bg-neutral-200 dark:bg-neutral-800" />
+        <div className="h-64 neo-container" />
       </div>
     );
   }
 
   if (!parent) {
     return (
-      <div className="p-12 text-center text-neutral-400">
-        <p>Parent profile not found.</p>
-        <Link href="/admin/parents" className="mt-4 inline-block text-primary-500 hover:underline">
+      <div className="p-12 text-center text-neutral-500">
+        <p className="font-bold">Parent profile not found.</p>
+        <Link href="/admin/parents" className="mt-4 inline-block font-extrabold text-[#744AC8] hover:underline">
           Return to Parent Directory
         </Link>
       </div>
@@ -105,7 +105,7 @@ export default function ParentDetailPage({
   return (
     <div className="space-y-6">
       {/* Back button & Title Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b-2 border-[#111111]/15 dark:border-neutral-800">
         <div className="flex items-center gap-3">
           <Link href="/admin/parents">
             <Button size="sm" variant="outline" className="h-9 px-2.5">
@@ -113,16 +113,16 @@ export default function ParentDetailPage({
             </Button>
           </Link>
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg border-2 border-[#111111] bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300">
                 Guardian Profile
               </span>
               <StatusBadge status={parent.status || 'active'} type="account" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white">
               {parent.name || 'Parent Profile'}
             </h1>
-            <p className="text-xs text-neutral-400 font-mono mt-0.5">ID: {parent.id}</p>
+            <p className="text-xs text-neutral-500 font-mono mt-0.5">ID: {parent.id}</p>
           </div>
         </div>
 
@@ -133,8 +133,8 @@ export default function ParentDetailPage({
             onClick={() => setDialogOpen(true)}
             className={`flex items-center gap-1.5 ${
               isSuspended
-                ? 'text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/30'
-                : 'text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30'
+                ? 'text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30'
+                : 'text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30'
             }`}
           >
             {isSuspended ? (
@@ -156,40 +156,40 @@ export default function ParentDetailPage({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Personal Information */}
         <div className="space-y-6">
-          <Card className="shadow-sm border-neutral-200 dark:border-neutral-800">
-            <CardHeader className="pb-3 border-b border-neutral-100 dark:border-neutral-800">
-              <CardTitle className="text-sm font-bold flex items-center gap-2">
-                <HeartHandshake className="w-4 h-4 text-amber-500" />
+          <Card>
+            <CardHeader className="pb-3 border-b-2 border-[#111111]/15 dark:border-neutral-800">
+              <CardTitle className="text-sm font-black font-display flex items-center gap-2">
+                <HeartHandshake className="w-4 h-4 text-amber-600" />
                 Parent Profile
               </CardTitle>
             </CardHeader>
             <CardContent className="p-4 space-y-3 text-xs">
               <div>
-                <span className="text-neutral-400 block mb-0.5">Full Name</span>
-                <span className="font-semibold text-neutral-900 dark:text-white text-sm">
+                <span className="text-neutral-500 font-bold uppercase tracking-wider text-[10px] block mb-0.5">Full Name</span>
+                <span className="font-black font-display text-[#111111] dark:text-white text-sm">
                   {parent.name || 'N/A'}
                 </span>
               </div>
 
               <div>
-                <span className="text-neutral-400 block mb-0.5">Email Address</span>
-                <div className="flex items-center gap-1.5 font-medium text-neutral-800 dark:text-neutral-200">
-                  <Mail className="w-3.5 h-3.5 text-neutral-400" />
+                <span className="text-neutral-500 font-bold uppercase tracking-wider text-[10px] block mb-0.5">Email Address</span>
+                <div className="flex items-center gap-1.5 font-bold text-[#111111] dark:text-neutral-200">
+                  <Mail className="w-3.5 h-3.5 text-neutral-500" />
                   <span>{parent.email}</span>
                 </div>
               </div>
 
               <div>
-                <span className="text-neutral-400 block mb-0.5">Phone Number</span>
-                <div className="flex items-center gap-1.5 font-medium text-neutral-800 dark:text-neutral-200">
-                  <Phone className="w-3.5 h-3.5 text-neutral-400" />
+                <span className="text-neutral-500 font-bold uppercase tracking-wider text-[10px] block mb-0.5">Phone Number</span>
+                <div className="flex items-center gap-1.5 font-bold text-[#111111] dark:text-neutral-200">
+                  <Phone className="w-3.5 h-3.5 text-neutral-500" />
                   <span>{parent.phone || 'Not recorded'}</span>
                 </div>
               </div>
 
               <div>
-                <span className="text-neutral-400 block mb-0.5">Registration Date</span>
-                <div className="flex items-center gap-1.5 text-neutral-600 dark:text-neutral-400">
+                <span className="text-neutral-500 font-bold uppercase tracking-wider text-[10px] block mb-0.5">Registration Date</span>
+                <div className="flex items-center gap-1.5 text-neutral-700 dark:text-neutral-400 font-medium">
                   <Calendar className="w-3.5 h-3.5" />
                   <span>
                     {parent.created_at
@@ -204,28 +204,28 @@ export default function ParentDetailPage({
 
         {/* Right Columns: Linked Children / Students */}
         <div className="lg:col-span-2 space-y-6">
-          <Card className="shadow-sm border-neutral-200 dark:border-neutral-800">
-            <CardHeader className="pb-3 border-b border-neutral-100 dark:border-neutral-800">
+          <Card>
+            <CardHeader className="pb-3 border-b-2 border-[#111111]/15 dark:border-neutral-800">
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <Users className="w-4 h-4 text-primary-500" />
+                  <CardTitle className="text-sm font-black font-display flex items-center gap-2">
+                    <Users className="w-4 h-4 text-[#744AC8]" />
                     Linked Students / Children
                   </CardTitle>
                   <CardDescription className="text-xs">
                     Students connected to this parent through database relations or phone mapping.
                   </CardDescription>
                 </div>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
+                <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg border border-[#111111] bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200">
                   {parent.linkedStudents.length} Students
                 </span>
               </div>
             </CardHeader>
             <CardContent className="p-4">
               {parent.linkedStudents.length === 0 ? (
-                <div className="text-center py-8 text-neutral-400 text-xs">
+                <div className="text-center py-8 text-neutral-500 text-xs">
                   <Users className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                  <p>No student accounts are currently linked to this parent.</p>
+                  <p className="font-semibold">No student accounts are currently linked to this parent.</p>
                   <p className="text-[11px] text-neutral-500 mt-1">
                     When students specify this parent phone number during profile setup, links are formed.
                   </p>
@@ -235,17 +235,17 @@ export default function ParentDetailPage({
                   {parent.linkedStudents.map((st) => (
                     <div
                       key={st.studentId}
-                      className="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs"
+                      className="p-3.5 neo-card-secondary flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs"
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <p className="font-bold text-neutral-900 dark:text-white text-sm">
+                          <p className="font-black font-display text-[#111111] dark:text-white text-sm">
                             {st.name}
                           </p>
                           <StatusBadge status={st.status} type="account" />
                         </div>
-                        <p className="text-neutral-500 mt-0.5">{st.email}</p>
-                        <p className="text-[11px] text-neutral-400 mt-1">
+                        <p className="text-neutral-600 dark:text-neutral-400 mt-0.5">{st.email}</p>
+                        <p className="text-[11px] text-neutral-500 mt-1">
                           Class: {st.className || 'Unassigned'} &bull; Phone: {st.phone || 'N/A'}
                         </p>
                       </div>

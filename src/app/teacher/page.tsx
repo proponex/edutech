@@ -21,9 +21,6 @@ import {
   ArrowRight,
   BookOpen,
   TrendingUp,
-  LayoutDashboard,
-  BarChart2,
-  Banknote,
 } from 'lucide-react';
 import { Profile, ChannelItem } from '@/types';
 import { TeacherService } from '@/lib/teacher-service';
@@ -32,14 +29,6 @@ import { TeacherAnalysisView } from '@/components/teacher/TeacherAnalysisView';
 import { TeacherSubjectMonetization } from '@/components/teacher/TeacherSubjectMonetization';
 
 type TabKey = 'overview' | 'students' | 'analysis' | 'monetization';
-
-// ─── Tab config ────────────────────────────────────────────────────────────────
-const TABS: { key: TabKey; label: string; icon: React.ReactNode }[] = [
-  { key: 'overview',      label: 'Overview',      icon: <LayoutDashboard className="w-4 h-4" /> },
-  { key: 'students',      label: 'Students',      icon: <Users className="w-4 h-4" /> },
-  { key: 'analysis',      label: 'Analysis',      icon: <BarChart2 className="w-4 h-4" /> },
-  { key: 'monetization',  label: 'Monetization',  icon: <Banknote className="w-4 h-4" /> },
-];
 
 // ─── Greeting helper ─────────────────────────────────────────────────────────
 function getGreeting(): string {
@@ -61,38 +50,25 @@ function formatDate(): string {
 // ─── Loading Skeleton ─────────────────────────────────────────────────────────
 function DashboardSkeleton() {
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+    <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100">
       <Header />
-      {/* Skeleton tab bar */}
-      <div className="sticky top-0 z-30 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex gap-1 py-2">
-            {[1, 2, 3, 4].map((i) => (
-              <div
-                key={i}
-                className="h-9 w-28 rounded-xl animate-brand-shimmer"
-              />
-            ))}
-          </div>
-        </div>
-      </div>
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
         {/* Greeting skeleton */}
         <div className="space-y-2">
-          <div className="h-8 w-72 rounded-xl animate-brand-shimmer" />
-          <div className="h-4 w-48 rounded-lg animate-brand-shimmer" />
+          <div className="h-8 w-72 bg-white rounded-xl border-2 border-[#111111] animate-pulse" />
+          <div className="h-4 w-48 bg-white rounded-xl border-2 border-[#111111] animate-pulse" />
         </div>
         {/* Stats skeleton */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-36 rounded-2xl animate-brand-shimmer" />
+            <div key={i} className="h-36 neo-card-secondary animate-pulse" />
           ))}
         </div>
         {/* Channel cards skeleton */}
-        <div className="h-6 w-40 rounded-lg animate-brand-shimmer" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[1, 2].map((i) => (
-            <div key={i} className="h-64 rounded-2xl animate-brand-shimmer" />
+        <div className="h-6 w-40 bg-white rounded-xl border-2 border-[#111111] animate-pulse" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-64 neo-card-secondary animate-pulse" />
           ))}
         </div>
       </main>
@@ -142,15 +118,10 @@ function TeacherDashboardContent() {
           return;
         }
 
-        // 1. Fetch Profile
-        const { data: prof } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', user.id)
-          .single();
-
-        if (isMounted && prof) {
-          setProfile(prof as Profile);
+        // 1. Fetch Profile (merged across profiles & teachers tables)
+        const mergedProf = await TeacherService.getTeacherProfile(user.id);
+        if (isMounted && mergedProf) {
+          setProfile(mergedProf);
         }
 
         // 2. Fetch Channels with live counts
@@ -176,7 +147,7 @@ function TeacherDashboardContent() {
           setStudentsEnrolled(activeCount);
         }
 
-        // 4. Fetch Payment This Month (Teacher earnings after 20% platform fee)
+        // 4. Fetch Payment This Month (This month's teacher earnings)
         const now = new Date();
         const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
 
@@ -222,55 +193,34 @@ function TeacherDashboardContent() {
       }
     });
 
+    const handleTeacherProfileUpdated = (event: Event) => {
+      const updated = (event as CustomEvent<Profile>).detail;
+      if (updated && isMounted) {
+        setProfile(updated);
+      }
+    };
+    window.addEventListener('teacher-profile-updated', handleTeacherProfileUpdated);
+
+    if (searchParams.get('openProfile') === 'true') {
+      window.dispatchEvent(new CustomEvent('open-teacher-profile'));
+    }
+
     return () => {
       isMounted = false;
+      window.removeEventListener('teacher-profile-updated', handleTeacherProfileUpdated);
       if (subsChannel) {
         supabase.removeChannel(subsChannel);
       }
     };
-  }, [router, supabase]);
+  }, [router, supabase, searchParams]);
 
   if (loading) {
     return <DashboardSkeleton />;
   }
 
-  // ── Tab navigation handler ──────────────────────────────────────────────────
-  function handleTabChange(tab: TabKey) {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set('tab', tab);
-    router.push(`/teacher?${params.toString()}`);
-  }
-
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 transition-colors">
+    <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100 transition-colors">
       <Header />
-
-      {/* ─── Sticky Tab Navigation Bar ─────────────────────────────────────── */}
-      <div className="sticky top-0 z-30 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex gap-0.5 py-2 overflow-x-auto scrollbar-none" aria-label="Teacher dashboard tabs">
-            {TABS.map((tab) => {
-              const isActive = activeTab === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  onClick={() => handleTabChange(tab.key)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={[
-                    'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 select-none',
-                    isActive
-                      ? 'bg-primary-600 text-white shadow-md shadow-primary-600/30'
-                      : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-white',
-                  ].join(' ')}
-                >
-                  {tab.icon}
-                  {tab.label}
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-      </div>
 
       {/* MAIN CONTENT AREA */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
@@ -282,19 +232,19 @@ function TeacherDashboardContent() {
           <div className="space-y-6 sm:space-y-8">
 
             {/* ── Welcome Greeting ────────────────────────────────────────────── */}
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-4 border-b-[3px] border-[#111111] dark:border-neutral-800">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-primary-500 dark:text-primary-400 mb-1">
+                <p className="text-xs font-extrabold uppercase tracking-widest text-[#6B45B8] dark:text-primary-400 font-display mb-1">
                   {formatDate()}
                 </p>
-                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white font-display">
+                <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#111111] dark:text-white font-display">
                   {getGreeting()},{' '}
-                  <span className="bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent">
+                  <span className="text-[#6B45B8] dark:text-primary-400">
                     {profile?.name ?? profile?.full_name ?? profile?.username ?? 'Teacher'}
                   </span>
                   !
                 </h1>
-                <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+                <p className="text-xs sm:text-sm font-medium text-[#434343] dark:text-neutral-400 mt-1">
                   Real-time curriculum delivery and enrolled subscriber summary.
                 </p>
               </div>
@@ -304,90 +254,81 @@ function TeacherDashboardContent() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
 
               {/* Card 1: Total Content */}
-              <Card className="relative overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm hover:shadow-md transition-shadow rounded-2xl p-5 sm:p-6 space-y-3">
+              <Card variant="secondary" className="relative p-5 sm:p-6 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] dark:text-neutral-400 font-display">
                     Total Content
                   </span>
-                  {/* Icon with gradient container */}
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: 'linear-gradient(135deg, #6244A6 0%, #8060CE 100%)' }}>
+                  <div className="w-10 h-10 bg-[#111111] rounded-xl border-2 border-[#111111] flex items-center justify-center shrink-0 shadow-[2px_2px_0_#A394C5]">
                     <BookOpen className="w-5 h-5 text-white" />
                   </div>
                 </div>
                 <div>
                   <div className="flex items-end gap-2">
-                    <span className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white font-display tracking-tight">
+                    <span className="text-3xl sm:text-4xl font-black text-[#111111] dark:text-white font-display tracking-tight">
                       {totalContent}
                     </span>
-                    {/* Micro-trend indicator */}
-                    <span className="mb-1 flex items-center gap-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                    <span className="mb-1 flex items-center gap-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                       <TrendingUp className="w-3.5 h-3.5" />
                       Active
                     </span>
                   </div>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-1">
                     Published videos, tests and homework.
                   </p>
                 </div>
-                {/* Subtle violet glow strip at bottom */}
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-600/0 via-primary-500/60 to-primary-600/0 rounded-b-2xl" />
               </Card>
 
               {/* Card 2: Students Enrolled */}
-              <Card className="relative overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm hover:shadow-md transition-shadow rounded-2xl p-5 sm:p-6 space-y-3">
+              <Card variant="secondary" className="relative p-5 sm:p-6 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] dark:text-neutral-400 font-display">
                     Students Enrolled
                   </span>
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: 'linear-gradient(135deg, #4C268F 0%, #6244A6 100%)' }}>
+                  <div className="w-10 h-10 bg-[#9677D9] rounded-xl border-2 border-[#111111] flex items-center justify-center shrink-0 shadow-[2px_2px_0_#111111]">
                     <Users className="w-5 h-5 text-white" />
                   </div>
                 </div>
                 <div>
                   <div className="flex items-end gap-2">
-                    <span className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white font-display tracking-tight">
+                    <span className="text-3xl sm:text-4xl font-black text-[#111111] dark:text-white font-display tracking-tight">
                       {studentsEnrolled}
                     </span>
-                    <span className="mb-1 flex items-center gap-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                    <span className="mb-1 flex items-center gap-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                       <TrendingUp className="w-3.5 h-3.5" />
                       Live
                     </span>
                   </div>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-1">
                     Current active subscribed students.
                   </p>
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-600/0 via-primary-500/60 to-primary-600/0 rounded-b-2xl" />
               </Card>
 
               {/* Card 3: Payment This Month */}
-              <Card className="relative overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm hover:shadow-md transition-shadow rounded-2xl p-5 sm:p-6 space-y-3">
+              <Card variant="secondary" className="relative p-5 sm:p-6 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] dark:text-neutral-400 font-display">
                     Payment This Month
                   </span>
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: 'linear-gradient(135deg, #3D1E6D 0%, #4C268F 100%)' }}>
+                  <div className="w-10 h-10 bg-[#111111] rounded-xl border-2 border-[#111111] flex items-center justify-center shrink-0 shadow-[2px_2px_0_#A394C5]">
                     <DollarSign className="w-5 h-5 text-white" />
                   </div>
                 </div>
                 <div>
                   <div className="flex items-end gap-2">
-                    <span className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white font-display tracking-tight">
+                    <span className="text-3xl sm:text-4xl font-black text-[#111111] dark:text-white font-display tracking-tight">
                       ₹{thisMonthEarningsRupees.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
-                    <span className="mb-1 flex items-center gap-0.5 text-xs font-bold text-primary-500 dark:text-primary-400">
+                    <span className="mb-1 flex items-center gap-0.5 text-xs font-bold text-[#6B45B8] dark:text-primary-400">
                       <TrendingUp className="w-3.5 h-3.5" />
                       Net
                     </span>
                   </div>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                    Teacher earnings after 20% platform fee.
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-1">
+                    Your credited earnings this month.
                   </p>
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-600/0 via-primary-500/60 to-primary-600/0 rounded-b-2xl" />
               </Card>
             </div>
 
@@ -395,17 +336,17 @@ function TeacherDashboardContent() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-lg sm:text-xl font-bold tracking-tight text-neutral-900 dark:text-white font-display">
+                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111] dark:text-white font-display">
                     Channel Catalogs
                   </h2>
-                  <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+                  <p className="text-xs sm:text-sm font-medium text-[#434343] dark:text-neutral-400">
                     Manage your curriculum channels, upload videos, tests, quizzes and assignments.
                   </p>
                 </div>
 
                 {channels.length > 0 && (
                   <Link href="/teacher/channels/create">
-                    <Button variant="primary" size="sm" className="flex items-center gap-1.5 text-xs font-bold shadow-xs rounded-xl">
+                    <Button variant="primary" size="sm" className="flex items-center gap-1.5 text-xs">
                       <Plus className="w-3.5 h-3.5" />
                       Create Channel
                     </Button>
@@ -414,22 +355,21 @@ function TeacherDashboardContent() {
               </div>
 
               {channels.length === 0 ? (
-                <Card className="border-dashed border-2 border-neutral-300 dark:border-neutral-800 py-14 text-center rounded-2xl">
+                <Card className="neo-container py-14 text-center">
                   <CardContent className="flex flex-col items-center justify-center space-y-4 max-w-md mx-auto">
-                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-md"
-                      style={{ background: 'linear-gradient(135deg, #4C268F 0%, #8060CE 100%)' }}>
+                    <div className="w-14 h-14 bg-[#EEE8FF] rounded-xl border-2 border-[#111111] flex items-center justify-center text-[#111111] shadow-[3px_3px_0_#111111]">
                       <Tv className="w-7 h-7" />
                     </div>
                     <div className="space-y-1">
-                      <h3 className="text-base font-bold text-neutral-900 dark:text-white">
+                      <h3 className="text-xl font-black text-[#111111] dark:text-white font-display">
                         No channels created yet
                       </h3>
-                      <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                      <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 leading-relaxed">
                         Create your first channel to choose class grades, curriculum subjects, and start uploading video lessons, quizzes, and homework.
                       </p>
                     </div>
                     <Link href="/teacher/channels/create">
-                      <Button variant="primary" size="md" className="flex items-center gap-2 shadow-sm font-bold text-xs rounded-xl">
+                      <Button variant="primary" size="md" className="flex items-center gap-2 text-xs">
                         <Plus className="w-4 h-4" />
                         Create Channel
                       </Button>
@@ -437,135 +377,103 @@ function TeacherDashboardContent() {
                   </CardContent>
                 </Card>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                   {channels.map((channel) => (
                     <Card
                       key={channel.id}
-                      className="flex flex-col justify-between border-neutral-200 dark:border-neutral-800 hover:border-primary-400 dark:hover:border-primary-600 hover:shadow-lg hover:shadow-primary-600/10 transition-all rounded-2xl group bg-white dark:bg-neutral-900 overflow-hidden"
+                      variant="secondary"
+                      className="overflow-hidden p-5 flex flex-col justify-between group hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#9677D9] transition-[transform,box-shadow] duration-150"
                     >
-                      {/* ── Gradient Header Band ─────────────────────────────── */}
-                      <div
-                        className="relative h-20 flex items-end px-5 pb-0"
-                        style={{ background: 'linear-gradient(135deg, #2A174E 0%, #4C268F 50%, #6244A6 100%)' }}
-                      >
-                        {/* Decorative circles */}
-                        <div className="absolute top-2 right-4 w-16 h-16 rounded-full bg-white/5" />
-                        <div className="absolute top-4 right-10 w-8 h-8 rounded-full bg-white/5" />
+                      {/* Top Flush Accent Bar (matches Student Channel Card) */}
+                      <div className="h-2 -mx-5 -mt-5 mb-4 bg-[#9677D9] border-b-2 border-[#111111]" />
 
-                        {/* Channel avatar — positioned to overlap the band */}
-                        <div className="relative z-10 translate-y-6">
+                      <CardContent className="p-0 space-y-3 flex-1">
+                        {/* Header Row: Avatar + Active/Grade Status */}
+                        <div className="flex items-start justify-between gap-2">
                           {channel.photo_url ? (
-                            <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 shrink-0 border-2 border-white dark:border-neutral-900 shadow-md">
+                            <div className="relative w-12 h-12 overflow-hidden bg-white shrink-0 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#111111]">
                               <Image
                                 src={channel.photo_url}
                                 alt={channel.name}
                                 fill
-                                sizes="56px"
+                                sizes="48px"
                                 className="w-full h-full object-cover"
                                 unoptimized
                               />
                             </div>
                           ) : (
-                            <div
-                              className="w-14 h-14 rounded-xl flex items-center justify-center font-bold text-xl shrink-0 border-2 border-white dark:border-neutral-900 shadow-md text-white"
-                              style={{ background: 'linear-gradient(135deg, #6244A6 0%, #8060CE 100%)' }}
-                            >
+                            <div className="w-12 h-12 flex items-center justify-center font-black font-display text-lg shrink-0 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#111111] text-white bg-[#9677D9]">
                               {channel.name.charAt(0).toUpperCase()}
                             </div>
                           )}
+
+                          <div className="flex flex-col items-end gap-1 min-w-0">
+                            <Badge variant="neutral" className="text-[10px] shrink-0 !bg-white text-[#111111] border-2 border-[#111111]">
+                              Active
+                            </Badge>
+                            {channel.classes && channel.classes.length > 0 && (
+                              <span className="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#FAF8FF] text-[#111111] border border-[#111111] truncate max-w-[140px]">
+                                {channel.classes.map((c) => c.name).join(', ')}
+                              </span>
+                            )}
+                          </div>
                         </div>
 
-                        {/* Active badge in header */}
-                        <div className="ml-auto pb-2">
-                          <Badge variant="primary" className="text-[10px] shrink-0 bg-white/20 text-white border-white/30 backdrop-blur-sm">
-                            Active
-                          </Badge>
-                        </div>
-                      </div>
-
-                      <CardContent className="pt-8 p-5 sm:p-6 space-y-4">
                         {/* Channel name + description */}
                         <div className="space-y-1 min-w-0">
-                          <h3 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white truncate font-display">
+                          <h3 className="text-base sm:text-lg font-black text-[#111111] group-hover:text-[#6244A6] transition-colors truncate font-display">
                             {channel.name}
                           </h3>
-                          <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed">
+                          <p className="text-xs font-normal text-[#434343] line-clamp-2 leading-relaxed">
                             {channel.description || 'Curriculum classroom channel.'}
                           </p>
                         </div>
 
-                        {/* Channel Tags */}
-                        <div className="space-y-2 pt-2 border-t border-neutral-100 dark:border-neutral-800/80">
-                          {channel.classes && channel.classes.length > 0 && (
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider mr-1">
-                                Grades:
+                        {/* Compact Subject Tags */}
+                        {channel.specializations && channel.specializations.length > 0 && (
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            {channel.specializations.slice(0, 3).map((spec, i) => (
+                              <span
+                                key={i}
+                                className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-[#EEE8FF] text-[#111111] border border-[#111111]"
+                              >
+                                {spec}
                               </span>
-                              {channel.classes.map((cls) => (
-                                <span
-                                  key={cls.id}
-                                  className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
-                                >
-                                  {cls.name}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-
-                          {channel.specializations && channel.specializations.length > 0 && (
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider mr-1">
-                                Subjects:
+                            ))}
+                            {channel.specializations.length > 3 && (
+                              <span className="text-[10px] font-bold text-[#434343]">
+                                +{channel.specializations.length - 3}
                               </span>
-                              {channel.specializations.map((spec, i) => (
-                                <span
-                                  key={i}
-                                  className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-800"
-                                >
-                                  {spec}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Real Content Counts */}
-                        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-neutral-100 dark:border-neutral-800/80 text-center">
-                          <div className="p-2 rounded-xl bg-neutral-50 dark:bg-neutral-800/40">
-                            <Video className="w-3.5 h-3.5 mx-auto text-primary-600 mb-1" />
-                            <span className="text-xs font-bold block text-neutral-900 dark:text-white">
-                              {channel.content_counts?.videos ?? 0}
-                            </span>
-                            <span className="text-[10px] text-neutral-400">Videos</span>
+                            )}
                           </div>
+                        )}
 
-                          <div className="p-2 rounded-xl bg-neutral-50 dark:bg-neutral-800/40">
-                            <FileQuestion className="w-3.5 h-3.5 mx-auto text-primary-600 mb-1" />
-                            <span className="text-xs font-bold block text-neutral-900 dark:text-white">
-                              {channel.content_counts?.quizzes ?? 0}
-                            </span>
-                            <span className="text-[10px] text-neutral-400">Quizzes</span>
-                          </div>
-
-                          <div className="p-2 rounded-xl bg-neutral-50 dark:bg-neutral-800/40">
-                            <FileText className="w-3.5 h-3.5 mx-auto text-primary-600 mb-1" />
-                            <span className="text-xs font-bold block text-neutral-900 dark:text-white">
-                              {channel.content_counts?.homework ?? 0}
-                            </span>
-                            <span className="text-[10px] text-neutral-400">Homework</span>
-                          </div>
+                        {/* Compact Inline Content Counts */}
+                        <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8FF] rounded-xl border border-[#111111]/25 text-[11px] font-bold text-[#111111]">
+                          <span className="inline-flex items-center gap-1">
+                            <Video className="w-3.5 h-3.5 text-[#6B45B8]" />
+                            {channel.content_counts?.videos ?? 0} Videos
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <FileQuestion className="w-3.5 h-3.5 text-[#6B45B8]" />
+                            {channel.content_counts?.quizzes ?? 0} Quizzes
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <FileText className="w-3.5 h-3.5 text-[#6B45B8]" />
+                            {channel.content_counts?.homework ?? 0} HW
+                          </span>
                         </div>
                       </CardContent>
 
-                      <div className="p-5 sm:p-6 pt-0">
+                      <div className="pt-4">
                         <Link href={`/teacher/channels/${channel.id}`}>
                           <Button
                             variant="primary"
-                            size="md"
-                            className="w-full flex items-center justify-center gap-2 group-hover:shadow-md group-hover:shadow-primary-600/20 font-bold text-xs rounded-xl"
+                            size="sm"
+                            className="w-full h-9 flex items-center justify-center gap-1.5 text-xs"
                           >
                             Open Creator Dashboard
-                            <ArrowRight className="w-4 h-4" />
+                            <ArrowRight className="w-4 h-4 stroke-[2.5]" />
                           </Button>
                         </Link>
                       </div>
@@ -608,8 +516,8 @@ export default function TeacherDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-neutral-50 dark:bg-neutral-950">
-          <div className="w-10 h-10 rounded-full border-3 border-primary-600 border-t-transparent animate-spin" />
+        <div className="min-h-screen flex items-center justify-center dashboard-background">
+          <div className="w-10 h-10 border-4 border-[#111111] border-t-[#9677D9] animate-spin" />
         </div>
       }
     >

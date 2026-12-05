@@ -4,10 +4,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import {
   Wallet,
   TrendingUp,
-  Percent,
   CheckCircle2,
   Clock,
-  CreditCard,
   RefreshCw,
   Search,
   Filter,
@@ -49,14 +47,6 @@ export function TeacherEarningsManager() {
     fetchOverview();
   }, [fetchOverview]);
 
-  const grossSalesRupees = overview
-    ? (overview.grossSalesPaise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })
-    : '0.00';
-
-  const platformCommissionRupees = overview
-    ? (overview.platformCommissionPaise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })
-    : '0.00';
-
   const netEarningsRupees = overview
     ? (overview.netTeacherEarningsPaise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })
     : '0.00';
@@ -87,18 +77,18 @@ export function TeacherEarningsManager() {
   return (
     <div className="space-y-8">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b-[3px] border-[#111111] dark:border-neutral-800">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+            <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 bg-emerald-100 text-emerald-950 dark:bg-emerald-950/80 dark:text-emerald-300 rounded-lg border-2 border-[#111111] dark:border-emerald-800">
               Financial Ledger
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white font-display">
-            Teacher Earnings &amp; Revenue Overview
+          <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#111111] dark:text-white font-display">
+            Your Earnings &amp; Ledger
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-            Real-time statement of student subscription collections, 20% platform commission, and your 80% net earnings share.
+          <p className="text-xs sm:text-sm font-medium text-[#434343] dark:text-neutral-400 mt-1">
+            Real-time statement of your course earnings, balance breakdown, and payout history.
           </p>
         </div>
 
@@ -116,81 +106,81 @@ export function TeacherEarningsManager() {
 
       {/* KPI Financial Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Gross Sales */}
-        <Card className="rounded-3xl p-5 border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-neutral-900 space-y-3">
+        {/* Available / Cleared Balance */}
+        <Card variant="secondary" className="p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
-              Gross Sales
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] font-display">
+              Your Cleared Earnings
             </span>
-            <div className="w-9 h-9 rounded-xl bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-700 dark:text-neutral-300">
-              <CreditCard className="w-4 h-4" />
-            </div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-neutral-950 dark:text-white font-display">
-              ₹{grossSalesRupees}
-            </div>
-            <p className="text-[11px] text-neutral-400 mt-1">
-              Total student subscription payments captured
-            </p>
-          </div>
-        </Card>
-
-        {/* Platform Commission (20%) */}
-        <Card className="rounded-3xl p-5 border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-neutral-900 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
-              Platform Fee (20%)
-            </span>
-            <div className="w-9 h-9 rounded-xl bg-primary-50 dark:bg-primary-950/60 flex items-center justify-center text-primary-600 dark:text-primary-400">
-              <Percent className="w-4 h-4" />
-            </div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-primary-600 dark:text-primary-400 font-display">
-              ₹{platformCommissionRupees}
-            </div>
-            <p className="text-[11px] text-neutral-400 mt-1">
-              Hosting, video streaming &amp; payment gateway fee
-            </p>
-          </div>
-        </Card>
-
-        {/* Net Teacher Earnings (80%) */}
-        <Card className="rounded-3xl p-5 border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-neutral-900 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
-              Net Teacher Earnings (80%)
-            </span>
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+            <div className="w-9 h-9 bg-emerald-100 rounded-xl border-2 border-[#111111] dark:bg-emerald-950/60 flex items-center justify-center text-emerald-800 dark:text-emerald-400">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
           <div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-display">
+            <div className="text-2xl sm:text-3xl font-black text-emerald-700 dark:text-emerald-400 font-display">
               ₹{netEarningsRupees}
             </div>
-            <p className="text-[11px] text-neutral-400 mt-1">
-              Your 80% educator allocation credited to balance
+            <p className="text-[11px] font-medium text-[#434343] mt-1">
+              Available balance credited to your account
+            </p>
+          </div>
+        </Card>
+
+        {/* Paid Out Earnings */}
+        <Card variant="secondary" className="p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] font-display">
+              Paid Out
+            </span>
+            <div className="w-9 h-9 bg-[#FAF8FF] rounded-xl border-2 border-[#111111] dark:bg-neutral-800 flex items-center justify-center text-[#111111] dark:text-neutral-300">
+              <Wallet className="w-4 h-4" />
+            </div>
+          </div>
+          <div>
+            <div className="text-2xl sm:text-3xl font-black text-[#111111] dark:text-white font-display">
+              ₹{paidOutRupees}
+            </div>
+            <p className="text-[11px] font-medium text-[#434343] mt-1">
+              Disbursed via completed payouts
+            </p>
+          </div>
+        </Card>
+
+        {/* Pending Clearance */}
+        <Card variant="secondary" className="p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] font-display">
+              Pending Earnings
+            </span>
+            <div className="w-9 h-9 bg-amber-100 rounded-xl border-2 border-[#111111] dark:bg-amber-950/60 flex items-center justify-center text-amber-800 dark:text-amber-400">
+              <Clock className="w-4 h-4" />
+            </div>
+          </div>
+          <div>
+            <div className="text-2xl sm:text-3xl font-black text-[#6B45B8] dark:text-primary-400 font-display">
+              ₹{pendingRupees}
+            </div>
+            <p className="text-[11px] font-medium text-[#434343] mt-1">
+              Enrollments awaiting clearance
             </p>
           </div>
         </Card>
 
         {/* Active Subscriptions Count */}
-        <Card className="rounded-3xl p-5 border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-neutral-900 space-y-3">
+        <Card variant="secondary" className="p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#434343] font-display">
               Active Entitlements
             </span>
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+            <div className="w-9 h-9 bg-[#EEE8FF] rounded-xl border-2 border-[#111111] dark:bg-indigo-950/60 flex items-center justify-center text-[#111111] dark:text-indigo-400">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
           <div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 font-display">
+            <div className="text-2xl sm:text-3xl font-black text-[#111111] dark:text-indigo-400 font-display">
               {overview?.activeSubscriptions || 0}
             </div>
-            <p className="text-[11px] text-neutral-400 mt-1">
+            <p className="text-[11px] font-medium text-[#434343] mt-1">
               Currently active student access passes
             </p>
           </div>
@@ -201,46 +191,46 @@ export function TeacherEarningsManager() {
       {overview && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Revenue by Scope */}
-          <Card className="rounded-3xl border border-neutral-200/80 dark:border-neutral-800 p-6 space-y-4">
+          <Card variant="secondary" className="p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-primary-500" />
-              <CardTitle className="text-base font-bold text-neutral-900 dark:text-white">
+              <BookOpen className="w-5 h-5 text-[#6B45B8]" />
+              <CardTitle className="text-lg font-black text-[#111111] dark:text-white font-display">
                 Revenue by Monetization Level
               </CardTitle>
             </div>
             <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800">
+              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border-2 border-[#111111]">
                 <div className="flex items-center gap-2">
-                  <Tv className="w-4 h-4 text-primary-500" />
-                  <span className="font-semibold text-neutral-700 dark:text-neutral-300">
+                  <Tv className="w-4 h-4 text-[#6B45B8]" />
+                  <span className="font-bold text-[#111111] dark:text-neutral-300">
                     Channel Subscriptions
                   </span>
                 </div>
-                <strong className="text-neutral-900 dark:text-white font-mono">
+                <strong className="text-[#111111] dark:text-white font-mono">
                   ₹{(overview.revenueByScope.channelPaise / 100).toLocaleString('en-IN')}
                 </strong>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800">
+              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border-2 border-[#111111]">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-indigo-500" />
-                  <span className="font-semibold text-neutral-700 dark:text-neutral-300">
+                  <BookOpen className="w-4 h-4 text-[#6B45B8]" />
+                  <span className="font-bold text-[#111111] dark:text-neutral-300">
                     Subject Subscriptions
                   </span>
                 </div>
-                <strong className="text-neutral-900 dark:text-white font-mono">
+                <strong className="text-[#111111] dark:text-white font-mono">
                   ₹{(overview.revenueByScope.subjectPaise / 100).toLocaleString('en-IN')}
                 </strong>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800">
+              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border-2 border-[#111111]">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-emerald-500" />
-                  <span className="font-semibold text-neutral-700 dark:text-neutral-300">
+                  <Layers className="w-4 h-4 text-emerald-700" />
+                  <span className="font-bold text-[#111111] dark:text-neutral-300">
                     Chapter Subscriptions
                   </span>
                 </div>
-                <strong className="text-neutral-900 dark:text-white font-mono">
+                <strong className="text-[#111111] dark:text-white font-mono">
                   ₹{(overview.revenueByScope.chapterPaise / 100).toLocaleString('en-IN')}
                 </strong>
               </div>
@@ -248,37 +238,37 @@ export function TeacherEarningsManager() {
           </Card>
 
           {/* Revenue by Duration */}
-          <Card className="rounded-3xl border border-neutral-200/80 dark:border-neutral-800 p-6 space-y-4">
+          <Card variant="secondary" className="p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-indigo-500" />
-              <CardTitle className="text-base font-bold text-neutral-900 dark:text-white">
+              <Calendar className="w-5 h-5 text-[#6B45B8]" />
+              <CardTitle className="text-lg font-black text-[#111111] dark:text-white font-display">
                 Revenue by Subscription Duration
               </CardTitle>
             </div>
             <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800">
-                <span className="font-semibold text-neutral-700 dark:text-neutral-300">
+              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border-2 border-[#111111]">
+                <span className="font-bold text-[#111111] dark:text-neutral-300">
                   Monthly Subscriptions (1 Month)
                 </span>
-                <strong className="text-neutral-900 dark:text-white font-mono">
+                <strong className="text-[#111111] dark:text-white font-mono">
                   ₹{(overview.revenueByDuration.monthlyPaise / 100).toLocaleString('en-IN')}
                 </strong>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800">
-                <span className="font-semibold text-neutral-700 dark:text-neutral-300">
+              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border-2 border-[#111111]">
+                <span className="font-bold text-[#111111] dark:text-neutral-300">
                   Six-Month Subscriptions (6 Months)
                 </span>
-                <strong className="text-neutral-900 dark:text-white font-mono">
+                <strong className="text-[#111111] dark:text-white font-mono">
                   ₹{(overview.revenueByDuration.sixMonthPaise / 100).toLocaleString('en-IN')}
                 </strong>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800">
-                <span className="font-semibold text-neutral-700 dark:text-neutral-300">
+              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border-2 border-[#111111]">
+                <span className="font-bold text-[#111111] dark:text-neutral-300">
                   Yearly Subscriptions (12 Months)
                 </span>
-                <strong className="text-neutral-900 dark:text-white font-mono">
+                <strong className="text-[#111111] dark:text-white font-mono">
                   ₹{(overview.revenueByDuration.yearlyPaise / 100).toLocaleString('en-IN')}
                 </strong>
               </div>
@@ -288,22 +278,22 @@ export function TeacherEarningsManager() {
       )}
 
       {/* Filterable Transactions Ledger */}
-      <Card className="rounded-3xl border border-neutral-200/80 dark:border-neutral-800 shadow-sm overflow-hidden">
-        <CardHeader className="bg-neutral-50/50 dark:bg-neutral-900/50 border-b border-neutral-100 dark:border-neutral-800/80 p-6 sm:p-8">
+      <Card className="neo-container overflow-hidden">
+        <CardHeader className="rounded-t-[14px] bg-white dark:bg-neutral-900/50 border-b-[3px] border-[#111111] dark:border-neutral-800/80 p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <CardTitle className="text-lg font-bold text-neutral-950 dark:text-white">
-                Recent Purchase Transactions
+              <CardTitle className="text-xl font-black text-[#111111] dark:text-white font-display">
+                Recent Earnings Ledger
               </CardTitle>
-              <CardDescription className="text-xs sm:text-sm">
-                Immutable record of verified student payments and your 80% revenue share.
+              <CardDescription className="text-xs sm:text-sm font-medium text-[#434343]">
+                Verified student enrollments and your credited earnings.
               </CardDescription>
             </div>
 
             {/* Filter controls */}
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
+                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#434343]" />
                 <Input
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -315,7 +305,7 @@ export function TeacherEarningsManager() {
               <select
                 value={filterScope}
                 onChange={(e) => setFilterScope(e.target.value)}
-                className="px-3 py-1.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500 h-9"
+                className="neo-input px-3 py-1.5 text-xs font-bold h-9"
               >
                 <option value="all">All Scopes</option>
                 <option value="channel">Channel</option>
@@ -326,7 +316,7 @@ export function TeacherEarningsManager() {
               <select
                 value={filterDuration}
                 onChange={(e) => setFilterDuration(e.target.value)}
-                className="px-3 py-1.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500 h-9"
+                className="neo-input px-3 py-1.5 text-xs font-bold h-9"
               >
                 <option value="all">All Durations</option>
                 <option value="1_month">1 Month</option>
@@ -339,21 +329,19 @@ export function TeacherEarningsManager() {
 
         <CardContent className="p-0">
           {transactions.length === 0 ? (
-            <div className="p-10 text-center text-xs text-neutral-500">
+            <div className="p-10 text-center text-xs font-bold text-[#434343]">
               No matching purchase transactions found for this educator account.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-neutral-50/80 dark:bg-neutral-950 text-neutral-500 text-[11px] uppercase tracking-wider font-semibold border-b border-neutral-200 dark:border-neutral-800">
+                <thead className="bg-white dark:bg-neutral-950 text-[#111111] text-[11px] uppercase tracking-wider font-black border-b-2 border-[#111111] dark:border-neutral-800">
                   <tr>
                     <th className="py-3 px-6">Date</th>
                     <th className="py-3 px-4">Student</th>
                     <th className="py-3 px-4">Content Scope</th>
                     <th className="py-3 px-4">Duration</th>
-                    <th className="py-3 px-4">Gross Sale</th>
-                    <th className="py-3 px-4">Platform (20%)</th>
-                    <th className="py-3 px-4 font-bold text-emerald-600">Your Share (80%)</th>
+                    <th className="py-3 px-4 font-bold text-emerald-600">Your Earning</th>
                     <th className="py-3 px-6 text-right">Status</th>
                   </tr>
                 </thead>
@@ -392,12 +380,6 @@ export function TeacherEarningsManager() {
                         <Badge variant="outline" className="text-[10px] py-0.5">
                           {tx.duration.replace(/_/g, ' ')}
                         </Badge>
-                      </td>
-                      <td className="py-3.5 px-4 font-mono font-semibold">
-                        ₹{(tx.grossAmountPaise / 100).toLocaleString('en-IN')}
-                      </td>
-                      <td className="py-3.5 px-4 font-mono text-neutral-500">
-                        ₹{(tx.platformCommissionPaise / 100).toLocaleString('en-IN')}
                       </td>
                       <td className="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">
                         ₹{(tx.teacherSharePaise / 100).toLocaleString('en-IN')}

@@ -24,7 +24,6 @@ import {
   Sparkles,
   BookOpen,
   Star,
-  BarChart3,
   Clock,
   Award,
   CheckSquare,
@@ -38,13 +37,12 @@ import {
   Check,
   Lock,
   Unlock,
-  PieChart,
-  Activity,
   ChevronRight,
   Home,
   CreditCard,
   ShieldCheck,
 } from 'lucide-react';
+import { LearningAnalysisCharts } from '@/components/shared/LearningAnalysisCharts';
 import { ChannelDetailsOverlay } from '@/components/student/ChannelDetailsOverlay';
 import {
   Profile,
@@ -52,13 +50,16 @@ import {
   ChannelItem,
   ClassItem,
   BoardItem,
+  BannerItem,
   ReferenceSubjectItem,
   StudentRecentLearning,
   SubscribedSubjectProgress,
+  StudentAnalysisSummary,
   ChannelSubscription,
 } from '@/types';
 import { StudentService } from '@/lib/student-service';
 import { TeacherService, DEFAULT_LANGUAGES } from '@/lib/teacher-service';
+import { doesBannerMatchPlacement } from '@/lib/banner-placement';
 import { LiveCountdownBadge } from '@/components/subscription/live-countdown-badge';
 import { performFullLogout } from '@/lib/auth-logout';
 
@@ -92,7 +93,7 @@ function StudentDashboardContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const currentTab = searchParams.get('tab') || 'home';
-  const supabase = createClient();
+  const [supabase] = useState(() => createClient());
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Profile & Auth State
@@ -112,10 +113,11 @@ function StudentDashboardContent() {
   }[]>([]);
   const [recentLearning, setRecentLearning] = useState<StudentRecentLearning | null>(null);
   const [subscribedSubjects, setSubscribedSubjects] = useState<SubscribedSubjectProgress[]>([]);
-  const isSubscribed = subscriptions.length > 0;
+  const [analysisData, setAnalysisData] = useState<StudentAnalysisSummary | null>(null);
 
   // Taxonomy References
   const [allClasses, setAllClasses] = useState<ClassItem[]>([]);
+  const [banners, setBanners] = useState<BannerItem[]>([]);
   const [allBoards, setAllBoards] = useState<BoardItem[]>([]);
   const [referenceSubjects, setReferenceSubjects] = useState<ReferenceSubjectItem[]>([]);
 
@@ -221,7 +223,9 @@ function StudentDashboardContent() {
       setSubscriptions([]);
       setRecentLearning(null);
       setSubscribedSubjects([]);
+      setAnalysisData(null);
       setAcademicHistory([]);
+      setBanners([]);
 
       try {
         const {
@@ -243,16 +247,23 @@ function StudentDashboardContent() {
         setAllBoards(bds);
         setReferenceSubjects(subs);
 
-        // Fetch profile, academic history, and student ID (with no-store cache to avoid cross-user stale reads)
-        const [prof, acad, hist, activeSubs, recent, subjectsAnalysis, myIdData] = await Promise.all([
+        // Fetch profile, academic history, banners, and student ID (with no-store cache to avoid cross-user stale reads)
+        const [prof, acad, hist, activeSubs, recent, analysisRes, myIdData, bannerRes] = await Promise.all([
           StudentService.getStudentProfile(user.id),
           StudentService.getStudentAcademicProfile(user.id),
           StudentService.getStudentAcademicHistory(user.id),
           StudentService.getStudentActiveSubscriptions(user.id),
           StudentService.getStudentRecentLearning(user.id),
-          StudentService.getStudentSubscribedSubjectsAnalysis(user.id),
+          StudentService.getStudentAnalysisData(user.id),
           fetch('/api/student/my-id', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          supabase.from('banners').select('*').eq('is_active', true).order('display_order', { ascending: true }),
         ]);
+
+        if (!bannerRes.error && bannerRes.data) {
+          setBanners(
+            (bannerRes.data as BannerItem[]).filter((b) => doesBannerMatchPlacement(b, 'home'))
+          );
+        }
 
         const assignedStudentId = myIdData?.student_id_code || prof?.student_id_code || '';
         if (assignedStudentId) {
@@ -273,7 +284,8 @@ function StudentDashboardContent() {
 
         setSubscriptions(activeSubs);
         setRecentLearning(recent);
-        setSubscribedSubjects(subjectsAnalysis);
+        setAnalysisData(analysisRes);
+        setSubscribedSubjects(analysisRes.subjects);
 
         // Determine initial active class
         let initialClassId = '';
@@ -530,25 +542,126 @@ function StudentDashboardContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#FAFAFD] text-navy-900">
+      <div className="min-h-screen flex flex-col bg-transparent text-[#241742]">
         <Header />
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="animate-pulse space-y-6">
-            <div className="h-10 w-64 bg-lavender-100 rounded-xl" />
-            <div className="h-64 w-full bg-lavender-100 rounded-3xl" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 pt-4">
-              {[1, 2, 3].map((n) => (
-                <div key={n} className="h-44 bg-lavender-100 rounded-2xl" />
-              ))}
+        {currentTab === 'home' ? (
+          <div className="flex-1">
+            <div
+              aria-busy="true"
+              aria-label="Loading Student Dashboard"
+              className="w-[92%] sm:w-[92%] md:w-[90%] max-w-[1440px] mx-auto py-6 sm:py-8 space-y-10 sm:space-y-12"
+            >
+              {/* Section 1 & 2: Hero Banner + Overlapping Popular Classes Skeleton */}
+              <div className="relative">
+                <section className="neo-container">
+                  <div className="relative w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[3.2/1] min-h-[180px] sm:min-h-[220px] md:min-h-[280px] lg:min-h-[320px] rounded-[14px] overflow-hidden bg-gradient-to-br from-[#F3ECFF] via-[#FAF7FF] to-[#E6DCFF] animate-pulse" />
+                  <div className="absolute bottom-16 sm:bottom-20 md:bottom-24 left-0 right-0 flex items-center justify-center z-20 pointer-events-none">
+                    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border-2 border-[#111111] shadow-[3px_3px_0_#111111]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#6244A6]/50" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#D6CCF2]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#D6CCF2]" />
+                    </div>
+                  </div>
+                </section>
+
+                <div className="relative z-30 px-2 sm:px-6 pb-2 -mt-12 sm:-mt-14 md:-mt-16">
+                  <section className="max-w-5xl mx-auto w-full neo-container p-4 sm:p-5 lg:p-6">
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                      <div className="h-8 w-44 rounded-xl bg-[#F1F0EA] animate-pulse shrink-0" />
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 flex-1 lg:max-w-3xl">
+                        {[1, 2, 3].map((n) => (
+                          <div
+                            key={n}
+                            className="px-4 py-3 sm:py-3.5 rounded-xl border-2 border-[#111111] bg-white shadow-[4px_4px_0_#111111] flex items-center justify-between animate-pulse"
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className="w-9 h-9 rounded-lg border-2 border-[#111111] bg-[#EEE8FF] shrink-0" />
+                              <div className="h-4 w-20 rounded-md bg-[#F1F0EA]" />
+                            </div>
+                            <div className="w-4 h-4 rounded bg-[#F1F0EA]" />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+              {/* Section 4: Explore Courses Bookshelf & Grid Skeleton */}
+              <section className="neo-container p-5 sm:p-8 lg:p-10 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div className="space-y-2 animate-pulse">
+                    <div className="h-8 sm:h-9 w-72 max-w-full rounded-xl bg-[#F1F0EA]" />
+                    <div className="h-4 w-96 max-w-full rounded-lg bg-[#F1F0EA]" />
+                  </div>
+                  <div className="h-9 w-36 rounded-xl border-2 border-[#111111] bg-white shadow-[3px_3px_0_#111111] animate-pulse self-start sm:self-auto" />
+                </div>
+
+                <div className="rounded-2xl border-2 border-[#111111] bg-[#FAF8FF] h-48 sm:h-52 flex items-end justify-center gap-2 px-6 py-5 animate-pulse">
+                  {[1, 2, 3, 4, 5, 6, 7].map((book) => (
+                    <div
+                      key={book}
+                      className={`rounded-t-md border-2 border-[#111111]/40 ${
+                        book === 4
+                          ? 'w-20 h-36 bg-[#EEE8FF]'
+                          : 'w-9 sm:w-11 h-32 bg-white'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pb-2">
+                  {[1, 2, 3].map((n) => (
+                    <div
+                      key={n}
+                      className="neo-card-secondary overflow-hidden bg-white p-6 space-y-4 animate-pulse"
+                    >
+                      <div className="h-2 -mx-6 -mt-6 mb-4 bg-[#EEE8FF] border-b-2 border-[#111111]" />
+                      <div className="flex items-center justify-between">
+                        <div className="w-14 h-14 rounded-xl bg-[#F1F0EA] border-2 border-[#111111]" />
+                        <div className="w-20 h-6 rounded-lg bg-[#F1F0EA] border border-[#111111]" />
+                      </div>
+                      <div className="space-y-2">
+                        <div className="h-5 w-3/4 rounded-md bg-[#F1F0EA]" />
+                        <div className="h-3.5 w-1/2 rounded-md bg-[#F1F0EA]" />
+                      </div>
+                      <div className="h-10 w-full rounded-xl bg-[#111111]/10 border-2 border-[#111111]" />
+                    </div>
+                  ))}
+                </div>
+              </section>
             </div>
           </div>
-        </main>
+        ) : (
+          <main className="flex-1 w-[92%] sm:w-[92%] md:w-[90%] max-w-[1440px] mx-auto py-8 space-y-8">
+            <div className="animate-pulse space-y-6">
+              <div className="space-y-2">
+                <div className="h-4 w-36 rounded-lg bg-[#EEE8FF]" />
+                <div className="h-9 w-72 max-w-full rounded-xl bg-white border-2 border-[#111111]" />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[1, 2, 3].map((n) => (
+                  <div key={n} className="h-52 neo-card-secondary bg-white p-6 space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-14 h-14 rounded-xl bg-[#F1F0EA] border-2 border-[#111111]" />
+                      <div className="flex-1 space-y-2">
+                        <div className="h-4 w-3/4 rounded bg-[#F1F0EA]" />
+                        <div className="h-3 w-1/2 rounded bg-[#F1F0EA]" />
+                      </div>
+                    </div>
+                    <div className="h-14 w-full rounded-xl bg-[#FAF8FF] border border-[#111111]/20" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </main>
+        )}
       </div>
     );
   }
 
   return (
-    <div className="prepnx-student-theme min-h-screen flex flex-col bg-[#F8F6FF] text-[#1E1035] transition-colors">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#241742] transition-colors">
       <Header />
 
       <div className="flex-1">
@@ -557,6 +670,9 @@ function StudentDashboardContent() {
             profile={profile}
             studentId={studentId}
             allClasses={allClasses}
+            initialBanners={banners}
+            initialClassId={selectedClassId}
+            subscriptions={subscriptions}
             onOpenProfile={() => setIsProfileOpen(true)}
             onLogout={handleLogout}
           />
@@ -580,34 +696,34 @@ function StudentDashboardContent() {
             {currentTab === 'search' && (
               <div className="space-y-8">
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-[#6244A6] text-xs font-bold uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-[#9677D9] text-xs font-bold uppercase tracking-wider">
                     <Search className="w-4 h-4" />
                     <span>Search &amp; Discovery</span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E1035] font-display">
+                  <h2 className="text-2xl sm:text-4xl font-black text-[#111111] font-display">
                     Search Tutor
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#5F5875]">
+                  <p className="text-xs sm:text-sm text-[#564878] font-medium">
                     Find educators by channel name, or fine-tune with the Help Me Find My Tutor preference questionnaire.
                   </p>
                 </div>
 
                 {/* Channel-Name Search Bar */}
                 <div className="relative max-w-3xl">
-                  <div className="flex items-center rounded-2xl border-2 border-[#DCCFFF] bg-white p-2 shadow-2xs focus-within:border-[#6244A6] focus-within:ring-4 focus-within:ring-[#6244A6]/10 transition-all">
-                    <Search className="w-5 h-5 text-[#5F5875]/60 ml-3 shrink-0" />
+                  <div className="flex items-center rounded-xl border-[3px] border-[#111111] bg-[#FFFFFF] p-2 shadow-[6px_6px_0_#111111] focus-within:shadow-[6px_6px_0_#A394C5] transition-all">
+                    <Search className="w-5 h-5 text-[#9677D9] ml-3 shrink-0" />
                     <input
                       type="text"
                       value={searchTutorQuery}
                       onChange={(e) => setSearchTutorQuery(e.target.value)}
                       placeholder="Search by Channel Name (e.g. Physics Studio, Verma Classes)..."
-                      className="w-full px-3 py-2 text-sm sm:text-base bg-transparent text-[#1E1035] placeholder:text-[#5F5875]/50 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm sm:text-base bg-transparent text-[#241742] placeholder:text-[#564878]/70 focus:outline-none"
                     />
                     {searchTutorQuery && (
                       <button
                         type="button"
                         onClick={() => setSearchTutorQuery('')}
-                        className="p-1.5 text-[#5F5875] hover:text-[#1E1035] mr-1"
+                        className="p-1.5 text-[#564878] hover:text-[#241742] mr-1"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -617,9 +733,9 @@ function StudentDashboardContent() {
                       variant="outline"
                       size="sm"
                       onClick={() => setShowSearchFilter(!showSearchFilter)}
-                      className="shrink-0 text-xs font-bold rounded-xl flex items-center gap-1.5 border-[#DCCFFF] hover:bg-[#EEE8FF] text-[#1E1035]"
+                      className="shrink-0 text-xs flex items-center gap-1.5"
                     >
-                      <SlidersHorizontal className="w-3.5 h-3.5 text-[#6244A6]" />
+                      <SlidersHorizontal className="w-3.5 h-3.5 text-[#9677D9]" />
                       {showSearchFilter ? 'Hide Filter' : 'Show Filter'}
                     </Button>
                   </div>
@@ -642,14 +758,14 @@ function StudentDashboardContent() {
                 {/* Filtered Channel Results */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-base sm:text-lg font-bold text-[#1E1035] flex items-center gap-2">
+                    <h3 className="text-lg sm:text-xl font-black text-[#111111] font-display flex items-center gap-2">
                       <span>Matched Channels</span>
-                      <Badge variant="secondary" className="text-xs bg-[#EEE8FF] text-[#6244A6] font-bold border-0">
+                      <Badge variant="secondary" className="text-xs font-extrabold">
                         {displayedChannels.length}
                       </Badge>
                     </h3>
                     {searchTutorQuery && (
-                      <span className="text-xs text-[#5F5875]">
+                      <span className="text-xs text-[#111111] font-extrabold bg-white px-3 py-1 rounded-lg border-2 border-[#111111]">
                         Filtered by name: &ldquo;{searchTutorQuery}&rdquo;
                       </span>
                     )}
@@ -658,8 +774,8 @@ function StudentDashboardContent() {
                   {channelsLoading ? (
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       {[1, 2].map((i) => (
-                        <div key={i} className="animate-pulse h-48 border border-[#DCCFFF] bg-white rounded-3xl p-6">
-                          <div className="h-full bg-[#EEE8FF] rounded-2xl" />
+                        <div key={i} className="animate-pulse h-48 neo-container p-6">
+                          <div className="h-full rounded-xl bg-white border-2 border-[#111111]" />
                         </div>
                       ))}
                     </div>
@@ -668,9 +784,9 @@ function StudentDashboardContent() {
                       {displayedChannels.map((channel) => (
                         <div
                           key={channel.id}
-                          className="border border-[#DCCFFF] bg-white rounded-3xl p-5 sm:p-6 hover:shadow-md hover:border-[#6244A6]/40 transition-all flex flex-col sm:flex-row items-start gap-5 sm:gap-6 group"
+                          className="neo-container p-5 sm:p-6 transition-all flex flex-col sm:flex-row items-start gap-5 sm:gap-6 group"
                         >
-                          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-[#EEE8FF] border border-[#DCCFFF] shrink-0 flex items-center justify-center">
+                          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#EEE8FF] border-2 border-[#111111] shrink-0 flex items-center justify-center">
                             {channel.photo_url ? (
                               <Image
                                 src={channel.photo_url}
@@ -681,24 +797,24 @@ function StudentDashboardContent() {
                                 unoptimized
                               />
                             ) : (
-                              <Tv className="w-10 h-10 text-[#6244A6]" />
+                              <Tv className="w-10 h-10 text-[#9677D9]" />
                             )}
                           </div>
 
                           <div className="flex-1 flex flex-col justify-between min-w-0 w-full space-y-3">
                             <div>
                               <Link href={`/channels/${channel.id}`}>
-                                <h4 className="text-lg font-extrabold text-[#1E1035] group-hover:text-[#6244A6] transition-colors truncate">
+                                <h4 className="text-lg font-black text-[#111111] font-display group-hover:text-[#6B45B8] transition-colors truncate">
                                   {channel.name}
                                 </h4>
                               </Link>
-                              <p className="text-xs text-[#5F5875] mt-1 line-clamp-2 leading-relaxed">
+                              <p className="text-xs text-[#564878] mt-1 line-clamp-2 leading-relaxed">
                                 {channel.description || 'Comprehensive tuition lessons and assignments.'}
                               </p>
                               <div className="flex items-center gap-1.5 text-xs font-bold text-amber-500 mt-1.5">
                                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                                 <span>{channel.rating ? channel.rating.toFixed(1) : '5.0'}</span>
-                                <span className="text-[#5F5875] font-medium">
+                                <span className="text-[#564878] font-medium">
                                   ({channel.review_count || 12} reviews)
                                 </span>
                               </div>
@@ -706,12 +822,12 @@ function StudentDashboardContent() {
 
                             <div className="flex items-center gap-2 pt-1">
                               <Link href={`/channels/${channel.id}`}>
-                                <Button variant="outline" size="sm" className="px-4 font-bold border-[#DCCFFF] text-[#1E1035] hover:bg-[#EEE8FF] rounded-xl">
+                                <Button variant="outline" size="sm" className="px-4">
                                   View
                                 </Button>
                               </Link>
                               <Link href={`/channels/${channel.id}?action=subscribe`}>
-                                <Button size="sm" className="px-5 font-extrabold shadow-sm bg-[#6244A6] hover:bg-[#4E338A] text-white rounded-xl">
+                                <Button size="sm" className="px-5">
                                   Subscribe
                                 </Button>
                               </Link>
@@ -721,14 +837,14 @@ function StudentDashboardContent() {
                       ))}
                     </div>
                   ) : (
-                    <div className="border border-[#DCCFFF] bg-white rounded-3xl p-10 text-center space-y-3 shadow-xs">
-                      <div className="w-12 h-12 rounded-2xl bg-[#EEE8FF] border border-[#DCCFFF] flex items-center justify-center mx-auto text-[#6244A6]">
+                    <div className="neo-container p-10 text-center space-y-3">
+                      <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] border-2 border-[#111111] flex items-center justify-center mx-auto text-[#111111]">
                         <Search className="w-6 h-6" />
                       </div>
-                      <h4 className="text-base font-bold text-[#1E1035]">
+                      <h4 className="text-lg font-black text-[#111111] font-display">
                         No matching teacher channels found.
                       </h4>
-                      <p className="text-xs text-[#5F5875] max-w-sm mx-auto">
+                      <p className="text-xs text-[#564878] max-w-sm mx-auto">
                         Try searching with another channel name or adjusting your grade and board filters.
                       </p>
                     </div>
@@ -744,26 +860,22 @@ function StudentDashboardContent() {
               <div className="space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2 text-[#6244A6] text-xs font-bold uppercase tracking-wider">
-                      <Tv className="w-4 h-4" />
-                      <span>Learning Channels</span>
-                    </div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E1035] font-display">
+                    <h2 className="text-2xl sm:text-4xl font-black text-[#111111] font-display">
                       My Channels &amp; Classrooms
                     </h2>
-                    <p className="text-xs sm:text-sm text-[#5F5875]">
+                    <p className="text-xs sm:text-sm text-[#564878] font-medium">
                       Access your enrolled classroom channels or discover additional verified educator channels.
                     </p>
                   </div>
 
                   {/* View Switcher Pills */}
-                  <div className="inline-flex p-1 rounded-2xl bg-[#EEE8FF]/60 border border-[#DCCFFF] self-start sm:self-center">
+                  <div className="inline-flex p-1.5 rounded-xl bg-white border-2 border-[#111111] shadow-[4px_4px_0_#111111] self-start sm:self-center">
                     <button
                       type="button"
                       onClick={() => setChannelFilterMode('all')}
-                      className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${channelFilterMode === 'all'
-                        ? 'bg-white text-[#1E1035] shadow-2xs'
-                        : 'text-[#5F5875] hover:text-[#1E1035]'
+                      className={`px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider font-display transition-all cursor-pointer ${channelFilterMode === 'all'
+                        ? 'bg-[#111111] text-white shadow-[2px_2px_0_#A394C5]'
+                        : 'text-[#564878] hover:text-[#241742]'
                         }`}
                     >
                       All Channels ({channels.length > 0 ? channels.length : subscriptions.length})
@@ -771,13 +883,13 @@ function StudentDashboardContent() {
                     <button
                       type="button"
                       onClick={() => setChannelFilterMode('enrolled')}
-                      className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${channelFilterMode === 'enrolled'
-                        ? 'bg-[#6244A6] text-white shadow-2xs'
-                        : 'text-[#5F5875] hover:text-[#1E1035]'
+                      className={`px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider font-display transition-all cursor-pointer flex items-center gap-1.5 ${channelFilterMode === 'enrolled'
+                        ? 'bg-[#111111] text-white shadow-[2px_2px_0_#A394C5]'
+                        : 'text-[#564878] hover:text-[#241742]'
                         }`}
                     >
                       <span>Enrolled</span>
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${channelFilterMode === 'enrolled' ? 'bg-white/20 text-white' : 'bg-[#DCCFFF] text-[#6244A6]'}`}>
+                      <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${channelFilterMode === 'enrolled' ? 'bg-white/20 text-white' : 'bg-[#F5F0FF] text-[#9677D9] border border-[#E3D8FF]'}`}>
                         {subscriptions.length}
                       </span>
                     </button>
@@ -793,11 +905,11 @@ function StudentDashboardContent() {
                         return (
                           <div
                             key={subscription.id}
-                            className="border border-[#DCCFFF] bg-white rounded-3xl p-6 shadow-xs hover:shadow-md hover:border-[#6244A6]/40 transition-all flex flex-col justify-between space-y-4"
+                            className="neo-card-secondary p-6 flex flex-col justify-between space-y-4"
                           >
                             <div className="space-y-3">
                               <div className="flex items-start gap-4">
-                                <div className="w-16 h-16 rounded-2xl overflow-hidden bg-[#EEE8FF] border border-[#DCCFFF] shrink-0 flex items-center justify-center">
+                                <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#EEE8FF] border-2 border-[#111111] shrink-0 flex items-center justify-center">
                                   {channel.photo_url ? (
                                     <Image
                                       src={channel.photo_url}
@@ -808,41 +920,41 @@ function StudentDashboardContent() {
                                       unoptimized
                                     />
                                   ) : (
-                                    <Tv className="w-8 h-8 text-[#6244A6]" />
+                                    <Tv className="w-8 h-8 text-[#9677D9]" />
                                   )}
                                 </div>
                                 <div className="min-w-0 flex-1">
                                   <div className="flex items-center gap-2 mb-1">
-                                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#EEE8FF] text-[#6244A6] border border-[#DCCFFF]">
+                                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#F5F0FF] text-[#9677D9] border border-[#E3D8FF]">
                                       {subscription.package_type ? subscription.package_type.replace(/_/g, ' ') : 'Channel'}
                                     </span>
                                     <LiveCountdownBadge expiresAt={subscription.expires_at} variant="pill" />
                                   </div>
-                                  <h3 className="text-base font-extrabold text-[#1E1035] truncate">
+                                  <h3 className="text-base font-black text-[#111111] font-display truncate">
                                     {channel.name}
                                   </h3>
-                                  <p className="text-xs text-[#5F5875] truncate">
+                                  <p className="text-xs text-[#564878] truncate">
                                     By {teacher?.name || 'Educator'}
                                   </p>
                                 </div>
                               </div>
 
                               {/* Progress & Live 28-day Access Countdown */}
-                              <div className="p-3.5 rounded-2xl bg-[#F8F6FF] border border-[#DCCFFF] space-y-2">
+                              <div className="p-3.5 rounded-xl bg-white border-2 border-[#111111] space-y-2">
                                 <div className="flex justify-between text-xs font-semibold">
-                                  <span className="text-[#5F5875]">Syllabus Completion</span>
-                                  <span className="text-[#6244A6] font-bold">
+                                  <span className="text-[#564878]">Syllabus Completion</span>
+                                  <span className="text-[#241742] font-bold">
                                     {progress?.percentage || 0}%
                                   </span>
                                 </div>
-                                <div className="w-full h-2 bg-[#EEE8FF] rounded-full overflow-hidden border border-[#DCCFFF]">
+                                <div className="w-full h-2.5 rounded-full bg-white border-2 border-[#111111] overflow-hidden">
                                   <div
-                                    className="h-full bg-[#6244A6] rounded-full transition-all duration-300"
+                                    className="h-full rounded-full bg-[#9677D9] transition-all duration-300"
                                     style={{ width: `${Math.max(progress?.percentage || 0, 3)}%` }}
                                   />
                                 </div>
-                                <div className="flex items-center justify-between text-[11px] pt-1 border-t border-[#DCCFFF]/60">
-                                  <span className="text-[#5F5875]">
+                                <div className="flex items-center justify-between text-[11px] font-bold pt-1 border-t-2 border-[#111111]/15">
+                                  <span className="text-[#564878]">
                                     {progress?.completed || 0}/{progress?.total || 0} activities
                                   </span>
                                   <LiveCountdownBadge expiresAt={subscription.expires_at} variant="digital" />
@@ -850,9 +962,9 @@ function StudentDashboardContent() {
                               </div>
                             </div>
 
-                            <div className="pt-2 border-t border-[#DCCFFF] flex items-center gap-2">
+                            <div className="pt-2 border-t border-[#EFECE4] flex items-center gap-2">
                               <Link href={`/channels/${channel.id}`} className="flex-1">
-                                <Button size="sm" className="w-full font-bold shadow-xs bg-[#6244A6] hover:bg-[#4E338A] text-white rounded-xl">
+                                <Button size="sm" className="w-full">
                                   <span>Enter Classroom</span>
                                   <ArrowRight className="w-4 h-4 ml-1.5" />
                                 </Button>
@@ -862,7 +974,7 @@ function StudentDashboardContent() {
                                 variant="outline"
                                 size="sm"
                                 onClick={() => openChannelDetails(channel, teacher, subscription, progress)}
-                                className="p-2 border-[#DCCFFF] text-[#6244A6] hover:bg-[#EEE8FF] rounded-xl shrink-0 cursor-pointer"
+                                className="p-2 shrink-0 cursor-pointer"
                                 title="View detailed learning analytics & lesson breakdown"
                               >
                                 <ArrowRight className="w-4 h-4" />
@@ -873,15 +985,15 @@ function StudentDashboardContent() {
                       })}
                     </div>
                   ) : (
-                    <div className="border border-[#DCCFFF] bg-white rounded-3xl p-12 text-center space-y-4 max-w-xl mx-auto shadow-xs">
-                      <div className="w-16 h-16 rounded-3xl bg-[#EEE8FF] text-[#6244A6] flex items-center justify-center mx-auto">
+                    <div className="neo-container p-12 text-center space-y-4 max-w-xl mx-auto">
+                      <div className="w-16 h-16 rounded-2xl bg-[#EEE8FF] border-2 border-[#111111] text-[#111111] flex items-center justify-center mx-auto">
                         <Tv className="w-8 h-8" />
                       </div>
                       <div className="space-y-1">
-                        <h3 className="text-lg font-bold text-[#1E1035] font-display">
+                        <h3 className="text-xl font-black text-[#111111] font-display">
                           No Joined Channels Yet
                         </h3>
-                        <p className="text-xs sm:text-sm text-[#5F5875] max-w-md mx-auto leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#564878] max-w-md mx-auto leading-relaxed">
                           You have not subscribed to any teacher channels yet. Switch to "All Channels" to explore and subscribe.
                         </p>
                       </div>
@@ -889,7 +1001,7 @@ function StudentDashboardContent() {
                         <Button
                           size="md"
                           onClick={() => setChannelFilterMode('all')}
-                          className="font-bold shadow-sm bg-[#6244A6] hover:bg-[#4E338A] text-white rounded-xl"
+                          className="cursor-pointer"
                         >
                           Browse All Channels
                         </Button>
@@ -906,11 +1018,11 @@ function StudentDashboardContent() {
                       return (
                         <div
                           key={channel.id}
-                          className="border border-[#DCCFFF] bg-white rounded-3xl p-6 shadow-xs hover:border-[#6244A6]/40 transition-all flex flex-col justify-between space-y-4"
+                          className="neo-card-secondary p-6 flex flex-col justify-between space-y-4"
                         >
                           <div className="space-y-3">
                             <div className="flex items-start gap-4">
-                              <div className="w-16 h-16 rounded-2xl overflow-hidden bg-[#EEE8FF] border border-[#DCCFFF] shrink-0 flex items-center justify-center">
+                              <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#EEE8FF] border-2 border-[#111111] shrink-0 flex items-center justify-center">
                                 {channel.photo_url ? (
                                   <Image
                                     src={channel.photo_url}
@@ -921,7 +1033,7 @@ function StudentDashboardContent() {
                                     unoptimized
                                   />
                                 ) : (
-                                  <Tv className="w-8 h-8 text-[#6244A6]" />
+                                  <Tv className="w-8 h-8 text-[#9677D9]" />
                                 )}
                               </div>
                               <div className="min-w-0 flex-1">
@@ -932,16 +1044,16 @@ function StudentDashboardContent() {
                                       Enrolled
                                     </span>
                                   ) : (
-                                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#EEE8FF] text-[#6244A6] border border-[#DCCFFF] flex items-center gap-1">
+                                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#F5F0FF] text-[#9677D9] border border-[#E3D8FF] flex items-center gap-1">
                                       <Lock className="w-3 h-3" />
                                       Locked
                                     </span>
                                   )}
                                 </div>
-                                <h3 className="text-base font-extrabold text-[#1E1035] truncate">
+                                <h3 className="text-base font-black text-[#111111] font-display truncate">
                                   {channel.name}
                                 </h3>
-                                <p className="text-xs text-[#5F5875] line-clamp-2 mt-0.5">
+                                <p className="text-xs text-[#564878] line-clamp-2 mt-0.5">
                                   {channel.description || 'Comprehensive tuition lessons and syllabus.'}
                                 </p>
                               </div>
@@ -949,36 +1061,36 @@ function StudentDashboardContent() {
 
                             {/* If enrolled: show progress. If locked: show 28-day subscription badge */}
                             {isEnrolled ? (
-                              <div className="p-3.5 rounded-2xl bg-[#F8F6FF] border border-[#DCCFFF] space-y-1.5">
+                              <div className="p-3.5 rounded-xl bg-white border-2 border-[#111111] space-y-1.5">
                                 <div className="flex justify-between text-xs font-semibold">
-                                  <span className="text-[#5F5875]">Your Progress</span>
-                                  <span className="text-[#6244A6] font-bold">
+                                  <span className="text-[#564878]">Your Progress</span>
+                                  <span className="text-[#241742] font-bold">
                                     {subItem?.progress?.percentage || 0}%
                                   </span>
                                 </div>
-                                <div className="w-full h-2 bg-[#EEE8FF] rounded-full overflow-hidden border border-[#DCCFFF]">
+                                <div className="w-full h-2.5 rounded-full bg-white border-2 border-[#111111] overflow-hidden">
                                   <div
-                                    className="h-full bg-[#6244A6] rounded-full transition-all duration-300"
+                                    className="h-full rounded-full bg-[#9677D9] transition-all duration-300"
                                     style={{ width: `${Math.max(subItem?.progress?.percentage || 0, 3)}%` }}
                                   />
                                 </div>
                               </div>
                             ) : (
-                              <div className="p-3.5 rounded-2xl bg-[#F8F6FF] border border-[#DCCFFF] flex items-center justify-between text-xs">
-                                <span className="text-[#5F5875] flex items-center gap-1.5">
-                                  <Clock className="w-3.5 h-3.5 text-[#6244A6]" />
+                              <div className="p-3.5 rounded-xl bg-white border-2 border-[#111111] flex items-center justify-between text-xs">
+                                <span className="text-[#564878] flex items-center gap-1.5">
+                                  <Clock className="w-3.5 h-3.5 text-[#9677D9]" />
                                   <span>Access Period:</span>
                                 </span>
-                                <span className="font-bold text-[#1E1035]">28 Days per cycle</span>
+                                <span className="font-bold text-[#241742]">28 Days per cycle</span>
                               </div>
                             )}
                           </div>
 
-                          <div className="pt-2 border-t border-[#DCCFFF] flex items-center gap-2">
+                          <div className="pt-2 border-t border-[#EFECE4] flex items-center gap-2">
                             {isEnrolled ? (
                               <div className="flex items-center gap-2 w-full">
                                 <Link href={`/channels/${channel.id}`} className="flex-1">
-                                  <Button size="sm" className="w-full font-bold shadow-xs bg-[#6244A6] hover:bg-[#4E338A] text-white rounded-xl">
+                                  <Button size="sm" className="w-full">
                                     <span>Enter Classroom</span>
                                     <ArrowRight className="w-4 h-4 ml-1.5" />
                                   </Button>
@@ -988,7 +1100,7 @@ function StudentDashboardContent() {
                                   variant="outline"
                                   size="sm"
                                   onClick={() => openChannelDetails(channel, subItem?.teacher, subItem?.subscription, subItem?.progress)}
-                                  className="p-2 border-[#DCCFFF] text-[#6244A6] hover:bg-[#EEE8FF] rounded-xl shrink-0 cursor-pointer"
+                                  className="p-2 shrink-0 cursor-pointer"
                                   title="View detailed learning analytics & lesson breakdown"
                                 >
                                   <ArrowRight className="w-4 h-4" />
@@ -997,12 +1109,12 @@ function StudentDashboardContent() {
                             ) : (
                               <>
                                 <Link href={`/channels/${channel.id}`} className="flex-1">
-                                  <Button variant="outline" size="sm" className="w-full font-semibold border-[#DCCFFF] text-[#1E1035] hover:bg-[#EEE8FF] rounded-xl text-xs">
+                                  <Button variant="outline" size="sm" className="w-full text-xs">
                                     View
                                   </Button>
                                 </Link>
                                 <Link href={`/channels/${channel.id}?action=subscribe`} className="flex-1">
-                                  <Button size="sm" className="w-full font-bold bg-[#6244A6] hover:bg-[#4E338A] text-white rounded-xl text-xs shadow-xs">
+                                  <Button size="sm" className="w-full text-xs">
                                     Subscribe to Unlock
                                   </Button>
                                 </Link>
@@ -1020,350 +1132,202 @@ function StudentDashboardContent() {
             {/* ======================================================================= */}
             {/* VIEW D: TAB === 'ANALYSIS' */}
             {/* ======================================================================= */}
-            {currentTab === 'analysis' && (
-              <div className="space-y-8">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[#6244A6] text-xs font-bold uppercase tracking-wider">
-                    <BarChart3 className="w-4 h-4" />
-                    <span>Learning Analytics</span>
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E1035] font-display">
-                    Performance &amp; Analysis
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#5F5875]">
-                    Detailed concept mastery, syllabus completion, and learning metrics.
-                  </p>
-                </div>
+            {currentTab === 'analysis' && (() => {
+              const analysisChannels = analysisData?.channels ?? [];
+              const analysisSubjects = analysisData?.subjects ?? subscribedSubjects;
+              const activeAnalysisCount = analysisData?.activeCount ?? subscriptions.length;
+              const pastAnalysisCount = analysisData?.pastCount ?? 0;
+              const totalAnalysisUnits = analysisChannels.reduce((acc, curr) => acc + (curr.progress?.total ?? 0), 0);
+              const completedAnalysisUnits = analysisChannels.reduce((acc, curr) => acc + (curr.progress?.completed ?? 0), 0);
+              const pendingAnalysisUnits = Math.max(0, totalAnalysisUnits - completedAnalysisUnits);
+              const overallAnalysisPct =
+                totalAnalysisUnits > 0 ? Math.round((completedAnalysisUnits / totalAnalysisUnits) * 100) : 0;
+              const trendPoints = analysisData?.weeklyTrend ?? [];
+              const quizStats = analysisData?.quizStats ?? { attemptsCount: 0, averageAccuracy: 0, passedQuizzes: 0 };
 
-                {!isSubscribed ? (
-                  /* PRE-SUBSCRIPTION: "Start Learning to See Analytics" */
-                  <div className="border border-[#DCCFFF] bg-white rounded-3xl p-12 text-center space-y-4 max-w-xl mx-auto shadow-xs">
-                    <div className="w-16 h-16 rounded-3xl bg-[#EEE8FF] border border-[#DCCFFF] flex items-center justify-center mx-auto text-[#6244A6]">
-                      <BarChart3 className="w-8 h-8" />
-                    </div>
-                    <div className="space-y-1">
-                      <h3 className="text-xl font-bold text-[#1E1035] font-display">
-                        Start Learning to See Analytics
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#5F5875] max-w-md mx-auto leading-relaxed">
-                        Once you subscribe to a channel and begin watching lessons, your real completion percentage, concept mastery, and quiz accuracy will be tracked here.
-                      </p>
-                    </div>
-                    <div className="pt-3">
-                      <Link href="/student?tab=channels">
-                        <Button size="md" className="font-bold shadow-md bg-[#6244A6] hover:bg-[#4E338A] text-white rounded-xl">
+              return (
+                <div className="space-y-8">
+                  <div className="space-y-1">
+                    <h2 className="text-2xl sm:text-4xl font-black text-[#111111] font-display">
+                      Performance &amp; Analysis
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#564878] font-medium">
+                      Detailed concept mastery, syllabus completion, and learning metrics across active and past enrolled channels.
+                    </p>
+                  </div>
+
+                  {activeAnalysisCount === 0 && (
+                    <div className="neo-card-secondary p-4 sm:p-5 bg-[#FAF7FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-start sm:items-center gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-[#EEE8FF] border-2 border-[#111111] flex items-center justify-center text-[#4F3589] shrink-0">
+                          <History className="w-4 h-4" />
+                        </div>
+                        <p className="text-xs sm:text-sm text-[#241742] font-semibold">
+                          {pastAnalysisCount > 0
+                            ? `No active channel enrollment right now — showing your saved analytics from ${pastAnalysisCount} past enrolled ${pastAnalysisCount === 1 ? 'channel' : 'channels'}.`
+                            : 'You are not currently enrolled in any channel yet. Enroll in a channel to populate your live completion, quiz accuracy, and mastery metrics.'}
+                        </p>
+                      </div>
+                      <Link href="/student?tab=channels" className="shrink-0">
+                        <Button size="sm">
                           Find My Tutor
                         </Button>
                       </Link>
                     </div>
-                  </div>
-                ) : (
-                  /* POST-SUBSCRIPTION: Full Subject Analysis, 6 Summary Cards & Visual Charts */
+                  )}
+
+                  {/* Full Subject Analysis, 6 Summary Cards & Visual Charts */}
                   <div className="space-y-8">
                     {/* 6 TOP-LEVEL SUMMARY CARDS */}
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
-                      <div className="p-4 rounded-2xl border border-[#DCCFFF] bg-white shadow-2xs">
+                      <div className="p-4 neo-card-secondary">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-semibold text-[#5F5875]">Channels</span>
-                          <div className="w-7 h-7 rounded-lg bg-[#EEE8FF] text-[#6244A6] flex items-center justify-center">
+                          <span className="text-[11px] font-semibold text-[#564878]">Channels</span>
+                          <div className="w-7 h-7 rounded-lg bg-[#F5F0FF] text-[#9677D9] flex items-center justify-center">
                             <Tv className="w-3.5 h-3.5" />
                           </div>
                         </div>
                         <div className="mt-2">
-                          <span className="text-xl sm:text-2xl font-extrabold text-[#1E1035]">
-                            {subscriptions.length}
+                          <span className="text-xl sm:text-2xl font-extrabold text-[#241742]">
+                            {analysisChannels.length}
                           </span>
-                          <p className="text-[10px] text-[#5F5875] mt-0.5">Enrolled</p>
+                          <p className="text-[10px] text-[#564878] mt-0.5">
+                            {activeAnalysisCount > 0 && pastAnalysisCount > 0
+                              ? `${activeAnalysisCount} Active · ${pastAnalysisCount} Past`
+                              : activeAnalysisCount > 0
+                              ? 'Enrolled'
+                              : pastAnalysisCount > 0
+                              ? 'Past Enrolled'
+                              : 'None yet'}
+                          </p>
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-2xl border border-[#DCCFFF] bg-white shadow-2xs">
+                      <div className="p-4 neo-card-secondary">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-semibold text-[#5F5875]">Subjects</span>
+                          <span className="text-[11px] font-semibold text-[#564878]">Subjects</span>
                           <div className="w-7 h-7 rounded-lg bg-[#FCE7F3] text-[#DB2777] flex items-center justify-center">
                             <Award className="w-3.5 h-3.5" />
                           </div>
                         </div>
                         <div className="mt-2">
-                          <span className="text-xl sm:text-2xl font-extrabold text-[#1E1035]">
-                            {subscribedSubjects.length}
+                          <span className="text-xl sm:text-2xl font-extrabold text-[#241742]">
+                            {analysisSubjects.length}
                           </span>
                           <p className="text-[10px] text-emerald-600 font-medium mt-0.5">Tracked</p>
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-2xl border border-[#DCCFFF] bg-white shadow-2xs">
+                      <div className="p-4 neo-card-secondary">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-semibold text-[#5F5875]">Total Lessons</span>
-                          <div className="w-7 h-7 rounded-lg bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center">
+                          <span className="text-[11px] font-semibold text-[#564878]">Total Lessons</span>
+                          <div className="w-7 h-7 rounded-lg bg-[#F5F0FF] text-[#9677D9] flex items-center justify-center">
                             <BookOpen className="w-3.5 h-3.5" />
                           </div>
                         </div>
                         <div className="mt-2">
-                          <span className="text-xl sm:text-2xl font-extrabold text-[#1E1035]">
-                            {subscriptions.reduce((acc, curr) => acc + (curr.progress?.total || 10), 0)}
+                          <span className="text-xl sm:text-2xl font-extrabold text-[#241742]">
+                            {totalAnalysisUnits}
                           </span>
-                          <p className="text-[10px] text-[#5F5875] mt-0.5">Units</p>
+                          <p className="text-[10px] text-[#564878] mt-0.5">Units</p>
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-2xl border border-[#DCCFFF] bg-white shadow-2xs">
+                      <div className="p-4 neo-card-secondary">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-semibold text-[#5F5875]">Completed</span>
+                          <span className="text-[11px] font-semibold text-[#564878]">Completed</span>
                           <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                           </div>
                         </div>
                         <div className="mt-2">
                           <span className="text-xl sm:text-2xl font-extrabold text-emerald-600">
-                            {subscriptions.reduce((acc, curr) => acc + (curr.progress?.completed || 0), 0)}
+                            {completedAnalysisUnits}
                           </span>
                           <p className="text-[10px] text-emerald-700 font-medium mt-0.5">Mastered</p>
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-2xl border border-[#DCCFFF] bg-white shadow-2xs">
+                      <div className="p-4 neo-card-secondary">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-semibold text-[#5F5875]">Pending</span>
+                          <span className="text-[11px] font-semibold text-[#564878]">Pending</span>
                           <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
                             <Clock className="w-3.5 h-3.5" />
                           </div>
                         </div>
                         <div className="mt-2">
                           <span className="text-xl sm:text-2xl font-extrabold text-amber-600">
-                            {Math.max(
-                              0,
-                              subscriptions.reduce((acc, curr) => acc + (curr.progress?.total || 10), 0) -
-                              subscriptions.reduce((acc, curr) => acc + (curr.progress?.completed || 0), 0)
-                            )}
+                            {pendingAnalysisUnits}
                           </span>
                           <p className="text-[10px] text-amber-700 font-medium mt-0.5">Remaining</p>
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-2xl border border-[#DCCFFF] bg-white shadow-2xs">
+                      <div className="p-4 neo-card-secondary">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-semibold text-[#5F5875]">Overall %</span>
-                          <div className="w-7 h-7 rounded-lg bg-[#EEE8FF] text-[#6244A6] flex items-center justify-center">
+                          <span className="text-[11px] font-semibold text-[#564878]">Overall %</span>
+                          <div className="w-7 h-7 rounded-lg bg-[#F5F0FF] text-[#9677D9] flex items-center justify-center">
                             <TrendingUp className="w-3.5 h-3.5" />
                           </div>
                         </div>
                         <div className="mt-2">
-                          <span className="text-xl sm:text-2xl font-extrabold text-[#6244A6]">
-                            {(() => {
-                              const tot = subscriptions.reduce((acc, curr) => acc + (curr.progress?.total || 10), 0);
-                              const comp = subscriptions.reduce((acc, curr) => acc + (curr.progress?.completed || 0), 0);
-                              return tot > 0 ? Math.round((comp / tot) * 100) : 0;
-                            })()}%
+                          <span className="text-xl sm:text-2xl font-extrabold text-[#241742]">
+                            {overallAnalysisPct}%
                           </span>
-                          <p className="text-[10px] text-emerald-600 font-medium mt-0.5">Avg Progress</p>
+                          <p className="text-[10px] text-emerald-600 font-medium mt-0.5">
+                            {quizStats.attemptsCount > 0 ? `Quiz Avg ${quizStats.averageAccuracy}%` : 'Avg Progress'}
+                          </p>
                         </div>
                       </div>
                     </div>
 
                     {/* 3 VISUAL CHARTS: PIE/DONUT, BAR CHART, PROGRESS TREND LINE */}
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                      {/* Chart 1: Donut Chart - Completed vs Pending */}
-                      <div className="bg-white border border-[#DCCFFF] rounded-3xl p-6 shadow-xs flex flex-col justify-between space-y-4">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-sm font-bold text-[#1E1035] font-display flex items-center gap-2">
-                            <PieChart className="w-4 h-4 text-[#6244A6]" />
-                            <span>Completion Ratio</span>
-                          </h3>
-                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EEE8FF] text-[#6244A6]">
-                            Donut Chart
+                    <LearningAnalysisCharts
+                      completedUnits={completedAnalysisUnits}
+                      pendingUnits={pendingAnalysisUnits}
+                      overallPercentage={overallAnalysisPct}
+                      barTitle="Subject Mastery"
+                      barItems={analysisSubjects.slice(0, 4).map((subj, idx) => ({
+                        key: `${subj.channelId}-${subj.subjectName}-${idx}`,
+                        label: subj.subjectName,
+                        percentage: subj.percentage,
+                        hasItems: subj.totalItems > 0,
+                        tagText: subj.enrollmentStatus === 'past' ? '(Past)' : undefined,
+                      }))}
+                      barEmptyText="No subject mastery records yet."
+                      barEmptyAction={
+                        <Link href="/student?tab=channels">
+                          <span className="text-xs font-extrabold text-[#6244A6] underline">
+                            Explore Channels
                           </span>
-                        </div>
-
-                        {/* SVG Donut */}
-                        <div className="flex items-center justify-center py-2">
-                          <div className="relative w-36 h-36 flex items-center justify-center">
-                            {(() => {
-                              const tot = subscriptions.reduce((acc, curr) => acc + (curr.progress?.total || 10), 0);
-                              const comp = subscriptions.reduce((acc, curr) => acc + (curr.progress?.completed || 0), 0);
-                              const pct = tot > 0 ? Math.round((comp / tot) * 100) : 0;
-                              const r = 45;
-                              const circ = 2 * Math.PI * r;
-                              const offset = circ - (pct / 100) * circ;
-                              return (
-                                <>
-                                  <svg className="w-36 h-36 transform -rotate-90" viewBox="0 0 110 110">
-                                    <circle
-                                      cx="55"
-                                      cy="55"
-                                      r={r}
-                                      className="stroke-[#EEE8FF]"
-                                      strokeWidth="11"
-                                      fill="transparent"
-                                    />
-                                    <circle
-                                      cx="55"
-                                      cy="55"
-                                      r={r}
-                                      className="stroke-[#6244A6] transition-all duration-700 ease-out"
-                                      strokeWidth="11"
-                                      strokeDasharray={circ}
-                                      strokeDashoffset={offset}
-                                      strokeLinecap="round"
-                                      fill="transparent"
-                                    />
-                                  </svg>
-                                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                                    <span className="text-2xl font-extrabold text-[#1E1035] leading-none">
-                                      {pct}%
-                                    </span>
-                                    <span className="text-[10px] text-[#5F5875] font-medium mt-1">Completed</span>
-                                  </div>
-                                </>
-                              );
-                            })()}
-                          </div>
-                        </div>
-
-                        <div className="flex items-center justify-around text-xs pt-2 border-t border-[#DCCFFF]">
-                          <div className="flex items-center gap-2">
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#6244A6]" />
-                            <span className="text-[#5F5875] font-medium">Done:</span>
-                            <span className="font-bold text-[#1E1035]">
-                              {subscriptions.reduce((acc, curr) => acc + (curr.progress?.completed || 0), 0)}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#DCCFFF]" />
-                            <span className="text-[#5F5875] font-medium">Pending:</span>
-                            <span className="font-bold text-[#1E1035]">
-                              {Math.max(
-                                0,
-                                subscriptions.reduce((acc, curr) => acc + (curr.progress?.total || 10), 0) -
-                                subscriptions.reduce((acc, curr) => acc + (curr.progress?.completed || 0), 0)
-                              )}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Chart 2: Subject-Wise Progress Bar Chart */}
-                      <div className="bg-white border border-[#DCCFFF] rounded-3xl p-6 shadow-xs flex flex-col justify-between space-y-4">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-sm font-bold text-[#1E1035] font-display flex items-center gap-2">
-                            <BarChart3 className="w-4 h-4 text-[#6244A6]" />
-                            <span>Subject Mastery</span>
-                          </h3>
-                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EEE8FF] text-[#6244A6]">
-                            Bar Chart
-                          </span>
-                        </div>
-
-                        <div className="space-y-3 flex-1 flex flex-col justify-center">
-                          {(subscribedSubjects.length > 0
-                            ? subscribedSubjects.slice(0, 4)
-                            : [
-                              { subjectName: 'Physics', percentage: 75 },
-                              { subjectName: 'Chemistry', percentage: 60 },
-                              { subjectName: 'Mathematics', percentage: 85 },
-                            ]
-                          ).map((subj, idx) => (
-                            <div key={idx} className="space-y-1">
-                              <div className="flex justify-between text-xs font-semibold">
-                                <span className="text-[#1E1035] truncate max-w-[140px]">
-                                  {subj.subjectName}
-                                </span>
-                                <span className="text-[#6244A6] font-bold">{subj.percentage}%</span>
-                              </div>
-                              <div className="w-full h-2.5 bg-[#EEE8FF] rounded-full overflow-hidden border border-[#DCCFFF]/60">
-                                <div
-                                  className="h-full bg-gradient-to-r from-[#C084FC] to-[#6244A6] rounded-full transition-all duration-500"
-                                  style={{ width: `${Math.max(subj.percentage, 4)}%` }}
-                                />
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-
-                        <p className="text-[11px] text-[#5F5875] pt-2 border-t border-[#DCCFFF] text-center">
-                          Calculated across all channel tests and lessons
-                        </p>
-                      </div>
-
-                      {/* Chart 3: Weekly Progress Trend Line Graph */}
-                      <div className="bg-white border border-[#DCCFFF] rounded-3xl p-6 shadow-xs flex flex-col justify-between space-y-4">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-sm font-bold text-[#1E1035] font-display flex items-center gap-2">
-                            <Activity className="w-4 h-4 text-[#6244A6]" />
-                            <span>Pace &amp; Consistency</span>
-                          </h3>
-                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
-                            Line Graph
-                          </span>
-                        </div>
-
-                        {/* SVG Trend Line Chart */}
-                        <div className="py-2">
-                          <svg className="w-full h-32 overflow-visible" viewBox="0 0 300 120">
-                            <defs>
-                              <linearGradient id="purpleTrendGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="#6244A6" stopOpacity="0.25" />
-                                <stop offset="100%" stopColor="#6244A6" stopOpacity="0.0" />
-                              </linearGradient>
-                            </defs>
-                            {/* Grid lines */}
-                            <line x1="0" y1="30" x2="300" y2="30" stroke="#EEE8FF" strokeDasharray="3 3" />
-                            <line x1="0" y1="70" x2="300" y2="70" stroke="#EEE8FF" strokeDasharray="3 3" />
-                            <line x1="0" y1="110" x2="300" y2="110" stroke="#DCCFFF" />
-
-                            {/* Area Fill */}
-                            <polygon
-                              points="10,100 65,80 125,85 185,55 245,45 290,20 290,110 10,110"
-                              fill="url(#purpleTrendGrad)"
-                            />
-                            {/* Trend Polyline */}
-                            <polyline
-                              points="10,100 65,80 125,85 185,55 245,45 290,20"
-                              fill="none"
-                              stroke="#6244A6"
-                              strokeWidth="3.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            {/* Data dots */}
-                            <circle cx="10" cy="100" r="4" fill="#6244A6" stroke="#FFFFFF" strokeWidth="2" />
-                            <circle cx="65" cy="80" r="4" fill="#6244A6" stroke="#FFFFFF" strokeWidth="2" />
-                            <circle cx="125" cy="85" r="4" fill="#6244A6" stroke="#FFFFFF" strokeWidth="2" />
-                            <circle cx="185" cy="55" r="4" fill="#6244A6" stroke="#FFFFFF" strokeWidth="2" />
-                            <circle cx="245" cy="45" r="4" fill="#6244A6" stroke="#FFFFFF" strokeWidth="2" />
-                            <circle cx="290" cy="20" r="5" fill="#4E338A" stroke="#FFFFFF" strokeWidth="2.5" />
-                          </svg>
-                          <div className="flex justify-between text-[10px] text-[#5F5875] font-medium pt-1">
-                            <span>Wk 1</span>
-                            <span>Wk 2</span>
-                            <span>Wk 3</span>
-                            <span>Wk 4</span>
-                            <span>Wk 5</span>
-                            <span className="text-[#6244A6] font-bold">Current</span>
-                          </div>
-                        </div>
-
-                        <p className="text-[11px] text-emerald-600 font-medium pt-2 border-t border-[#DCCFFF] text-center flex items-center justify-center gap-1">
-                          <TrendingUp className="w-3.5 h-3.5" />
-                          <span>Consistent upward trend in study duration</span>
-                        </p>
-                      </div>
-                    </div>
+                        </Link>
+                      }
+                      barFooterText="Calculated across active & past enrolled lessons and quizzes"
+                      trendPoints={trendPoints}
+                      trendFooterText={`${completedAnalysisUnits} lessons mastered${
+                        quizStats.attemptsCount > 0
+                          ? ` · ${quizStats.attemptsCount} quiz attempts`
+                          : ''
+                      }`}
+                      trendEmptyFooterText="Complete lessons or quizzes to plot your learning trend"
+                    />
 
                     {/* Subject-Wise Channel Analysis Table */}
                     <ChannelAnalysisSection
-                      subjects={subscribedSubjects}
+                      subjects={analysisSubjects}
                       onSelectSubject={(subj) => {
-                        const subItem = subscriptions.find((s) => s.channel?.id === subj.channelId);
-                        if (subItem && subItem.channel) {
-                          openChannelDetails(subItem.channel, subItem.teacher, subItem.subscription, subItem.progress);
+                        const analysisMatch = analysisChannels.find((s) => s.channel?.id === subj.channelId);
+                        const activeMatch = subscriptions.find((s) => s.channel?.id === subj.channelId);
+                        const chosen = analysisMatch || activeMatch;
+                        if (chosen && chosen.channel) {
+                          openChannelDetails(chosen.channel, chosen.teacher, chosen.subscription, chosen.progress);
                         }
                       }}
                     />
                   </div>
-                )}
-              </div>
-            )}
+                </div>
+              );
+            })()}
           </main>
         )}
       </div>
@@ -1387,25 +1351,25 @@ function StudentDashboardContent() {
       {/* ========================================================================= */}
       {isProfileOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white border border-[#DCCFFF] rounded-3xl w-full max-w-lg shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+          <div className="neo-container w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-[#DCCFFF] flex items-center justify-between">
+            <div className="px-6 py-4 rounded-t-[14px] border-b-[3px] border-[#111111] bg-white flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-[#EEE8FF] border border-[#DCCFFF] flex items-center justify-center text-[#6244A6]">
+                <div className="w-8 h-8 rounded-lg bg-[#EEE8FF] border-2 border-[#111111] flex items-center justify-center text-[#111111]">
                   <User className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-extrabold text-[#1E1035]">
+                  <h2 className="text-xl font-black text-[#111111] font-display">
                     My Profile
                   </h2>
-                  <p className="text-xs text-[#5F5875]">
+                  <p className="text-xs font-medium text-[#434343]">
                     Manage your personal profile, academic context, and account credentials
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setIsProfileOpen(false)}
-                className="p-1.5 rounded-lg text-[#5F5875] hover:text-[#1E1035] cursor-pointer"
+                className="p-1.5 rounded-xl border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#EEE8FF] cursor-pointer transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1415,9 +1379,9 @@ function StudentDashboardContent() {
             <div className="p-6 overflow-y-auto space-y-6 flex-1">
               {profileMessage && (
                 <div
-                  className={`p-3 rounded-xl text-xs flex items-center gap-2 ${profileMessage.type === 'success'
-                    ? 'bg-emerald-50 text-emerald-900 border border-emerald-300'
-                    : 'bg-red-50 text-red-900 border border-red-300'
+                  className={`p-3 rounded-xl text-xs font-bold flex items-center gap-2 border-2 border-[#111111] ${profileMessage.type === 'success'
+                    ? 'bg-emerald-50 text-emerald-950'
+                    : 'bg-red-50 text-red-950'
                     }`}
                 >
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -1426,8 +1390,8 @@ function StudentDashboardContent() {
               )}
 
               {/* Profile Photo (File Upload) */}
-              <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl border border-[#DCCFFF] bg-[#F8F6FF]">
-                <div className="relative w-20 h-20 rounded-2xl overflow-hidden bg-[#EEE8FF] border-2 border-[#6244A6]/40 flex items-center justify-center shrink-0">
+              <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl border-2 border-[#111111] bg-white">
+                <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-[#EEE8FF] border-2 border-[#111111] flex items-center justify-center shrink-0">
                   {photoPreview ? (
                     <Image
                       src={photoPreview}
@@ -1438,12 +1402,12 @@ function StudentDashboardContent() {
                       unoptimized
                     />
                   ) : (
-                    <User className="w-10 h-10 text-[#6244A6]" />
+                    <User className="w-10 h-10 text-[#111111]" />
                   )}
                 </div>
 
                 <div className="space-y-2 text-center sm:text-left flex-1">
-                  <div className="text-xs font-semibold text-[#1E1035]">
+                  <div className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111]">
                     Profile Photo (File Upload)
                   </div>
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
@@ -1462,9 +1426,9 @@ function StudentDashboardContent() {
                       variant="outline"
                       size="sm"
                       onClick={() => fileInputRef.current?.click()}
-                      className="text-xs flex items-center gap-1.5 border-[#DCCFFF] text-[#1E1035] hover:bg-[#F8F6FF] rounded-xl font-semibold cursor-pointer"
+                      className="text-xs flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Camera className="w-3.5 h-3.5 text-[#6244A6]" />
+                      <Camera className="w-3.5 h-3.5 text-[#111111]" />
                       {photoPreview ? 'Replace Photo' : 'Upload Photo'}
                     </Button>
                     {photoPreview && (
@@ -1480,7 +1444,7 @@ function StudentDashboardContent() {
                       </Button>
                     )}
                   </div>
-                  <p className="text-[11px] text-[#5F5875]">
+                  <p className="text-[11px] font-medium text-[#434343]">
                     JPG, PNG or WEBP. Upload genuine profile picture.
                   </p>
                 </div>
@@ -1489,13 +1453,13 @@ function StudentDashboardContent() {
               {/* Editable Profile Fields */}
               <form id="student-profile-form" onSubmit={handleSaveProfile} className="space-y-4">
                 {/* Permanent Student ID (Cannot be changed) */}
-                <div className="flex flex-col gap-1.5 p-3.5 rounded-2xl border border-[#DCCFFF] bg-[#F8F6FF]">
+                <div className="flex flex-col gap-1.5 p-3.5 rounded-xl border-2 border-[#111111] bg-white">
                   <div className="flex items-center justify-between">
-                    <label htmlFor="student-profile-id" className="text-xs font-bold text-[#1E1035] flex items-center gap-1.5">
-                      <IdCard className="w-4 h-4 text-[#6244A6]" />
+                    <label htmlFor="student-profile-id" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] flex items-center gap-1.5">
+                      <IdCard className="w-4 h-4 text-[#6B45B8]" />
                       <span>Student ID</span>
                     </label>
-                    <Badge variant="outline" className="text-[10px] font-bold uppercase tracking-wider bg-white text-[#5F5875] border-[#DCCFFF]">
+                    <Badge variant="outline" className="text-[10px] font-bold uppercase tracking-wider bg-white">
                       Cannot be changed
                     </Badge>
                   </div>
@@ -1507,7 +1471,7 @@ function StudentDashboardContent() {
                       disabled
                       readOnly
                       value={studentId || profile?.student_id_code || 'Loading ID...'}
-                      className="w-full px-3.5 py-2 text-sm font-mono font-bold tracking-wider rounded-xl border border-[#DCCFFF] bg-white text-[#1E1035] cursor-not-allowed select-all"
+                      className="neo-input w-full px-3.5 py-2 text-sm font-mono font-bold tracking-wider cursor-not-allowed select-all"
                     />
                     <Button
                       type="button"
@@ -1515,7 +1479,7 @@ function StudentDashboardContent() {
                       size="sm"
                       onClick={handleCopyStudentId}
                       disabled={!studentId && !profile?.student_id_code}
-                      className="shrink-0 text-xs font-bold flex items-center gap-1.5 px-3 py-2 rounded-xl border-[#DCCFFF] text-[#1E1035] hover:bg-[#F8F6FF] cursor-pointer"
+                      className="shrink-0 text-xs flex items-center gap-1.5 px-3 py-2 cursor-pointer"
                       title="Copy Student ID"
                     >
                       {copiedStudentId ? (
@@ -1525,13 +1489,13 @@ function StudentDashboardContent() {
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3.5 h-3.5 text-[#6244A6]" />
+                          <Copy className="w-3.5 h-3.5 text-[#111111]" />
                           <span>Copy</span>
                         </>
                       )}
                     </Button>
                   </div>
-                  <p className="text-[11px] text-[#5F5875]">
+                  <p className="text-[11px] font-medium text-[#434343]">
                     Official permanent student identifier. It cannot be altered and is used by parents to connect.
                   </p>
                 </div>
@@ -1572,19 +1536,19 @@ function StudentDashboardContent() {
                 </div>
 
                 {/* COMBINED ACCOUNT SETTINGS & CREDENTIALS SECTION */}
-                <div className="p-4 rounded-2xl border border-[#DCCFFF] bg-[#F8F6FF] space-y-3">
+                <div className="p-4 rounded-xl border-2 border-[#111111] bg-white space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#1E1035]">
-                      <ShieldCheck className="w-4 h-4 text-[#6244A6]" />
+                    <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider font-display text-[#111111]">
+                      <ShieldCheck className="w-4 h-4 text-[#6B45B8]" />
                       <span>Account Settings &amp; Security</span>
                     </div>
-                    <Badge variant="outline" className="text-[10px] font-bold bg-white text-[#6244A6] border-[#DCCFFF]">
+                    <Badge variant="outline" className="text-[10px] font-bold bg-white">
                       Verified Prepnx Account
                     </Badge>
                   </div>
 
                   <div className="space-y-1">
-                    <label htmlFor="student-email" className="text-xs font-semibold text-[#5F5875]">
+                    <label htmlFor="student-email" className="text-xs font-bold uppercase tracking-wider font-display text-[#111111]">
                       Email Address (Login Credential)
                     </label>
                     <div className="flex items-center gap-2">
@@ -1596,29 +1560,29 @@ function StudentDashboardContent() {
                         readOnly
                         autoComplete="email"
                         value={profile?.email || ''}
-                        className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-[#DCCFFF] bg-white text-[#1E1035] cursor-not-allowed"
+                        className="neo-input w-full px-3.5 py-2 text-sm font-medium cursor-not-allowed"
                       />
-                      <Badge className="shrink-0 text-[10px] py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
+                      <Badge className="shrink-0 text-[10px] py-1 bg-emerald-50 text-emerald-800 border-2 border-[#111111] font-bold">
                         Verified
                       </Badge>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 pt-1">
-                    <div className="p-2.5 rounded-xl bg-white border border-[#DCCFFF] space-y-0.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#5F5875]">Account Type</span>
-                      <p className="text-xs font-extrabold text-[#1E1035] capitalize">{profile?.role || 'Student'}</p>
+                    <div className="p-2.5 rounded-xl bg-white border-2 border-[#111111] space-y-0.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#434343]">Account Type</span>
+                      <p className="text-xs font-black text-[#111111] font-display capitalize">{profile?.role || 'Student'}</p>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white border border-[#DCCFFF] space-y-0.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#5F5875]">Account Status</span>
-                      <p className="text-xs font-extrabold text-emerald-600 flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
+                    <div className="p-2.5 rounded-xl bg-white border-2 border-[#111111] space-y-0.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#434343]">Account Status</span>
+                      <p className="text-xs font-black text-emerald-700 font-display flex items-center gap-1">
+                        <span className="w-2 h-2 rounded-full bg-emerald-600 inline-block" />
                         <span>Active</span>
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-[#5F5875] leading-relaxed">
+                  <p className="text-[11px] font-medium text-[#434343] leading-relaxed">
                     Login credentials and session authentication are managed securely via Prepnx Authentication. To change your password, use the Forgot Password option on sign-in.
                   </p>
                 </div>
@@ -1626,7 +1590,7 @@ function StudentDashboardContent() {
                 {/* Academic Preferences */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="student-class" className="text-xs font-semibold text-[#5F5875]">
+                    <label htmlFor="student-class" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111]">
                       Class
                     </label>
                     <select
@@ -1634,7 +1598,7 @@ function StudentDashboardContent() {
                       name="class"
                       value={editClassId}
                       onChange={(e) => setEditClassId(e.target.value)}
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-[#DCCFFF] bg-white text-[#1E1035] focus:outline-none focus:ring-2 focus:ring-[#6244A6]/20 focus:border-[#6244A6]"
+                      className="neo-input w-full px-3 py-2 text-sm"
                     >
                       {allClasses.map((cls) => (
                         <option key={cls.id} value={cls.id}>
@@ -1645,7 +1609,7 @@ function StudentDashboardContent() {
                   </div>
 
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="student-board" className="text-xs font-semibold text-[#5F5875]">
+                    <label htmlFor="student-board" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111]">
                       Educational Board
                     </label>
                     <select
@@ -1653,7 +1617,7 @@ function StudentDashboardContent() {
                       name="board"
                       value={editBoardId}
                       onChange={(e) => setEditBoardId(e.target.value)}
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-[#DCCFFF] bg-white text-[#1E1035] focus:outline-none focus:ring-2 focus:ring-[#6244A6]/20 focus:border-[#6244A6]"
+                      className="neo-input w-full px-3 py-2 text-sm"
                     >
                       {allBoards.map((b) => (
                         <option key={b.id} value={b.id}>
@@ -1666,22 +1630,22 @@ function StudentDashboardContent() {
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-semibold text-[#5F5875]">
+                    <label className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111]">
                       Subject of the Year (Multiple Selections Supported)
                     </label>
-                    <span className="text-[11px] text-[#5F5875] font-medium">
+                    <span className="text-[11px] text-[#434343] font-bold">
                       {editSubjects.length} selected
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 p-2 rounded-xl border border-[#DCCFFF] bg-[#F8F6FF] min-h-[42px] items-center">
+                  <div className="flex flex-wrap gap-1.5 p-2 rounded-xl border-2 border-[#111111] bg-white min-h-[42px] items-center">
                     {editSubjects.length === 0 ? (
-                      <span className="text-xs text-[#5F5875] italic">No subjects selected. Click pills below to add.</span>
+                      <span className="text-xs text-[#434343] italic">No subjects selected. Click pills below to add.</span>
                     ) : (
                       editSubjects.map((subj) => (
                         <span
                           key={subj}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#EEE8FF] text-[#6244A6] border border-[#6244A6]/20"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-[#EEE8FF] text-[#111111] border-2 border-[#111111]"
                         >
                           <span>{subj}</span>
                           <button
@@ -1696,7 +1660,7 @@ function StudentDashboardContent() {
                     )}
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1 border border-[#DCCFFF] rounded-xl bg-white">
+                  <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1.5 rounded-xl border-2 border-[#111111] bg-white">
                     {ALL_RELEVANT_SUBJECTS.map((subj) => {
                       const isSelected = editSubjects.includes(subj);
                       return (
@@ -1704,9 +1668,9 @@ function StudentDashboardContent() {
                           key={subj}
                           type="button"
                           onClick={() => toggleEditSubject(subj)}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer border ${isSelected
-                            ? 'bg-[#6244A6] text-white border-[#6244A6] font-bold shadow-2xs'
-                            : 'bg-white text-[#5F5875] border-[#DCCFFF] hover:border-[#6244A6]/40 hover:bg-[#F8F6FF]'
+                          className={`px-2.5 py-1 rounded-lg text-xs transition-all cursor-pointer border-2 ${isSelected
+                            ? 'bg-[#111111] text-white border-[#111111] font-bold'
+                            : 'bg-white text-[#434343] border-[#111111]/40 hover:border-[#111111] hover:bg-[#FAF8FF] font-semibold'
                             }`}
                         >
                           {isSelected ? `✓ ${subj}` : `+ ${subj}`}
@@ -1717,7 +1681,7 @@ function StudentDashboardContent() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="student-language" className="text-xs font-semibold text-[#5F5875]">
+                  <label htmlFor="student-language" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111]">
                     Preferred Study Language
                   </label>
                   <select
@@ -1725,7 +1689,7 @@ function StudentDashboardContent() {
                     name="language"
                     value={editLanguage}
                     onChange={(e) => setEditLanguage(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-[#DCCFFF] bg-white text-[#1E1035] focus:outline-none focus:ring-2 focus:ring-[#6244A6]/20 focus:border-[#6244A6]"
+                    className="neo-input w-full px-3 py-2 text-sm"
                   >
                     {DEFAULT_LANGUAGES.map((lang) => (
                       <option key={lang} value={lang}>
@@ -1737,9 +1701,9 @@ function StudentDashboardContent() {
               </form>
 
               {/* Academic Timeline / History */}
-              <div className="p-4 rounded-2xl border border-[#DCCFFF] bg-[#F8F6FF] space-y-2.5">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E1035]">
-                  <History className="w-3.5 h-3.5 text-[#6244A6]" />
+              <div className="p-4 rounded-xl border-2 border-[#111111] bg-white space-y-2.5">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider font-display text-[#111111]">
+                  <History className="w-3.5 h-3.5 text-[#6B45B8]" />
                   Academic History Timeline
                 </div>
                 {academicHistory.length > 0 ? (
@@ -1747,18 +1711,18 @@ function StudentDashboardContent() {
                     {academicHistory.map((h) => (
                       <div
                         key={h.id}
-                        className="flex items-center justify-between text-xs p-2.5 rounded-xl border border-[#DCCFFF] bg-white"
+                        className="flex items-center justify-between text-xs p-2.5 rounded-lg border-2 border-[#111111] bg-white"
                       >
                         <div>
-                          <span className="font-bold text-[#1E1035] mr-2">
+                          <span className="font-black text-[#111111] font-display mr-2">
                             {h.academic_year}
                           </span>
-                          <span className="text-[#5F5875]">
+                          <span className="text-[#434343] font-medium">
                             {h.class?.name || 'Class'} • {h.board?.name || 'Board'} • {h.subject} ({h.preferred_language})
                           </span>
                         </div>
                         {h.is_current && (
-                          <Badge className="text-[10px] py-0.5 bg-[#EEE8FF] text-[#6244A6] font-bold border-0">
+                          <Badge className="text-[10px] py-0.5 bg-[#EEE8FF] text-[#111111] font-bold border-2 border-[#111111]">
                             Active
                           </Badge>
                         )}
@@ -1766,7 +1730,7 @@ function StudentDashboardContent() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-[#5F5875]">
+                  <p className="text-xs font-medium text-[#434343]">
                     Current active academic context: 2026–27. Historical records will be retained year-by-year.
                   </p>
                 )}
@@ -1774,13 +1738,13 @@ function StudentDashboardContent() {
             </div>
 
             {/* Modal Footer (Pinned, Non-Scrolling, High Contrast) */}
-            <div className="px-6 py-4 border-t border-[#DCCFFF] bg-[#F8F6FF] flex items-center justify-between gap-3 shrink-0">
+            <div className="px-6 py-4 border-t-[3px] border-[#111111] bg-white flex items-center justify-between gap-3 shrink-0">
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
                 onClick={handleLogout}
-                className="text-xs text-red-600 hover:bg-red-50 flex items-center gap-1.5 cursor-pointer font-semibold"
+                className="text-xs text-red-600 hover:bg-red-50 flex items-center gap-1.5 cursor-pointer font-bold"
                 title="Log out of your account"
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -1792,7 +1756,7 @@ function StudentDashboardContent() {
                   variant="outline"
                   size="sm"
                   onClick={() => setIsProfileOpen(false)}
-                  className="border-[#DCCFFF] text-[#1E1035] hover:bg-[#F8F6FF] rounded-xl font-semibold cursor-pointer"
+                  className="cursor-pointer"
                 >
                   Cancel
                 </Button>
@@ -1800,8 +1764,7 @@ function StudentDashboardContent() {
                   type="submit"
                   form="student-profile-form"
                   disabled={savingProfile}
-                  style={{ backgroundColor: '#2A174E', color: '#FFFFFF' }}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-[#2A174E] hover:bg-[#3D1E6D] text-white border-2 border-[#4C268F] shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="neo-button px-6 py-2.5 text-xs sm:text-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {savingProfile ? (
                     <>
@@ -1810,7 +1773,7 @@ function StudentDashboardContent() {
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="w-4 h-4 text-[#C4B5FD]" />
+                      <CheckCircle2 className="w-4 h-4 text-[#A394C5]" />
                       <span>Save Changes</span>
                     </>
                   )}
@@ -1828,10 +1791,10 @@ export default function StudentDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#F8F6FF] text-[#5F5875]">
-          <div className="text-center space-y-2">
-            <div className="w-8 h-8 border-2 border-[#6244A6] border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-xs font-medium">Loading Student Dashboard...</p>
+        <div className="min-h-screen flex items-center justify-center bg-transparent text-[#111111]">
+          <div className="text-center space-y-2 neo-card-secondary px-6 py-4">
+            <div className="w-8 h-8 border-2 border-[#111111] border-t-[#9677D9] animate-spin mx-auto" />
+            <p className="text-xs font-extrabold uppercase tracking-wider font-display">Loading Student Dashboard...</p>
           </div>
         </div>
       }

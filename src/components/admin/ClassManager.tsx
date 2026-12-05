@@ -244,11 +244,11 @@ export function ClassManager() {
       {/* Header & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-neutral-900 dark:text-white flex items-center gap-2.5">
-            <GraduationCap className="w-6 h-6 text-secondary-600 dark:text-secondary-400" />
+          <h1 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white flex items-center gap-2.5">
+            <GraduationCap className="w-6 h-6 text-[#9677D9]" />
             Class Management
           </h1>
-          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+          <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
             Configure Kindergarten through Class 12, adjust ordering, and toggle visibility.
           </p>
         </div>
@@ -262,7 +262,7 @@ export function ClassManager() {
               isLoading={submitting}
               className="flex items-center gap-2"
             >
-              <Sparkles className="w-4 h-4 text-accent-600" />
+              <Sparkles className="w-4 h-4 text-[#9677D9]" />
               Seed 13 Standard Classes
             </Button>
           )}
@@ -285,7 +285,7 @@ export function ClassManager() {
 
       {/* Alerts */}
       {actionSuccess && (
-        <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 text-sm flex items-center justify-between">
+        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#059669] text-emerald-900 dark:text-emerald-200 text-sm font-bold flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{actionSuccess}</span>
@@ -293,7 +293,7 @@ export function ClassManager() {
           <button
             type="button"
             onClick={() => setActionSuccess(null)}
-            className="text-xs font-semibold hover:underline"
+            className="text-xs font-extrabold uppercase tracking-wider hover:underline"
           >
             Dismiss
           </button>
@@ -301,7 +301,7 @@ export function ClassManager() {
       )}
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-900 dark:text-red-200 text-sm flex items-center justify-between">
+        <div className="p-4 bg-red-50 dark:bg-red-950/40 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#dc2626] text-red-900 dark:text-red-200 text-sm font-bold flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
             <span>{error}</span>
@@ -309,7 +309,7 @@ export function ClassManager() {
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-xs font-semibold hover:underline"
+            className="text-xs font-extrabold uppercase tracking-wider hover:underline"
           >
             Dismiss
           </button>
@@ -318,31 +318,31 @@ export function ClassManager() {
 
       {/* Search Bar */}
       <div className="relative max-w-sm">
-        <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-3" />
+        <Search className="w-4 h-4 text-[#111111] dark:text-neutral-400 absolute left-3.5 top-3 z-10" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Filter classes..."
-          className="w-full pl-9 pr-4 py-2 rounded-xl text-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900/80 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-secondary-500/50"
+          className="neo-input w-full pl-9 pr-4 py-2 text-sm text-[#111111] dark:text-neutral-100 placeholder:text-neutral-400"
         />
       </div>
 
       {/* Classes Table / Cards */}
-      <Card className="overflow-hidden border-neutral-200 dark:border-neutral-800 shadow-sm">
+      <Card className="overflow-hidden">
         {loading ? (
           <div className="p-8 space-y-4">
             {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="h-12 bg-neutral-100 dark:bg-neutral-800 rounded-xl animate-pulse" />
+              <div key={i} className="h-12 rounded-xl bg-neutral-100 dark:bg-neutral-800 animate-pulse border border-[#111111]/10" />
             ))}
           </div>
         ) : filteredClasses.length === 0 ? (
           <div className="text-center py-16 px-4">
-            <GraduationCap className="w-12 h-12 text-neutral-400 mx-auto mb-3" />
-            <p className="text-base font-bold text-neutral-900 dark:text-white">
+            <GraduationCap className="w-12 h-12 text-[#111111] dark:text-neutral-300 mx-auto mb-3" />
+            <p className="text-base font-black font-display tracking-tight text-[#111111] dark:text-white">
               No classes found
             </p>
-            <p className="text-sm text-neutral-500 mt-1 max-w-sm mx-auto">
+            <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1 max-w-sm mx-auto">
               Run the SQL schema in Supabase or click &ldquo;Seed 13 Standard Classes&rdquo; to populate Kindergarten through Class 12.
             </p>
             <Button
@@ -359,23 +359,23 @@ export function ClassManager() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/80 text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                <tr className="border-b-2 border-[#111111] bg-white dark:bg-neutral-800 text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-200">
                   <th className="py-3.5 px-6">Order</th>
                   <th className="py-3.5 px-6">Class Name</th>
                   <th className="py-3.5 px-6">Status</th>
                   <th className="py-3.5 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/80 text-sm">
+              <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80 text-sm">
                 {filteredClasses.map((cls) => (
                   <tr
                     key={cls.id}
-                    className="hover:bg-neutral-50/80 dark:hover:bg-neutral-850/50 transition-colors"
+                    className="hover:bg-[#FBF9F2] dark:hover:bg-neutral-850/50 transition-colors"
                   >
-                    <td className="py-4 px-6 font-mono text-xs text-neutral-500 font-semibold">
+                    <td className="py-4 px-6 font-mono text-xs text-neutral-600 dark:text-neutral-400 font-bold">
                       #{cls.display_order}
                     </td>
-                    <td className="py-4 px-6 font-semibold text-neutral-900 dark:text-white">
+                    <td className="py-4 px-6 font-bold text-[#111111] dark:text-white">
                       {cls.name}
                     </td>
                     <td className="py-4 px-6">
@@ -388,16 +388,16 @@ export function ClassManager() {
                         <button
                           type="button"
                           onClick={() => toggleClassActive(cls)}
-                          className="flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                          className="flex items-center gap-1 text-xs font-extrabold px-2.5 py-1.5 rounded-lg border-2 border-[#111111] bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] transition-colors"
                         >
                           {cls.is_active ? (
                             <>
-                              <EyeOff className="w-3.5 h-3.5 text-neutral-500" />
+                              <EyeOff className="w-3.5 h-3.5 text-neutral-600" />
                               Deactivate
                             </>
                           ) : (
                             <>
-                              <Eye className="w-3.5 h-3.5 text-primary-600 dark:text-primary-400" />
+                              <Eye className="w-3.5 h-3.5 text-emerald-600" />
                               Activate
                             </>
                           )}
@@ -450,14 +450,14 @@ export function ClassManager() {
               type="checkbox"
               checked={classIsActive}
               onChange={(e) => setClassIsActive(e.target.checked)}
-              className="w-4 h-4 rounded text-primary-600 focus:ring-primary-500"
+              className="w-4 h-4 accent-[#111111]"
             />
-            <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            <span className="text-sm font-bold text-[#111111] dark:text-neutral-300">
               Active / Visible on public website
             </span>
           </label>
 
-          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-neutral-100 dark:border-neutral-800">
+          <div className="flex items-center justify-end gap-2.5 pt-4 border-t-2 border-[#111111]/15 dark:border-neutral-800">
             <Button
               type="button"
               variant="outline"
@@ -507,14 +507,14 @@ export function ClassManager() {
               type="checkbox"
               checked={classIsActive}
               onChange={(e) => setClassIsActive(e.target.checked)}
-              className="w-4 h-4 rounded text-primary-600 focus:ring-primary-500"
+              className="w-4 h-4 accent-[#111111]"
             />
-            <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            <span className="text-sm font-bold text-[#111111] dark:text-neutral-300">
               Active / Visible on public website
             </span>
           </label>
 
-          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-neutral-100 dark:border-neutral-800">
+          <div className="flex items-center justify-end gap-2.5 pt-4 border-t-2 border-[#111111]/15 dark:border-neutral-800">
             <Button
               type="button"
               variant="outline"

@@ -27,7 +27,7 @@ export function SimpleTrendChart({
 
   if (!data || data.length === 0) {
     return (
-      <div className="p-8 text-center text-xs text-neutral-400 border border-dashed rounded-xl">
+      <div className="p-8 text-center text-xs font-bold text-neutral-600 dark:text-neutral-400 rounded-2xl border-2 border-dashed border-[#111111]/30">
         No trend records available for this date range.
       </div>
     );
@@ -47,30 +47,30 @@ export function SimpleTrendChart({
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h3 className="text-sm font-bold text-neutral-900 dark:text-white">{title}</h3>
-          {subtitle && <p className="text-xs text-neutral-500">{subtitle}</p>}
+          <h3 className="text-sm font-black font-display tracking-tight text-[#111111] dark:text-white">{title}</h3>
+          {subtitle && <p className="text-xs text-neutral-600 dark:text-neutral-400">{subtitle}</p>}
         </div>
 
         {mode === 'multi' && (
-          <div className="flex items-center gap-3 text-[11px]">
+          <div className="flex items-center gap-3 text-[11px] font-bold">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-primary-500" />
-              <span className="text-neutral-600 dark:text-neutral-400">Students</span>
+              <span className="w-2.5 h-2.5 rounded-sm border border-[#111111] bg-primary-500" />
+              <span className="text-[#111111] dark:text-neutral-300">Students</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-indigo-500" />
-              <span className="text-neutral-600 dark:text-neutral-400">Teachers</span>
+              <span className="w-2.5 h-2.5 rounded-sm border border-[#111111] bg-indigo-500" />
+              <span className="text-[#111111] dark:text-neutral-300">Teachers</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-amber-500" />
-              <span className="text-neutral-600 dark:text-neutral-400">Parents</span>
+              <span className="w-2.5 h-2.5 rounded-sm border border-[#111111] bg-amber-500" />
+              <span className="text-[#111111] dark:text-neutral-300">Parents</span>
             </div>
           </div>
         )}
       </div>
 
       {/* SVG Bar / Area visualization */}
-      <div className="h-44 w-full flex items-end gap-1.5 sm:gap-2 pt-6 pb-2 px-1">
+      <div className="h-64 w-full flex items-end gap-1.5 sm:gap-2 pt-24 pb-2 px-1">
         {data.map((item, idx) => {
           const totalInDay =
             mode === 'multi'
@@ -96,8 +96,8 @@ export function SimpleTrendChart({
             >
               {/* Tooltip */}
               {isHovered && (
-                <div className="absolute bottom-full mb-2 z-20 pointer-events-none bg-neutral-900 text-white text-[11px] py-1.5 px-2.5 rounded-lg shadow-xl whitespace-nowrap border border-neutral-700">
-                  <p className="font-semibold">{item.date}</p>
+                <div className="absolute bottom-full mb-2 z-20 pointer-events-none bg-[#111111] text-white text-[11px] py-1.5 px-2.5 shadow-[4px_4px_0_#A394C5] whitespace-nowrap rounded-xl border-2 border-[#A394C5]">
+                  <p className="font-bold">{item.date}</p>
                   {mode === 'multi' ? (
                     <div className="space-y-0.5 mt-1 text-[10px]">
                       <p className="text-primary-400">Students: {item.students || 0}</p>
@@ -116,8 +116,8 @@ export function SimpleTrendChart({
               {/* Bar */}
               <div
                 style={{ height: `${heightPercent}%` }}
-                className={`w-full max-w-[28px] rounded-t-md overflow-hidden flex flex-col transition-all duration-150 ${
-                  isHovered ? 'ring-2 ring-primary-400 scale-y-105' : 'opacity-90'
+                className={`w-full max-w-[28px] rounded-t-lg rounded-b-sm border border-[#111111]/40 overflow-hidden flex flex-col transition-all duration-150 ${
+                  isHovered ? 'ring-2 ring-[#9677D9] scale-y-105' : 'opacity-95'
                 }`}
               >
                 {mode === 'multi' ? (

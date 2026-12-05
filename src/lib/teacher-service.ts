@@ -1066,5 +1066,66 @@ export const TeacherService = {
       return data as TeacherMessage[];
     }
     return [];
+  },
+
+  async getTeacherProfile(userId: string): Promise<Profile | null> {
+    const [{ data: prof, error: profError }, { data: teacherRow }] = await Promise.all([
+      supabase.from('profiles').select('*').eq('id', userId).single(),
+      supabase.from('teachers').select('*').eq('id', userId).maybeSingle(),
+    ]);
+
+    if (profError || !prof) return null;
+    return { ...prof, ...(teacherRow || {}) } as Profile;
+  },
+
+  async uploadTeacherAvatar(userId: string, file: File): Promise<string> {
+    const ext = file.name.split('.').pop() || 'jpg';
+    const filePath = `avatars/${userId}-${Date.now()}.${ext}`;
+
+    let uploadRes = await supabase.storage.from('avatars').upload(filePath, file, { upsert: true });
+    let bucketUsed = 'avatars';
+
+    if (uploadRes.error) {
+      uploadRes = await supabase.storage.from('channel_media').upload(filePath, file, { upsert: true });
+      bucketUsed = 'channel_media';
+    }
+
+    if (!uploadRes.error) {
+      const { data } = supabase.storage.from(bucketUsed).getPublicUrl(filePath);
+      if (data?.publicUrl) {
+        return data.publicUrl;
+      }
+    }
+
+    throw new Error('Failed to upload profile photo');
+  },
+
+  async updateTeacherProfile(
+    userId: string,
+    updates: { name?: string; phone?: string | null; photo_url?: string | null }
+  ): Promise<Profile> {
+    const now = new Date().toISOString();
+    const payload: Record<string, string | null> = { updated_at: now };
+
+    if (updates.name !== undefined) payload.name = updates.name.trim();
+    if (updates.phone !== undefined) payload.phone = updates.phone ? updates.phone.trim() : null;
+    if (updates.photo_url !== undefined) payload.photo_url = updates.photo_url;
+
+    const results = await Promise.all([
+      supabase.from('profiles').update(payload).eq('id', userId),
+      supabase.from('teachers').update(payload).eq('id', userId),
+    ]);
+
+    for (const res of results) {
+      if (res.error) {
+        throw new Error(res.error.message || 'Failed to update teacher profile');
+      }
+    }
+
+    const refreshed = await this.getTeacherProfile(userId);
+    if (!refreshed) {
+      throw new Error('Updated profile could not be reloaded');
+    }
+    return refreshed;
   }
 };

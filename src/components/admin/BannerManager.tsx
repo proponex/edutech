@@ -9,6 +9,12 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Dialog } from '@/components/ui/dialog';
 import {
+  BANNER_PLACEMENT_LIST,
+  BannerPlacement,
+  getBannerSpec,
+  resolveExplicitBannerPlacement,
+} from '@/lib/banner-placement';
+import {
   Image as ImageIcon,
   Plus,
   Edit2,
@@ -18,6 +24,9 @@ import {
   AlertCircle,
   Eye,
   EyeOff,
+  Home,
+  LogIn,
+  Maximize2,
 } from 'lucide-react';
 import { BannerItem } from '@/types';
 
@@ -30,24 +39,38 @@ export function BannerManager() {
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
 
   // Modal states
-  const [isAddOpen, setIsAddOpen] = useState(false);
-  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<'add' | 'edit' | null>(null);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [selectedBanner, setSelectedBanner] = useState<BannerItem | null>(null);
 
-  // Form states
+  // Form states (Description & Display Order removed per requirements)
   const [formTitle, setFormTitle] = useState('');
-  const [formDescription, setFormDescription] = useState('');
+  const [formPlacement, setFormPlacement] = useState<BannerPlacement>('home');
   const [formButtonText, setFormButtonText] = useState('Explore Platform');
   const [formButtonLink, setFormButtonLink] = useState('#features');
   const [formEnableCta, setFormEnableCta] = useState<boolean>(true);
-  const [formOrder, setFormOrder] = useState<number>(1);
   const [formIsActive, setFormIsActive] = useState<boolean>(true);
   const [formFile, setFormFile] = useState<File | null>(null);
   const [formPreview, setFormPreview] = useState<string | null>(null);
   const [formSubmitting, setFormSubmitting] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const objectPreviewUrlRef = useRef<string | null>(null);
+
+  const activeSpec = getBannerSpec(formPlacement);
+
+  const revokeObjectPreview = () => {
+    if (objectPreviewUrlRef.current) {
+      URL.revokeObjectURL(objectPreviewUrlRef.current);
+      objectPreviewUrlRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      revokeObjectPreview();
+    };
+  }, []);
 
   // Load banners on mount
   useEffect(() => {
@@ -58,7 +81,7 @@ export function BannerManager() {
         const { data, error: fetchErr } = await supabase
           .from('banners')
           .select('*')
-          .order('display_order', { ascending: true });
+          .order('created_at', { ascending: false });
 
         if (!ignore) {
           if (fetchErr) {
@@ -85,13 +108,12 @@ export function BannerManager() {
     };
   }, [supabase]);
 
-  // Refetch helper for action handlers
   const fetchBanners = async () => {
     try {
       const { data, error: fetchErr } = await supabase
         .from('banners')
         .select('*')
-        .order('display_order', { ascending: true });
+        .order('created_at', { ascending: false });
 
       if (fetchErr) {
         setError(fetchErr.message);
@@ -106,34 +128,124 @@ export function BannerManager() {
   };
 
   const resetForm = () => {
+    revokeObjectPreview();
     setFormTitle('');
-    setFormDescription('');
+    setFormPlacement('home');
     setFormButtonText('Explore Platform');
     setFormButtonLink('#features');
     setFormEnableCta(true);
-    setFormOrder(banners.length + 1);
     setFormIsActive(true);
     setFormFile(null);
     setFormPreview(null);
     setSelectedBanner(null);
   };
 
+  const openAddModal = () => {
+    resetForm();
+    setError(null);
+    setModalMode('add');
+  };
+
+  const openEditModal = (banner: BannerItem) => {
+    revokeObjectPreview();
+    setError(null);
+    setSelectedBanner(banner);
+    setFormTitle(banner.title);
+    setFormPlacement(resolveExplicitBannerPlacement(banner) || 'home');
+    setFormButtonText(banner.button_text || 'Explore Platform');
+    setFormButtonLink(banner.button_link || '#features');
+    setFormEnableCta(Boolean(banner.button_text && banner.button_text.trim() !== ''));
+    setFormIsActive(banner.is_active);
+    setFormPreview(banner.image_url);
+    setFormFile(null);
+    setModalMode('edit');
+  };
+
+  const closeFormModal = () => {
+    setModalMode(null);
+    resetForm();
+  };
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      const file = e.target.files[0];
-      setFormFile(file);
-      setFormPreview(URL.createObjectURL(file));
+    const file = e.target.files?.[0];
+    if (!file) return;
+    revokeObjectPreview();
+    const url = URL.createObjectURL(file);
+    objectPreviewUrlRef.current = url;
+    setFormFile(file);
+    setFormPreview(url);
+  };
+
+  const uploadBannerFile = async (file: File) => {
+    const fileExt = file.name.split('.').pop();
+    const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
+    const filePath = `uploads/${fileName}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('banners')
+      .upload(filePath, file, {
+        cacheControl: '3600',
+        upsert: true,
+      });
+
+    if (uploadError) {
+      throw new Error(`Storage upload failed: ${uploadError.message}`);
+    }
+
+    const { data: publicUrlData } = supabase.storage.from('banners').getPublicUrl(filePath);
+    return { imageUrl: publicUrlData.publicUrl, filePath };
+  };
+
+  const persistBannerPayload = async (
+    mode: 'add' | 'edit',
+    basePayload: Record<string, unknown>,
+    targetId?: string
+  ) => {
+    const payload: Record<string, unknown> = {
+      ...basePayload,
+      placement: formPlacement,
+      description: null,
+    };
+
+    const executeWrite = async (dataToWrite: Record<string, unknown>) => {
+      if (mode === 'add') {
+        return supabase.from('banners').insert(dataToWrite);
+      }
+      return supabase.from('banners').update(dataToWrite).eq('id', targetId!);
+    };
+
+    let res = await executeWrite(payload);
+
+    // Strip optional CTA columns if schema doesn't expose them
+    if (
+      res.error &&
+      (res.error.message.includes('button_text') || res.error.message.includes('button_link'))
+    ) {
+      delete payload.button_text;
+      delete payload.button_link;
+      res = await executeWrite(payload);
+    }
+
+    // Fallback to encoded placement marker in nullable `description` if `placement` column is absent
+    if (res.error && res.error.message.includes('placement')) {
+      delete payload.placement;
+      payload.description = `[placement:${formPlacement}]`;
+      res = await executeWrite(payload);
+    }
+
+    if (res.error) {
+      throw new Error(res.error.message);
     }
   };
 
-  // Add Banner
-  const handleAddBanner = async (e: React.FormEvent) => {
+  const handleSaveBanner = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formFile) {
+    if (!modalMode) return;
+    if (modalMode === 'add' && !formFile) {
       setError('Please select an image for the banner.');
       return;
     }
-    if (!formTitle) {
+    if (!formTitle.trim()) {
       setError('Please provide a banner title.');
       return;
     }
@@ -142,164 +254,58 @@ export function BannerManager() {
       setFormSubmitting(true);
       setError(null);
 
-      // 1. Upload to Supabase Storage 'banners'
-      const fileExt = formFile.name.split('.').pop();
-      const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
-      const filePath = `uploads/${fileName}`;
+      let finalImageUrl = selectedBanner?.image_url || '';
+      let finalStoragePath = selectedBanner?.storage_path || null;
 
-      const { error: uploadError } = await supabase.storage
-        .from('banners')
-        .upload(filePath, formFile, {
-          cacheControl: '3600',
-          upsert: true,
-        });
-
-      if (uploadError) {
-        throw new Error(`Storage upload failed: ${uploadError.message}`);
-      }
-
-      // Get public URL
-      const { data: publicUrlData } = supabase.storage
-        .from('banners')
-        .getPublicUrl(filePath);
-
-      const imageUrl = publicUrlData.publicUrl;
-
-      // 2. Insert record into banners table (with button CTA support)
-      const insertPayload: any = {
-        title: formTitle,
-        description: formDescription || null,
-        image_url: imageUrl,
-        storage_path: filePath,
-        display_order: Number(formOrder),
-        is_active: formIsActive,
-        button_text: formEnableCta ? (formButtonText || 'Explore Platform') : null,
-        button_link: formEnableCta ? (formButtonLink || '#features') : null,
-      };
-
-      let { error: insertError } = await supabase.from('banners').insert(insertPayload);
-      if (insertError && (insertError.message.includes('button_text') || insertError.message.includes('button_link'))) {
-        delete insertPayload.button_text;
-        delete insertPayload.button_link;
-        const fallbackRes = await supabase.from('banners').insert(insertPayload);
-        insertError = fallbackRes.error;
-      }
-
-      if (insertError) {
-        throw new Error(`Database record creation failed: ${insertError.message}`);
-      }
-
-      setActionSuccess('Banner successfully created and uploaded!');
-      setIsAddOpen(false);
-      resetForm();
-      fetchBanners();
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Error creating banner.');
-    } finally {
-      setFormSubmitting(false);
-    }
-  };
-
-  // Open Edit Modal
-  const openEditModal = (banner: BannerItem) => {
-    setSelectedBanner(banner);
-    setFormTitle(banner.title);
-    setFormDescription(banner.description || '');
-    setFormButtonText(banner.button_text || 'Explore Platform');
-    setFormButtonLink(banner.button_link || '#features');
-    setFormEnableCta(Boolean(banner.button_text && banner.button_text.trim() !== ''));
-    setFormOrder(banner.display_order);
-    setFormIsActive(banner.is_active);
-    setFormPreview(banner.image_url);
-    setFormFile(null);
-    setIsEditOpen(true);
-  };
-
-  // Edit Banner
-  const handleEditBanner = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedBanner) return;
-
-    try {
-      setFormSubmitting(true);
-      setError(null);
-
-      let finalImageUrl = selectedBanner.image_url;
-      let finalStoragePath = selectedBanner.storage_path;
-
-      // If a new file was chosen, upload it
       if (formFile) {
-        const fileExt = formFile.name.split('.').pop();
-        const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
-        const filePath = `uploads/${fileName}`;
-
-        const { error: uploadError } = await supabase.storage
-          .from('banners')
-          .upload(filePath, formFile, {
-            cacheControl: '3600',
-            upsert: true,
-          });
-
-        if (uploadError) {
-          throw new Error(`Storage upload failed: ${uploadError.message}`);
-        }
-
-        const { data: publicUrlData } = supabase.storage
-          .from('banners')
-          .getPublicUrl(filePath);
-
-        finalImageUrl = publicUrlData.publicUrl;
-        finalStoragePath = filePath;
+        const uploaded = await uploadBannerFile(formFile);
+        finalImageUrl = uploaded.imageUrl;
+        finalStoragePath = uploaded.filePath;
       }
 
-      // Update record with button support and fallback
-      const updatePayload: any = {
-        title: formTitle,
-        description: formDescription || null,
+      const payload: Record<string, unknown> = {
+        title: formTitle.trim(),
         image_url: finalImageUrl,
         storage_path: finalStoragePath,
-        display_order: Number(formOrder),
         is_active: formIsActive,
-        button_text: formEnableCta ? (formButtonText || 'Explore Platform') : null,
-        button_link: formEnableCta ? (formButtonLink || '#features') : null,
-        updated_at: new Date().toISOString(),
+        button_text: formEnableCta ? formButtonText || 'Explore Platform' : null,
+        button_link: formEnableCta ? formButtonLink || '#features' : null,
       };
 
-      let { error: updateError } = await supabase
-        .from('banners')
-        .update(updatePayload)
-        .eq('id', selectedBanner.id);
+      if (modalMode === 'add') {
+        payload.display_order = banners.length + 1;
+        await persistBannerPayload('add', payload);
+        setActionSuccess('Banner successfully created and uploaded!');
+      } else if (selectedBanner) {
+        payload.updated_at = new Date().toISOString();
+        await persistBannerPayload('edit', payload, selectedBanner.id);
 
-      if (updateError && (updateError.message.includes('button_text') || updateError.message.includes('button_link'))) {
-        delete updatePayload.button_text;
-        delete updatePayload.button_link;
-        const fallbackRes = await supabase
-          .from('banners')
-          .update(updatePayload)
-          .eq('id', selectedBanner.id);
-        updateError = fallbackRes.error;
+        if (
+          formFile &&
+          selectedBanner.storage_path &&
+          selectedBanner.storage_path !== finalStoragePath
+        ) {
+          try {
+            await supabase.storage.from('banners').remove([selectedBanner.storage_path]);
+          } catch {
+            // Non-blocking cleanup of previous banner object
+          }
+        }
+        setActionSuccess('Banner updated successfully!');
       }
 
-      if (updateError) {
-        throw new Error(`Banner update failed: ${updateError.message}`);
-      }
-
-      setActionSuccess('Banner updated successfully!');
-      setIsEditOpen(false);
-      resetForm();
+      closeFormModal();
       fetchBanners();
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Error updating banner.');
+      setError(err instanceof Error ? err.message : 'Error saving banner.');
     } finally {
       setFormSubmitting(false);
     }
   };
 
-  // Toggle Active Status
   const toggleActive = async (banner: BannerItem) => {
     try {
       const newStatus = !banner.is_active;
-      // Optimistic update
       setBanners((prev) =>
         prev.map((b) => (b.id === banner.id ? { ...b, is_active: newStatus } : b))
       );
@@ -318,25 +324,20 @@ export function BannerManager() {
     }
   };
 
-  // Delete Banner
   const handleDeleteBanner = async () => {
     if (!selectedBanner) return;
 
     try {
       setFormSubmitting(true);
 
-      // Try deleting from storage if storage_path is present
       if (selectedBanner.storage_path) {
         try {
-          await supabase.storage
-            .from('banners')
-            .remove([selectedBanner.storage_path]);
+          await supabase.storage.from('banners').remove([selectedBanner.storage_path]);
         } catch {
           // Non-blocking storage removal
         }
       }
 
-      // Delete from table
       const { error: deleteErr } = await supabase
         .from('banners')
         .delete()
@@ -362,20 +363,17 @@ export function BannerManager() {
       {/* Top Header & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-neutral-900 dark:text-white flex items-center gap-2.5">
-            <ImageIcon className="w-6 h-6 text-primary-600 dark:text-primary-400" />
+          <h1 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white flex items-center gap-2.5">
+            <ImageIcon className="w-6 h-6 text-[#9677D9]" />
             Banner Management
           </h1>
-          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-            Upload and control hero banners displayed on the Edutech public homepage.
+          <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+            Upload and control hero banners shown on the Home Page or Login Page.
           </p>
         </div>
 
         <Button
-          onClick={() => {
-            resetForm();
-            setIsAddOpen(true);
-          }}
+          onClick={openAddModal}
           variant="primary"
           size="md"
           className="flex items-center gap-2"
@@ -387,7 +385,7 @@ export function BannerManager() {
 
       {/* Alerts */}
       {actionSuccess && (
-        <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 text-sm flex items-center justify-between">
+        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#059669] text-emerald-900 dark:text-emerald-200 text-sm font-bold flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{actionSuccess}</span>
@@ -395,7 +393,7 @@ export function BannerManager() {
           <button
             type="button"
             onClick={() => setActionSuccess(null)}
-            className="text-xs font-semibold hover:underline"
+            className="text-xs font-extrabold uppercase tracking-wider hover:underline cursor-pointer"
           >
             Dismiss
           </button>
@@ -403,7 +401,7 @@ export function BannerManager() {
       )}
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-900 dark:text-red-200 text-sm flex items-center justify-between">
+        <div className="p-4 bg-red-50 dark:bg-red-950/40 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#dc2626] text-red-900 dark:text-red-200 text-sm font-bold flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
             <span>{error}</span>
@@ -411,184 +409,252 @@ export function BannerManager() {
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-xs font-semibold hover:underline"
+            className="text-xs font-extrabold uppercase tracking-wider hover:underline cursor-pointer"
           >
             Dismiss
           </button>
         </div>
       )}
 
-      {/* Banners Grid / List */}
+      {/* Banners Grid */}
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <Card key={i} className="animate-pulse">
-              <div className="h-44 bg-neutral-200 dark:bg-neutral-800 rounded-t-2xl" />
+            <Card key={i} variant="secondary" className="animate-pulse">
+              <div className="h-44 bg-neutral-200 dark:bg-neutral-800 border-b-2 border-[#111111]" />
               <div className="p-5 space-y-3">
-                <div className="h-5 bg-neutral-200 dark:bg-neutral-800 rounded w-3/4" />
-                <div className="h-4 bg-neutral-200 dark:bg-neutral-800 rounded w-1/2" />
+                <div className="h-5 bg-neutral-200 dark:bg-neutral-800 w-3/4" />
+                <div className="h-4 bg-neutral-200 dark:bg-neutral-800 w-1/2" />
               </div>
             </Card>
           ))}
         </div>
       ) : banners.length === 0 ? (
-        <Card className="text-center py-16 px-4 border-dashed">
-          <div className="w-16 h-16 rounded-2xl bg-primary-50 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800/80 flex items-center justify-center mx-auto mb-4">
-            <ImageIcon className="w-8 h-8 text-primary-600 dark:text-primary-400" />
+        <Card className="text-center py-16 px-4">
+          <div className="w-16 h-16 bg-[#EEE8FF] dark:bg-neutral-800 rounded-2xl border-2 border-[#111111] shadow-[3px_3px_0_#111111] flex items-center justify-center mx-auto mb-4">
+            <ImageIcon className="w-8 h-8 text-[#111111] dark:text-white" />
           </div>
-          <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
+          <h3 className="text-lg font-black font-display tracking-tight text-[#111111] dark:text-white">
             No Banners Created Yet
           </h3>
-          <p className="text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto mt-1 mb-6">
-            Get started by adding up to 3 homepage banners. Images are securely stored in Supabase Storage.
+          <p className="text-sm text-neutral-600 dark:text-neutral-400 max-w-md mx-auto mt-1 mb-6">
+            Add promotional banners for the Student Home Page or Login Page. Images are stored in Supabase Storage.
           </p>
-          <Button
-            onClick={() => {
-              resetForm();
-              setIsAddOpen(true);
-            }}
-            variant="primary"
-          >
+          <Button onClick={openAddModal} variant="primary">
             <Plus className="w-4 h-4 mr-1.5" />
             Create Your First Banner
           </Button>
         </Card>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {banners.map((banner) => (
-            <Card
-              key={banner.id}
-              className="overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow border-neutral-200 dark:border-neutral-800"
-            >
-              <div>
-                {/* Banner Thumbnail */}
-                <div className="relative h-44 w-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden group">
-                  <NextImage
-                    src={banner.image_url}
-                    alt={banner.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    unoptimized
-                  />
-                  <div className="absolute top-3 left-3">
-                    <Badge variant={banner.is_active ? 'success' : 'neutral'}>
-                      {banner.is_active ? 'Active' : 'Disabled'}
-                    </Badge>
+          {banners.map((banner) => {
+            const placement = resolveExplicitBannerPlacement(banner);
+            const spec = getBannerSpec(placement);
+            return (
+              <Card key={banner.id} className="flex flex-col justify-between transition-all overflow-hidden">
+                <div>
+                  {/* Banner Thumbnail */}
+                  <div className="relative h-44 w-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden border-b-2 border-[#111111] group">
+                    <NextImage
+                      src={banner.image_url}
+                      alt={banner.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      unoptimized
+                    />
+                    <div className="absolute top-3 left-3">
+                      <Badge variant={banner.is_active ? 'success' : 'neutral'}>
+                        {banner.is_active ? 'Active' : 'Disabled'}
+                      </Badge>
+                    </div>
+                    <div className="absolute top-3 right-3">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg border-2 border-[#111111] text-[11px] font-extrabold bg-white text-[#111111] shadow-[2px_2px_0_#111111]">
+                        {placement === 'login' ? (
+                          <LogIn className="w-3 h-3 text-[#6244A6]" />
+                        ) : (
+                          <Home className="w-3 h-3 text-[#6244A6]" />
+                        )}
+                        <span>{placement === 'login' ? 'Login Page' : 'Home Page'}</span>
+                      </span>
+                    </div>
                   </div>
-                  <div className="absolute top-3 right-3">
-                    <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-neutral-950/70 text-white backdrop-blur-sm">
-                      Order: {banner.display_order}
-                    </span>
+
+                  {/* Banner Details (no description or order badges) */}
+                  <div className="p-5 space-y-2">
+                    <h3 className="text-lg font-black font-display tracking-tight text-[#111111] dark:text-white line-clamp-1">
+                      {banner.title}
+                    </h3>
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#434343] bg-[#FAF7FF] px-2.5 py-1 rounded-lg border border-[#111111]/25">
+                      <Maximize2 className="w-3 h-3 text-[#6244A6]" />
+                      <span>
+                        Card Size: <strong className="text-[#111111]">{spec.recommendedSize}</strong> ({spec.aspectRatioLabel})
+                      </span>
+                    </div>
                   </div>
                 </div>
 
-                {/* Banner Details */}
-                <div className="p-5">
-                  <h3 className="text-lg font-bold text-neutral-900 dark:text-white line-clamp-1">
-                    {banner.title}
-                  </h3>
-                  {banner.description && (
-                    <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1 line-clamp-2">
-                      {banner.description}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              {/* Actions Footer */}
-              <div className="p-5 pt-0 flex items-center justify-between border-t border-neutral-100 dark:border-neutral-800/80 mt-2">
-                <button
-                  type="button"
-                  onClick={() => toggleActive(banner)}
-                  className="flex items-center gap-1.5 text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:text-primary-600 dark:hover:text-primary-400"
-                >
-                  {banner.is_active ? (
-                    <>
-                      <EyeOff className="w-3.5 h-3.5" />
-                      Disable
-                    </>
-                  ) : (
-                    <>
-                      <Eye className="w-3.5 h-3.5" />
-                      Enable
-                    </>
-                  )}
-                </button>
-
-                <div className="flex items-center gap-1.5">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => openEditModal(banner)}
-                    className="p-2 h-8 w-8"
-                    title="Edit Banner"
+                {/* Actions Footer */}
+                <div className="p-5 pt-3 flex items-center justify-between border-t-2 border-[#111111]/15 dark:border-neutral-800/80 mt-1">
+                  <button
+                    type="button"
+                    onClick={() => toggleActive(banner)}
+                    className="flex items-center gap-1.5 text-xs font-extrabold text-[#111111] dark:text-neutral-300 hover:text-[#9677D9] cursor-pointer"
                   >
-                    <Edit2 className="w-3.5 h-3.5" />
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => {
-                      setSelectedBanner(banner);
-                      setIsDeleteOpen(true);
-                    }}
-                    className="p-2 h-8 w-8 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
-                    title="Delete Banner"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </Button>
+                    {banner.is_active ? (
+                      <>
+                        <EyeOff className="w-3.5 h-3.5" />
+                        Disable
+                      </>
+                    ) : (
+                      <>
+                        <Eye className="w-3.5 h-3.5" />
+                        Enable
+                      </>
+                    )}
+                  </button>
+
+                  <div className="flex items-center gap-1.5">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => openEditModal(banner)}
+                      className="p-2 h-8 w-8"
+                      title="Edit Banner"
+                    >
+                      <Edit2 className="w-3.5 h-3.5" />
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        setSelectedBanner(banner);
+                        setIsDeleteOpen(true);
+                      }}
+                      className="p-2 h-8 w-8 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
+                      title="Delete Banner"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            </Card>
-          ))}
+              </Card>
+            );
+          })}
         </div>
       )}
 
-      {/* ADD BANNER MODAL */}
+      {/* ADD / EDIT BANNER MODAL */}
       <Dialog
-        isOpen={isAddOpen}
-        onClose={() => setIsAddOpen(false)}
-        title="Add New Banner"
-        description="Upload an image and set details for the homepage banner."
-        maxWidth="lg"
+        isOpen={modalMode !== null}
+        onClose={closeFormModal}
+        title={modalMode === 'edit' ? 'Edit Banner' : 'Add New Banner'}
+        description={
+          modalMode === 'edit'
+            ? 'Choose where the banner appears, verify its card size, or replace the image.'
+            : 'Choose where to show this banner, verify the required card size, and upload your image.'
+        }
+        maxWidth="xl"
       >
-        <form onSubmit={handleAddBanner} className="space-y-4">
-          {/* File Picker / Drag & Drop */}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
-              Banner Image (Required)
+        <form onSubmit={handleSaveBanner} className="space-y-4">
+          {/* Where Visible Selector + Target Card Size */}
+          <div className="space-y-2">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 block">
+              Where to Visible (Required)
             </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Banner visibility location">
+              {BANNER_PLACEMENT_LIST.map((option) => {
+                const selected = formPlacement === option.id;
+                const Icon = option.id === 'login' ? LogIn : Home;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setFormPlacement(option.id)}
+                    className={`p-3.5 rounded-xl border-2 border-[#111111] text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
+                      selected
+                        ? 'bg-[#EEE8FF] shadow-[4px_4px_0_#111111]'
+                        : 'bg-white hover:bg-[#FAF7FF]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="inline-flex items-center gap-1.5 font-display text-sm font-black text-[#111111] whitespace-nowrap">
+                        <Icon className="w-4 h-4 text-[#6244A6] shrink-0" />
+                        {option.label}
+                      </span>
+                      <span
+                        className={`text-[10px] font-black px-2.5 py-0.5 rounded-full border border-[#111111] whitespace-nowrap shrink-0 ${
+                          selected ? 'bg-[#111111] text-white' : 'bg-white text-[#434343]'
+                        }`}
+                      >
+                        {option.recommendedSize}
+                      </span>
+                    </div>
+                    <p className="text-[11px] font-semibold text-[#434343] leading-snug">
+                      {option.locationLabel} · {option.aspectRatioLabel}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Required Card Size Callout + Image Picker */}
+          <div className="flex flex-col gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
+                {modalMode === 'edit' ? 'Current / New Image' : 'Banner Image (Required)'}
+              </label>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#111111] bg-[#FAF7FF] px-2.5 py-1 rounded-lg border-2 border-[#111111]">
+                <Maximize2 className="w-3.5 h-3.5 text-[#6244A6]" />
+                <span>
+                  Card Size: {activeSpec.recommendedSize} ({activeSpec.aspectRatioLabel})
+                </span>
+              </span>
+            </div>
+
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-neutral-300 dark:border-neutral-700 hover:border-primary-500 dark:hover:border-primary-500 rounded-2xl p-4 sm:p-5 text-center cursor-pointer transition-colors bg-neutral-50 dark:bg-neutral-900/50"
+              className="rounded-xl border-2 border-dashed border-[#111111] hover:bg-[#EEE8FF]/50 p-4 sm:p-5 text-center cursor-pointer transition-colors bg-white dark:bg-neutral-900/50"
             >
               {formPreview ? (
-                <div className="space-y-2">
-                  <div className="relative h-32 sm:h-36 w-full rounded-xl overflow-hidden bg-neutral-950 flex items-center justify-center">
+                <div className="space-y-2.5 flex flex-col items-center">
+                  <div
+                    className={`relative w-full ${
+                      formPlacement === 'login' ? 'max-w-[260px]' : 'max-w-full'
+                    } ${activeSpec.aspectClass} rounded-xl border-2 border-[#111111] overflow-hidden bg-neutral-950 flex items-center justify-center`}
+                  >
                     <NextImage
                       src={formPreview}
-                      alt="Preview"
+                      alt="Banner preview"
                       fill
-                      sizes="400px"
+                      sizes="440px"
                       className="w-full h-full object-cover"
                       unoptimized
                     />
+                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/80 text-white text-[10px] font-mono font-bold border border-white/25">
+                      {activeSpec.recommendedSize}
+                    </span>
                   </div>
-                  <p className="text-xs text-primary-600 dark:text-primary-400 font-medium">
-                    Click to change image
+                  <p className="text-xs text-[#744AC8] dark:text-[#C8B8F0] font-bold">
+                    Click to {modalMode === 'edit' ? 'replace image file' : 'change image'}
                   </p>
                 </div>
               ) : (
                 <div className="flex flex-col items-center gap-1.5 py-2">
-                  <div className="w-10 h-10 rounded-xl bg-primary-50 dark:bg-primary-950/80 flex items-center justify-center">
-                    <UploadCloud className="w-5 h-5 text-primary-600 dark:text-primary-400" />
+                  <div className="w-10 h-10 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border-2 border-[#111111] flex items-center justify-center">
+                    <UploadCloud className="w-5 h-5 text-[#111111] dark:text-white" />
                   </div>
-                  <span className="text-xs sm:text-sm font-medium text-neutral-800 dark:text-neutral-200">
-                    Choose a banner file or drag & drop here
+                  <span className="text-xs sm:text-sm font-bold text-[#111111] dark:text-neutral-200">
+                    Choose a banner file or drag &amp; drop here
                   </span>
-                  <span className="text-[11px] text-neutral-400">
-                    PNG, JPG, WEBP recommended (1200x500 or 16:9)
+                  <span className="text-[11px] font-semibold text-[#434343]">
+                    Target size for <strong>{activeSpec.label}</strong>: {activeSpec.recommendedSize} ({activeSpec.aspectRatioLabel})
+                  </span>
+                  <span className="text-[11px] text-neutral-500">
+                    PNG, JPG, or WEBP supported
                   </span>
                 </div>
               )}
@@ -610,31 +676,18 @@ export function BannerManager() {
             placeholder="e.g. Empower Your Future with Edutech"
           />
 
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
-              Description (Optional)
-            </label>
-            <textarea
-              rows={2}
-              value={formDescription}
-              onChange={(e) => setFormDescription(e.target.value)}
-              placeholder="e.g. Admissions open for academic year 2026-2027."
-              className="w-full px-3.5 py-2 rounded-xl text-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900/80 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500"
-            />
-          </div>
-
           {/* Call To Action Controls */}
-          <div className="space-y-3 p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800">
+          <div className="space-y-3 p-4 neo-card-secondary">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-200">
                 Call-To-Action (CTA) Button
               </label>
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#6244A6] dark:text-[#BBA5F0]">
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#744AC8] dark:text-[#BBA5F0]">
                 <input
                   type="checkbox"
                   checked={formEnableCta}
                   onChange={(e) => setFormEnableCta(e.target.checked)}
-                  className="w-4 h-4 rounded text-[#6244A6] focus:ring-[#8060CE]"
+                  className="w-4 h-4 accent-[#111111]"
                 />
                 <span>Enable CTA Button</span>
               </label>
@@ -658,255 +711,87 @@ export function BannerManager() {
             )}
           </div>
 
-          {/* Live Interactive Preview */}
-          <div className="p-4 rounded-2xl bg-[#F8F6FF] dark:bg-neutral-900/80 border border-[#DCCFFF] dark:border-neutral-800 space-y-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6244A6] dark:text-[#BBA5F0] flex items-center gap-1.5">
-              <Eye className="w-3.5 h-3.5 text-[#8060CE]" />
-              Live Homepage Banner Preview
-            </span>
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-[#DCCFFF]/80 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-xs">
-              <div className="space-y-2 min-w-0 flex-1">
-                <span className="text-[10px] font-bold text-[#6244A6] uppercase tracking-wide bg-[#EEE8FF] px-2.5 py-0.5 rounded-full inline-block border border-[#DCCFFF]">
-                  Academic Year 2026–27 • Admissions Open
-                </span>
-                <h4 className="text-base font-extrabold text-[#282238] dark:text-white truncate">
-                  {formTitle || 'World-Class Digital Tuition for K–12 Students'}
-                </h4>
-                <p className="text-xs text-[#5F5875] dark:text-neutral-400 line-clamp-2">
-                  {formDescription || 'Interactive digital classrooms, chapter-wise mastery, and real-time parent progress monitoring tailored for academic excellence.'}
-                </p>
-                {formEnableCta && (
-                  <div className="pt-1">
-                    <span className="inline-block px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-[#6244A6] shadow-xs">
-                      {formButtonText || 'Explore Platform'} →
-                    </span>
-                  </div>
-                )}
-              </div>
-              {formPreview && (
-                <div className="relative w-28 h-20 rounded-xl overflow-hidden shrink-0 border border-[#DCCFFF] bg-neutral-900">
-                  <NextImage src={formPreview} alt="Preview" fill className="object-cover" unoptimized />
-                </div>
-              )}
+          {/* Live Proportional Card Preview */}
+          <div className="p-4 bg-white dark:bg-neutral-900/80 rounded-xl border-2 border-[#111111] space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#111111] dark:text-[#BBA5F0] flex items-center gap-1.5">
+                <Eye className="w-3.5 h-3.5 text-[#744AC8]" />
+                <span>Live {activeSpec.label} Card Preview</span>
+              </span>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#EEE8FF] text-[#111111] border border-[#111111]">
+                {activeSpec.recommendedSize} · {activeSpec.aspectRatioLabel}
+              </span>
             </div>
-          </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <Input
-              label="Display Order"
-              type="number"
-              min={1}
-              value={formOrder}
-              onChange={(e) => setFormOrder(Number(e.target.value))}
-            />
-
-            <div className="flex flex-col justify-center pt-5">
-              <label className="flex items-center gap-2.5 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={formIsActive}
-                  onChange={(e) => setFormIsActive(e.target.checked)}
-                  className="w-4 h-4 rounded text-primary-600 focus:ring-primary-500"
-                />
-                <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
-                  Visible on Homepage
-                </span>
-              </label>
-            </div>
-          </div>
-
-          {/* Sticky action buttons at modal bottom */}
-          <div className="sticky bottom-0 bg-white dark:bg-neutral-900 pt-3 pb-1 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-end gap-2.5 z-10 -mx-1 px-1">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setIsAddOpen(false)}
-              disabled={formSubmitting}
-            >
-              Cancel
-            </Button>
-            <Button
-              type="submit"
-              variant="primary"
-              isLoading={formSubmitting}
-            >
-              Upload & Save Banner
-            </Button>
-          </div>
-        </form>
-      </Dialog>
-
-      {/* EDIT BANNER MODAL */}
-      <Dialog
-        isOpen={isEditOpen}
-        onClose={() => setIsEditOpen(false)}
-        title="Edit Banner"
-        description="Update banner text, display order, or replace image."
-        maxWidth="lg"
-      >
-        <form onSubmit={handleEditBanner} className="space-y-4">
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
-              Current / New Image
-            </label>
-            <div
-              onClick={() => fileInputRef.current?.click()}
-              className="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-4 text-center cursor-pointer transition-colors bg-neutral-50 dark:bg-neutral-900/50"
-            >
-              {formPreview && (
-                <div className="space-y-2">
-                  <div className="relative h-36 w-full rounded-xl overflow-hidden bg-neutral-950">
+            <div className="flex justify-center">
+              <div
+                className={`w-full ${
+                  formPlacement === 'login' ? 'max-w-[280px]' : 'max-w-full'
+                } neo-container overflow-hidden bg-white`}
+              >
+                <div
+                  className={`relative w-full ${activeSpec.aspectClass} bg-gradient-to-br from-[#F3ECFF] via-[#FAF7FF] to-[#E6DCFF] flex items-center justify-center`}
+                >
+                  {formPreview ? (
                     <NextImage
                       src={formPreview}
-                      alt="Preview"
+                      alt={formTitle || 'Live Banner Preview'}
                       fill
-                      sizes="400px"
-                      className="w-full h-full object-cover"
+                      className="object-cover"
                       unoptimized
                     />
-                  </div>
-                  <p className="text-xs text-primary-600 dark:text-primary-400 font-medium">
-                    Click to replace image file (optional)
-                  </p>
+                  ) : (
+                    <div className="p-4 text-center space-y-1">
+                      <p className="font-display text-xs sm:text-sm font-black text-[#111111] line-clamp-1">
+                        {formTitle || 'Banner Image Frame'}
+                      </p>
+                      <p className="text-[10px] font-mono font-bold text-[#6244A6]">
+                        {activeSpec.recommendedSize}
+                      </p>
+                    </div>
+                  )}
                 </div>
-              )}
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-            </div>
-          </div>
-
-          <Input
-            label="Banner Title"
-            required
-            value={formTitle}
-            onChange={(e) => setFormTitle(e.target.value)}
-          />
-
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
-              Description
-            </label>
-            <textarea
-              rows={2}
-              value={formDescription}
-              onChange={(e) => setFormDescription(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl text-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900/80 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500"
-            />
-          </div>
-
-          {/* Call To Action Controls */}
-          <div className="space-y-3 p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
-                Call-To-Action (CTA) Button
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#6244A6] dark:text-[#BBA5F0]">
-                <input
-                  type="checkbox"
-                  checked={formEnableCta}
-                  onChange={(e) => setFormEnableCta(e.target.checked)}
-                  className="w-4 h-4 rounded text-[#6244A6] focus:ring-[#8060CE]"
-                />
-                <span>Enable CTA Button</span>
-              </label>
-            </div>
-
-            {formEnableCta && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                <Input
-                  label="Button CTA Label"
-                  value={formButtonText}
-                  onChange={(e) => setFormButtonText(e.target.value)}
-                  placeholder="e.g. Explore Platform"
-                />
-                <Input
-                  label="Button Destination URL / Route"
-                  value={formButtonLink}
-                  onChange={(e) => setFormButtonLink(e.target.value)}
-                  placeholder="e.g. #features or /student?tab=channels"
-                />
-              </div>
-            )}
-          </div>
-
-          {/* Live Interactive Preview */}
-          <div className="p-4 rounded-2xl bg-[#F8F6FF] dark:bg-neutral-900/80 border border-[#DCCFFF] dark:border-neutral-800 space-y-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6244A6] dark:text-[#BBA5F0] flex items-center gap-1.5">
-              <Eye className="w-3.5 h-3.5 text-[#8060CE]" />
-              Live Homepage Banner Preview
-            </span>
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-[#DCCFFF]/80 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-xs">
-              <div className="space-y-2 min-w-0 flex-1">
-                <span className="text-[10px] font-bold text-[#6244A6] uppercase tracking-wide bg-[#EEE8FF] px-2.5 py-0.5 rounded-full inline-block border border-[#DCCFFF]">
-                  Academic Year 2026–27 • Admissions Open
-                </span>
-                <h4 className="text-base font-extrabold text-[#282238] dark:text-white truncate">
-                  {formTitle || 'World-Class Digital Tuition for K–12 Students'}
-                </h4>
-                <p className="text-xs text-[#5F5875] dark:text-neutral-400 line-clamp-2">
-                  {formDescription || 'Interactive digital classrooms, chapter-wise mastery, and real-time parent progress monitoring tailored for academic excellence.'}
-                </p>
                 {formEnableCta && (
-                  <div className="pt-1">
-                    <span className="inline-block px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-[#6244A6] shadow-xs">
+                  <div className="p-2.5 flex justify-end bg-white border-t-2 border-[#111111]">
+                    <span className="inline-block px-3 py-1 text-[11px] font-extrabold text-white bg-[#111111] shadow-[2px_2px_0_#A394C5]">
                       {formButtonText || 'Explore Platform'} →
                     </span>
                   </div>
                 )}
               </div>
-              {formPreview && (
-                <div className="relative w-28 h-20 rounded-xl overflow-hidden shrink-0 border border-[#DCCFFF] bg-neutral-900">
-                  <NextImage src={formPreview} alt="Preview" fill className="object-cover" unoptimized />
-                </div>
-              )}
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <Input
-              label="Display Order"
-              type="number"
-              min={1}
-              value={formOrder}
-              onChange={(e) => setFormOrder(Number(e.target.value))}
-            />
-
-            <div className="flex flex-col justify-center pt-5">
-              <label className="flex items-center gap-2.5 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={formIsActive}
-                  onChange={(e) => setFormIsActive(e.target.checked)}
-                  className="w-4 h-4 rounded text-primary-600 focus:ring-primary-500"
-                />
-                <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
-                  Visible on Homepage
-                </span>
-              </label>
-            </div>
+          {/* Active Visibility Checkbox */}
+          <div className="flex items-center justify-between p-3.5 rounded-xl border-2 border-[#111111] bg-[#FAF7FF]">
+            <label className="flex items-center gap-2.5 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={formIsActive}
+                onChange={(e) => setFormIsActive(e.target.checked)}
+                className="w-4 h-4 accent-[#111111]"
+              />
+              <span className="text-sm font-bold text-[#111111] dark:text-neutral-300">
+                Active (Visible on {activeSpec.label})
+              </span>
+            </label>
+            <span className="text-[11px] font-semibold text-[#434343]">
+              {activeSpec.recommendedSize}
+            </span>
           </div>
 
-          {/* Sticky action buttons at modal bottom */}
-          <div className="sticky bottom-0 bg-white dark:bg-neutral-900 pt-3 pb-1 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-end gap-2.5 z-10 -mx-1 px-1">
+          {/* Sticky action buttons flush with dialog bottom edge */}
+          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t-[3px] border-[#111111] dark:border-neutral-800 flex items-center justify-end gap-2.5 z-20">
             <Button
               type="button"
               variant="outline"
-              onClick={() => setIsEditOpen(false)}
+              onClick={closeFormModal}
               disabled={formSubmitting}
             >
               Cancel
             </Button>
-            <Button
-              type="submit"
-              variant="primary"
-              isLoading={formSubmitting}
-            >
-              Save Changes
+            <Button type="submit" variant="primary" isLoading={formSubmitting}>
+              {modalMode === 'edit' ? 'Save Changes' : 'Upload & Save Banner'}
             </Button>
           </div>
         </form>
@@ -920,9 +805,9 @@ export function BannerManager() {
         maxWidth="sm"
       >
         <div className="space-y-4">
-          <p className="text-sm text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm text-neutral-700 dark:text-neutral-300">
             Are you sure you want to delete banner &ldquo;
-            <strong className="text-neutral-900 dark:text-white">
+            <strong className="text-[#111111] dark:text-white">
               {selectedBanner?.title}
             </strong>
             &rdquo;? This will remove the image from Supabase Storage and remove the record permanently.

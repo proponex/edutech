@@ -42,13 +42,13 @@ export function StudentTestimonialsSection() {
   return (
     <section className="w-full space-y-6 pt-4">
       <div className="text-center max-w-2xl mx-auto space-y-2">
-        <Badge variant="secondary" className="mx-auto text-xs font-semibold">
+        <Badge variant="secondary" className="mx-auto text-xs font-extrabold uppercase tracking-wider bg-[#EEE8FF] text-[#111111]">
           Verified Student Stories
         </Badge>
-        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950 dark:text-white font-display">
+        <h2 className="font-display text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
           What Our Learners Say
         </h2>
-        <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+        <p className="text-xs sm:text-sm text-[#434343]">
           Real feedback and score breakthroughs achieved with Edutech verified tutors.
         </p>
       </div>
@@ -57,7 +57,8 @@ export function StudentTestimonialsSection() {
         {DUMMY_TESTIMONIALS.map((t) => (
           <Card
             key={t.id}
-            className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm rounded-3xl p-6 flex flex-col justify-between hover:shadow-md hover:border-primary-400 dark:hover:border-primary-600 transition-all"
+            variant="secondary"
+            className="p-6 flex flex-col justify-between hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -66,27 +67,27 @@ export function StudentTestimonialsSection() {
                     <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <Badge variant="success" className="text-[11px] font-bold flex items-center gap-1 py-0.5">
+                <Badge variant="success" className="text-[11px] font-extrabold flex items-center gap-1 py-0.5">
                   <TrendingUp className="w-3 h-3" />
                   {t.scoreJump}
                 </Badge>
               </div>
 
-              <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed italic">
+              <p className="text-xs sm:text-sm text-[#434343] leading-relaxed italic">
                 &ldquo;{t.quote}&rdquo;
               </p>
             </div>
 
-            <div className="pt-4 mt-4 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between">
+            <div className="pt-4 mt-4 border-t-2 border-[#111111]/15 flex items-center justify-between">
               <div>
-                <span className="text-sm font-bold text-neutral-900 dark:text-white block">
+                <span className="font-display text-sm font-black text-[#111111] block">
                   {t.studentName}
                 </span>
-                <span className="text-xs text-neutral-500 dark:text-neutral-400 block">
+                <span className="text-xs text-[#434343] block">
                   {t.grade} • {t.subject}
                 </span>
               </div>
-              <div className="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-950/80 text-primary-700 dark:text-primary-300 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg border-2 border-[#111111] bg-[#EEE8FF] text-[#111111] flex items-center justify-center">
                 <MessageSquareQuote className="w-4 h-4" />
               </div>
             </div>

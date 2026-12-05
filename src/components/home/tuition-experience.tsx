@@ -55,17 +55,17 @@ const TUITION_FEATURES = [
 
 export function TuitionExperienceSection() {
   return (
-    <section id="teachers" className="py-16 sm:py-20 bg-neutral-50 dark:bg-neutral-950 transition-colors">
+    <section id="teachers" className="py-16 sm:py-20 bg-[#FBF9F2] dark:bg-neutral-950 border-t-4 border-[#111111] dark:border-neutral-800 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <Badge variant="primary" className="mx-auto">
             The Digital Tuition Revolution
           </Badge>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-white font-display">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#111111] dark:text-white font-display">
             Everything Great Tuition Needs
           </h2>
-          <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          <p className="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed font-medium">
             Edutech is designed as a complete digital replacement for traditional tuition centers — an immersive learning experience with accountability, expert guidance, and personalized care.
           </p>
         </div>
@@ -77,16 +77,16 @@ export function TuitionExperienceSection() {
             return (
               <Card
                 key={feature.id}
-                className="border-neutral-200 dark:border-neutral-800 hover:border-primary-400 dark:hover:border-primary-500/60 shadow-sm hover:shadow-md transition-all group"
+                className="hover:-translate-y-0.5 transition-transform group"
               >
                 <CardContent className="p-7 space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-950/80 border border-primary-300 dark:border-primary-800 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <Icon className="w-6 h-6 text-primary-700 dark:text-primary-400" />
+                  <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] dark:bg-primary-950/80 border-2 border-[#111111] dark:border-primary-700 shadow-[3px_3px_0_#111111] flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <Icon className="w-6 h-6 text-[#111111] dark:text-primary-400" />
                   </div>
-                  <h3 className="text-lg font-bold text-neutral-900 dark:text-white font-display">
+                  <h3 className="text-lg font-black text-[#111111] dark:text-white font-display">
                     {feature.title}
                   </h3>
-                  <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                  <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
                     {feature.description}
                   </p>
                 </CardContent>
@@ -95,16 +95,16 @@ export function TuitionExperienceSection() {
           })}
 
           {/* Value Proposition Callout Card */}
-          <Card className="border-primary-300 dark:border-primary-800 bg-gradient-to-br from-primary-500/10 via-white to-transparent dark:from-primary-950/40 dark:via-neutral-900 dark:to-neutral-900 shadow-sm flex flex-col justify-center p-7">
+          <Card className="bg-white dark:bg-neutral-900 flex flex-col justify-center p-7">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-primary-700 dark:text-primary-400 uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold text-[#111111] dark:text-primary-400 uppercase tracking-wider">
                 <Sparkles className="w-4 h-4" />
                 <span>Better than Offline Tuition</span>
               </div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white font-display">
+              <h3 className="text-lg font-black text-[#111111] dark:text-white font-display">
                 No Commute, Full Safety, Zero Compromise
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-medium">
                 Save hours of daily travel while learning from top educators in a comfortable home environment with complete parental oversight.
               </p>
             </div>

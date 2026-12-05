@@ -61,17 +61,17 @@ export default function AdminTeacherEarningsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b-2 border-[#111111]/15 dark:border-neutral-800">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-800">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg border-2 border-[#111111] bg-[#EEE8FF] text-[#111111] dark:bg-neutral-800 dark:text-white">
               Commission Ledger
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white">
             Teacher Earnings & Commission Splitting
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1">
             Authoritative educator revenue attribution, platform commission deduction, and payout balances.
           </p>
         </div>
@@ -104,41 +104,41 @@ export default function AdminTeacherEarningsPage() {
           value={`₹${totalRevenueRupees}`}
           subtitle="Total student payments captured"
           icon={Wallet}
-          iconColor="text-emerald-600 dark:text-emerald-400"
-          iconBgColor="bg-emerald-50 dark:bg-emerald-950/80 border-emerald-200 dark:border-emerald-800"
+          iconColor="text-emerald-700 dark:text-emerald-400"
+          iconBgColor="bg-emerald-100 dark:bg-emerald-950/80"
         />
         <StatCard
           title="Platform Commission (20%)"
           value={`₹${platformCommissionRupees}`}
           subtitle="Platform operational fee retained"
           icon={Percent}
-          iconColor="text-primary-600 dark:text-primary-400"
-          iconBgColor="bg-primary-50 dark:bg-primary-950/80 border-primary-200 dark:border-primary-800"
+          iconColor="text-[#744AC8] dark:text-[#C8B8F0]"
+          iconBgColor="bg-[#EEE8FF] dark:bg-neutral-800"
         />
         <StatCard
           title="Educator Net Share (80%)"
           value={`₹${teacherEarningsRupees}`}
           subtitle="Allocated teacher payable balance"
           icon={TrendingUp}
-          iconColor="text-indigo-600 dark:text-indigo-400"
-          iconBgColor="bg-indigo-50 dark:bg-indigo-950/80 border-indigo-200 dark:border-indigo-800"
+          iconColor="text-indigo-700 dark:text-indigo-400"
+          iconBgColor="bg-indigo-100 dark:bg-indigo-950/80"
         />
       </div>
 
       {/* Mechanics Breakdown */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="shadow-sm border-neutral-200 dark:border-neutral-800">
-          <CardHeader className="pb-3 border-b border-neutral-100 dark:border-neutral-800">
-            <CardTitle className="text-sm font-bold flex items-center gap-2">
-              <Percent className="w-4 h-4 text-primary-500" />
+        <Card variant="secondary">
+          <CardHeader className="pb-3 border-b-2 border-[#111111]/15 dark:border-neutral-800">
+            <CardTitle className="text-sm font-black font-display flex items-center gap-2">
+              <Percent className="w-4 h-4 text-[#744AC8]" />
               Commission Formulation
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-4 text-xs text-neutral-600 dark:text-neutral-400 space-y-2">
+          <CardContent className="p-4 text-xs text-neutral-700 dark:text-neutral-400 space-y-2">
             <p>
               Each course purchase calculates the teacher revenue share automatically:
             </p>
-            <div className="p-2.5 rounded-lg bg-neutral-100 dark:bg-neutral-800 font-mono text-[11px] text-neutral-800 dark:text-neutral-200">
+            <div className="p-2.5 rounded-xl border-2 border-[#111111] bg-[#EEE8FF] dark:bg-neutral-800 font-mono text-[11px] font-bold text-[#111111] dark:text-neutral-200">
               Teacher Share = Gross Amount &times; 80%
             </div>
             <p>
@@ -147,14 +147,14 @@ export default function AdminTeacherEarningsPage() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm border-neutral-200 dark:border-neutral-800">
-          <CardHeader className="pb-3 border-b border-neutral-100 dark:border-neutral-800">
-            <CardTitle className="text-sm font-bold flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+        <Card variant="secondary">
+          <CardHeader className="pb-3 border-b-2 border-[#111111]/15 dark:border-neutral-800">
+            <CardTitle className="text-sm font-black font-display flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
               Settlement Verification
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-4 text-xs text-neutral-600 dark:text-neutral-400 space-y-2">
+          <CardContent className="p-4 text-xs text-neutral-700 dark:text-neutral-400 space-y-2">
             <p>
               Earnings are attributed strictly upon verified Razorpay payment capture or webhook receipt.
             </p>
@@ -164,14 +164,14 @@ export default function AdminTeacherEarningsPage() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm border-neutral-200 dark:border-neutral-800">
-          <CardHeader className="pb-3 border-b border-neutral-100 dark:border-neutral-800">
-            <CardTitle className="text-sm font-bold flex items-center gap-2">
-              <Lock className="w-4 h-4 text-amber-500" />
+        <Card variant="secondary">
+          <CardHeader className="pb-3 border-b-2 border-[#111111]/15 dark:border-neutral-800">
+            <CardTitle className="text-sm font-black font-display flex items-center gap-2">
+              <Lock className="w-4 h-4 text-amber-600" />
               Teacher Payout Controls
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-4 text-xs text-neutral-600 dark:text-neutral-400 space-y-2">
+          <CardContent className="p-4 text-xs text-neutral-700 dark:text-neutral-400 space-y-2">
             <p>
               Per project security policy, automatic bank transfers are disabled.
             </p>
@@ -184,17 +184,17 @@ export default function AdminTeacherEarningsPage() {
 
       {/* Course Sales Attribution */}
       {analytics && analytics.courseSales.length > 0 && (
-        <Card className="shadow-sm border-neutral-200 dark:border-neutral-800">
-          <CardHeader className="pb-3 border-b border-neutral-100 dark:border-neutral-800">
-            <CardTitle className="text-sm font-bold flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-primary-500" />
+        <Card className="overflow-hidden">
+          <CardHeader className="pb-3 border-b-2 border-[#111111]/15 dark:border-neutral-800">
+            <CardTitle className="text-sm font-black font-display flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-[#744AC8]" />
               <span>Course-wise Sales & Earnings Attribution</span>
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-neutral-50 dark:bg-neutral-900/60 text-neutral-500 text-[11px] uppercase tracking-wider font-semibold border-b border-neutral-200 dark:border-neutral-800">
+                <thead className="bg-white dark:bg-neutral-900/60 text-[#111111] dark:text-neutral-200 text-[11px] uppercase tracking-wider font-extrabold border-b-2 border-[#111111]">
                   <tr>
                     <th className="py-3 px-4">Course ID</th>
                     <th className="py-3 px-4">Paid Enrollments</th>
@@ -203,26 +203,26 @@ export default function AdminTeacherEarningsPage() {
                     <th className="py-3 px-4">Teacher Share (80%)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/80">
+                <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80">
                   {analytics.courseSales.map((cs) => {
                     const gross = cs.totalPaise / 100;
                     const platform = gross * 0.2;
                     const teacher = gross * 0.8;
                     return (
-                      <tr key={cs.courseId} className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/40">
+                      <tr key={cs.courseId} className="hover:bg-[#FBF9F2] dark:hover:bg-neutral-900/40">
                         <td className="py-3.5 px-4 font-mono text-[11px] text-neutral-600 dark:text-neutral-300">
                           {cs.courseId}
                         </td>
-                        <td className="py-3.5 px-4 font-semibold text-neutral-900 dark:text-white">
+                        <td className="py-3.5 px-4 font-bold text-[#111111] dark:text-white">
                           {cs.count}
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-neutral-900 dark:text-white">
+                        <td className="py-3.5 px-4 font-black text-[#111111] dark:text-white">
                           ₹{gross.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                         </td>
-                        <td className="py-3.5 px-4 text-emerald-600 font-semibold">
+                        <td className="py-3.5 px-4 text-emerald-700 font-bold">
                           ₹{platform.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                         </td>
-                        <td className="py-3.5 px-4 text-indigo-600 font-semibold">
+                        <td className="py-3.5 px-4 text-[#744AC8] font-bold">
                           ₹{teacher.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                         </td>
                       </tr>

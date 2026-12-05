@@ -65,17 +65,17 @@ export default function AdminActivityPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b-2 border-[#111111]/15 dark:border-neutral-800">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary-100 text-primary-900 dark:bg-primary-950/80 dark:text-primary-300">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg border-2 border-[#111111] bg-[#EEE8FF] text-[#111111] dark:bg-neutral-800 dark:text-white">
               Real-Time Feed
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white">
             Website Activity Monitoring
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1">
             Audit trail of platform events, registrations, course launches, enrollments, and academic submissions.
           </p>
         </div>
@@ -95,18 +95,18 @@ export default function AdminActivityPage() {
       </div>
 
       {/* Filter Bar */}
-      <Card className="shadow-sm border-neutral-200 dark:border-neutral-800">
+      <Card variant="secondary">
         <CardContent className="p-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Filter className="w-3.5 h-3.5 text-neutral-500" />
-            <span className="text-xs text-neutral-500">Filter Event Type:</span>
+          <div className="flex items-center gap-2.5">
+            <Filter className="w-3.5 h-3.5 text-[#111111] dark:text-neutral-400" />
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">Filter Event Type:</span>
             <select
               value={typeFilter}
               onChange={(e) => {
                 setTypeFilter(e.target.value);
                 setPage(1);
               }}
-              className="text-xs px-2.5 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="neo-input text-xs px-2.5 py-1.5 text-[#111111] dark:text-white"
             >
               <option value="all">All Events</option>
               <option value="USER_REGISTERED">User Registrations</option>
@@ -119,19 +119,19 @@ export default function AdminActivityPage() {
       </Card>
 
       {/* Activity Timeline List */}
-      <Card className="shadow-sm border-neutral-200 dark:border-neutral-800">
+      <Card>
         <CardContent className="p-6">
           {loading ? (
             <div className="space-y-4">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-14 bg-neutral-100 dark:bg-neutral-800 rounded-xl animate-pulse" />
+                <div key={i} className="h-14 neo-card-secondary animate-pulse" />
               ))}
             </div>
           ) : activities.length === 0 ? (
-            <div className="text-center py-12 text-neutral-400">
+            <div className="text-center py-12 text-neutral-500">
               <Activity className="w-8 h-8 mx-auto mb-2 opacity-50" />
-              <p className="font-semibold text-sm">No activity events found</p>
-              <p className="text-xs text-neutral-500 mt-1">Platform actions will automatically appear in this stream.</p>
+              <p className="font-black font-display text-sm text-[#111111] dark:text-white">No activity events found</p>
+              <p className="text-xs text-neutral-600 mt-1">Platform actions will automatically appear in this stream.</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -150,24 +150,24 @@ export default function AdminActivityPage() {
                 return (
                   <div
                     key={act.id}
-                    className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs"
+                    className="p-3.5 neo-card-secondary flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-8 h-8 rounded-lg bg-primary-100 dark:bg-primary-950/80 border border-primary-300 dark:border-primary-700 flex items-center justify-center text-primary-700 dark:text-primary-300 shrink-0">
+                      <div className="w-8 h-8 bg-[#EEE8FF] dark:bg-neutral-800 rounded-lg border-2 border-[#111111] flex items-center justify-center text-[#111111] dark:text-white shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <p className="font-semibold text-neutral-900 dark:text-white truncate">
+                        <p className="font-bold text-[#111111] dark:text-white truncate">
                           {act.description}
                         </p>
-                        <p className="text-[11px] text-neutral-400 mt-0.5">
-                          Event Category: <span className="font-mono text-neutral-600 dark:text-neutral-300">{act.activity_type}</span>
+                        <p className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-0.5">
+                          Event Category: <span className="font-mono font-bold text-[#111111] dark:text-neutral-200">{act.activity_type}</span>
                         </p>
                       </div>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <span className="text-[11px] text-neutral-400">{dateStr}</span>
+                      <span className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400">{dateStr}</span>
                     </div>
                   </div>
                 );
@@ -176,8 +176,8 @@ export default function AdminActivityPage() {
           )}
 
           {/* Pagination */}
-          <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
-            <div>
+          <div className="mt-6 pt-4 border-t-2 border-[#111111]/15 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+            <div className="font-semibold">
               Showing {activities.length > 0 ? (page - 1) * limit + 1 : 0} to{' '}
               {Math.min(page * limit, total)} of {total} logged events
             </div>
@@ -192,7 +192,7 @@ export default function AdminActivityPage() {
               >
                 <ChevronLeft className="w-4 h-4" />
               </Button>
-              <span className="px-3 font-semibold text-neutral-800 dark:text-neutral-200">
+              <span className="px-3 font-extrabold text-[#111111] dark:text-neutral-200">
                 Page {page} of {totalPages}
               </span>
               <Button

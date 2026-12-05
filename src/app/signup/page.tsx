@@ -171,18 +171,18 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#F8F6FF] via-[#FAF8FF] to-white flex flex-col justify-between font-sans">
+    <div className="min-h-screen bg-[#F8F6FF] flex flex-col justify-between font-sans">
       {/* Top Header */}
-      <header className="px-6 py-4 flex items-center justify-between border-b border-[#DCCFFF]/60 bg-white/70 backdrop-blur-md sticky top-0 z-50">
+      <header className="px-6 py-4 flex items-center justify-between border-b-4 border-[#111111] bg-white sticky top-0 z-50">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#3D1E6D] via-[#6244A6] to-[#A485E8] flex items-center justify-center text-white border border-[#DCCFFF] shadow-md shadow-violet-900/15 group-hover:scale-105 transition-transform ring-2 ring-[#EEE8FF]">
+          <div className="w-10 h-10 rounded-xl bg-[#9677D9] flex items-center justify-center text-white border-2 border-[#111111] shadow-[4px_4px_0_#111111] transition-transform">
             <GraduationCap className="w-5 h-5 text-white" />
           </div>
           <div className="flex flex-col">
-            <span className="font-display font-black text-xl tracking-tight text-[#1E1035]">
+            <span className="font-display font-black text-xl tracking-tight text-[#111111]">
               PREPNX
             </span>
-            <span className="text-[10px] font-bold text-[#6244A6] tracking-widest uppercase">
+            <span className="text-[10px] font-extrabold text-[#6244A6] tracking-widest uppercase">
               Digital Learning Platform
             </span>
           </div>
@@ -190,35 +190,31 @@ export default function SignUpPage() {
 
         <Link
           href="/?auth=login#hero-login"
-          className="text-xs font-bold text-[#4C268F] hover:text-[#3D1E6D] px-3.5 py-1.5 rounded-xl border border-[#DCCFFF] bg-white hover:bg-[#EEE8FF] transition-all shadow-xs"
+          className="neo-button-secondary text-xs px-4 py-2"
         >
           Sign In &rarr;
         </Link>
       </header>
 
       {/* Main Container */}
-      <main className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-        {/* Ambient glow backgrounds */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#DCCFFF]/40 rounded-full blur-3xl pointer-events-none -z-10 animate-glow-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#EEE8FF]/60 rounded-full blur-3xl pointer-events-none -z-10" />
-
-        <div className="w-full max-w-md bg-white rounded-3xl p-7 sm:p-9 shadow-2xl shadow-violet-950/10 border border-[#DCCFFF] relative z-10 overflow-hidden">
+      <main className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative">
+        <div className="w-full max-w-md neo-container p-7 sm:p-9 relative z-10">
           {/* Top Accent Stripe */}
-          <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#2A174E] via-[#4C268F] to-[#8060CE]" />
+          <div className="h-2.5 -mx-7 -mt-7 sm:-mx-9 sm:-mt-9 mb-6 rounded-t-[14px] bg-gradient-to-r from-[#2A174E] via-[#6244A6] to-[#A485E8] border-b-[3px] border-[#111111]" />
 
           {/* Header */}
-          <div className="text-center mb-6 pt-2">
-            <div className="w-12 h-12 rounded-2xl bg-[#EEE8FF] border border-[#DCCFFF] text-[#3D1E6D] flex items-center justify-center mx-auto mb-3 shadow-xs">
+          <div className="text-center mb-6">
+            <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] border-2 border-[#111111] text-[#111111] flex items-center justify-center mx-auto mb-3 shadow-[4px_4px_0_#111111]">
               {step === 'otp' ? (
-                <ShieldCheck className="w-6 h-6 text-[#6244A6]" />
+                <ShieldCheck className="w-6 h-6 text-[#111111]" />
               ) : (
-                <UserPlus className="w-6 h-6 text-[#6244A6]" />
+                <UserPlus className="w-6 h-6 text-[#111111]" />
               )}
             </div>
-            <h1 className="font-display text-2xl font-black text-[#1E1035] tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
               {step === 'otp' ? 'Verify Your Email' : 'Create Prepnx Account'}
             </h1>
-            <p className="text-xs sm:text-sm text-[#5F5875] mt-1">
+            <p className="text-xs sm:text-sm text-[#434343] mt-1">
               {step === 'otp'
                 ? `Enter the 6-digit code sent to ${email}`
                 : 'Join learners, teachers, and parents today.'}
@@ -227,16 +223,16 @@ export default function SignUpPage() {
 
           {/* Alerts */}
           {error && (
-            <div className="mb-4 p-3.5 rounded-xl border border-red-200 bg-red-50 text-red-900 text-xs flex gap-2.5 animate-in fade-in duration-200">
+            <div className="mb-4 p-3.5 rounded-xl border-2 border-[#111111] bg-red-50 text-[#111111] shadow-[4px_4px_0_#DC2626] text-xs flex gap-2.5 animate-in fade-in duration-200">
               <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-              <div className="flex-1 font-medium">{error}</div>
+              <div className="flex-1 font-semibold">{error}</div>
             </div>
           )}
 
           {success && (
-            <div className="mb-4 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs flex gap-2.5 animate-in fade-in duration-200">
+            <div className="mb-4 p-3.5 rounded-xl border-2 border-[#111111] bg-emerald-50 text-[#111111] shadow-[4px_4px_0_#059669] text-xs flex gap-2.5 animate-in fade-in duration-200">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <div className="flex-1 font-medium">{success}</div>
+              <div className="flex-1 font-semibold">{success}</div>
             </div>
           )}
 
@@ -250,7 +246,7 @@ export default function SignUpPage() {
                   setError(null);
                   setSuccess(null);
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5F5875] hover:text-[#1E1035] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#111111] hover:text-[#6244A6] underline transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Change email or details
@@ -282,9 +278,9 @@ export default function SignUpPage() {
               {/* Divider */}
               <div className="relative my-4 text-center">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-[#DCCFFF]" />
+                  <div className="w-full border-t-2 border-[#111111]/20" />
                 </div>
-                <span className="relative bg-white px-3 text-[11px] font-bold uppercase tracking-wider text-[#5F5875]/80">
+                <span className="relative bg-white px-3 text-[11px] font-extrabold uppercase tracking-wider text-[#434343]">
                   or register with email
                 </span>
               </div>
@@ -294,7 +290,7 @@ export default function SignUpPage() {
                 <div className="space-y-1">
                   <label
                     htmlFor="signup-name"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#1E1035]"
+                    className="block font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]"
                   >
                     Full Name
                   </label>
@@ -307,9 +303,9 @@ export default function SignUpPage() {
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Arun Kumar"
                       autoComplete="name"
-                      className="w-full px-4 py-2.5 rounded-xl text-sm border border-[#DCCFFF] bg-[#F8F6FF]/70 text-[#1E1035] placeholder:text-[#5F5875]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6244A6]/50 focus:border-[#4C268F] transition-all"
+                      className="neo-input w-full px-4 py-2.5 text-sm placeholder:text-neutral-400"
                     />
-                    <User className="absolute right-3.5 top-3 w-4 h-4 text-[#5F5875]/60 pointer-events-none" />
+                    <User className="absolute right-3.5 top-3 w-4 h-4 text-[#434343] pointer-events-none" />
                   </div>
                 </div>
 
@@ -317,7 +313,7 @@ export default function SignUpPage() {
                 <div className="space-y-1">
                   <label
                     htmlFor="signup-email"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#1E1035]"
+                    className="block font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]"
                   >
                     Email Address
                   </label>
@@ -330,9 +326,9 @@ export default function SignUpPage() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@example.com"
                       autoComplete="email"
-                      className="w-full px-4 py-2.5 rounded-xl text-sm border border-[#DCCFFF] bg-[#F8F6FF]/70 text-[#1E1035] placeholder:text-[#5F5875]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6244A6]/50 focus:border-[#4C268F] transition-all"
+                      className="neo-input w-full px-4 py-2.5 text-sm placeholder:text-neutral-400"
                     />
-                    <Mail className="absolute right-3.5 top-3 w-4 h-4 text-[#5F5875]/60 pointer-events-none" />
+                    <Mail className="absolute right-3.5 top-3 w-4 h-4 text-[#434343] pointer-events-none" />
                   </div>
                 </div>
 
@@ -340,7 +336,7 @@ export default function SignUpPage() {
                 <div className="space-y-1">
                   <label
                     htmlFor="signup-password"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#1E1035]"
+                    className="block font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]"
                   >
                     Password
                   </label>
@@ -353,12 +349,12 @@ export default function SignUpPage() {
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Minimum 6 characters"
                       autoComplete="new-password"
-                      className="w-full px-4 py-2.5 rounded-xl text-sm border border-[#DCCFFF] bg-[#F8F6FF]/70 text-[#1E1035] placeholder:text-[#5F5875]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6244A6]/50 focus:border-[#4C268F] transition-all pr-11"
+                      className="neo-input w-full px-4 py-2.5 text-sm placeholder:text-neutral-400 pr-11"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 top-2.5 p-1 text-[#5F5875] hover:text-[#1E1035] focus:outline-none transition-colors"
+                      className="absolute right-3.5 top-2.5 p-1 text-[#434343] hover:text-[#111111] focus:outline-none transition-colors"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -370,7 +366,7 @@ export default function SignUpPage() {
                 <div className="space-y-1">
                   <label
                     htmlFor="signup-confirm-password"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#1E1035]"
+                    className="block font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]"
                   >
                     Confirm Password
                   </label>
@@ -383,12 +379,12 @@ export default function SignUpPage() {
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter password"
                       autoComplete="new-password"
-                      className="w-full px-4 py-2.5 rounded-xl text-sm border border-[#DCCFFF] bg-[#F8F6FF]/70 text-[#1E1035] placeholder:text-[#5F5875]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6244A6]/50 focus:border-[#4C268F] transition-all pr-11"
+                      className="neo-input w-full px-4 py-2.5 text-sm placeholder:text-neutral-400 pr-11"
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute right-3.5 top-2.5 p-1 text-[#5F5875] hover:text-[#1E1035] focus:outline-none transition-colors"
+                      className="absolute right-3.5 top-2.5 p-1 text-[#434343] hover:text-[#111111] focus:outline-none transition-colors"
                       aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                     >
                       {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -403,15 +399,15 @@ export default function SignUpPage() {
                     type="checkbox"
                     checked={agreeTerms}
                     onChange={(e) => setAgreeTerms(e.target.checked)}
-                    className="mt-1 w-4 h-4 rounded border-[#DCCFFF] text-[#6244A6] focus:ring-[#6244A6] cursor-pointer"
+                    className="mt-1 w-4 h-4 rounded-md border-2 border-[#111111] accent-[#111111] cursor-pointer"
                   />
-                  <label htmlFor="signup-terms" className="text-xs text-[#5F5875] leading-relaxed cursor-pointer">
+                  <label htmlFor="signup-terms" className="text-xs text-[#434343] leading-relaxed cursor-pointer">
                     I agree to the{' '}
-                    <Link href="/terms" className="text-[#4C268F] font-bold hover:underline">
+                    <Link href="/terms" className="text-[#111111] font-extrabold underline">
                       Terms of Service
                     </Link>{' '}
                     and{' '}
-                    <Link href="/privacy" className="text-[#4C268F] font-bold hover:underline">
+                    <Link href="/privacy" className="text-[#111111] font-extrabold underline">
                       Privacy Policy
                     </Link>
                     .
@@ -423,7 +419,7 @@ export default function SignUpPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#2A174E] via-[#3D1E6D] to-[#6244A6] hover:from-[#3D1E6D] hover:to-[#7A54CF] text-white font-extrabold text-sm shadow-xl shadow-violet-950/25 hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="neo-button w-full py-3.5 px-5 text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {loading ? (
                       <>
@@ -441,11 +437,11 @@ export default function SignUpPage() {
               </form>
 
               {/* Link to Sign In */}
-              <div className="pt-4 border-t border-[#DCCFFF]/60 text-center text-xs text-[#5F5875]">
+              <div className="pt-4 border-t-2 border-[#111111]/15 text-center text-xs text-[#434343]">
                 Already have an account?{' '}
                 <Link
                   href="/?auth=login#hero-login"
-                  className="font-bold text-[#4C268F] hover:text-[#3D1E6D] hover:underline cursor-pointer"
+                  className="font-display font-black text-[#111111] hover:text-[#6244A6] underline cursor-pointer"
                 >
                   Sign In
                 </Link>

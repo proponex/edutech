@@ -165,10 +165,10 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
 
   if (session.status === 'ended' || session.status === 'errored') {
     return (
-      <div className="flex flex-col h-full">
-        <div className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 flex items-center gap-2">
-          <MessageSquare className="w-4 h-4 text-neutral-400" />
-          <span className="text-sm font-bold text-neutral-700 dark:text-neutral-300">Live Chat</span>
+      <div className="flex flex-col h-full bg-white dark:bg-neutral-900">
+        <div className="px-4 py-3 border-b-[3px] border-[#111111] dark:border-white/25 bg-white dark:bg-neutral-900 flex items-center gap-2">
+          <MessageSquare className="w-4 h-4 text-[#111111] dark:text-neutral-300" />
+          <span className="text-sm font-black uppercase tracking-wider text-[#111111] dark:text-white font-display">Live Chat</span>
         </div>
         <div className="flex-1 overflow-y-auto px-3 py-2 space-y-2">
           {messages.map((msg) => (
@@ -176,7 +176,7 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
           ))}
           <div ref={messagesEndRef} />
         </div>
-        <div className="p-3 border-t border-neutral-200 dark:border-neutral-800 text-center text-xs text-neutral-500 bg-neutral-50/50 dark:bg-neutral-900/30">
+        <div className="p-3 border-t-2 border-[#111111] dark:border-white/25 text-center text-xs font-medium text-[#434343] dark:text-neutral-400 bg-white dark:bg-neutral-900/50">
           Session has ended. Chat is now read-only.
         </div>
       </div>
@@ -184,16 +184,16 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
   }
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full bg-white dark:bg-neutral-900">
       {/* Header */}
-      <div className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+      <div className="px-4 py-3 border-b-[3px] border-[#111111] dark:border-white/25 bg-white dark:bg-neutral-900 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <MessageSquare className="w-4 h-4 text-neutral-400" />
-          <span className="text-sm font-bold text-neutral-700 dark:text-neutral-300">Live Chat</span>
-          <span className="text-xs text-neutral-400 font-normal">({messages.length})</span>
+          <MessageSquare className="w-4 h-4 text-[#111111] dark:text-neutral-300" />
+          <span className="text-sm font-black uppercase tracking-wider text-[#111111] dark:text-white font-display">Live Chat</span>
+          <span className="text-xs text-[#434343] dark:text-neutral-400 font-bold">({messages.length})</span>
         </div>
         {!chatEnabled && (
-          <span className="text-xs text-neutral-400 font-medium">Disabled</span>
+          <span className="text-xs text-[#434343] dark:text-neutral-400 font-bold uppercase tracking-wider">Disabled</span>
         )}
       </div>
 
@@ -232,7 +232,7 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
       )}
 
       {/* Input */}
-      <form onSubmit={handleSend} className="p-3 border-t border-neutral-200 dark:border-neutral-800 flex gap-2">
+      <form onSubmit={handleSend} className="p-3 border-t-2 border-[#111111] dark:border-white/25 flex gap-2 bg-white dark:bg-neutral-900">
         <Input
           ref={inputRef}
           value={messageText}
@@ -243,7 +243,7 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
           placeholder={chatEnabled ? 'Type a message…' : 'Chat will open when session starts'}
           disabled={!chatEnabled || sending}
           maxLength={500}
-          className="h-9 text-sm rounded-xl flex-1"
+          className="h-9 text-sm flex-1"
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
               e.preventDefault();
@@ -255,7 +255,7 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
           type="submit"
           size="sm"
           disabled={!chatEnabled || sending || !messageText.trim()}
-          className="h-9 w-9 p-0 rounded-xl shrink-0"
+          className="h-9 w-9 p-0 shrink-0"
           aria-label="Send message"
         >
           {sending ? (
@@ -286,12 +286,12 @@ function MessageBubble({
     <div className={`flex gap-2 ${isOwn ? 'flex-row-reverse' : ''}`}>
       {/* Avatar */}
       <div
-        className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
+        className={`w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-black font-display border-2 border-[#111111] shrink-0 ${
           isTeacher
-            ? 'bg-primary-500 text-white ring-2 ring-primary-300 dark:ring-primary-700'
+            ? 'bg-[#9677D9] text-white'
             : isOwn
-            ? 'bg-blue-500 text-white'
-            : 'bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-200'
+            ? 'bg-[#111111] text-white'
+            : 'bg-[#FAF8FF] dark:bg-neutral-700 text-[#111111] dark:text-neutral-200'
         }`}
       >
         {initials}
@@ -301,21 +301,21 @@ function MessageBubble({
       <div className={`max-w-[80%] flex flex-col ${isOwn ? 'items-end' : 'items-start'}`}>
         {!isOwn && (
           <span
-            className={`text-[10px] font-semibold mb-0.5 ${
-              isTeacher ? 'text-primary-600 dark:text-primary-400' : 'text-neutral-500 dark:text-neutral-400'
+            className={`text-[10px] font-bold mb-0.5 ${
+              isTeacher ? 'text-[#6B45B8] dark:text-primary-400' : 'text-[#434343] dark:text-neutral-400'
             }`}
           >
             {senderName}
-            {isTeacher && <span className="ml-1 px-1 py-0 rounded bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-400 text-[9px]">Teacher</span>}
+            {isTeacher && <span className="ml-1 px-1 py-0 rounded bg-[#EEE8FF] border border-[#111111] text-[#111111] text-[9px] font-black uppercase">Teacher</span>}
           </span>
         )}
         <div
-          className={`rounded-2xl px-3 py-1.5 text-sm leading-relaxed break-words ${
+          className={`px-3 py-1.5 rounded-xl text-sm leading-relaxed break-words border-2 border-[#111111] ${
             isOwn
-              ? 'bg-blue-500 text-white rounded-tr-none'
+              ? 'bg-[#111111] text-white shadow-[2px_2px_0_#A394C5]'
               : isTeacher
-              ? 'bg-primary-50 dark:bg-primary-950/40 text-primary-900 dark:text-primary-100 border border-primary-200 dark:border-primary-800 rounded-tl-none'
-              : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-tl-none'
+              ? 'bg-[#EEE8FF] dark:bg-primary-950/40 text-[#111111] dark:text-primary-100 shadow-[2px_2px_0_#111111]'
+              : 'bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-200'
           }`}
         >
           {msg.message}

@@ -55,6 +55,12 @@ export async function performFullLogout(redirectTo: string = '/?auth=login#hero-
       // Non-blocking
     }
 
+    try {
+      window.dispatchEvent(new Event('edutech-clear-profile-cache'));
+    } catch {
+      // Non-blocking
+    }
+
     // 4. Force a clean page navigation to wipe memory & Next.js client router cache
     window.location.replace(redirectTo);
   }

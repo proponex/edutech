@@ -11,8 +11,10 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
   }, []);
 
   return (
-    <div className="prepnx-student-theme min-h-screen bg-[#FAF9FF] text-[#17133A] selection:bg-[#F3E8FF] selection:text-[#7E22CE] flex flex-col font-sans">
-      {children}
+    <div className="prepnx-student-theme dashboard-background relative min-h-screen text-[#111111] selection:bg-[#EEE8FF] selection:text-[#7B59C8] flex flex-col font-sans overflow-x-clip">
+      <div className="relative z-10 flex-1 flex flex-col">
+        {children}
+      </div>
     </div>
   );
 }

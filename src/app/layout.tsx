@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { Inter, Manrope, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { Archivo, Inter, Manrope, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider } from '@/components/theme-provider';
 import { AuthModal } from '@/components/auth/auth-modal';
 
 const inter = Inter({
@@ -11,9 +10,11 @@ const inter = Inter({
   display: 'swap',
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-plus-jakarta',
+  weight: 'variable',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
@@ -43,22 +44,20 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${plusJakarta.variable} ${manrope.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${archivo.variable} ${manrope.variable} ${jetbrains.variable}`}
     >
       <head>
         <Script
           id="edutech-theme-initializer"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{if(window.location.pathname==='/'||window.location.pathname==='/login'||window.location.pathname.indexOf('/student')===0){document.documentElement.classList.remove('dark');return;}var s=localStorage.getItem('edutech-theme');if(s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`,
+            __html: `(function(){try{localStorage.removeItem('edutech-theme');document.documentElement.classList.remove('dark');}catch(e){}})();`,
           }}
         />
       </head>
       <body className="antialiased min-h-screen bg-[var(--background)] text-[var(--foreground)] selection:bg-primary-200 selection:text-primary-950">
-        <ThemeProvider>
-          {children}
-          <AuthModal />
-        </ThemeProvider>
+        {children}
+        <AuthModal />
       </body>
     </html>
   );

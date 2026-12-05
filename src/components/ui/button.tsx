@@ -2,7 +2,7 @@ import React from 'react';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'default' | 'success';
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'icon';
   isLoading?: boolean;
   asChild?: boolean;
 }
@@ -22,32 +22,47 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]';
+      'inline-flex items-center justify-center [&_svg]:shrink-0 font-display font-extrabold tracking-tight rounded-xl transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#A394C5] focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer active:translate-x-0.5 active:translate-y-0.5';
 
     const variants: Record<string, string> = {
       primary:
-        'bg-primary-500 hover:bg-primary-600 text-neutral-950 font-semibold shadow-sm hover:shadow-md focus:ring-primary-400 border border-primary-400/40',
+        size === 'sm'
+          ? 'bg-[#111111] hover:bg-[#1E1E1E] text-white border-2 border-[#111111] shadow-[3px_3px_0_#A394C5] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#A394C5]'
+          : 'bg-[#111111] hover:bg-[#1E1E1E] text-white border-[3px] border-[#111111] shadow-[5px_5px_0_#A394C5] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#A394C5]',
       default:
-        'bg-primary-500 hover:bg-primary-600 text-neutral-950 font-semibold shadow-sm hover:shadow-md focus:ring-primary-400 border border-primary-400/40',
+        size === 'sm'
+          ? 'bg-[#111111] hover:bg-[#1E1E1E] text-white border-2 border-[#111111] shadow-[3px_3px_0_#A394C5] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#A394C5]'
+          : 'bg-[#111111] hover:bg-[#1E1E1E] text-white border-[3px] border-[#111111] shadow-[5px_5px_0_#A394C5] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#A394C5]',
       secondary:
-        'bg-secondary-500 hover:bg-secondary-600 text-neutral-950 font-semibold shadow-sm focus:ring-secondary-400',
+        size === 'sm'
+          ? 'bg-[#9677D9] hover:bg-[#8764D8] text-white border-2 border-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#111111]'
+          : 'bg-[#9677D9] hover:bg-[#8764D8] text-white border-[3px] border-[#111111] shadow-[5px_5px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#111111]',
       outline:
-        'border border-neutral-300 dark:border-neutral-700 bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 focus:ring-neutral-400',
+        size === 'sm'
+          ? 'border-2 border-[#111111] bg-white hover:bg-[#F8F6FF] text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111111]'
+          : 'border-2 border-[#111111] bg-white hover:bg-[#F8F6FF] text-[#111111] shadow-[5px_5px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#111111]',
       ghost:
-        'bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 focus:ring-neutral-400',
+        'border-2 border-transparent bg-transparent hover:bg-[#F5F0FF] hover:border-[#111111] text-[#111111] dark:text-neutral-200 dark:hover:bg-neutral-800',
       danger:
-        'bg-red-600 hover:bg-red-700 text-white font-semibold shadow-sm focus:ring-red-400',
+        size === 'sm'
+          ? 'bg-red-600 hover:bg-red-700 text-white border-2 border-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111111]'
+          : 'bg-red-600 hover:bg-red-700 text-white border-[3px] border-[#111111] shadow-[5px_5px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#111111]',
       success:
-        'bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-sm focus:ring-emerald-400',
+        size === 'sm'
+          ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111111]'
+          : 'bg-emerald-600 hover:bg-emerald-700 text-white border-[3px] border-[#111111] shadow-[5px_5px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#111111]',
     };
 
-    const sizes = {
+    const sizes: Record<'sm' | 'md' | 'lg' | 'icon', string> = {
       sm: 'px-3 py-1.5 text-xs',
       md: 'px-4 py-2.5 text-sm',
       lg: 'px-6 py-3 text-base',
+      icon: 'p-0 px-0 py-0 text-xs',
     };
 
-    const appliedClasses = `${baseStyles} ${variants[variant] || variants.primary} ${sizes[size]} ${className}`;
+    // Preserve explicit p-0 overrides on icon buttons so sm/md padding-inline doesn't crush SVGs
+    const sizeClasses = size === 'icon' || /\bp-0\b/.test(className) ? sizes.icon : sizes[size];
+    const appliedClasses = `${baseStyles} ${variants[variant] || variants.primary} ${sizeClasses} ${className}`;
 
     if (asChild && React.isValidElement(children)) {
       const child = children as React.ReactElement<{ className?: string }>;

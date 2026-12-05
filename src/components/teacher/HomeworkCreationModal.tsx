@@ -114,18 +114,18 @@ export function HomeworkCreationModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl w-full p-0 overflow-hidden rounded-3xl bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 shadow-2xl">
-        <DialogHeader className="p-6 pb-4 border-b border-neutral-200 dark:border-neutral-800">
+      <DialogContent className="max-w-2xl w-full p-0">
+        <DialogHeader className="p-6 pb-4 border-b-[3px] border-[#111111] dark:border-neutral-800 bg-white dark:bg-neutral-900">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <div className="w-10 h-10 bg-amber-100 rounded-xl border-2 border-[#111111] dark:bg-amber-950/60 text-[#111111] dark:text-amber-400 flex items-center justify-center">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <DialogTitle className="text-lg font-bold font-heading text-neutral-900 dark:text-white">
+                <DialogTitle className="text-xl font-black font-display text-[#111111] dark:text-white">
                   Assign Unit Homework
                 </DialogTitle>
-                <p className="text-xs text-neutral-500">
+                <p className="text-xs font-medium text-[#434343]">
                   Assign problem sets, reading tasks, or lab experiments
                 </p>
               </div>
@@ -135,23 +135,23 @@ export function HomeworkCreationModal({
 
         <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
           {/* Inherited Academic Context Bar */}
-          <div className="flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/40 text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            <GraduationCap className="w-4 h-4 text-emerald-600 shrink-0" />
-            <Badge variant="secondary" className="rounded-lg text-xs bg-white dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 font-bold">
+          <div className="flex flex-wrap items-center gap-2 p-3 bg-white dark:bg-emerald-950/30 rounded-xl border-2 border-[#111111] dark:border-emerald-900/40 text-xs font-bold text-[#111111] dark:text-neutral-300">
+            <GraduationCap className="w-4 h-4 text-emerald-700 shrink-0" />
+            <Badge variant="secondary" className="text-xs font-bold">
               {className}
             </Badge>
-            <span className="text-neutral-400">•</span>
-            <Badge className="bg-emerald-600 text-white rounded-lg text-xs font-bold">
+            <span className="text-[#434343]">•</span>
+            <Badge variant="success" className="text-xs font-bold">
               {subjectName}
             </Badge>
-            <span className="text-neutral-400">•</span>
-            <span className="text-neutral-900 dark:text-white font-bold truncate max-w-xs">
+            <span className="text-[#434343]">•</span>
+            <span className="text-[#111111] dark:text-white font-black font-display truncate max-w-xs">
               {unitTitle}
             </span>
           </div>
 
           {errorMsg && (
-            <div className="p-3.5 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 flex items-start gap-2.5 text-red-700 dark:text-red-400 text-xs">
+            <div className="p-3.5 bg-red-50 dark:bg-red-950/30 rounded-xl border-2 border-[#111111] flex items-start gap-2.5 text-red-800 dark:text-red-400 text-xs font-bold">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="flex-1">{errorMsg}</div>
             </div>
@@ -159,22 +159,22 @@ export function HomeworkCreationModal({
 
           {/* Title */}
           <div className="space-y-1.5">
-            <Label htmlFor="hwTitle" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-              Homework Title <span className="text-red-500">*</span>
+            <Label htmlFor="hwTitle" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300">
+              Homework Title <span className="text-red-600">*</span>
             </Label>
             <Input
               id="hwTitle"
               placeholder="e.g. Electrostatics Practice Set 1: Force between charges"
               value={title}
               onChange={e => setTitle(e.target.value)}
-              className="rounded-xl h-11 text-sm border-neutral-200 dark:border-neutral-800"
+              className="h-11 text-sm"
             />
           </div>
 
           {/* Instructions */}
           <div className="space-y-1.5">
-            <Label htmlFor="hwInstructions" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-              Instructions <span className="text-red-500">*</span>
+            <Label htmlFor="hwInstructions" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300">
+              Instructions <span className="text-red-600">*</span>
             </Label>
             <Textarea
               id="hwInstructions"
@@ -182,13 +182,13 @@ export function HomeworkCreationModal({
               placeholder="Describe what students need to do, format guidelines, and submission expectations..."
               value={instructions}
               onChange={e => setInstructions(e.target.value)}
-              className="rounded-xl text-xs leading-relaxed border-neutral-200 dark:border-neutral-800"
+              className="text-xs leading-relaxed"
             />
           </div>
 
           {/* Tasks & Questions */}
           <div className="space-y-1.5">
-            <Label htmlFor="hwTasks" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+            <Label htmlFor="hwTasks" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300">
               Specific Tasks / Questions (Optional)
             </Label>
             <Textarea
@@ -197,15 +197,15 @@ export function HomeworkCreationModal({
               placeholder="1. Derive the expression for electric field at an axial point.&#10;2. Solve Question 4 & 5 from Chapter 1..."
               value={tasks}
               onChange={e => setTasks(e.target.value)}
-              className="rounded-xl text-xs leading-relaxed border-neutral-200 dark:border-neutral-800 font-mono"
+              className="text-xs leading-relaxed font-mono"
             />
           </div>
 
           {/* Marks & Due Date */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label htmlFor="hwMarks" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5">
-                <Award className="w-3.5 h-3.5 text-neutral-400" />
+              <Label htmlFor="hwMarks" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300 flex items-center gap-1.5">
+                <Award className="w-3.5 h-3.5 text-[#111111]" />
                 Total Marks
               </Label>
               <Input
@@ -214,13 +214,13 @@ export function HomeworkCreationModal({
                 min="0"
                 value={marks}
                 onChange={e => setMarks(e.target.value)}
-                className="rounded-xl h-11 text-xs border-neutral-200 dark:border-neutral-800"
+                className="h-11 text-xs"
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="hwDueDate" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-neutral-400" />
+              <Label htmlFor="hwDueDate" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300 flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#111111]" />
                 Due Date
               </Label>
               <Input
@@ -228,15 +228,15 @@ export function HomeworkCreationModal({
                 type="date"
                 value={dueDate}
                 onChange={e => setDueDate(e.target.value)}
-                className="rounded-xl h-11 text-xs border-neutral-200 dark:border-neutral-800"
+                className="h-11 text-xs"
               />
             </div>
           </div>
 
           {/* Optional Attachment */}
           <div className="space-y-1.5">
-            <Label htmlFor="hwAttachment" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5">
-              <Paperclip className="w-3.5 h-3.5 text-neutral-400" />
+            <Label htmlFor="hwAttachment" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300 flex items-center gap-1.5">
+              <Paperclip className="w-3.5 h-3.5 text-[#111111]" />
               Attachment URL or Worksheet Link (Optional)
             </Label>
             <Input
@@ -244,12 +244,12 @@ export function HomeworkCreationModal({
               placeholder="e.g. PDF link or shared Drive URL"
               value={attachmentUrl}
               onChange={e => setAttachmentUrl(e.target.value)}
-              className="rounded-xl h-11 text-xs border-neutral-200 dark:border-neutral-800"
+              className="h-11 text-xs"
             />
           </div>
         </div>
 
-        <DialogFooter className="p-6 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between sm:justify-between bg-neutral-50/50 dark:bg-neutral-900">
+        <DialogFooter className="p-6 pt-4 border-t-[3px] border-[#111111] dark:border-neutral-800 flex items-center justify-between sm:justify-between bg-white dark:bg-neutral-900">
           <Button
             type="button"
             variant="ghost"
@@ -258,7 +258,7 @@ export function HomeworkCreationModal({
               onOpenChange(false);
             }}
             disabled={submitting}
-            className="rounded-xl text-xs font-semibold"
+            className="text-xs"
           >
             Cancel
           </Button>
@@ -269,15 +269,16 @@ export function HomeworkCreationModal({
               variant="outline"
               onClick={() => handleSave(false)}
               disabled={submitting}
-              className="rounded-xl text-xs font-semibold"
+              className="text-xs"
             >
               Save Draft
             </Button>
             <Button
               type="button"
+              variant="primary"
               onClick={() => handleSave(true)}
               disabled={submitting}
-              className="rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-md shadow-amber-600/20"
+              className="text-xs"
             >
               {submitting ? (
                 <>

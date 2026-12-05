@@ -18,8 +18,8 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
 
   return (
     <section className="w-full">
-      <Card className="border-2 border-primary-500/30 dark:border-primary-500/20 bg-gradient-to-br from-primary-50/50 via-white to-neutral-50 dark:from-primary-950/20 dark:via-neutral-900 dark:to-neutral-950 shadow-lg rounded-3xl overflow-hidden">
-        <div className="px-6 py-3 bg-primary-500/10 dark:bg-primary-500/15 border-b border-primary-200/50 dark:border-primary-900/40 flex items-center justify-between">
+      <Card className="neo-container">
+        <div className="px-6 py-3 bg-white dark:bg-primary-950/20 border-b-[3px] border-[#111111] dark:border-white/25 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -56,7 +56,7 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
 
                 {/* Channel Name */}
                 <Link href={`/channels/${learning.channelId}`}>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 dark:text-white font-display hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#111111] dark:text-white font-display hover:text-[#6B45B8] dark:hover:text-primary-400 transition-colors">
                     {learning.channelName}
                   </h2>
                 </Link>
@@ -68,8 +68,8 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
               </div>
 
               {/* Teacher Details */}
-              <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-white dark:bg-neutral-900/80 border border-neutral-200/80 dark:border-neutral-800/80 w-fit">
-                <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-primary-100 dark:bg-primary-950/80 border border-primary-300 dark:border-primary-800 flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3.5 p-3 rounded-xl bg-white dark:bg-neutral-900/80 border-2 border-[#111111] dark:border-white/25 w-fit">
+                <div className="relative w-11 h-11 rounded-lg overflow-hidden bg-[#EEE8FF] dark:bg-primary-950/80 border-2 border-[#111111] dark:border-white/25 flex items-center justify-center shrink-0">
                   {learning.teacherPhotoUrl ? (
                     <Image
                       src={learning.teacherPhotoUrl}
@@ -95,13 +95,13 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
             </div>
 
             {/* RIGHT COLUMN: Overall Learning %, Progress Bar, Continue Learning Button */}
-            <div className="lg:col-span-5 p-6 rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-5">
+            <div className="lg:col-span-5 p-6 neo-card-secondary space-y-5">
               <div className="flex items-end justify-between">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block">
                     Overall Learning
                   </span>
-                  <span className="text-3xl sm:text-4xl font-extrabold text-neutral-950 dark:text-white font-display">
+                  <span className="text-3xl sm:text-4xl font-black text-[#111111] dark:text-white font-display">
                     {learning.overallPercentage}%
                   </span>
                 </div>
@@ -113,9 +113,9 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
               </div>
 
               {/* Progress Bar (calculated strictly from real completed content) */}
-              <div className="w-full h-3.5 bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden p-0.5 border border-neutral-200/60 dark:border-neutral-700/60">
+              <div className="w-full h-3.5 rounded-full bg-[#FAF8FF] dark:bg-neutral-800 overflow-hidden p-0.5 border-2 border-[#111111] dark:border-white/25">
                 <div
-                  className="h-full bg-gradient-to-r from-primary-500 via-primary-400 to-emerald-500 rounded-full transition-all duration-700 shadow-xs"
+                  className="h-full rounded-full bg-[#9677D9] transition-all duration-700"
                   style={{ width: `${Math.max(learning.overallPercentage, 3)}%` }}
                 />
               </div>

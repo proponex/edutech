@@ -40,6 +40,7 @@ export interface BannerItem {
   storage_path: string | null;
   display_order: number;
   is_active: boolean;
+  placement?: 'home' | 'login' | null;
   button_text?: string | null;
   button_link?: string | null;
   created_at?: string;
@@ -384,6 +385,36 @@ export interface SubscribedSubjectProgress {
   percentage: number;
   totalItems: number;
   completedItems: number;
+  enrollmentStatus?: 'active' | 'past';
+  expiredAt?: string;
+}
+
+export interface StudentAnalysisChannelEntry {
+  subscription: ChannelSubscription | null;
+  channel: ChannelItem | null;
+  teacher: Profile | null;
+  progress: { total: number; completed: number; percentage: number };
+  enrollmentStatus: 'active' | 'past';
+  expiredAt?: string;
+}
+
+export interface StudentAnalysisTrendPoint {
+  label: string;
+  percentage: number;
+  completedCount: number;
+}
+
+export interface StudentAnalysisSummary {
+  channels: StudentAnalysisChannelEntry[];
+  activeCount: number;
+  pastCount: number;
+  subjects: SubscribedSubjectProgress[];
+  quizStats: {
+    attemptsCount: number;
+    averageAccuracy: number;
+    passedQuizzes: number;
+  };
+  weeklyTrend: StudentAnalysisTrendPoint[];
 }
 
 export interface ProgressItemDetail {
@@ -858,7 +889,9 @@ export interface ChildLearningAnalytics {
     average_assessment_score: number;
   };
   courses: ChildCourseProgress[];
+  subjects?: SubscribedSubjectProgress[];
   assessments: ChildAssessment[];
+  weeklyTrend?: StudentAnalysisTrendPoint[];
   relationship: {
     id: string;
     relationship_type: string;

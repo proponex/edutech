@@ -139,15 +139,15 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-150">
-      <div className="bg-white border border-[#DCCFFF] rounded-3xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-150 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md animate-in fade-in duration-150">
+      <div className="neo-container w-full max-w-md flex flex-col animate-in zoom-in-95 duration-150 relative">
         {/* Close Button */}
         <button
           type="button"
           onClick={resetAll}
-          className="absolute right-4 top-4 p-2 rounded-full text-[#5F5875] hover:text-[#1E1035] hover:bg-[#F8F6FF] transition-colors z-10 cursor-pointer"
+          className="absolute right-4 top-4 p-1.5 rounded-xl border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#F8F6FF] shadow-[3px_3px_0_#111111] transition-all z-10 cursor-pointer"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4 stroke-[2.5]" />
         </button>
 
         <div className="p-7 sm:p-8">
@@ -155,25 +155,25 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
           {step === 'email' && (
             <div className="space-y-6">
               <div className="space-y-2 text-center">
-                <div className="w-12 h-12 rounded-2xl bg-[#EEE8FF] border border-[#DCCFFF] text-[#6244A6] flex items-center justify-center mx-auto shadow-xs">
-                  <KeyRound className="w-6 h-6 text-[#6244A6]" />
+                <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] border-2 border-[#111111] text-[#111111] flex items-center justify-center mx-auto shadow-[4px_4px_0_#111111]">
+                  <KeyRound className="w-6 h-6 text-[#111111]" />
                 </div>
-                <h3 className="font-display text-2xl font-black text-[#1E1035]">Reset Password</h3>
-                <p className="text-xs sm:text-sm text-[#5F5875] max-w-xs mx-auto">
+                <h3 className="font-display text-2xl font-black text-[#111111] tracking-tight">Reset Password</h3>
+                <p className="text-xs sm:text-sm text-[#434343] max-w-xs mx-auto">
                   Enter your registered email address to receive a 6-digit verification code.
                 </p>
               </div>
 
               {error && (
-                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
+                <div className="p-3.5 rounded-xl bg-red-50 border-2 border-[#111111] shadow-[4px_4px_0_#DC2626] text-[#111111] text-xs font-semibold flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
 
               <form onSubmit={handleRequestOtp} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="reset-email" className="block text-xs font-bold uppercase tracking-wider text-[#1E1035]">
+                  <label htmlFor="reset-email" className="block font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]">
                     Email Address
                   </label>
                   <input
@@ -184,14 +184,14 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
                     autoComplete="email"
-                    className="w-full px-4 py-3 rounded-xl text-sm border border-[#DCCFFF] bg-[#F8F6FF]/60 text-[#1E1035] placeholder:text-[#5F5875]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8060CE]/40 focus:border-[#6244A6] transition-all"
+                    className="neo-input w-full px-4 py-3 text-sm"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading || !email}
-                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#2A174E] via-[#3D1E6D] to-[#6244A6] hover:from-[#3D1E6D] hover:to-[#7A54CF] text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="neo-button w-full py-3.5 px-4 text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   {loading ? (
                     <>
@@ -225,25 +225,25 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
           {step === 'new-password' && (
             <div className="space-y-6">
               <div className="space-y-2 text-center">
-                <div className="w-12 h-12 rounded-2xl bg-[#EEE8FF] border border-[#DCCFFF] text-[#6244A6] flex items-center justify-center mx-auto shadow-xs">
-                  <Lock className="w-6 h-6 text-[#6244A6]" />
+                <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] border-2 border-[#111111] text-[#111111] flex items-center justify-center mx-auto shadow-[4px_4px_0_#111111]">
+                  <Lock className="w-6 h-6 text-[#111111]" />
                 </div>
-                <h3 className="font-display text-2xl font-black text-[#1E1035]">Create New Password</h3>
-                <p className="text-xs sm:text-sm text-[#5F5875] max-w-xs mx-auto">
+                <h3 className="font-display text-2xl font-black text-[#111111] tracking-tight">Create New Password</h3>
+                <p className="text-xs sm:text-sm text-[#434343] max-w-xs mx-auto">
                   Code verified. Set a strong password for your Prepnx account.
                 </p>
               </div>
 
               {error && (
-                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
+                <div className="p-3.5 rounded-xl bg-red-50 border-2 border-[#111111] shadow-[4px_4px_0_#DC2626] text-[#111111] text-xs font-semibold flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
 
               <form onSubmit={handleUpdatePassword} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="new-password" className="block text-xs font-bold uppercase tracking-wider text-[#1E1035]">
+                  <label htmlFor="new-password" className="block font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]">
                     New Password
                   </label>
                   <div className="relative">
@@ -255,12 +255,12 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Minimum 6 characters"
                       autoComplete="new-password"
-                      className="w-full px-4 py-3 rounded-xl text-sm border border-[#DCCFFF] bg-[#F8F6FF]/60 text-[#1E1035] placeholder:text-[#5F5875]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8060CE]/40 focus:border-[#6244A6] transition-all pr-11"
+                      className="neo-input w-full px-4 py-3 text-sm pr-11"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-3 p-1 text-[#5F5875] hover:text-[#1E1035] transition-colors"
+                      className="absolute right-3 top-3 p-1 text-[#434343] hover:text-[#111111] transition-colors"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -268,7 +268,7 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="confirm-new-password" className="block text-xs font-bold uppercase tracking-wider text-[#1E1035]">
+                  <label htmlFor="confirm-new-password" className="block font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]">
                     Confirm New Password
                   </label>
                   <input
@@ -279,14 +279,14 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat password"
                     autoComplete="new-password"
-                    className="w-full px-4 py-3 rounded-xl text-sm border border-[#DCCFFF] bg-[#F8F6FF]/60 text-[#1E1035] placeholder:text-[#5F5875]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8060CE]/40 focus:border-[#6244A6] transition-all"
+                    className="neo-input w-full px-4 py-3 text-sm"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#2A174E] via-[#3D1E6D] to-[#6244A6] hover:from-[#3D1E6D] hover:to-[#7A54CF] text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="neo-button w-full py-3.5 px-4 text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   {loading ? (
                     <>
@@ -304,12 +304,12 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
           {/* STEP 4: SUCCESS CONFIRMATION */}
           {step === 'done' && (
             <div className="space-y-6 text-center py-4">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-100 border border-emerald-300 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
+              <div className="w-14 h-14 rounded-xl bg-emerald-100 border-2 border-[#111111] text-emerald-700 flex items-center justify-center mx-auto shadow-[4px_4px_0_#111111]">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <div className="space-y-2">
-                <h3 className="font-display text-2xl font-black text-[#1E1035]">Password Reset!</h3>
-                <p className="text-xs sm:text-sm text-[#5F5875] max-w-xs mx-auto">
+                <h3 className="font-display text-2xl font-black text-[#111111] tracking-tight">Password Reset!</h3>
+                <p className="text-xs sm:text-sm text-[#434343] max-w-xs mx-auto">
                   {successMsg || 'Your password has been changed. You can now sign in with your new credentials.'}
                 </p>
               </div>
@@ -320,7 +320,7 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
                   resetAll();
                   onSuccessLogin?.();
                 }}
-                className="w-full py-3.5 px-4 rounded-xl bg-[#6244A6] hover:bg-[#4C268F] text-white font-extrabold text-sm shadow-md transition-all cursor-pointer"
+                className="neo-button w-full py-3.5 px-4 text-sm cursor-pointer"
               >
                 Sign In Now
               </button>

@@ -111,17 +111,17 @@ export default function AdminPricingPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b-2 border-[#111111]/15 dark:border-neutral-800">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg border-2 border-[#111111] bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300">
               Pricing Foundation
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white">
             Pricing Management
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1">
             Establish course tuition and examination fees with backend integer minor-unit validation, ready for Razorpay.
           </p>
         </div>
@@ -157,16 +157,16 @@ export default function AdminPricingPage() {
       </div>
 
       {/* Architecture Disclaimer Alert */}
-      <Card className="border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 shadow-sm">
+      <Card variant="secondary" className="bg-white dark:bg-emerald-950/20">
         <CardContent className="p-4 flex items-start gap-3">
-          <div className="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-lg border-2 border-[#111111] bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 flex items-center justify-center shrink-0">
             <Lock className="w-4 h-4" />
           </div>
           <div className="text-xs space-y-1">
-            <p className="font-bold text-neutral-900 dark:text-white">
+            <p className="font-black font-display text-[#111111] dark:text-white">
               Pricing Architecture Built for Razorpay Compliance
             </p>
-            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <p className="text-neutral-700 dark:text-neutral-400 leading-relaxed">
               Amounts are stored in integer minor units (paise) to eliminate floating-point rounding errors. Modifying price plans logs historical price points and does not silently retroactively recalculate prior historical transactions.
             </p>
           </div>
@@ -174,11 +174,11 @@ export default function AdminPricingPage() {
       </Card>
 
       {/* Pricing Plans Table */}
-      <Card className="shadow-sm border-neutral-200 dark:border-neutral-800 overflow-hidden">
+      <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-neutral-50 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400 font-semibold uppercase tracking-wider text-[11px]">
+              <tr className="bg-white dark:bg-neutral-900/80 border-b-2 border-[#111111] text-[#111111] dark:text-neutral-200 font-extrabold uppercase tracking-wider text-[11px]">
                 <th className="py-3.5 px-4">Item Type</th>
                 <th className="py-3.5 px-4">Title</th>
                 <th className="py-3.5 px-4">Price (INR)</th>
@@ -187,21 +187,21 @@ export default function AdminPricingPage() {
                 <th className="py-3.5 px-4">Effective From</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/80 text-neutral-700 dark:text-neutral-300">
+            <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80 text-neutral-800 dark:text-neutral-300">
               {loading ? (
                 Array.from({ length: 3 }).map((_, i) => (
                   <tr key={i} className="animate-pulse">
                     <td colSpan={6} className="py-4 px-4">
-                      <div className="h-6 bg-neutral-100 dark:bg-neutral-800 rounded-lg w-full" />
+                      <div className="h-6 rounded-lg bg-neutral-100 dark:bg-neutral-800 w-full" />
                     </td>
                   </tr>
                 ))
               ) : plans.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-neutral-400">
+                  <td colSpan={6} className="py-12 text-center text-neutral-500">
                     <Tag className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                    <p className="font-semibold text-sm">No pricing plans configured yet</p>
-                    <p className="text-xs text-neutral-500 mt-1">
+                    <p className="font-black font-display text-sm text-[#111111] dark:text-white">No pricing plans configured yet</p>
+                    <p className="text-xs text-neutral-600 mt-1">
                       Click &quot;Configure Item Price&quot; above to set prices for courses or exams.
                     </p>
                   </td>
@@ -216,38 +216,38 @@ export default function AdminPricingPage() {
                   return (
                     <tr
                       key={plan.id}
-                      className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/40 transition-colors"
+                      className="hover:bg-[#FBF9F2] dark:hover:bg-neutral-900/40 transition-colors"
                     >
                       <td className="py-3.5 px-4">
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 capitalize font-medium">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg border border-[#111111] bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 capitalize font-bold">
                           {plan.item_type === 'course' ? (
-                            <BookOpen className="w-3.5 h-3.5 text-primary-500" />
+                            <BookOpen className="w-3.5 h-3.5 text-[#744AC8]" />
                           ) : (
-                            <FileQuestion className="w-3.5 h-3.5 text-purple-500" />
+                            <FileQuestion className="w-3.5 h-3.5 text-[#744AC8]" />
                           )}
                           {plan.item_type}
                         </span>
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <p className="font-semibold text-neutral-900 dark:text-white truncate">
+                        <p className="font-bold text-[#111111] dark:text-white truncate">
                           {plan.title}
                         </p>
-                        <p className="text-[11px] font-mono text-neutral-400">ID: {plan.item_id.slice(0, 8)}...</p>
+                        <p className="text-[11px] font-mono text-neutral-500">ID: {plan.item_id.slice(0, 8)}...</p>
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <span className="font-bold text-neutral-900 dark:text-white text-sm">
+                        <span className="font-black text-[#111111] dark:text-white text-sm">
                           {plan.is_free ? '₹ 0.00' : `₹ ${priceRupees}`}
                         </span>
                       </td>
 
                       <td className="py-3.5 px-4">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-lg border border-[#111111] text-[11px] font-extrabold ${
                             plan.is_free
-                              ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
-                              : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
+                              ? 'bg-blue-100 text-blue-900 dark:bg-blue-950/80 dark:text-blue-300'
+                              : 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300'
                           }`}
                         >
                           {plan.is_free ? 'Free Enrollment' : 'Paid Admission'}
@@ -258,7 +258,7 @@ export default function AdminPricingPage() {
                         <StatusBadge status={plan.is_active ? 'active' : 'suspended'} type="account" />
                       </td>
 
-                      <td className="py-3.5 px-4 text-neutral-500 whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 whitespace-nowrap font-medium">
                         {dateStr}
                       </td>
                     </tr>
@@ -272,19 +272,19 @@ export default function AdminPricingPage() {
 
       {/* Configure Pricing Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-lg bg-white dark:bg-neutral-900 rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 p-6 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-neutral-100 dark:border-neutral-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+          <div className="w-full max-w-lg neo-container p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b-2 border-[#111111]/15 dark:border-neutral-800">
               <div className="flex items-center gap-2">
-                <Tag className="w-5 h-5 text-primary-500" />
-                <h3 className="font-bold text-base text-neutral-900 dark:text-white">
+                <Tag className="w-5 h-5 text-[#744AC8]" />
+                <h3 className="font-black font-display tracking-tight text-base text-[#111111] dark:text-white">
                   Configure Item Pricing
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 text-sm"
+                className="text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] p-1 text-base font-bold"
               >
                 &times;
               </button>
@@ -292,7 +292,7 @@ export default function AdminPricingPage() {
 
             <form onSubmit={handleSavePrice} className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
+                <label className="block font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1.5">
                   Item Category
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -305,10 +305,10 @@ export default function AdminPricingPage() {
                         setFormTitle(courses[0].name);
                       }
                     }}
-                    className={`py-2 px-3 rounded-xl border flex items-center justify-center gap-2 font-medium transition-all ${
+                    className={`py-2 px-3 rounded-xl border-2 border-[#111111] flex items-center justify-center gap-2 font-extrabold transition-all ${
                       formItemType === 'course'
-                        ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/50 text-primary-900 dark:text-primary-200 font-semibold'
-                        : 'border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400'
+                        ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                        : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF]'
                     }`}
                   >
                     <BookOpen className="w-4 h-4" />
@@ -324,10 +324,10 @@ export default function AdminPricingPage() {
                         setFormTitle(exams[0].title);
                       }
                     }}
-                    className={`py-2 px-3 rounded-xl border flex items-center justify-center gap-2 font-medium transition-all ${
+                    className={`py-2 px-3 rounded-xl border-2 border-[#111111] flex items-center justify-center gap-2 font-extrabold transition-all ${
                       formItemType === 'exam'
-                        ? 'border-purple-500 bg-purple-50 dark:bg-purple-950/50 text-purple-900 dark:text-purple-200 font-semibold'
-                        : 'border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400'
+                        ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                        : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF]'
                     }`}
                   >
                     <FileQuestion className="w-4 h-4" />
@@ -337,7 +337,7 @@ export default function AdminPricingPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
+                <label className="block font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                   Select {formItemType === 'course' ? 'Course' : 'Exam'}
                 </label>
                 <select
@@ -352,7 +352,7 @@ export default function AdminPricingPage() {
                       if (found) setFormTitle(found.title);
                     }
                   }}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-white"
+                  className="neo-input w-full px-3 py-2 text-xs text-[#111111] dark:text-white"
                   required
                 >
                   {formItemType === 'course'
@@ -375,20 +375,20 @@ export default function AdminPricingPage() {
                   id="free-toggle"
                   checked={formIsFree}
                   onChange={(e) => setFormIsFree(e.target.checked)}
-                  className="rounded border-neutral-300 dark:border-neutral-700 text-primary-600 focus:ring-primary-500"
+                  className="w-4 h-4 accent-[#111111]"
                 />
-                <label htmlFor="free-toggle" className="font-medium text-neutral-800 dark:text-neutral-200">
+                <label htmlFor="free-toggle" className="font-bold text-[#111111] dark:text-neutral-200">
                   Offer as Free Content (₹ 0.00)
                 </label>
               </div>
 
               {!formIsFree && (
                 <div>
-                  <label className="block font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
+                  <label className="block font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                     Price in Rupees (INR)
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-neutral-400">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-[#111111] dark:text-neutral-400 z-10">
                       ₹
                     </span>
                     <input
@@ -398,18 +398,18 @@ export default function AdminPricingPage() {
                       value={formAmountRupees}
                       onChange={(e) => setFormAmountRupees(e.target.value)}
                       placeholder="499"
-                      className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-white font-mono"
+                      className="neo-input w-full pl-8 pr-3 py-2 text-xs text-[#111111] dark:text-white font-mono"
                       required={!formIsFree}
                     />
                   </div>
-                  <p className="text-[10px] text-neutral-400 mt-1">
+                  <p className="text-[10px] text-neutral-500 mt-1">
                     Will be stored as integer minor units ({parseFloat(formAmountRupees || '0') * 100} paise).
                   </p>
                 </div>
               )}
 
               <div>
-                <label className="block font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
+                <label className="block font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                   Reason for Setting / Changing Price
                 </label>
                 <input
@@ -417,11 +417,11 @@ export default function AdminPricingPage() {
                   value={formReason}
                   onChange={(e) => setFormReason(e.target.value)}
                   placeholder="e.g. Introductory promotional fee"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-white"
+                  className="neo-input w-full px-3 py-2 text-xs text-[#111111] dark:text-white"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t-2 border-[#111111]/15 dark:border-neutral-800">
                 <Button
                   type="button"
                   variant="outline"

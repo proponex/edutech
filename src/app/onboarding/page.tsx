@@ -221,7 +221,7 @@ export default function OnboardingPage() {
 
   if (loadingUser) {
     return (
-      <div className="min-h-screen bg-[#F8F6FF] flex items-center justify-center p-4">
+      <div className="min-h-screen dashboard-background flex items-center justify-center p-4">
         <div className="text-center space-y-3">
           <div className="w-10 h-10 border-3 border-[#6244A6] border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-xs font-bold text-[#5F5875] uppercase tracking-wider">
@@ -233,17 +233,13 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#F8F6FF] via-[#FAF8FF] to-white py-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center relative overflow-hidden font-sans">
-      {/* Ambient background decoration */}
-      <div className="absolute top-10 left-10 w-96 h-96 bg-[#DCCFFF]/60 rounded-full blur-3xl opacity-75 pointer-events-none -z-10 animate-glow-pulse" />
-      <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-[#EEE8FF] rounded-full blur-3xl opacity-70 pointer-events-none -z-10" />
-
-      <div className="w-full max-w-3xl bg-white rounded-3xl p-7 sm:p-10 shadow-2xl shadow-violet-950/10 border border-[#DCCFFF] relative z-10 space-y-8">
+    <div className="min-h-screen dashboard-background py-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center relative font-sans">
+      <div className="w-full max-w-3xl neo-container p-7 sm:p-10 relative z-10 space-y-8">
         {/* STEP 1: Welcome Header */}
         <div className="text-center space-y-3">
           <div className="flex items-center justify-center gap-3">
             {avatarUrl ? (
-              <div className="relative w-14 h-14 rounded-2xl overflow-hidden ring-2 ring-[#6244A6]/30 shadow-md">
+              <div className="relative w-14 h-14 rounded-2xl border-2 border-[#111111] shadow-[4px_4px_0_#111111] overflow-hidden">
                 <Image
                   src={avatarUrl}
                   alt={name || 'User avatar'}
@@ -254,38 +250,38 @@ export default function OnboardingPage() {
                 />
               </div>
             ) : (
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#3D1E6D] via-[#6244A6] to-[#A485E8] flex items-center justify-center text-white shadow-md shadow-violet-900/20 ring-2 ring-[#EEE8FF]">
+              <div className="w-14 h-14 rounded-2xl bg-[#9677D9] border-2 border-[#111111] flex items-center justify-center text-white shadow-[4px_4px_0_#111111]">
                 <GraduationCap className="w-7 h-7 text-white" />
               </div>
             )}
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEE8FF] text-[#6244A6] text-xs font-black uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEE8FF] border-2 border-[#111111] text-[#111111] text-xs font-extrabold uppercase tracking-wider shadow-[3px_3px_0_#111111]">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Welcome to Prepnx</span>
           </div>
 
-          <h1 className="font-display text-2xl sm:text-3xl font-black text-[#1E1035] tracking-tight">
+          <h1 className="font-display text-3xl sm:text-4xl font-black text-[#111111] tracking-tight">
             {name ? `Welcome, ${name}!` : "Let's Set Up Your Account"}
           </h1>
-          <p className="text-xs sm:text-sm text-[#5F5875] max-w-lg mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#434343] max-w-lg mx-auto leading-relaxed">
             Please choose your account type and complete your profile so we can tailor your experience.
           </p>
 
           {/* Google identity badge */}
           {email && (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F8F6FF] border border-[#DCCFFF] text-xs font-medium text-[#5F5875]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-xl bg-[#F8F6FF] border-2 border-[#111111] text-xs font-medium text-[#434343]">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>Verified Identity:</span>
-              <span className="font-semibold text-[#1E1035]">{email}</span>
+              <span className="font-bold text-[#111111]">{email}</span>
             </div>
           )}
         </div>
 
         {error && (
-          <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2.5 animate-in fade-in duration-200">
+          <div className="p-4 rounded-xl bg-red-50 border-2 border-[#111111] shadow-[4px_4px_0_#DC2626] text-[#111111] text-xs flex items-center gap-2.5 animate-in fade-in duration-200">
             <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
-            <span className="font-medium">{error}</span>
+            <span className="font-semibold">{error}</span>
           </div>
         )}
 
@@ -293,10 +289,10 @@ export default function OnboardingPage() {
           {/* STEP 2: Choose Account Type (Role Selection Cards) */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#1E1035]">
+              <label className="block font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]">
                 1. Select Your Account Type <span className="text-red-500">*</span>
               </label>
-              <span className="text-[11px] text-[#5F5875] font-medium">
+              <span className="text-[11px] text-[#434343] font-medium">
                 Choose the role that fits you best
               </span>
             </div>
@@ -306,38 +302,38 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={() => setRole('student')}
-                className={`relative p-5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between group ${
+                className={`relative p-5 rounded-2xl border-2 border-[#111111] text-left transition-all cursor-pointer flex flex-col justify-between group ${
                   role === 'student'
-                    ? 'bg-gradient-to-br from-[#FAF8FF] to-[#EEE8FF] border-[#6244A6] shadow-lg shadow-violet-900/10 ring-2 ring-[#6244A6]'
-                    : 'bg-white border-[#DCCFFF] hover:border-[#6244A6]/50 hover:bg-[#F8F6FF]/60 shadow-xs'
+                    ? 'bg-[#EEE8FF] shadow-[6px_6px_0_#111111] -translate-x-0.5 -translate-y-0.5'
+                    : 'bg-white hover:bg-[#FAF8FF] shadow-[4px_4px_0_#111111]'
                 }`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                      className={`w-10 h-10 rounded-xl border-2 border-[#111111] flex items-center justify-center transition-colors ${
                         role === 'student'
-                          ? 'bg-[#6244A6] text-white shadow-sm'
-                          : 'bg-[#EEE8FF] text-[#6244A6]'
+                          ? 'bg-[#111111] text-white'
+                          : 'bg-[#EEE8FF] text-[#111111]'
                       }`}
                     >
                       <GraduationCap className="w-5 h-5" />
                     </div>
                     {role === 'student' && (
-                      <div className="w-6 h-6 rounded-full bg-[#6244A6] text-white flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-lg border-2 border-[#111111] bg-[#9677D9] text-white flex items-center justify-center">
                         <Check className="w-3.5 h-3.5" />
                       </div>
                     )}
                   </div>
                   <div>
-                    <h3 className="text-base font-black text-[#1E1035]">Student</h3>
-                    <p className="text-xs text-[#5F5875] mt-1 leading-relaxed">
+                    <h3 className="font-display text-lg font-black text-[#111111]">Student</h3>
+                    <p className="text-xs text-[#434343] mt-1 leading-relaxed">
                       Learn, practice, track your progress, and access educational content.
                     </p>
                   </div>
                 </div>
-                <div className="mt-4 pt-3 border-t border-[#DCCFFF]/60">
-                  <span className="text-[11px] font-bold text-[#6244A6]">
+                <div className="mt-4 pt-3 border-t-2 border-[#111111]/15">
+                  <span className="text-[11px] font-extrabold text-[#111111]">
                     Curriculum &amp; Tests &rarr;
                   </span>
                 </div>
@@ -347,38 +343,38 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={() => setRole('teacher')}
-                className={`relative p-5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between group ${
+                className={`relative p-5 rounded-2xl border-2 border-[#111111] text-left transition-all cursor-pointer flex flex-col justify-between group ${
                   role === 'teacher'
-                    ? 'bg-gradient-to-br from-[#FAF8FF] to-[#EEE8FF] border-[#6244A6] shadow-lg shadow-violet-900/10 ring-2 ring-[#6244A6]'
-                    : 'bg-white border-[#DCCFFF] hover:border-[#6244A6]/50 hover:bg-[#F8F6FF]/60 shadow-xs'
+                    ? 'bg-[#EEE8FF] shadow-[6px_6px_0_#111111] -translate-x-0.5 -translate-y-0.5'
+                    : 'bg-white hover:bg-[#FAF8FF] shadow-[4px_4px_0_#111111]'
                 }`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                      className={`w-10 h-10 rounded-xl border-2 border-[#111111] flex items-center justify-center transition-colors ${
                         role === 'teacher'
-                          ? 'bg-[#6244A6] text-white shadow-sm'
-                          : 'bg-[#EEE8FF] text-[#6244A6]'
+                          ? 'bg-[#111111] text-white'
+                          : 'bg-[#EEE8FF] text-[#111111]'
                       }`}
                     >
                       <Users className="w-5 h-5" />
                     </div>
                     {role === 'teacher' && (
-                      <div className="w-6 h-6 rounded-full bg-[#6244A6] text-white flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-lg border-2 border-[#111111] bg-[#9677D9] text-white flex items-center justify-center">
                         <Check className="w-3.5 h-3.5" />
                       </div>
                     )}
                   </div>
                   <div>
-                    <h3 className="text-base font-black text-[#1E1035]">Teacher</h3>
-                    <p className="text-xs text-[#5F5875] mt-1 leading-relaxed">
+                    <h3 className="font-display text-lg font-black text-[#111111]">Teacher</h3>
+                    <p className="text-xs text-[#434343] mt-1 leading-relaxed">
                       Create educational content, manage students, publish lessons, and grow your teaching channel.
                     </p>
                   </div>
                 </div>
-                <div className="mt-4 pt-3 border-t border-[#DCCFFF]/60">
-                  <span className="text-[11px] font-bold text-[#6244A6]">
+                <div className="mt-4 pt-3 border-t-2 border-[#111111]/15">
+                  <span className="text-[11px] font-extrabold text-[#111111]">
                     Publish &amp; Teach &rarr;
                   </span>
                 </div>
@@ -388,38 +384,38 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={() => setRole('parent')}
-                className={`relative p-5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between group ${
+                className={`relative p-5 rounded-2xl border-2 border-[#111111] text-left transition-all cursor-pointer flex flex-col justify-between group ${
                   role === 'parent'
-                    ? 'bg-gradient-to-br from-[#FAF8FF] to-[#EEE8FF] border-[#6244A6] shadow-lg shadow-violet-900/10 ring-2 ring-[#6244A6]'
-                    : 'bg-white border-[#DCCFFF] hover:border-[#6244A6]/50 hover:bg-[#F8F6FF]/60 shadow-xs'
+                    ? 'bg-[#EEE8FF] shadow-[6px_6px_0_#111111] -translate-x-0.5 -translate-y-0.5'
+                    : 'bg-white hover:bg-[#FAF8FF] shadow-[4px_4px_0_#111111]'
                 }`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                      className={`w-10 h-10 rounded-xl border-2 border-[#111111] flex items-center justify-center transition-colors ${
                         role === 'parent'
-                          ? 'bg-[#6244A6] text-white shadow-sm'
-                          : 'bg-[#EEE8FF] text-[#6244A6]'
+                          ? 'bg-[#111111] text-white'
+                          : 'bg-[#EEE8FF] text-[#111111]'
                       }`}
                     >
                       <HeartHandshake className="w-5 h-5" />
                     </div>
                     {role === 'parent' && (
-                      <div className="w-6 h-6 rounded-full bg-[#6244A6] text-white flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-lg border-2 border-[#111111] bg-[#9677D9] text-white flex items-center justify-center">
                         <Check className="w-3.5 h-3.5" />
                       </div>
                     )}
                   </div>
                   <div>
-                    <h3 className="text-base font-black text-[#1E1035]">Parent</h3>
-                    <p className="text-xs text-[#5F5875] mt-1 leading-relaxed">
+                    <h3 className="font-display text-lg font-black text-[#111111]">Parent</h3>
+                    <p className="text-xs text-[#434343] mt-1 leading-relaxed">
                       Connect with your children and monitor their learning progress.
                     </p>
                   </div>
                 </div>
-                <div className="mt-4 pt-3 border-t border-[#DCCFFF]/60">
-                  <span className="text-[11px] font-bold text-[#6244A6]">
+                <div className="mt-4 pt-3 border-t-2 border-[#111111]/15">
+                  <span className="text-[11px] font-extrabold text-[#111111]">
                     Progress Tracking &rarr;
                   </span>
                 </div>
@@ -429,9 +425,9 @@ export default function OnboardingPage() {
 
           {/* STEP 3: Role-Specific Profile Information */}
           {role && (
-            <div className="space-y-6 pt-4 border-t border-[#EEE8FF] animate-in fade-in duration-300">
-              <div className="flex items-center gap-2 text-xs font-black text-[#6244A6] uppercase tracking-wider">
-                <Layers className="w-4 h-4" />
+            <div className="space-y-6 pt-4 border-t-2 border-[#111111]/15 animate-in fade-in duration-300">
+              <div className="flex items-center gap-2 font-display text-xs font-black text-[#111111] uppercase tracking-wider">
+                <Layers className="w-4 h-4 text-[#6244A6]" />
                 <span>
                   2. {role === 'student' ? 'Student Profile & Academic Setup' : role === 'teacher' ? 'Educator Information' : 'Parent Information'}
                 </span>
@@ -440,7 +436,7 @@ export default function OnboardingPage() {
               {/* Common Name & Phone Fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="onboarding-name" className="block text-xs font-bold uppercase tracking-wider text-[#1E1035]">
+                  <label htmlFor="onboarding-name" className="block font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]">
                     Full Name <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
@@ -451,14 +447,14 @@ export default function OnboardingPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Arun Kumar"
-                      className="w-full px-4 py-2.5 rounded-xl text-sm border border-[#DCCFFF] bg-[#F8F6FF]/60 text-[#1E1035] placeholder:text-[#5F5875]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8060CE]/40 focus:border-[#6244A6] transition-all"
+                      className="neo-input w-full px-4 py-2.5 text-sm"
                     />
-                    <User className="absolute right-3.5 top-3 w-4 h-4 text-[#5F5875]/60 pointer-events-none" />
+                    <User className="absolute right-3.5 top-3 w-4 h-4 text-[#434343] pointer-events-none" />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="onboarding-phone" className="block text-xs font-bold uppercase tracking-wider text-[#1E1035]">
+                  <label htmlFor="onboarding-phone" className="block font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]">
                     Phone Number {role !== 'student' && <span className="text-red-500">*</span>}
                   </label>
                   <div className="relative">
@@ -469,31 +465,31 @@ export default function OnboardingPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 98765 43210"
-                      className="w-full px-4 py-2.5 rounded-xl text-sm border border-[#DCCFFF] bg-[#F8F6FF]/60 text-[#1E1035] placeholder:text-[#5F5875]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8060CE]/40 focus:border-[#6244A6] transition-all"
+                      className="neo-input w-full px-4 py-2.5 text-sm"
                     />
-                    <Phone className="absolute right-3.5 top-3 w-4 h-4 text-[#5F5875]/60 pointer-events-none" />
+                    <Phone className="absolute right-3.5 top-3 w-4 h-4 text-[#434343] pointer-events-none" />
                   </div>
                 </div>
               </div>
 
               {/* STUDENT FIELDS */}
               {role === 'student' && (
-                <div className="p-5 rounded-2xl bg-[#F8F6FF] border border-[#DCCFFF] space-y-5">
-                  <div className="flex items-center gap-2 text-xs font-black text-[#6244A6] uppercase tracking-wider">
-                    <BookOpen className="w-4 h-4" />
+                <div className="neo-card-secondary p-5 bg-white space-y-5">
+                  <div className="flex items-center gap-2 font-display text-xs font-black text-[#111111] uppercase tracking-wider">
+                    <BookOpen className="w-4 h-4 text-[#6244A6]" />
                     <span>Academic Preferences</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label htmlFor="onboarding-class" className="block text-xs font-bold text-[#1E1035]">
+                      <label htmlFor="onboarding-class" className="block text-xs font-extrabold text-[#111111]">
                         Select Class / Grade <span className="text-red-500">*</span>
                       </label>
                       <select
                         id="onboarding-class"
                         value={selectedClassId}
                         onChange={(e) => setSelectedClassId(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl text-sm border border-[#DCCFFF] bg-white text-[#1E1035] focus:outline-none focus:ring-2 focus:ring-[#8060CE]/40 focus:border-[#6244A6]"
+                        className="neo-input w-full px-4 py-2.5 text-sm"
                       >
                         {classes.map((c) => (
                           <option key={c.id} value={c.id}>
@@ -504,14 +500,14 @@ export default function OnboardingPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="onboarding-board" className="block text-xs font-bold text-[#1E1035]">
+                      <label htmlFor="onboarding-board" className="block text-xs font-extrabold text-[#111111]">
                         Educational Board <span className="text-red-500">*</span>
                       </label>
                       <select
                         id="onboarding-board"
                         value={selectedBoardId}
                         onChange={(e) => setSelectedBoardId(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl text-sm border border-[#DCCFFF] bg-white text-[#1E1035] focus:outline-none focus:ring-2 focus:ring-[#8060CE]/40 focus:border-[#6244A6]"
+                        className="neo-input w-full px-4 py-2.5 text-sm"
                       >
                         {boards.map((b) => (
                           <option key={b.id} value={b.id}>
@@ -523,7 +519,7 @@ export default function OnboardingPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-[#1E1035]">
+                    <label className="block text-xs font-extrabold text-[#111111]">
                       Subject Interests (Select All Relevant) <span className="text-red-500">*</span>
                     </label>
                     <div className="flex flex-wrap gap-2 pt-1">
@@ -534,10 +530,10 @@ export default function OnboardingPage() {
                             key={subj}
                             type="button"
                             onClick={() => toggleSubject(subj)}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                            className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer border-2 border-[#111111] ${
                               isSelected
-                                ? 'bg-[#6244A6] text-white border-[#6244A6] shadow-xs'
-                                : 'bg-white text-[#5F5875] border-[#DCCFFF] hover:border-[#6244A6]/50'
+                                ? 'bg-[#111111] text-white shadow-[2px_2px_0_#A394C5]'
+                                : 'bg-white text-[#111111] hover:bg-[#EEE8FF]'
                             }`}
                           >
                             {isSelected ? `✓ ${subj}` : `+ ${subj}`}
@@ -549,14 +545,14 @@ export default function OnboardingPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label htmlFor="onboarding-lang" className="block text-xs font-bold text-[#1E1035]">
+                      <label htmlFor="onboarding-lang" className="block text-xs font-extrabold text-[#111111]">
                         Preferred Study Language
                       </label>
                       <select
                         id="onboarding-lang"
                         value={selectedLanguage}
                         onChange={(e) => setSelectedLanguage(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl text-sm border border-[#DCCFFF] bg-white text-[#1E1035] focus:outline-none focus:ring-2 focus:ring-[#8060CE]/40 focus:border-[#6244A6]"
+                        className="neo-input w-full px-4 py-2.5 text-sm"
                       >
                         {DEFAULT_LANGUAGES.map((lang) => (
                           <option key={lang} value={lang}>
@@ -567,7 +563,7 @@ export default function OnboardingPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="onboarding-parent-phone" className="block text-xs font-bold text-[#1E1035]">
+                      <label htmlFor="onboarding-parent-phone" className="block text-xs font-extrabold text-[#111111]">
                         Parent&apos;s Phone (Optional)
                       </label>
                       <input
@@ -576,7 +572,7 @@ export default function OnboardingPage() {
                         value={parentPhone}
                         onChange={(e) => setParentPhone(e.target.value)}
                         placeholder="+91 98765 43210"
-                        className="w-full px-4 py-2 rounded-xl text-sm border border-[#DCCFFF] bg-white text-[#1E1035] focus:outline-none focus:ring-2 focus:ring-[#8060CE]/40 focus:border-[#6244A6]"
+                        className="neo-input w-full px-4 py-2 text-sm"
                       />
                     </div>
                   </div>
@@ -585,9 +581,9 @@ export default function OnboardingPage() {
 
               {/* TEACHER FIELDS */}
               {role === 'teacher' && (
-                <div className="p-5 rounded-2xl bg-[#F8F6FF] border border-[#DCCFFF] space-y-4">
+                <div className="neo-card-secondary p-5 bg-white space-y-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="teacher-subject" className="block text-xs font-bold text-[#1E1035]">
+                    <label htmlFor="teacher-subject" className="block text-xs font-extrabold text-[#111111]">
                       Primary Teaching Subject(s)
                     </label>
                     <input
@@ -596,12 +592,12 @@ export default function OnboardingPage() {
                       value={teachingSubject}
                       onChange={(e) => setTeachingSubject(e.target.value)}
                       placeholder="e.g. Mathematics & Physics"
-                      className="w-full px-4 py-2.5 rounded-xl text-sm border border-[#DCCFFF] bg-white text-[#1E1035] focus:outline-none focus:ring-2 focus:ring-[#8060CE]/40 focus:border-[#6244A6]"
+                      className="neo-input w-full px-4 py-2.5 text-sm"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="teacher-bio" className="block text-xs font-bold text-[#1E1035]">
+                    <label htmlFor="teacher-bio" className="block text-xs font-extrabold text-[#111111]">
                       Short Bio / Teaching Experience
                     </label>
                     <textarea
@@ -610,7 +606,7 @@ export default function OnboardingPage() {
                       value={bio}
                       onChange={(e) => setBio(e.target.value)}
                       placeholder="Tell students a little about your teaching experience and passion…"
-                      className="w-full px-4 py-2.5 rounded-xl text-sm border border-[#DCCFFF] bg-white text-[#1E1035] focus:outline-none focus:ring-2 focus:ring-[#8060CE]/40 focus:border-[#6244A6]"
+                      className="neo-input w-full px-4 py-2.5 text-sm"
                     />
                   </div>
                 </div>
@@ -618,9 +614,9 @@ export default function OnboardingPage() {
 
               {/* PARENT FIELDS */}
               {role === 'parent' && (
-                <div className="p-5 rounded-2xl bg-[#F8F6FF] border border-[#DCCFFF] space-y-4">
+                <div className="neo-card-secondary p-5 bg-white space-y-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="parent-child-phone" className="block text-xs font-bold text-[#1E1035]">
+                    <label htmlFor="parent-child-phone" className="block text-xs font-extrabold text-[#111111]">
                       Child&apos;s Registered Phone / Student Identifier (Optional)
                     </label>
                     <input
@@ -629,9 +625,9 @@ export default function OnboardingPage() {
                       value={childPhone}
                       onChange={(e) => setChildPhone(e.target.value)}
                       placeholder="+91 98765 43210 (Child's phone)"
-                      className="w-full px-4 py-2.5 rounded-xl text-sm border border-[#DCCFFF] bg-white text-[#1E1035] focus:outline-none focus:ring-2 focus:ring-[#8060CE]/40 focus:border-[#6244A6]"
+                      className="neo-input w-full px-4 py-2.5 text-sm"
                     />
-                    <p className="text-[11px] text-[#5F5875]">
+                    <p className="text-[11px] text-[#434343]">
                       We can link your parent dashboard to your child&apos;s account automatically.
                     </p>
                   </div>
@@ -645,7 +641,7 @@ export default function OnboardingPage() {
             <button
               type="submit"
               disabled={submitting || !role}
-              className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#2A174E] via-[#3D1E6D] to-[#6244A6] hover:from-[#3D1E6D] hover:to-[#7A54CF] text-white font-extrabold text-base shadow-xl shadow-violet-950/20 hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="neo-button w-full py-4 px-6 text-base flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {submitting ? (
                 <>

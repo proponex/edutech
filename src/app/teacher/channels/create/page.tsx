@@ -250,11 +250,11 @@ export default function CreateChannelPage() {
   // Loading screen
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+      <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100">
         <Header />
         <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-20 text-center">
-          <Loader2 className="w-8 h-8 animate-spin text-emerald-600 mx-auto mb-3" />
-          <p className="text-xs font-semibold text-neutral-500">Loading channel creation wizard...</p>
+          <Loader2 className="w-8 h-8 animate-spin text-[#9677D9] mx-auto mb-3" />
+          <p className="text-xs font-bold text-neutral-600 dark:text-neutral-400">Loading channel creation wizard...</p>
         </main>
       </div>
     );
@@ -263,36 +263,36 @@ export default function CreateChannelPage() {
   // Success screen
   if (createdChannelId) {
     return (
-      <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+      <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100">
         <Header />
         <main className="flex-1 flex items-center justify-center p-6">
-          <Card className="max-w-lg w-full border-neutral-200 dark:border-neutral-800 shadow-2xl rounded-3xl overflow-hidden text-center p-8 bg-white dark:bg-neutral-900">
-            <div className="w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-6 ring-8 ring-emerald-50 dark:ring-emerald-950/30">
+          <Card className="max-w-lg w-full text-center p-8">
+            <div className="w-20 h-20 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 rounded-2xl border-2 border-[#111111] shadow-[4px_4px_0_#111111] flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-10 h-10" />
             </div>
-            <h1 className="text-3xl font-extrabold font-heading text-neutral-900 dark:text-white mb-2">
+            <h1 className="text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white mb-2">
               Channel Created Successfully!
             </h1>
-            <p className="text-neutral-600 dark:text-neutral-400 text-sm mb-6 leading-relaxed">
-              Your channel <span className="font-semibold text-emerald-600 dark:text-emerald-400 font-heading">{channelName}</span> is now ready. You can start creating and structuring your curriculum with Videos, Quizzes, and Homework.
+            <p className="text-neutral-700 dark:text-neutral-400 text-sm mb-6 leading-relaxed">
+              Your channel <span className="font-bold text-emerald-700 dark:text-emerald-400 font-display">{channelName}</span> is now ready. You can start creating and structuring your curriculum with Videos, Quizzes, and Homework.
             </p>
 
-            <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700/60 text-left mb-6 text-xs space-y-2">
+            <div className="p-4 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] dark:border-neutral-700 text-left mb-6 text-xs space-y-2">
               <div className="flex justify-between">
-                <span className="text-neutral-500">Class:</span>
-                <span className="font-semibold text-neutral-900 dark:text-neutral-100">
+                <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Class:</span>
+                <span className="font-bold text-[#111111] dark:text-neutral-100">
                   {availableClasses.find(c => c.id === selectedClassId)?.name || 'Class Assigned'}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-500">Boards:</span>
-                <span className="font-semibold text-neutral-900 dark:text-neutral-100">
+                <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Boards:</span>
+                <span className="font-bold text-[#111111] dark:text-neutral-100">
                   {selectedBoardIds.length} boards selected
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-500">Specialization:</span>
-                <span className="font-semibold text-neutral-900 dark:text-neutral-100">
+                <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Specialization:</span>
+                <span className="font-bold text-[#111111] dark:text-neutral-100">
                   {selectedSpecializations.slice(0, 3).join(', ')}
                   {selectedSpecializations.length > 3 && ` +${selectedSpecializations.length - 3}`}
                 </span>
@@ -302,7 +302,7 @@ export default function CreateChannelPage() {
             <div className="flex flex-col sm:flex-row gap-3">
               <Button
                 asChild
-                className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-6 rounded-2xl shadow-lg shadow-emerald-600/20"
+                className="flex-1 py-6"
               >
                 <Link href={`/teacher/channels/${createdChannelId}`}>
                   Go to Channel
@@ -312,7 +312,7 @@ export default function CreateChannelPage() {
               <Button
                 asChild
                 variant="outline"
-                className="rounded-2xl py-6 border-neutral-300 dark:border-neutral-700"
+                className="py-6"
               >
                 <Link href="/teacher">Teacher Dashboard</Link>
               </Button>
@@ -324,7 +324,7 @@ export default function CreateChannelPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-sans">
+    <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100 font-sans">
       <Header />
 
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-10">
@@ -333,12 +333,12 @@ export default function CreateChannelPage() {
           <button
             type="button"
             onClick={handleBack}
-            className="inline-flex items-center text-sm font-semibold text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
+            className="inline-flex items-center text-sm font-bold text-[#111111] dark:text-neutral-300 hover:text-[#9677D9] transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             {isReviewing ? 'Edit Details' : currentStep === 1 ? 'Cancel' : 'Back'}
           </button>
-          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+          <span className="text-xs font-extrabold uppercase tracking-wide px-3 py-1 bg-[#EEE8FF] dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 rounded-xl border-2 border-[#111111] shadow-[2px_2px_0_#111111]">
             {isReviewing ? 'Final Review' : `Step ${currentStep} of ${TOTAL_STEPS}`}
           </span>
         </div>
@@ -346,9 +346,9 @@ export default function CreateChannelPage() {
         {/* Wizard Progress Indicator */}
         <div className="mb-8">
           <div className="flex items-center justify-between relative">
-            <div className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-neutral-200 dark:bg-neutral-800 w-full z-0" />
+            <div className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-[#111111]/20 dark:bg-neutral-800 w-full z-0" />
             <div
-              className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-emerald-600 transition-all duration-300 z-0"
+              className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-[#111111] dark:bg-[#9677D9] transition-all duration-300 z-0"
               style={{
                 width: isReviewing ? '100%' : `${((currentStep - 1) / (TOTAL_STEPS - 1)) * 100}%`
               }}
@@ -361,12 +361,12 @@ export default function CreateChannelPage() {
               return (
                 <div
                   key={stepNum}
-                  className={`relative z-10 w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
+                  className={`relative z-10 w-9 h-9 rounded-xl border-2 border-[#111111] flex items-center justify-center font-extrabold text-xs transition-all ${
                     isCompleted
-                      ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
+                      ? 'bg-[#111111] text-white shadow-[2px_2px_0_#A394C5]'
                       : isCurrent
-                      ? 'bg-emerald-600 text-white ring-4 ring-emerald-100 dark:ring-emerald-950/60 shadow-lg'
-                      : 'bg-white dark:bg-neutral-800 text-neutral-400 border border-neutral-300 dark:border-neutral-700'
+                      ? 'bg-[#9677D9] text-white shadow-[3px_3px_0_#111111]'
+                      : 'bg-white dark:bg-neutral-800 text-neutral-500'
                   }`}
                 >
                   {isCompleted ? <Check className="w-4 h-4" /> : stepNum}
@@ -375,7 +375,7 @@ export default function CreateChannelPage() {
             })}
           </div>
 
-          <div className="flex justify-between text-[11px] font-semibold text-neutral-500 mt-2 px-1">
+          <div className="flex justify-between text-[11px] font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 mt-2 px-1">
             <span>Details</span>
             <span>Class</span>
             <span>Subject</span>
@@ -386,21 +386,21 @@ export default function CreateChannelPage() {
 
         {/* Error Alert */}
         {errorMsg && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 flex items-start gap-3 text-red-700 dark:text-red-400 text-sm">
+          <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/30 rounded-xl border-2 border-[#111111] shadow-[4px_4px_0_#dc2626] flex items-start gap-3 text-red-700 dark:text-red-400 text-sm font-semibold">
             <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
             <div className="flex-1">{errorMsg}</div>
           </div>
         )}
 
         {/* Form Container */}
-        <Card className="border-neutral-200 dark:border-neutral-800 shadow-xl rounded-3xl overflow-hidden bg-white dark:bg-neutral-900">
+        <Card>
           <CardContent className="p-6 sm:p-8">
             {/* STEP 1: CHANNEL DETAILS */}
             {currentStep === 1 && !isReviewing && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-2xl font-bold font-heading text-neutral-900 dark:text-white flex items-center gap-2">
-                    <Tv className="w-6 h-6 text-emerald-600" />
+                  <h2 className="text-2xl font-black font-display tracking-tight text-[#111111] dark:text-white flex items-center gap-2">
+                    <Tv className="w-6 h-6 text-[#9677D9]" />
                     Channel Details
                   </h2>
                   <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
@@ -410,7 +410,7 @@ export default function CreateChannelPage() {
 
                 <div className="space-y-4">
                   <div className="space-y-1.5">
-                    <Label htmlFor="channelName" className="font-semibold text-neutral-800 dark:text-neutral-200">
+                    <Label htmlFor="channelName">
                       Channel Name <span className="text-red-500">*</span>
                     </Label>
                     <Input
@@ -418,15 +418,15 @@ export default function CreateChannelPage() {
                       placeholder="e.g. Physics with Karthi, Concept Mathematics"
                       value={channelName}
                       onChange={e => setChannelName(e.target.value)}
-                      className="rounded-xl border-neutral-300 dark:border-neutral-700 h-12 text-base"
+                      className="h-12 text-base"
                     />
-                    <p className="text-xs text-neutral-500">
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400">
                       Choose a descriptive name that students can easily recognise.
                     </p>
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="channelDesc" className="font-semibold text-neutral-800 dark:text-neutral-200">
+                    <Label htmlFor="channelDesc">
                       Channel Description <span className="text-red-500">*</span>
                     </Label>
                     <Textarea
@@ -435,16 +435,16 @@ export default function CreateChannelPage() {
                       placeholder="Explain what you teach, your teaching methodology, experience, and the curriculum covered..."
                       value={channelDescription}
                       onChange={e => setChannelDescription(e.target.value)}
-                      className="rounded-xl border-neutral-300 dark:border-neutral-700 text-sm leading-relaxed"
+                      className="text-sm leading-relaxed"
                     />
                   </div>
 
                   <div className="space-y-2 pt-2">
-                    <Label className="font-semibold text-neutral-800 dark:text-neutral-200">
+                    <Label>
                       Profile / Channel Photo
                     </Label>
                     <div className="flex items-center gap-5">
-                      <div className="relative w-20 h-20 rounded-2xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 border-2 border-dashed border-neutral-300 dark:border-neutral-700 flex items-center justify-center shrink-0">
+                      <div className="relative w-20 h-20 overflow-hidden bg-[#EEE8FF] dark:bg-neutral-800 rounded-2xl border-2 border-[#111111] flex items-center justify-center shrink-0">
                         {photoUrl ? (
                           <Image
                             src={photoUrl}
@@ -454,7 +454,7 @@ export default function CreateChannelPage() {
                             unoptimized
                           />
                         ) : (
-                          <ImageIcon className="w-8 h-8 text-neutral-400" />
+                          <ImageIcon className="w-8 h-8 text-[#111111] dark:text-neutral-300" />
                         )}
                       </div>
                       <div className="flex-1 space-y-2">
@@ -465,11 +465,11 @@ export default function CreateChannelPage() {
                             onChange={handlePhotoUpload}
                             className="hidden"
                           />
-                          <span className="inline-flex items-center px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 transition-colors border border-neutral-200 dark:border-neutral-700">
+                          <span className="inline-flex items-center px-4 py-2 text-xs font-extrabold uppercase tracking-wide bg-white dark:bg-neutral-800 hover:bg-[#EEE8FF] text-[#111111] dark:text-neutral-200 transition-colors rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#111111]">
                             Upload Photo
                           </span>
                         </label>
-                        <p className="text-xs text-neutral-500">
+                        <p className="text-xs text-neutral-600 dark:text-neutral-400">
                           Recommended: 400x400 JPG, PNG or WEBP (max 3MB).
                         </p>
                       </div>
@@ -483,8 +483,8 @@ export default function CreateChannelPage() {
             {currentStep === 2 && !isReviewing && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-2xl font-bold font-heading text-neutral-900 dark:text-white flex items-center gap-2">
-                    <GraduationCap className="w-6 h-6 text-emerald-600" />
+                  <h2 className="text-2xl font-black font-display tracking-tight text-[#111111] dark:text-white flex items-center gap-2">
+                    <GraduationCap className="w-6 h-6 text-[#9677D9]" />
                     Which class is this channel for?
                   </h2>
                   <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
@@ -500,25 +500,25 @@ export default function CreateChannelPage() {
                         key={cls.id}
                         type="button"
                         onClick={() => selectClass(cls.id)}
-                        className={`p-4 rounded-2xl text-left border transition-all flex flex-col justify-between ${
+                        className={`p-4 text-left rounded-xl border-2 border-[#111111] transition-all flex flex-col justify-between ${
                           isSelected
-                            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 dark:border-emerald-600 ring-2 ring-emerald-500/20'
-                            : 'bg-white dark:bg-neutral-800/60 border-neutral-200 dark:border-neutral-700 hover:border-neutral-300 dark:hover:border-neutral-600'
+                            ? 'bg-[#EEE8FF] dark:bg-neutral-800 shadow-[4px_4px_0_#9677D9]'
+                            : 'bg-white dark:bg-neutral-900 shadow-[3px_3px_0_#111111] hover:bg-[#FBF9F2]'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-xs font-medium text-neutral-400">Class</span>
+                          <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">Class</span>
                           <div
-                            className={`w-5 h-5 rounded-full flex items-center justify-center text-xs transition-colors ${
+                            className={`w-5 h-5 rounded-lg border-2 border-[#111111] flex items-center justify-center text-xs transition-colors ${
                               isSelected
-                                ? 'bg-emerald-600 text-white'
-                                : 'border-2 border-neutral-300 dark:border-neutral-600'
+                                ? 'bg-[#111111] text-white'
+                                : 'bg-white dark:bg-neutral-800'
                             }`}
                           >
-                            {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
+                            {isSelected && <div className="w-2 h-2 bg-white" />}
                           </div>
                         </div>
-                        <span className="font-bold text-sm text-neutral-900 dark:text-white font-heading">
+                        <span className="font-black text-sm text-[#111111] dark:text-white font-display">
                           {cls.name}
                         </span>
                       </button>
@@ -527,8 +527,8 @@ export default function CreateChannelPage() {
                 </div>
 
                 {selectedClassId && (
-                  <div className="pt-2 text-xs font-medium text-neutral-500">
-                    Selected: <span className="text-emerald-600 font-bold">{availableClasses.find(c => c.id === selectedClassId)?.name}</span>
+                  <div className="pt-2 text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+                    Selected: <span className="text-[#111111] dark:text-white font-extrabold">{availableClasses.find(c => c.id === selectedClassId)?.name}</span>
                   </div>
                 )}
               </div>
@@ -538,8 +538,8 @@ export default function CreateChannelPage() {
             {currentStep === 3 && !isReviewing && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-2xl font-bold font-heading text-neutral-900 dark:text-white flex items-center gap-2">
-                    <BookOpen className="w-6 h-6 text-emerald-600" />
+                  <h2 className="text-2xl font-black font-display tracking-tight text-[#111111] dark:text-white flex items-center gap-2">
+                    <BookOpen className="w-6 h-6 text-[#9677D9]" />
                     What are you specialized in?
                   </h2>
                   <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
@@ -549,12 +549,12 @@ export default function CreateChannelPage() {
 
                 {/* Search Bar */}
                 <div className="relative">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#111111] dark:text-neutral-400 z-10" />
                   <Input
                     placeholder="Search subject (e.g. Physics, Mathematics, Science)..."
                     value={specializationSearch}
                     onChange={e => setSpecializationSearch(e.target.value)}
-                    className="pl-10 h-11 rounded-xl border-neutral-300 dark:border-neutral-700 text-sm"
+                    className="pl-10 h-11 text-sm"
                   />
                 </div>
 
@@ -564,13 +564,13 @@ export default function CreateChannelPage() {
                     {selectedSpecializations.map(spec => (
                       <Badge
                         key={spec}
-                        className="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5"
+                        className="bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white rounded-xl border-2 border-[#111111] px-3 py-1 text-xs font-bold flex items-center gap-1.5"
                       >
                         {spec}
                         <button
                           type="button"
                           onClick={() => toggleSpecialization(spec)}
-                          className="hover:text-red-500 text-neutral-400 text-sm leading-none"
+                          className="hover:text-red-600 text-[#111111] dark:text-neutral-300 text-sm leading-none font-bold"
                         >
                           ×
                         </button>
@@ -580,7 +580,7 @@ export default function CreateChannelPage() {
                 )}
 
                 {/* Subject Options Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-60 overflow-y-auto pr-1">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-60 overflow-y-auto pr-1 pb-1">
                   {filteredSubjects.map(sub => {
                     const isSelected = selectedSpecializations.includes(sub.name);
                     return (
@@ -588,10 +588,10 @@ export default function CreateChannelPage() {
                         key={sub.id}
                         type="button"
                         onClick={() => toggleSpecialization(sub.name)}
-                        className={`p-3 rounded-xl text-left border text-sm font-semibold transition-all flex items-center justify-between ${
+                        className={`p-3 text-left rounded-xl border-2 border-[#111111] text-sm font-bold transition-all flex items-center justify-between ${
                           isSelected
-                            ? 'bg-emerald-600 text-white border-emerald-600'
-                            : 'bg-white dark:bg-neutral-800/60 border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:border-emerald-500'
+                            ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                            : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF]'
                         }`}
                       >
                         <span className="truncate">{sub.name}</span>
@@ -602,8 +602,8 @@ export default function CreateChannelPage() {
                 </div>
 
                 {/* Custom Subject Addition */}
-                <div className="pt-2 border-t border-neutral-200 dark:border-neutral-800">
-                  <Label className="text-xs font-semibold text-neutral-500 block mb-1.5">
+                <div className="pt-3 border-t-2 border-[#111111]/15 dark:border-neutral-800">
+                  <Label className="text-xs font-bold text-neutral-600 dark:text-neutral-400 block mb-1.5">
                     Can&apos;t find your subject? Add custom subject:
                   </Label>
                   <div className="flex gap-2">
@@ -617,13 +617,13 @@ export default function CreateChannelPage() {
                           addCustomSpecialization();
                         }
                       }}
-                      className="rounded-xl h-10 text-sm"
+                      className="h-10 text-sm"
                     />
                     <Button
                       type="button"
                       variant="outline"
                       onClick={addCustomSpecialization}
-                      className="rounded-xl font-semibold"
+                      className="font-bold h-10"
                     >
                       Add
                     </Button>
@@ -636,8 +636,8 @@ export default function CreateChannelPage() {
             {currentStep === 4 && !isReviewing && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-2xl font-bold font-heading text-neutral-900 dark:text-white flex items-center gap-2">
-                    <Globe className="w-6 h-6 text-emerald-600" />
+                  <h2 className="text-2xl font-black font-display tracking-tight text-[#111111] dark:text-white flex items-center gap-2">
+                    <Globe className="w-6 h-6 text-[#9677D9]" />
                     What language do you teach in?
                   </h2>
                   <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
@@ -653,20 +653,20 @@ export default function CreateChannelPage() {
                         key={lang}
                         type="button"
                         onClick={() => toggleLanguage(lang)}
-                        className={`p-4 rounded-2xl text-left border transition-all flex items-center justify-between ${
+                        className={`p-4 text-left rounded-xl border-2 border-[#111111] transition-all flex items-center justify-between ${
                           isSelected
-                            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 dark:border-emerald-600 ring-2 ring-emerald-500/20'
-                            : 'bg-white dark:bg-neutral-800/60 border-neutral-200 dark:border-neutral-700 hover:border-neutral-300'
+                            ? 'bg-[#EEE8FF] dark:bg-neutral-800 shadow-[4px_4px_0_#9677D9]'
+                            : 'bg-white dark:bg-neutral-900 shadow-[3px_3px_0_#111111] hover:bg-[#FBF9F2]'
                         }`}
                       >
-                        <span className="font-bold text-sm text-neutral-900 dark:text-white">
+                        <span className="font-black text-sm text-[#111111] dark:text-white font-display">
                           {lang}
                         </span>
                         <div
-                          className={`w-5 h-5 rounded-md flex items-center justify-center text-xs ${
+                          className={`w-5 h-5 rounded-lg border-2 border-[#111111] flex items-center justify-center text-xs ${
                             isSelected
-                              ? 'bg-emerald-600 text-white'
-                              : 'border border-neutral-300 dark:border-neutral-600'
+                              ? 'bg-[#111111] text-white'
+                              : 'bg-white dark:bg-neutral-800'
                           }`}
                         >
                           {isSelected && <Check className="w-3.5 h-3.5" />}
@@ -682,8 +682,8 @@ export default function CreateChannelPage() {
             {currentStep === 5 && !isReviewing && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-2xl font-bold font-heading text-neutral-900 dark:text-white flex items-center gap-2">
-                    <Layers className="w-6 h-6 text-emerald-600" />
+                  <h2 className="text-2xl font-black font-display tracking-tight text-[#111111] dark:text-white flex items-center gap-2">
+                    <Layers className="w-6 h-6 text-[#9677D9]" />
                     Which boards do you teach?
                   </h2>
                   <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
@@ -699,25 +699,25 @@ export default function CreateChannelPage() {
                         key={brd.id}
                         type="button"
                         onClick={() => toggleBoard(brd.id)}
-                        className={`w-full p-4 rounded-2xl text-left border transition-all flex items-center justify-between ${
+                        className={`w-full p-4 text-left rounded-xl border-2 border-[#111111] transition-all flex items-center justify-between ${
                           isSelected
-                            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 dark:border-emerald-600 ring-2 ring-emerald-500/20'
-                            : 'bg-white dark:bg-neutral-800/60 border-neutral-200 dark:border-neutral-700 hover:border-neutral-300'
+                            ? 'bg-[#EEE8FF] dark:bg-neutral-800 shadow-[4px_4px_0_#9677D9]'
+                            : 'bg-white dark:bg-neutral-900 shadow-[3px_3px_0_#111111] hover:bg-[#FBF9F2]'
                         }`}
                       >
                         <div>
-                          <div className="font-bold text-base text-neutral-900 dark:text-white font-heading">
+                          <div className="font-black text-base text-[#111111] dark:text-white font-display">
                             {brd.name}
                           </div>
-                          <div className="text-xs text-neutral-500 mt-0.5">
+                          <div className="text-xs font-semibold text-neutral-600 dark:text-neutral-400 mt-0.5">
                             Code: {brd.code}
                           </div>
                         </div>
                         <div
-                          className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs ${
+                          className={`w-6 h-6 rounded-lg border-2 border-[#111111] flex items-center justify-center text-xs ${
                             isSelected
-                              ? 'bg-emerald-600 text-white'
-                              : 'border border-neutral-300 dark:border-neutral-600'
+                              ? 'bg-[#111111] text-white'
+                              : 'bg-white dark:bg-neutral-800'
                           }`}
                         >
                           {isSelected && <Check className="w-4 h-4" />}
@@ -733,8 +733,8 @@ export default function CreateChannelPage() {
             {isReviewing && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-2xl font-bold font-heading text-neutral-900 dark:text-white flex items-center gap-2">
-                    <Sparkles className="w-6 h-6 text-emerald-600" />
+                  <h2 className="text-2xl font-black font-display tracking-tight text-[#111111] dark:text-white flex items-center gap-2">
+                    <Sparkles className="w-6 h-6 text-[#9677D9]" />
                     Review & Confirm Channel
                   </h2>
                   <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
@@ -742,10 +742,10 @@ export default function CreateChannelPage() {
                   </p>
                 </div>
 
-                <div className="space-y-4 rounded-2xl bg-neutral-50 dark:bg-neutral-800/50 border border-neutral-200 dark:border-neutral-800 p-5">
+                <div className="space-y-4 neo-card-secondary p-5">
                   {/* Channel Header Review */}
-                  <div className="flex items-center gap-4 pb-4 border-b border-neutral-200 dark:border-neutral-700/60">
-                    <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center shrink-0 border border-emerald-200 dark:border-emerald-800">
+                  <div className="flex items-center gap-4 pb-4 border-b-2 border-[#111111]/15 dark:border-neutral-700/60">
+                    <div className="relative w-16 h-16 overflow-hidden bg-[#EEE8FF] dark:bg-neutral-800 flex items-center justify-center shrink-0 rounded-2xl border-2 border-[#111111]">
                       {photoUrl ? (
                         <Image
                           src={photoUrl}
@@ -755,14 +755,14 @@ export default function CreateChannelPage() {
                           unoptimized
                         />
                       ) : (
-                        <Tv className="w-7 h-7 text-emerald-600 dark:text-emerald-400" />
+                        <Tv className="w-7 h-7 text-[#111111] dark:text-neutral-200" />
                       )}
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold font-heading text-neutral-900 dark:text-white">
+                      <h3 className="text-lg font-black font-display tracking-tight text-[#111111] dark:text-white">
                         {channelName}
                       </h3>
-                      <p className="text-xs text-neutral-500 line-clamp-2 mt-0.5">
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-2 mt-0.5">
                         {channelDescription}
                       </p>
                     </div>
@@ -770,12 +770,12 @@ export default function CreateChannelPage() {
 
                   {/* Class */}
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block mb-1.5">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-500 block mb-1.5">
                       Class
                     </span>
                     <div>
                       {selectedClassId ? (
-                        <Badge variant="secondary" className="rounded-lg text-xs font-semibold px-3 py-1 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+                        <Badge variant="secondary" className="text-xs font-bold px-3 py-1 bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white">
                           {availableClasses.find(c => c.id === selectedClassId)?.name}
                         </Badge>
                       ) : (
@@ -786,12 +786,12 @@ export default function CreateChannelPage() {
 
                   {/* Specializations */}
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block mb-1.5">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-500 block mb-1.5">
                       Specializations
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {selectedSpecializations.map(spec => (
-                        <Badge key={spec} className="bg-emerald-600 text-white rounded-lg text-xs">
+                        <Badge key={spec} className="bg-[#111111] text-white text-xs">
                           {spec}
                         </Badge>
                       ))}
@@ -800,12 +800,12 @@ export default function CreateChannelPage() {
 
                   {/* Languages */}
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block mb-1.5">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-500 block mb-1.5">
                       Medium of Instruction
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {selectedLanguages.map(l => (
-                        <Badge key={l} variant="outline" className="rounded-lg text-xs">
+                        <Badge key={l} variant="outline" className="text-xs">
                           {l}
                         </Badge>
                       ))}
@@ -814,14 +814,14 @@ export default function CreateChannelPage() {
 
                   {/* Boards */}
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block mb-1.5">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-500 block mb-1.5">
                       Boards
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {availableBoards
                         .filter(b => selectedBoardIds.includes(b.id))
                         .map(b => (
-                          <Badge key={b.id} variant="secondary" className="rounded-lg text-xs">
+                          <Badge key={b.id} variant="secondary" className="text-xs">
                             {b.name}
                           </Badge>
                         ))}
@@ -832,13 +832,13 @@ export default function CreateChannelPage() {
             )}
 
             {/* Bottom Navigation Buttons */}
-            <div className="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+            <div className="mt-8 pt-6 border-t-2 border-[#111111]/15 dark:border-neutral-800 flex items-center justify-between">
               <Button
                 type="button"
                 variant="outline"
                 onClick={handleBack}
                 disabled={submitting}
-                className="rounded-xl px-5 h-11 border-neutral-300 dark:border-neutral-700"
+                className="px-5 h-11"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back
@@ -848,7 +848,7 @@ export default function CreateChannelPage() {
                 <Button
                   type="button"
                   onClick={handleNext}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl px-6 h-11 shadow-lg shadow-emerald-600/20"
+                  className="px-6 h-11"
                 >
                   {currentStep === TOTAL_STEPS ? 'Review' : 'Next'}
                   <ArrowRight className="w-4 h-4 ml-2" />
@@ -858,7 +858,7 @@ export default function CreateChannelPage() {
                   type="button"
                   onClick={handleCreateChannel}
                   disabled={submitting}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl px-8 h-11 shadow-lg shadow-emerald-600/25"
+                  className="px-8 h-11"
                 >
                   {submitting ? (
                     <>

@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 import { BannerItem } from '@/types';
+import { doesBannerMatchPlacement } from '@/lib/banner-placement';
 
 export function HeroCarousel() {
   const supabase = createClient();
@@ -28,7 +29,9 @@ export function HeroCarousel() {
           .order('display_order', { ascending: true });
 
         if (isMounted && !error && data) {
-          setBanners(data as BannerItem[]);
+          setBanners(
+            (data as BannerItem[]).filter((b) => doesBannerMatchPlacement(b, 'home'))
+          );
         }
       } catch {
         // Fallback: stay empty
@@ -108,7 +111,7 @@ export function HeroCarousel() {
       aria-label="Homepage Banners"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-3xl overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-2xl bg-neutral-950 min-h-[440px] sm:min-h-[500px] flex items-center transition-all">
+        <div className="relative overflow-hidden rounded-[18px] border-4 border-[#111111] shadow-[8px_8px_0_#111111] bg-neutral-950 min-h-[440px] sm:min-h-[500px] flex items-center transition-all">
           {/* Banner Images (stacked with smooth opacity transition) */}
           {banners.map((banner, index) => (
             <div
@@ -133,17 +136,17 @@ export function HeroCarousel() {
 
           {/* Banner Content */}
           <div className="relative z-10 max-w-2xl px-6 sm:px-12 py-12 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-300 text-xs font-semibold backdrop-blur-md">
-              <Sparkles className="w-3.5 h-3.5 text-primary-400" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111111] border-2 border-[#A394C5] text-[#EEE8FF] text-xs font-extrabold uppercase tracking-wider shadow-[3px_3px_0_#A394C5]">
+              <Sparkles className="w-3.5 h-3.5 text-[#A394C5]" />
               <span>Featured Program</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight font-display">
+            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight font-display">
               {currentBanner.title}
             </h1>
 
             {currentBanner.description && (
-              <p className="text-base sm:text-lg text-neutral-300 font-normal leading-relaxed">
+              <p className="text-base sm:text-lg text-neutral-200 font-medium leading-relaxed">
                 {currentBanner.description}
               </p>
             )}
@@ -159,7 +162,7 @@ export function HeroCarousel() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="text-white border-neutral-700 bg-neutral-900/60 hover:bg-neutral-800 backdrop-blur-sm"
+                  className="bg-white text-[#111111] hover:bg-[#EEE8FF]"
                 >
                   Explore Curriculum
                 </Button>
@@ -174,7 +177,7 @@ export function HeroCarousel() {
                 type="button"
                 onClick={prevSlide}
                 aria-label="Previous Slide"
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-neutral-900/80 hover:bg-neutral-800 text-white border border-neutral-700 backdrop-blur-md transition-all opacity-80 hover:opacity-100 hover:scale-105 hidden sm:flex items-center justify-center cursor-pointer"
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-white hover:bg-[#EEE8FF] text-[#111111] border-2 border-[#111111] shadow-[3px_3px_0_#111111] transition-all hidden sm:flex items-center justify-center cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -182,28 +185,33 @@ export function HeroCarousel() {
                 type="button"
                 onClick={nextSlide}
                 aria-label="Next Slide"
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-neutral-900/80 hover:bg-neutral-800 text-white border border-neutral-700 backdrop-blur-md transition-all opacity-80 hover:opacity-100 hover:scale-105 hidden sm:flex items-center justify-center cursor-pointer"
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-white hover:bg-[#EEE8FF] text-[#111111] border-2 border-[#111111] shadow-[3px_3px_0_#111111] transition-all hidden sm:flex items-center justify-center cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
-
-              {/* Pagination Dots */}
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-neutral-950/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-neutral-800">
-                {banners.map((_, dotIdx) => (
-                  <button
-                    key={dotIdx}
-                    type="button"
-                    onClick={() => setCurrentIndex(dotIdx)}
-                    aria-label={`Go to slide ${dotIdx + 1}`}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                      dotIdx === currentIndex
-                        ? 'w-6 bg-primary-500'
-                        : 'w-2 bg-neutral-600 hover:bg-neutral-400'
-                    }`}
-                  />
-                ))}
-              </div>
             </>
+          )}
+
+          {/* Pagination Dots */}
+          {banners.length >= 1 && (
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 border-2 border-[#111111] shadow-[3px_3px_0_#111111]">
+              {banners.map((_, dotIdx) => (
+                <button
+                  key={dotIdx}
+                  type="button"
+                  onClick={() => setCurrentIndex(dotIdx)}
+                  disabled={banners.length <= 1}
+                  aria-label={`Go to slide ${dotIdx + 1}`}
+                  className={`w-2.5 h-2.5 rounded-full transition-transform duration-200 ${
+                    banners.length <= 1 ? 'cursor-default' : 'cursor-pointer'
+                  } ${
+                    dotIdx === currentIndex
+                      ? 'bg-[#6244A6] scale-125'
+                      : 'bg-[#D6CCF2] hover:bg-[#9677D9]'
+                  }`}
+                />
+              ))}
+            </div>
           )}
         </div>
       </div>

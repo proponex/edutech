@@ -95,21 +95,31 @@
   --color-prepnx-blue: #DBEAFE;
   --color-prepnx-rose: #FCE7F3;
 
-  --font-display: var(--font-plus-jakarta), var(--font-manrope), sans-serif;
-  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-archivo), var(--font-manrope), var(--font-inter), sans-serif;
+  --font-heading: var(--font-archivo), var(--font-manrope), var(--font-inter), sans-serif;
+  --font-sans: var(--font-inter), var(--font-manrope), sans-serif;
   --font-mono: var(--font-jetbrains), monospace;
 }
 
 :root {
   --background: #F8F6FF;
-  --foreground: #282238;
+  --foreground: #111111;
   --surface: #ffffff;
   --surface-muted: #F8F6FF;
-  --surface-border: #DCCFFF;
+  --surface-border: #111111;
   --accent-primary: #6244A6;
   --accent-primary-hover: #8060CE;
   --accent-primary-fg: #FFFFFF;
-  --card-shadow: 0 4px 20px -2px rgba(98, 68, 166, 0.06);
+  --card-shadow: 8px 8px 0 #111111;
+
+  /* Minimal Architectural Graph-Paper Grid & Student Light Tokens */
+  --dashboard-grid-bg: #F1F0EA;
+  --dashboard-grid-line: #D2D1CC;
+  --student-canvas-beige: #F1F0EA;
+  --student-card-surface: #FFFFFF;
+  --student-card-border: #111111;
+  --student-text-navy: #111111;
+  --student-text-slate: #434343;
 }
 
 .dark {
@@ -124,11 +134,18 @@
   --card-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.4);
 }
 
-/* Public landing page always uses clean lavender-white-violet */
+/* Public landing page uses beige graph-paper ground with crisp white containers */
 .public-landing {
-  --background: #F8F6FF;
-  --foreground: #282238;
+  --background: #F1F0EA;
+  --foreground: #111111;
   color-scheme: light;
+}
+
+.public-landing .neo-container,
+.public-landing .neo-card-secondary {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #111111;
 }
 
 body {
@@ -139,63 +156,243 @@ body {
   min-height: 100vh;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
+@layer base {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    font-variation-settings: "wdth" 108;
+    color: #111111;
+  }
+
+  h1 {
+    font-weight: 900;
+    font-variation-settings: "wdth" 112;
+  }
+
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark h4,
+  .dark h5,
+  .dark h6 {
+    color: #FFFFFF;
+  }
+}
+
+@layer components {
+  .neo-container {
+    position: relative;
+    background: #FFFFFF;
+    color: #111111;
+    border: 4px solid #111111;
+    border-radius: 18px;
+    box-shadow: 8px 8px 0 #111111;
+  }
+
+  .neo-card-secondary {
+    position: relative;
+    background: #FFFFFF;
+    color: #111111;
+    border: 2px solid #111111;
+    border-radius: 14px;
+    box-shadow: 5px 5px 0 #111111;
+  }
+
+  .neo-input {
+    background: #FFFFFF;
+    color: #111111;
+    border: 2px solid #111111;
+    border-radius: 12px;
+    transition: box-shadow 150ms ease, border-color 150ms ease;
+  }
+
+  .neo-input:focus {
+    outline: none;
+    border-color: #111111;
+    box-shadow: 4px 4px 0 #A394C5;
+  }
+
+  .neo-button {
+    background: #111111;
+    color: #FFFFFF;
+    border: 3px solid #111111;
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    box-shadow: 5px 5px 0 #A394C5;
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .neo-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #A394C5;
+  }
+
+  .neo-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #A394C5;
+  }
+
+  .neo-button-secondary {
+    background: #FFFFFF;
+    color: #111111;
+    border: 2px solid #111111;
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    box-shadow: 5px 5px 0 #111111;
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .neo-button-secondary:hover {
+    background: #F8F6FF;
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #111111;
+  }
+
+  .neo-button-lavender {
+    background: #9677D9;
+    color: #FFFFFF;
+    border: 3px solid #111111;
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    box-shadow: 5px 5px 0 #111111;
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .neo-button-lavender:hover {
+    background: #8764D8;
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #111111;
+  }
+
+  .dark .neo-container {
+    background: #14141A;
+    color: #FFFFFF;
+    border-color: #EAE2F8;
+    box-shadow: 8px 8px 0 #8060CE;
+  }
+
+  .dark .neo-card-secondary {
+    background: #191922;
+    color: #FFFFFF;
+    border-color: #DCD6EB;
+    box-shadow: 5px 5px 0 #8060CE;
+  }
+
+  .dark .neo-input {
+    background: #14141A;
+    color: #FFFFFF;
+    border-color: #DCD6EB;
+  }
 }
 
 /* Glassmorphic effects */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 226, 226, 0.6);
+  border: 2px solid #111111;
 }
 
 .dark .glass-panel {
   background: rgba(22, 27, 34, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(43, 51, 62, 0.8);
+  border: 2px solid #EAE2F8;
+}
+
+/* ========================================================================= */
+/* PREPNX DASHBOARD GRAPH-PAPER GRID BACKGROUND                              */
+/* Light warm off-white beige (#F1F0EA) + subtle grey 36px square grid       */
+/* ========================================================================= */
+.dashboard-background {
+  background-color: #F1F0EA;
+  background-image:
+    linear-gradient(to right,
+      rgba(210, 209, 204, 0.72) 1px,
+      transparent 1px),
+    linear-gradient(to bottom,
+      rgba(210, 209, 204, 0.72) 1px,
+      transparent 1px);
+  background-size: 36px 36px;
+  background-position: 0 0;
+}
+
+.dark .dashboard-background {
+  background-color: #0f1216;
+  background-image:
+    linear-gradient(to right,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px),
+    linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px);
+  background-size: 36px 36px;
+  background-position: 0 0;
 }
 
 /* ========================================================================= */
 /* PREPNX STUDENT LIGHT THEME ENFORCEMENT                                    */
-/* Eliminates any dark mode bleed-through, dark grey cards, or unreadable navy */
+/* Architectural graph-paper #F1F0EA canvas + pure white #FFFFFF containers  */
 /* ========================================================================= */
 .prepnx-student-theme {
-  --background: #FAF9FF;
-  --foreground: #17133A;
-  background-color: #FAF9FF !important;
-  color: #17133A !important;
+  --background: var(--dashboard-grid-bg, #F1F0EA);
+  --foreground: var(--student-text-navy, #111111);
+  --surface: var(--student-card-surface, #FFFFFF);
+  --surface-border: var(--student-card-border, #111111);
+  background-color: #F1F0EA !important;
+  background-image:
+    linear-gradient(to right,
+      rgba(210, 209, 204, 0.72) 1px,
+      transparent 1px),
+    linear-gradient(to bottom,
+      rgba(210, 209, 204, 0.72) 1px,
+      transparent 1px);
+  background-size: 36px 36px;
+  background-position: 0 0;
+  color: var(--student-text-navy, #111111) !important;
 }
 
-/* Ensure cards inside student experience remain clean white with subtle lavender border */
+/* Ensure dedicated cards inside student experience remain pure white */
 .prepnx-student-theme .card,
-.prepnx-student-theme [class*="rounded-"][class*="border"],
-.prepnx-student-theme [class*="bg-white"] {
+.prepnx-student-theme .student-surface-card,
+.prepnx-student-theme [class~="bg-white"] {
   background-color: #FFFFFF;
 }
 
 /* Neutralize any dark-variant overrides that bleed through from system or shared components */
 .dark .prepnx-student-theme,
-.prepnx-student-theme.dark,
-.prepnx-student-theme [class*="dark:bg-neutral-"],
-.prepnx-student-theme [class*="dark:bg-primary-950"],
-.prepnx-student-theme [class*="dark:bg-card"] {
+.prepnx-student-theme.dark {
+  background-color: #F1F0EA !important;
+  color: var(--student-text-navy, #111111) !important;
+}
+
+.dark .prepnx-student-theme [class*="dark:bg-neutral-"],
+.dark .prepnx-student-theme [class*="dark:bg-primary-950"],
+.dark .prepnx-student-theme [class*="dark:bg-card"] {
   background-color: #FFFFFF;
 }
 
-.dark .prepnx-student-theme [class*="dark:border-neutral-"],
-.prepnx-student-theme [class*="dark:border-neutral-"] {
-  border-color: #E9DDF8;
+.dark .prepnx-student-theme [class*="dark:border-neutral-"] {
+  border-color: var(--student-card-border, #111111);
 }
 
 .dark .prepnx-student-theme [class*="dark:text-white"] {
-  color: #17133A;
+  color: var(--student-text-navy, #111111);
 }
 
 .dark .prepnx-student-theme [class*="dark:text-neutral-"] {
-  color: #68647D;
+  color: var(--student-text-slate, #434343);
 }
 
 /* Ensure strong contrast on buttons and interactive elements */
@@ -237,168 +434,139 @@ h1, h2, h3, h4, h5, h6 {
   background: radial-gradient(circle at 40% 30%, rgba(220, 207, 255, 0.75) 0%, rgba(248, 246, 255, 0) 70%);
 }
 
-.pattern-topographic {
-  background-image: radial-gradient(#6244A6 0.75px, transparent 0.75px), radial-gradient(#8060CE 0.75px, #F8F6FF 0.75px);
-  background-size: 32px 32px;
-  background-position: 0 0, 16px 16px;
-  opacity: 0.12;
-}
-
 .pattern-grid {
   background-size: 36px 36px;
-  background-image: linear-gradient(to right, rgba(98, 68, 166, 0.08) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(98, 68, 166, 0.08) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(210, 209, 204, 0.72) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(210, 209, 204, 0.72) 1px, transparent 1px);
 }
 
 @keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50%       { transform: translateY(-14px) rotate(1.5deg); }
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+  }
 }
 
 @keyframes floatMed {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 @keyframes floatGentle {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-6px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 @keyframes pulseSoft {
-  0%, 100% { opacity: 0.9; transform: scale(1); }
-  50%       { opacity: 1; transform: scale(1.02); }
+
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
 }
 
 @keyframes glowPulse {
-  0%, 100% { opacity: 0.4; filter: blur(24px); }
-  50%       { opacity: 0.7; filter: blur(32px); }
+
+  0%,
+  100% {
+    opacity: 0.4;
+    filter: blur(24px);
+  }
+
+  50% {
+    opacity: 0.7;
+    filter: blur(32px);
+  }
 }
 
 /* Fluid Organic Wave Flow Animations */
 @keyframes waveFlowX {
-  0%   { transform: translateX(0) scaleY(1); }
-  50%  { transform: translateX(-35px) scaleY(1.08); }
-  100% { transform: translateX(0) scaleY(1); }
+  0% {
+    transform: translateX(0) scaleY(1);
+  }
+
+  50% {
+    transform: translateX(-35px) scaleY(1.08);
+  }
+
+  100% {
+    transform: translateX(0) scaleY(1);
+  }
 }
 
 @keyframes waveFlowXReverse {
-  0%   { transform: translateX(0) scaleY(1); }
-  50%  { transform: translateX(35px) scaleY(0.95); }
-  100% { transform: translateX(0) scaleY(1); }
+  0% {
+    transform: translateX(0) scaleY(1);
+  }
+
+  50% {
+    transform: translateX(35px) scaleY(0.95);
+  }
+
+  100% {
+    transform: translateX(0) scaleY(1);
+  }
 }
 
 @keyframes dashFlow {
-  from { stroke-dashoffset: 0; }
-  to   { stroke-dashoffset: -60; }
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -60;
+  }
 }
 
 @keyframes nodeGlow {
-  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px #A485E8); opacity: 0.8; }
-  50%       { transform: scale(1.4); filter: drop-shadow(0 0 8px #BBA5F0); opacity: 1; }
-}
 
-@keyframes particleDriftRight {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.85);
-    opacity: 0.3;
-  }
-  30% {
-    opacity: 0.95;
-  }
-  50% {
-    transform: translate3d(140px, -14px, 0) scale(1.3);
-    opacity: 1;
-  }
-  75% {
-    opacity: 0.85;
-  }
+  0%,
   100% {
-    transform: translate3d(260px, 0, 0) scale(0.85);
-    opacity: 0.3;
-  }
-}
-
-@keyframes particleDriftLeft {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.9);
-    opacity: 0.3;
-  }
-  30% {
-    opacity: 0.95;
-  }
-  50% {
-    transform: translate3d(-130px, 14px, 0) scale(1.35);
-    opacity: 1;
-  }
-  75% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 2px #A485E8);
     opacity: 0.8;
   }
-  100% {
-    transform: translate3d(-240px, 0, 0) scale(0.9);
-    opacity: 0.3;
-  }
-}
 
-@keyframes particleFastStream {
-  0% {
-    transform: translate3d(-60px, 0, 0) scale(0.7);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.9;
-  }
   50% {
-    transform: translate3d(180px, -12px, 0) scale(1.3);
+    transform: scale(1.4);
+    filter: drop-shadow(0 0 8px #BBA5F0);
     opacity: 1;
-  }
-  80% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate3d(420px, 8px, 0) scale(0.7);
-    opacity: 0;
-  }
-}
-
-@keyframes particleFastStreamReverse {
-  0% {
-    transform: translate3d(60px, 0, 0) scale(0.7);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.9;
-  }
-  50% {
-    transform: translate3d(-180px, 12px, 0) scale(1.3);
-    opacity: 1;
-  }
-  80% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate3d(-420px, -8px, 0) scale(0.7);
-    opacity: 0;
-  }
-}
-
-@keyframes particleShimmer {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(0.85) translateY(0);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.5) translateY(-8px);
-    filter: drop-shadow(0 0 6px #8060CE);
   }
 }
 
 @keyframes paintDripGently {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
     opacity: 0.92;
   }
+
   50% {
     transform: translateY(6px);
     opacity: 1;
@@ -406,66 +574,103 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes paintDropGlow {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
     filter: drop-shadow(0 2px 4px rgba(26, 7, 51, 0.45));
   }
+
   50% {
     transform: scale(1.08);
     filter: drop-shadow(0 4px 10px rgba(98, 68, 166, 0.65));
   }
 }
 
-.animate-float-slow          { animation: floatSlow 7s ease-in-out infinite; }
-.animate-float-medium        { animation: floatMed 5s ease-in-out infinite; }
-.animate-float-gentle        { animation: floatGentle 4s ease-in-out infinite; }
-.animate-pulse-soft          { animation: pulseSoft 3s ease-in-out infinite; }
-.animate-glow-pulse          { animation: glowPulse 4s ease-in-out infinite; }
-.animate-wave-flow           { animation: waveFlowX 10s ease-in-out infinite; }
-.animate-wave-flow-slow      { animation: waveFlowX 16s ease-in-out infinite; }
-.animate-wave-flow-reverse   { animation: waveFlowXReverse 12s ease-in-out infinite; }
-.animate-dash-flow           { animation: dashFlow 8s linear infinite; }
-.animate-node-glow           { animation: nodeGlow 3s ease-in-out infinite; }
-.animate-particle-drift-right { animation: particleDriftRight 2.4s ease-in-out infinite alternate; }
-.animate-particle-drift-left  { animation: particleDriftLeft 2.6s ease-in-out infinite alternate; }
-.animate-particle-shimmer     { animation: particleShimmer 1.2s ease-in-out infinite; }
-.animate-particle-fast-stream { animation: particleFastStream 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-.animate-particle-fast-stream-rev { animation: particleFastStreamReverse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-.animate-paint-drip          { animation: paintDripGently 4s ease-in-out infinite; }
-.animate-paint-drop          { animation: paintDropGlow 3s ease-in-out infinite; }
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: floatMed 5s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 3s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+.animate-wave-flow {
+  animation: waveFlowX 10s ease-in-out infinite;
+}
+
+.animate-wave-flow-slow {
+  animation: waveFlowX 16s ease-in-out infinite;
+}
+
+.animate-wave-flow-reverse {
+  animation: waveFlowXReverse 12s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 8s linear infinite;
+}
+
+.animate-node-glow {
+  animation: nodeGlow 3s ease-in-out infinite;
+}
+
+.animate-paint-drip {
+  animation: paintDripGently 4s ease-in-out infinite;
+}
+
+.animate-paint-drop {
+  animation: paintDropGlow 3s ease-in-out infinite;
+}
 
 @keyframes brandShimmer {
-  0%   { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
+  0% {
+    background-position: -400px 0;
+  }
+
+  100% {
+    background-position: 400px 0;
+  }
 }
+
 .animate-brand-shimmer {
-  background: linear-gradient(
-    90deg,
-    #EEE8FF 0%,
-    #DCCFFF 20%,
-    #C7B5F5 40%,
-    #DCCFFF 60%,
-    #EEE8FF 80%,
-    #EEE8FF 100%
-  );
+  background: linear-gradient(90deg,
+      #EEE8FF 0%,
+      #DCCFFF 20%,
+      #C7B5F5 40%,
+      #DCCFFF 60%,
+      #EEE8FF 80%,
+      #EEE8FF 100%);
   background-size: 800px 100%;
   animation: brandShimmer 1.6s linear infinite;
 }
+
 .dark .animate-brand-shimmer {
-  background: linear-gradient(
-    90deg,
-    #282238 0%,
-    #3D286C 20%,
-    #4F3589 40%,
-    #3D286C 60%,
-    #282238 80%,
-    #282238 100%
-  );
+  background: linear-gradient(90deg,
+      #282238 0%,
+      #3D286C 20%,
+      #4F3589 40%,
+      #3D286C 60%,
+      #282238 80%,
+      #282238 100%);
   background-size: 800px 100%;
   animation: brandShimmer 1.6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .animate-float-slow,
   .animate-float-medium,
   .animate-float-gentle,
@@ -476,13 +681,220 @@ h1, h2, h3, h4, h5, h6 {
   .animate-wave-flow-reverse,
   .animate-dash-flow,
   .animate-node-glow,
-  .animate-particle-drift-right,
-  .animate-particle-drift-left,
-  .animate-particle-shimmer,
-  .animate-particle-fast-stream,
-  .animate-particle-fast-stream-rev,
   .animate-paint-drip,
   .animate-paint-drop {
     animation: none;
   }
+
+  .book-click-pop-a,
+  .book-click-pop-b {
+    animation: none;
+  }
+}
+
+/* ========================================================================= */
+/* 3D STRAIGHT BOOKSHELF & CLICK POPUP SELECTION PRIMITIVES                  */
+/* Strictly composite transforms for smooth 60/120fps motion                 */
+/* ========================================================================= */
+.bookshelf-stage {
+  perspective: 1450px;
+  perspective-origin: 50% 46%;
+}
+
+.book-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.book-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes bookClickPopupA {
+  0% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+
+  22% {
+    transform: translate3d(0px, 2px, -4px) scale(0.97);
+  }
+
+  58% {
+    transform: translate3d(0px, -16px, 28px) scale(1.08);
+  }
+
+  100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+}
+
+@keyframes bookClickPopupB {
+  0% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+
+  22% {
+    transform: translate3d(0px, 2px, -4px) scale(0.97);
+  }
+
+  58% {
+    transform: translate3d(0px, -16px, 28px) scale(1.08);
+  }
+
+  100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+}
+
+.book-click-pop-a {
+  animation: bookClickPopupA 340ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.book-click-pop-b {
+  animation: bookClickPopupB 340ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.book-page-foreedge {
+  background-color: #FAF6EC;
+  background-image: repeating-linear-gradient(to right,
+      #FAF6EC 0px,
+      #FAF6EC 2px,
+      #E2DAC6 2px,
+      #E2DAC6 3px);
+}
+
+.book-page-topedge {
+  background-color: #FAF6EC;
+  background-image: repeating-linear-gradient(to bottom,
+      #FAF6EC 0px,
+      #FAF6EC 2px,
+      #E2DAC6 2px,
+      #E2DAC6 3px);
+}
+
+.bookshelf-scroll-track {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.bookshelf-scroll-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bookshelf-side-book:hover .book-hover-lift {
+    transform: translateY(-8px);
+  }
+}
+
+.book-focus-target:focus-visible .book-front-face {
+  outline: 3px solid #9677D9;
+  outline-offset: 2px;
+}
+
+/* ========================================================================= */
+/* LAVENDER TUBELIGHT ACTIVE NAVBAR TAB DESIGN                               */
+/* ========================================================================= */
+.nav-tubelight-pill {
+  position: relative;
+  border: 1.5px solid #A87DFF;
+  background: linear-gradient(180deg, #5220BD 0%, #1F0750 100%);
+  box-shadow:
+    0 2px 10px rgba(39, 10, 99, 0.45),
+    0 0 12px rgba(140, 82, 255, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.nav-tubelight-bar {
+  position: absolute;
+  top: -2.5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg,
+      #B08CFF 0%,
+      #F3EBFF 30%,
+      #FFFFFF 50%,
+      #F3EBFF 70%,
+      #B08CFF 100%);
+  box-shadow:
+    0 0 6px 1px rgba(244, 238, 255, 0.95),
+    0 2px 12px 3px rgba(163, 148, 197, 0.85),
+    0 5px 18px 5px rgba(150, 119, 217, 0.55);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.nav-tubelight-wash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 92% 84% at 50% 0%,
+      rgba(214, 192, 255, 0.72) 0%,
+      rgba(140, 82, 255, 0.36) 46%,
+      rgba(31, 7, 80, 0) 88%);
+  pointer-events: none;
+}
+
+.nav-tubelight-label {
+  position: relative;
+  z-index: 10;
+  text-shadow: 0 0 10px rgba(235, 224, 255, 0.55);
+}
+
+/* ========================================================================= */
+/* ANIMATED SILK WAVE BACKDROP (NAVBAR ONLY — GPU COMPOSITE `transform`)     */
+/* ========================================================================= */
+.nav-wave-layer {
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+@keyframes navWaveFlowForward {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes navWaveFlowReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.nav-wave-flow-slow {
+  animation-name: navWaveFlowForward;
+  animation-duration: 18s;
+}
+
+.nav-wave-flow-reverse {
+  animation-name: navWaveFlowReverse;
+  animation-duration: 24s;
+}
+
+.nav-wave-flow-fast {
+  animation-name: navWaveFlowForward;
+  animation-duration: 13s;
+}
+
+.nav-brand-title-outline {
+  -webkit-text-stroke: 3px #111111;
+  paint-order: stroke fill;
+  text-shadow: 2px 2px 0 #111111;
+}
+
+.nav-brand-subtitle-outline {
+  -webkit-text-stroke: 2.2px #111111;
+  paint-order: stroke fill;
+  text-shadow: 1px 1px 0 #111111;
 }

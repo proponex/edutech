@@ -560,9 +560,9 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
   if (loading) {
     return (
       <div className="p-8 max-w-5xl mx-auto space-y-6">
-        <div className="h-8 w-48 bg-neutral-100 dark:bg-neutral-800 rounded animate-pulse" />
-        <div className="h-32 bg-neutral-100 dark:bg-neutral-800 rounded-2xl animate-pulse" />
-        <div className="h-64 bg-neutral-100 dark:bg-neutral-800 rounded-2xl animate-pulse" />
+        <div className="h-8 w-48 bg-neutral-200 dark:bg-neutral-800 animate-pulse" />
+        <div className="h-32 neo-card-secondary animate-pulse" />
+        <div className="h-64 neo-container animate-pulse" />
       </div>
     );
   }
@@ -570,12 +570,14 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
   if (!subject) {
     return (
       <div className="p-8 max-w-3xl mx-auto text-center space-y-4">
-        <AlertCircle className="w-12 h-12 text-red-500 mx-auto" />
-        <h2 className="text-2xl font-bold">Subject Not Found</h2>
-        <p className="text-neutral-500">The subject you are trying to manage could not be found.</p>
-        <Link href="/admin/subjects">
-          <Button variant="outline">Back to Subject Catalog</Button>
-        </Link>
+        <Card className="p-8">
+          <AlertCircle className="w-12 h-12 text-red-600 mx-auto mb-3" />
+          <h2 className="text-2xl font-black font-display tracking-tight text-[#111111] dark:text-white">Subject Not Found</h2>
+          <p className="text-neutral-600 dark:text-neutral-400 mt-1 mb-5">The subject you are trying to manage could not be found.</p>
+          <Link href="/admin/subjects">
+            <Button variant="outline">Back to Subject Catalog</Button>
+          </Link>
+        </Card>
       </div>
     );
   }
@@ -586,24 +588,24 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
       <div className="flex items-center justify-between">
         <Link
           href="/admin/subjects"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 hover:text-[#9677D9] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Subjects
         </Link>
 
-        <div className="flex items-center gap-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-xs font-extrabold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
           <span>Admin</span>
           <ChevronRight className="w-3.5 h-3.5" />
           <span>{subject.class?.name || 'Class'}</span>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-primary-600 dark:text-primary-400">{subject.name}</span>
+          <span className="text-[#744AC8] dark:text-[#C8B8F0]">{subject.name}</span>
         </div>
       </div>
 
       {/* Alerts */}
       {actionSuccess && (
-        <div className="p-4 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 text-sm flex items-center justify-between">
+        <div className="p-4 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#059669] bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 text-sm font-bold flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{actionSuccess}</span>
@@ -611,7 +613,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
           <button
             type="button"
             onClick={() => setActionSuccess(null)}
-            className="text-emerald-700 hover:text-emerald-900 text-xs font-semibold"
+            className="text-emerald-800 hover:underline text-xs font-extrabold uppercase tracking-wider"
           >
             Dismiss
           </button>
@@ -619,7 +621,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
       )}
 
       {error && (
-        <div className="p-4 rounded-xl border border-red-200 dark:border-red-800/60 bg-red-50 dark:bg-red-950/30 text-red-900 dark:text-red-200 text-sm flex items-center justify-between">
+        <div className="p-4 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#dc2626] bg-red-50 dark:bg-red-950/30 text-red-900 dark:text-red-200 text-sm font-bold flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
             <span>{error}</span>
@@ -627,7 +629,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-red-700 hover:text-red-900 text-xs font-semibold"
+            className="text-red-800 hover:underline text-xs font-extrabold uppercase tracking-wider"
           >
             Dismiss
           </button>
@@ -635,10 +637,10 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
       )}
 
       {/* Subject Header Banner */}
-      <Card className="border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm">
+      <Card>
         <CardContent className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-primary-600 to-primary-400 flex items-center justify-center text-neutral-950 shadow-lg shadow-primary-500/20 shrink-0">
+            <div className="w-14 h-14 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#111111] flex items-center justify-center text-[#111111] dark:text-white shrink-0">
               <BookOpen className="w-7 h-7" />
             </div>
             <div className="space-y-1.5">
@@ -650,11 +652,11 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                   {subject.is_active ? 'Active' : 'Draft'}
                 </Badge>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white font-display">
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111] dark:text-white font-display">
                 {subject.name}
               </h1>
               {subject.description && (
-                <p className="text-sm text-neutral-500 dark:text-neutral-400 max-w-2xl leading-relaxed">
+                <p className="text-sm text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed">
                   {subject.description}
                 </p>
               )}
@@ -665,7 +667,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
             onClick={openAddUnitModal}
             variant="primary"
             size="md"
-            className="flex items-center gap-2 shrink-0 self-start sm:self-auto shadow-md shadow-primary-500/20"
+            className="flex items-center gap-2 shrink-0 self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" />
             Add Syllabus Unit
@@ -677,8 +679,8 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-primary-500" />
-            <h2 className="text-xl font-bold text-neutral-900 dark:text-white font-display">
+            <Layers className="w-5 h-5 text-[#9677D9]" />
+            <h2 className="text-xl font-black tracking-tight text-[#111111] dark:text-white font-display">
               Syllabus Units ({units.length})
             </h2>
           </div>
@@ -686,13 +688,13 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
 
         {units.length === 0 ? (
           /* Empty Units State */
-          <Card className="border-dashed border-2 border-neutral-300 dark:border-neutral-800 py-12 text-center">
+          <Card className="py-12 text-center">
             <CardContent className="flex flex-col items-center justify-center space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-400">
+              <div className="w-12 h-12 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border-2 border-[#111111] flex items-center justify-center text-[#111111] dark:text-white">
                 <Layers className="w-6 h-6" />
               </div>
-              <CardTitle className="text-lg font-bold">No Syllabus Units Added</CardTitle>
-              <p className="text-neutral-500 text-xs sm:text-sm max-w-sm">
+              <CardTitle className="text-lg font-black font-display tracking-tight">No Syllabus Units Added</CardTitle>
+              <p className="text-neutral-600 dark:text-neutral-400 text-xs sm:text-sm max-w-sm">
                 Add units (chapters/modules) to outline the curriculum structure for {subject.name}.
               </p>
               <Button onClick={openAddUnitModal} variant="primary" size="sm" className="mt-2">
@@ -706,21 +708,21 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
             {units.map((unit, uIdx) => (
               <Card
                 key={unit.id}
-                className={`border transition-all overflow-hidden ${
+                className={`overflow-hidden transition-all ${
                   unit.is_active
-                    ? 'border-neutral-200 dark:border-neutral-800 shadow-sm'
-                    : 'border-neutral-200/60 dark:border-neutral-800/60 opacity-80 bg-neutral-50/50 dark:bg-neutral-900/40'
+                    ? ''
+                    : 'opacity-80'
                 }`}
               >
                 {/* Unit Header Bar */}
-                <div className="p-4 sm:p-5 bg-neutral-50 dark:bg-neutral-800/40 border-b border-neutral-200/80 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-4 sm:p-5 bg-white dark:bg-neutral-800/40 border-b-2 border-[#111111]/15 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-primary-100 dark:bg-primary-950/60 border border-primary-300 dark:border-primary-800 flex items-center justify-center text-primary-800 dark:text-primary-300 font-bold text-xs shrink-0 mt-0.5">
+                    <div className="w-8 h-8 bg-[#EEE8FF] dark:bg-neutral-800 rounded-lg border-2 border-[#111111] flex items-center justify-center text-[#111111] dark:text-white font-extrabold text-xs shrink-0 mt-0.5">
                       {unit.unit_number ? `U${unit.unit_number}` : `${uIdx + 1}`}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white font-display">
+                        <h3 className="text-base sm:text-lg font-black tracking-tight text-[#111111] dark:text-white font-display">
                           {unit.title}
                         </h3>
                         <Badge variant={unit.is_active ? 'primary' : 'neutral'} className="text-[10px]">
@@ -728,7 +730,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                         </Badge>
                       </div>
                       {unit.description && (
-                        <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                        <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
                           {unit.description}
                         </p>
                       )}
@@ -737,12 +739,12 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
 
                   {/* Unit Controls */}
                   <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
-                    <div className="flex items-center gap-1 border-r border-neutral-200 dark:border-neutral-700 pr-2">
+                    <div className="flex items-center gap-1 border-r-2 border-[#111111]/15 dark:border-neutral-700 pr-2">
                       <button
                         type="button"
                         disabled={uIdx === 0}
                         onClick={() => handleMoveUnit(uIdx, 'up')}
-                        className="p-1 rounded text-neutral-500 hover:text-neutral-900 dark:hover:text-white disabled:opacity-30 disabled:pointer-events-none"
+                        className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] disabled:opacity-30 disabled:pointer-events-none"
                         title="Move Unit Up"
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
@@ -751,7 +753,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                         type="button"
                         disabled={uIdx === units.length - 1}
                         onClick={() => handleMoveUnit(uIdx, 'down')}
-                        className="p-1 rounded text-neutral-500 hover:text-neutral-900 dark:hover:text-white disabled:opacity-30 disabled:pointer-events-none"
+                        className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] disabled:opacity-30 disabled:pointer-events-none"
                         title="Move Unit Down"
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
@@ -759,13 +761,13 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                       <button
                         type="button"
                         onClick={() => toggleUnitActive(unit)}
-                        className="p-1 rounded text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
+                        className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF]"
                         title={unit.is_active ? 'Deactivate' : 'Activate'}
                       >
                         {unit.is_active ? (
                           <EyeOff className="w-3.5 h-3.5" />
                         ) : (
-                          <Eye className="w-3.5 h-3.5 text-emerald-500" />
+                          <Eye className="w-3.5 h-3.5 text-emerald-600" />
                         )}
                       </button>
                     </div>
@@ -806,31 +808,31 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                 </div>
 
                 {/* Topics Container */}
-                <div className="p-4 sm:p-5 space-y-2">
-                  <div className="flex items-center justify-between pb-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                <div className="p-4 sm:p-5 space-y-2.5">
+                  <div className="flex items-center justify-between pb-1">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-500">
                       Topics in this Unit ({unit.topics?.length || 0})
                     </span>
                   </div>
 
                   {!unit.topics || unit.topics.length === 0 ? (
-                    <div className="p-4 rounded-xl border border-dashed border-neutral-200 dark:border-neutral-800 text-center text-xs text-neutral-400">
+                    <div className="p-4 rounded-xl border-2 border-dashed border-[#111111]/25 dark:border-neutral-800 text-center text-xs font-semibold text-neutral-500">
                       No topics added yet. Click &quot;Add Topic&quot; to define concepts and lesson breakdowns.
                     </div>
                   ) : (
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       {unit.topics.map((topic, tIdx) => (
                         <div
                           key={topic.id}
-                          className="p-3 rounded-xl border border-neutral-100 dark:border-neutral-800/80 bg-white dark:bg-neutral-900 flex items-center justify-between gap-3 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors"
+                          className="p-3 neo-card-secondary flex items-center justify-between gap-3 transition-colors"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="w-6 h-6 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-[11px] font-mono text-neutral-500 shrink-0">
+                            <div className="w-6 h-6 bg-[#EEE8FF] dark:bg-neutral-800 rounded-lg border-2 border-[#111111] flex items-center justify-center text-[11px] font-mono font-bold text-[#111111] dark:text-neutral-200 shrink-0">
                               {tIdx + 1}
                             </div>
                             <div>
                               <div className="flex items-center gap-2">
-                                <span className="text-sm font-semibold text-neutral-900 dark:text-white">
+                                <span className="text-sm font-bold text-[#111111] dark:text-white">
                                   {topic.title}
                                 </span>
                                 {!topic.is_active && (
@@ -840,7 +842,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                                 )}
                               </div>
                               {topic.description && (
-                                <p className="text-xs text-neutral-400 line-clamp-1 mt-0.5">
+                                <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-1 mt-0.5">
                                   {topic.description}
                                 </p>
                               )}
@@ -852,7 +854,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                               type="button"
                               disabled={tIdx === 0}
                               onClick={() => handleMoveTopic(unit, tIdx, 'up')}
-                              className="p-1 rounded text-neutral-400 hover:text-neutral-700 dark:hover:text-white disabled:opacity-20"
+                              className="p-1 text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] disabled:opacity-20"
                               title="Move Topic Up"
                             >
                               <ArrowUp className="w-3 h-3" />
@@ -861,7 +863,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                               type="button"
                               disabled={tIdx === (unit.topics?.length || 0) - 1}
                               onClick={() => handleMoveTopic(unit, tIdx, 'down')}
-                              className="p-1 rounded text-neutral-400 hover:text-neutral-700 dark:hover:text-white disabled:opacity-20"
+                              className="p-1 text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] disabled:opacity-20"
                               title="Move Topic Down"
                             >
                               <ArrowDown className="w-3 h-3" />
@@ -869,19 +871,19 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                             <button
                               type="button"
                               onClick={() => toggleTopicActive(topic)}
-                              className="p-1 rounded text-neutral-400 hover:text-neutral-700 dark:hover:text-white"
+                              className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF]"
                               title={topic.is_active ? 'Deactivate' : 'Activate'}
                             >
                               {topic.is_active ? (
                                 <EyeOff className="w-3 h-3" />
                               ) : (
-                                <Eye className="w-3 h-3 text-emerald-500" />
+                                <Eye className="w-3 h-3 text-emerald-600" />
                               )}
                             </button>
                             <button
                               type="button"
                               onClick={() => openEditTopicModal(unit, topic)}
-                              className="p-1 rounded text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400"
+                              className="p-1 text-[#111111] dark:text-neutral-300 hover:text-[#744AC8]"
                               title="Edit Topic"
                             >
                               <Edit2 className="w-3 h-3" />
@@ -892,7 +894,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                                 setSelectedTopic(topic);
                                 setIsDeleteTopicOpen(true);
                               }}
-                              className="p-1 rounded text-neutral-400 hover:text-red-600 dark:hover:text-red-400"
+                              className="p-1 text-[#111111] dark:text-neutral-300 hover:text-red-600"
                               title="Delete Topic"
                             >
                               <Trash2 className="w-3 h-3" />
@@ -923,7 +925,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
       >
         <form onSubmit={handleAddUnit} className="space-y-4">
           {unitError && (
-            <div className="p-3 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 text-xs flex gap-2">
+            <div className="p-3 rounded-xl border-2 border-red-600 bg-red-50 dark:bg-red-950/30 text-red-800 dark:text-red-300 text-xs font-bold flex gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{unitError}</span>
             </div>
@@ -952,7 +954,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
               Unit Description (Optional)
             </label>
             <textarea
@@ -960,7 +962,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
               value={unitDescription}
               onChange={(e) => setUnitDescription(e.target.value)}
               placeholder="Outline of concepts covered in this unit..."
-              className="w-full px-3.5 py-2 rounded-xl text-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50"
+              className="neo-input w-full px-3.5 py-2 text-sm text-[#111111] dark:text-neutral-100 placeholder:text-neutral-400"
             />
           </div>
 
@@ -979,9 +981,9 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                   type="checkbox"
                   checked={unitIsActive}
                   onChange={(e) => setUnitIsActive(e.target.checked)}
-                  className="w-4 h-4 rounded text-primary-600 focus:ring-primary-500"
+                  className="w-4 h-4 accent-[#111111]"
                 />
-                <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                <span className="text-sm font-bold text-[#111111] dark:text-neutral-300">
                   Active Unit
                 </span>
               </label>
@@ -989,7 +991,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
           </div>
 
           {/* Sticky Modal Action Footer */}
-          <div className="sticky bottom-0 bg-white dark:bg-neutral-900 pt-3 pb-1 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-end gap-2.5 z-10 -mx-1 px-1">
+          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t-[3px] border-[#111111] dark:border-neutral-800 flex items-center justify-end gap-2.5 z-20">
             <Button
               type="button"
               variant="outline"
@@ -1015,7 +1017,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
       >
         <form onSubmit={handleEditUnit} className="space-y-4">
           {unitError && (
-            <div className="p-3 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 text-xs flex gap-2">
+            <div className="p-3 rounded-xl border-2 border-red-600 bg-red-50 dark:bg-red-950/30 text-red-800 dark:text-red-300 text-xs font-bold flex gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{unitError}</span>
             </div>
@@ -1042,14 +1044,14 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
               Unit Description
             </label>
             <textarea
               rows={2}
               value={unitDescription}
               onChange={(e) => setUnitDescription(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl text-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-500/50"
+              className="neo-input w-full px-3.5 py-2 text-sm text-[#111111] dark:text-neutral-100"
             />
           </div>
 
@@ -1068,9 +1070,9 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                   type="checkbox"
                   checked={unitIsActive}
                   onChange={(e) => setUnitIsActive(e.target.checked)}
-                  className="w-4 h-4 rounded text-primary-600 focus:ring-primary-500"
+                  className="w-4 h-4 accent-[#111111]"
                 />
-                <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                <span className="text-sm font-bold text-[#111111] dark:text-neutral-300">
                   Active
                 </span>
               </label>
@@ -1078,7 +1080,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
           </div>
 
           {/* Sticky Modal Action Footer */}
-          <div className="sticky bottom-0 bg-white dark:bg-neutral-900 pt-3 pb-1 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-end gap-2.5 z-10 -mx-1 px-1">
+          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t-[3px] border-[#111111] dark:border-neutral-800 flex items-center justify-end gap-2.5 z-20">
             <Button
               type="button"
               variant="outline"
@@ -1103,7 +1105,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
         maxWidth="sm"
       >
         <div className="space-y-4">
-          <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 text-xs text-red-800 dark:text-red-300">
+          <div className="p-3.5 bg-red-50 dark:bg-red-950/30 rounded-xl border-2 border-red-600 text-xs text-red-900 dark:text-red-300">
             <strong>Warning:</strong> Deleting <strong>{selectedUnit?.title}</strong> will also delete all associated topics.
           </div>
 
@@ -1142,7 +1144,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
       >
         <form onSubmit={handleAddTopic} className="space-y-4">
           {topicError && (
-            <div className="p-3 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 text-xs flex gap-2">
+            <div className="p-3 rounded-xl border-2 border-red-600 bg-red-50 dark:bg-red-950/30 text-red-800 dark:text-red-300 text-xs font-bold flex gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{topicError}</span>
             </div>
@@ -1157,7 +1159,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
           />
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
               Topic Description (Optional)
             </label>
             <textarea
@@ -1165,7 +1167,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
               value={topicDescription}
               onChange={(e) => setTopicDescription(e.target.value)}
               placeholder="Key formulas, concepts, or subtopics..."
-              className="w-full px-3.5 py-2 rounded-xl text-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50"
+              className="neo-input w-full px-3.5 py-2 text-sm text-[#111111] dark:text-neutral-100 placeholder:text-neutral-400"
             />
           </div>
 
@@ -1184,9 +1186,9 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                   type="checkbox"
                   checked={topicIsActive}
                   onChange={(e) => setTopicIsActive(e.target.checked)}
-                  className="w-4 h-4 rounded text-primary-600 focus:ring-primary-500"
+                  className="w-4 h-4 accent-[#111111]"
                 />
-                <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                <span className="text-sm font-bold text-[#111111] dark:text-neutral-300">
                   Active Topic
                 </span>
               </label>
@@ -1194,7 +1196,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
           </div>
 
           {/* Sticky Modal Action Footer */}
-          <div className="sticky bottom-0 bg-white dark:bg-neutral-900 pt-3 pb-1 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-end gap-2.5 z-10 -mx-1 px-1">
+          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t-[3px] border-[#111111] dark:border-neutral-800 flex items-center justify-end gap-2.5 z-20">
             <Button
               type="button"
               variant="outline"
@@ -1220,7 +1222,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
       >
         <form onSubmit={handleEditTopic} className="space-y-4">
           {topicError && (
-            <div className="p-3 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 text-xs flex gap-2">
+            <div className="p-3 rounded-xl border-2 border-red-600 bg-red-50 dark:bg-red-950/30 text-red-800 dark:text-red-300 text-xs font-bold flex gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{topicError}</span>
             </div>
@@ -1234,14 +1236,14 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
           />
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
               Topic Description
             </label>
             <textarea
               rows={2}
               value={topicDescription}
               onChange={(e) => setTopicDescription(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl text-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-500/50"
+              className="neo-input w-full px-3.5 py-2 text-sm text-[#111111] dark:text-neutral-100"
             />
           </div>
 
@@ -1260,9 +1262,9 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
                   type="checkbox"
                   checked={topicIsActive}
                   onChange={(e) => setTopicIsActive(e.target.checked)}
-                  className="w-4 h-4 rounded text-primary-600 focus:ring-primary-500"
+                  className="w-4 h-4 accent-[#111111]"
                 />
-                <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                <span className="text-sm font-bold text-[#111111] dark:text-neutral-300">
                   Active
                 </span>
               </label>
@@ -1270,7 +1272,7 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
           </div>
 
           {/* Sticky Modal Action Footer */}
-          <div className="sticky bottom-0 bg-white dark:bg-neutral-900 pt-3 pb-1 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-end gap-2.5 z-10 -mx-1 px-1">
+          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t-[3px] border-[#111111] dark:border-neutral-800 flex items-center justify-end gap-2.5 z-20">
             <Button
               type="button"
               variant="outline"
@@ -1295,8 +1297,8 @@ export function SyllabusManager({ subjectId }: SyllabusManagerProps) {
         maxWidth="sm"
       >
         <div className="space-y-4">
-          <p className="text-xs text-neutral-500">
-            Topic: <strong>{selectedTopic?.title}</strong>
+          <p className="text-xs text-neutral-600 dark:text-neutral-400">
+            Topic: <strong className="text-[#111111] dark:text-white">{selectedTopic?.title}</strong>
           </p>
 
           <div className="flex items-center justify-end gap-2.5 pt-2">

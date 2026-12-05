@@ -7,6 +7,7 @@ import {
   calculateSubscriptionCountdown,
   type SubscriptionCountdown,
 } from '@/lib/subscription-utils';
+import { buildStudentWeeklyTrend } from './learning-trends';
 import {
   Profile,
   StudentAcademicProfile,
@@ -23,6 +24,8 @@ import {
   ContentProgressStatus,
   StudentRecentLearning,
   SubscribedSubjectProgress,
+  StudentAnalysisChannelEntry,
+  StudentAnalysisSummary,
 } from '@/types';
 
 const browserClient = createBrowserClient();
@@ -46,6 +49,8 @@ const supabase: typeof browserClient = new Proxy(browserClient, {
   },
 });
 
+
+export { buildStudentWeeklyTrend };
 
 export const StudentService = {
   // 1. Get Student Profile
@@ -438,6 +443,7 @@ export const StudentService = {
     teacher: Profile | null;
     units: UnitItem[];
     demoVideo: VideoContentItem | null;
+    demoVideos: VideoContentItem[];
     videos: VideoContentItem[];
     quizzes: QuizItem[];
     homework: HomeworkItem[];
@@ -471,7 +477,8 @@ export const StudentService = {
     ]);
 
     const publishedVideos = allVideos.filter((v: VideoContentItem) => v.is_published);
-    const demoVideo = publishedVideos.find((v: VideoContentItem) => v.is_demo) || null;
+    const demoVideos = publishedVideos.filter((v: VideoContentItem) => v.is_demo);
+    const demoVideo = demoVideos[0] || null;
     const publishedQuizzes = allQuizzes.filter((q: QuizItem) => q.is_published);
     const publishedHomework = allHomework.filter((h: HomeworkItem) => h.is_published);
 
@@ -523,6 +530,7 @@ export const StudentService = {
       teacher,
       units,
       demoVideo,
+      demoVideos,
       videos: publishedVideos,
       quizzes: publishedQuizzes,
       homework: publishedHomework,
@@ -1093,54 +1101,278 @@ export const StudentService = {
     }
   },
 
-  async getStudentSubscribedSubjectsAnalysis(studentId: string): Promise<SubscribedSubjectProgress[]> {
+  async getStudentAnalysisData(studentId: string): Promise<StudentAnalysisSummary> {
     try {
-      const subs = await this.getStudentActiveSubscriptions(studentId);
-      if (subs.length === 0) return [];
+      const [subSummary, progressRes, quizRes] = await Promise.all([
+        this.getStudentSubscriptionsSummary(studentId),
+        supabase
+          .from('student_content_progress')
+          .select('channel_id, content_id, status, updated_at')
+          .eq('student_id', studentId),
+        supabase
+          .from('student_quiz_attempts')
+          .select('id, quiz_id, score, total_marks, correct_count, wrong_count, submitted_at')
+          .eq('student_id', studentId),
+      ]);
 
-      const analysisList: SubscribedSubjectProgress[] = [];
+      const progressRows = (progressRes.data || []) as Array<{
+        channel_id: string | null;
+        content_id: string;
+        status: string;
+        updated_at?: string;
+      }>;
+      const quizAttempts = (quizRes.data || []) as Array<{
+        id: string;
+        quiz_id: string;
+        score: number;
+        total_marks: number;
+        correct_count: number;
+        wrong_count: number;
+        submitted_at?: string;
+      }>;
 
-      for (const item of subs) {
-        if (!item.channel) continue;
-        const ch = item.channel;
-        const prog = await this.getStudentProgress(studentId, ch.id);
+      const activeSubsByChannel = new Map<string, ChannelSubscription[]>();
+      const expiredSubsByChannel = new Map<string, ChannelSubscription[]>();
+      const channelMetaById = new Map<string, { channel: ChannelItem | null; teacher: Profile | null }>();
+      const activeProgressByChannel = new Map<string, { total: number; completed: number; percentage: number }>();
 
-        if (Object.keys(prog.bySubject).length > 0) {
-          for (const [subj, data] of Object.entries(prog.bySubject)) {
-            // If the subscription is for a specific subject, only include that subject
-            if (item.subscription.package_type === 'class_subject' && item.subscription.subject_name) {
-              if (subj.toLowerCase() !== item.subscription.subject_name.toLowerCase()) {
-                continue;
-              }
-            }
-            analysisList.push({
-              channelId: ch.id,
-              channelName: ch.name,
-              subjectName: subj,
-              percentage: data.percentage,
-              totalItems: data.total,
-              completedItems: data.completed,
-            });
-          }
-        } else {
-          // If no content breakdown by subject yet, show primary specialization or package subject
-          const subjName = item.subscription.subject_name || (ch.specializations && ch.specializations[0]) || 'General';
-          analysisList.push({
-            channelId: ch.id,
-            channelName: ch.name,
-            subjectName: subjName,
-            percentage: prog.overall.percentage,
-            totalItems: prog.overall.total,
-            completedItems: prog.overall.completed,
-          });
+      for (const item of subSummary.active) {
+        const cid = item.subscription.channel_id;
+        if (!cid) continue;
+        if (!activeSubsByChannel.has(cid)) activeSubsByChannel.set(cid, []);
+        activeSubsByChannel.get(cid)!.push(item.subscription);
+        if (!channelMetaById.has(cid)) {
+          channelMetaById.set(cid, { channel: item.channel, teacher: item.teacher });
+        }
+        activeProgressByChannel.set(cid, item.progress);
+      }
+
+      for (const item of subSummary.expired) {
+        const cid = item.subscription.channel_id;
+        if (!cid) continue;
+        if (!expiredSubsByChannel.has(cid)) expiredSubsByChannel.set(cid, []);
+        expiredSubsByChannel.get(cid)!.push(item.subscription);
+        if (!channelMetaById.has(cid)) {
+          channelMetaById.set(cid, { channel: item.channel, teacher: item.teacher });
         }
       }
 
-      return analysisList;
+      // Include any channel where the student logged content progress even without a subscription row
+      const progressOnlyChannelIds = new Set<string>();
+      for (const row of progressRows) {
+        if (row.channel_id && !channelMetaById.has(row.channel_id)) {
+          progressOnlyChannelIds.add(row.channel_id);
+        }
+      }
+
+      if (progressOnlyChannelIds.size > 0) {
+        await Promise.all(
+          Array.from(progressOnlyChannelIds).map(async (cid) => {
+            const ch = await TeacherService.getChannelById(cid);
+            let teacher: Profile | null = null;
+            if (ch?.teacher_id) {
+              try {
+                const [{ data: tProf }, { data: tData }] = await Promise.all([
+                  supabase.from('profiles').select('*').eq('id', ch.teacher_id).single(),
+                  supabase.from('teachers').select('*').eq('id', ch.teacher_id).single(),
+                ]);
+                if (tProf) teacher = { ...tProf, ...(tData || {}) } as Profile;
+              } catch {}
+            }
+            channelMetaById.set(cid, { channel: ch, teacher });
+          })
+        );
+      }
+
+      const uniqueChannelIds = Array.from(channelMetaById.keys());
+      const fullProgressMap = new Map<string, Awaited<ReturnType<typeof this.getStudentProgress>>>();
+
+      await Promise.all(
+        uniqueChannelIds.map(async (cid) => {
+          const prog = await this.getStudentProgress(studentId, cid);
+          fullProgressMap.set(cid, prog);
+        })
+      );
+
+      const channels: StudentAnalysisChannelEntry[] = [];
+      const subjects: SubscribedSubjectProgress[] = [];
+      const seenSubjectKeys = new Set<string>();
+
+      const appendSubjectsForSubs = (
+        cid: string,
+        ch: ChannelItem | null,
+        prog: Awaited<ReturnType<typeof this.getStudentProgress>>,
+        subsList: ChannelSubscription[],
+        enrollmentStatus: 'active' | 'past'
+      ) => {
+        if (!ch) return;
+        const subjectEntries = Object.entries(prog.bySubject);
+        for (const sub of subsList) {
+          if (subjectEntries.length > 0) {
+            for (const [subj, data] of subjectEntries) {
+              if (sub.package_type === 'class_subject' && sub.subject_name) {
+                if (subj.toLowerCase() !== sub.subject_name.toLowerCase()) {
+                  continue;
+                }
+              }
+              const key = `${cid}::${subj.toLowerCase()}`;
+              if (seenSubjectKeys.has(key)) continue;
+              seenSubjectKeys.add(key);
+              subjects.push({
+                channelId: cid,
+                channelName: ch.name,
+                subjectName: subj,
+                percentage: data.percentage,
+                totalItems: data.total,
+                completedItems: data.completed,
+                enrollmentStatus,
+                expiredAt: enrollmentStatus === 'past' ? sub.expires_at || undefined : undefined,
+              });
+            }
+          } else {
+            const subjName = sub.subject_name || (ch.specializations && ch.specializations[0]) || 'General';
+            const key = `${cid}::${subjName.toLowerCase()}`;
+            if (seenSubjectKeys.has(key)) continue;
+            seenSubjectKeys.add(key);
+            subjects.push({
+              channelId: cid,
+              channelName: ch.name,
+              subjectName: subjName,
+              percentage: prog.overall.percentage,
+              totalItems: prog.overall.total,
+              completedItems: prog.overall.completed,
+              enrollmentStatus,
+              expiredAt: enrollmentStatus === 'past' ? sub.expires_at || undefined : undefined,
+            });
+          }
+        }
+      };
+
+      for (const cid of uniqueChannelIds) {
+        const meta = channelMetaById.get(cid)!;
+        const prog = fullProgressMap.get(cid) || {
+          overall: { total: 0, completed: 0, percentage: 0 },
+          bySubject: {},
+          progressMap: {},
+        };
+        const activeList = activeSubsByChannel.get(cid) || [];
+        const expiredList = expiredSubsByChannel.get(cid) || [];
+        const isCurrentlyActive = activeList.length > 0;
+        const representativeSub = activeList[0] || expiredList[0] || null;
+
+        channels.push({
+          subscription: representativeSub,
+          channel: meta.channel,
+          teacher: meta.teacher,
+          progress: activeProgressByChannel.get(cid) || prog.overall,
+          enrollmentStatus: isCurrentlyActive ? 'active' : 'past',
+          expiredAt: !isCurrentlyActive ? representativeSub?.expires_at || undefined : undefined,
+        });
+
+        // Active subscriptions take precedence over past subscriptions for the same channel/subject
+        appendSubjectsForSubs(cid, meta.channel, prog, activeList, 'active');
+        appendSubjectsForSubs(cid, meta.channel, prog, expiredList, 'past');
+
+        if (activeList.length === 0 && expiredList.length === 0 && meta.channel) {
+          const subjectEntries = Object.entries(prog.bySubject);
+          if (subjectEntries.length > 0) {
+            for (const [subj, data] of subjectEntries) {
+              const key = `${cid}::${subj.toLowerCase()}`;
+              if (seenSubjectKeys.has(key)) continue;
+              seenSubjectKeys.add(key);
+              subjects.push({
+                channelId: cid,
+                channelName: meta.channel.name,
+                subjectName: subj,
+                percentage: data.percentage,
+                totalItems: data.total,
+                completedItems: data.completed,
+                enrollmentStatus: 'past',
+              });
+            }
+          } else {
+            const subjName = (meta.channel.specializations && meta.channel.specializations[0]) || 'General';
+            const key = `${cid}::${subjName.toLowerCase()}`;
+            if (!seenSubjectKeys.has(key)) {
+              seenSubjectKeys.add(key);
+              subjects.push({
+                channelId: cid,
+                channelName: meta.channel.name,
+                subjectName: subjName,
+                percentage: prog.overall.percentage,
+                totalItems: prog.overall.total,
+                completedItems: prog.overall.completed,
+                enrollmentStatus: 'past',
+              });
+            }
+          }
+        }
+      }
+
+      const activeCount = channels.filter((c) => c.enrollmentStatus === 'active').length;
+      const pastCount = channels.filter((c) => c.enrollmentStatus === 'past').length;
+
+      let totalAccuracy = 0;
+      let scorableAttempts = 0;
+      let passedQuizzes = 0;
+      for (const qa of quizAttempts) {
+        const totalQuestions = (qa.correct_count || 0) + (qa.wrong_count || 0);
+        const pct =
+          totalQuestions > 0
+            ? (qa.correct_count / totalQuestions) * 100
+            : qa.total_marks > 0
+            ? (qa.score / qa.total_marks) * 100
+            : 0;
+        if (totalQuestions > 0 || qa.total_marks > 0) {
+          totalAccuracy += pct;
+          scorableAttempts += 1;
+          if (pct >= 50) passedQuizzes += 1;
+        }
+      }
+
+      const completionTimestamps: string[] = [];
+      for (const row of progressRows) {
+        if (row.status === 'completed' && row.updated_at) {
+          completionTimestamps.push(row.updated_at);
+        }
+      }
+      for (const qa of quizAttempts) {
+        if (qa.submitted_at) {
+          completionTimestamps.push(qa.submitted_at);
+        }
+      }
+
+      const totalUnits = channels.reduce((acc, c) => acc + (c.progress?.total ?? 0), 0);
+      const weeklyTrend = buildStudentWeeklyTrend(completionTimestamps, totalUnits);
+
+      return {
+        channels,
+        activeCount,
+        pastCount,
+        subjects,
+        quizStats: {
+          attemptsCount: quizAttempts.length,
+          averageAccuracy: scorableAttempts > 0 ? Math.round(totalAccuracy / scorableAttempts) : 0,
+          passedQuizzes,
+        },
+        weeklyTrend,
+      };
     } catch (err) {
-      console.error('Error fetching student subject analysis:', err);
-      return [];
+      console.error('Error fetching student analysis data:', err);
+      return {
+        channels: [],
+        activeCount: 0,
+        pastCount: 0,
+        subjects: [],
+        quizStats: { attemptsCount: 0, averageAccuracy: 0, passedQuizzes: 0 },
+        weeklyTrend: [],
+      };
     }
+  },
+
+  async getStudentSubscribedSubjectsAnalysis(studentId: string): Promise<SubscribedSubjectProgress[]> {
+    const analysis = await this.getStudentAnalysisData(studentId);
+    return analysis.subjects;
   },
 
   // ==============================================================================

@@ -275,18 +275,18 @@ export function QuizCreationModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl w-full p-0 overflow-hidden rounded-3xl bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 shadow-2xl">
-        <DialogHeader className="p-6 pb-4 border-b border-neutral-200 dark:border-neutral-800">
-          <div className="flex items-center justify-between">
+      <DialogContent className="max-w-3xl w-full p-0">
+        <DialogHeader className="p-6 pb-4 border-b-[3px] border-[#111111] dark:border-neutral-800 bg-white dark:bg-neutral-900">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+              <div className="w-10 h-10 bg-[#EEE8FF] rounded-xl border-2 border-[#111111] dark:bg-purple-950/60 text-[#111111] dark:text-purple-400 flex items-center justify-center shrink-0">
                 <FileQuestion className="w-5 h-5" />
               </div>
               <div>
-                <DialogTitle className="text-lg font-bold font-heading text-neutral-900 dark:text-white">
+                <DialogTitle className="text-xl font-black font-display text-[#111111] dark:text-white">
                   Create Interactive Quiz
                 </DialogTitle>
-                <p className="text-xs text-neutral-500">
+                <p className="text-xs font-medium text-[#434343]">
                   Build multi-choice assessments directly inside this unit
                 </p>
               </div>
@@ -295,7 +295,7 @@ export function QuizCreationModal({
               <Badge variant="outline" className="text-xs">
                 {questions.length} Questions
               </Badge>
-              <Badge className="bg-purple-600 text-white text-xs">
+              <Badge variant="secondary" className="!bg-[#9677D9] text-white border-2 border-[#111111] text-xs">
                 {totalMarks} Marks
               </Badge>
             </div>
@@ -304,23 +304,23 @@ export function QuizCreationModal({
 
         <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
           {/* Inherited Academic Context Bar */}
-          <div className="flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/40 text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            <GraduationCap className="w-4 h-4 text-emerald-600 shrink-0" />
-            <Badge variant="secondary" className="rounded-lg text-xs bg-white dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 font-bold">
+          <div className="flex flex-wrap items-center gap-2 p-3 bg-white dark:bg-emerald-950/30 rounded-xl border-2 border-[#111111] dark:border-emerald-900/40 text-xs font-bold text-[#111111] dark:text-neutral-300">
+            <GraduationCap className="w-4 h-4 text-emerald-700 shrink-0" />
+            <Badge variant="secondary" className="text-xs font-bold">
               {className}
             </Badge>
-            <span className="text-neutral-400">•</span>
-            <Badge className="bg-emerald-600 text-white rounded-lg text-xs font-bold">
+            <span className="text-[#434343]">•</span>
+            <Badge variant="success" className="text-xs font-bold">
               {subjectName}
             </Badge>
-            <span className="text-neutral-400">•</span>
-            <span className="text-neutral-900 dark:text-white font-bold truncate max-w-xs">
+            <span className="text-[#434343]">•</span>
+            <span className="text-[#111111] dark:text-white font-black font-display truncate max-w-xs">
               {unitTitle}
             </span>
           </div>
 
           {errorMsg && (
-            <div className="p-3.5 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 flex items-start gap-2.5 text-red-700 dark:text-red-400 text-xs">
+            <div className="p-3.5 bg-red-50 dark:bg-red-950/30 rounded-xl border-2 border-[#111111] flex items-start gap-2.5 text-red-800 dark:text-red-400 text-xs font-bold">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="flex-1">{errorMsg}</div>
             </div>
@@ -329,21 +329,21 @@ export function QuizCreationModal({
           {/* Quiz Details */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2 space-y-1.5">
-              <Label htmlFor="quizTitle" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                Quiz Title <span className="text-red-500">*</span>
+              <Label htmlFor="quizTitle" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300">
+                Quiz Title <span className="text-red-600">*</span>
               </Label>
               <Input
                 id="quizTitle"
                 placeholder="e.g. Unit 1 Quick Check: Coulomb's Law & Electric Potential"
                 value={title}
                 onChange={e => setTitle(e.target.value)}
-                className="rounded-xl h-11 text-sm border-neutral-200 dark:border-neutral-800"
+                className="h-11 text-sm"
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="quizTime" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-neutral-400" />
+              <Label htmlFor="quizTime" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300 flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#111111]" />
                 Time Limit (Mins)
               </Label>
               <Input
@@ -353,13 +353,13 @@ export function QuizCreationModal({
                 step="5"
                 value={timeLimitMinutes}
                 onChange={e => setTimeLimitMinutes(e.target.value)}
-                className="rounded-xl h-11 text-xs border-neutral-200 dark:border-neutral-800"
+                className="h-11 text-xs"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="quizDesc" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+            <Label htmlFor="quizDesc" className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300">
               Instructions (Optional)
             </Label>
             <Textarea
@@ -368,14 +368,14 @@ export function QuizCreationModal({
               placeholder="Instructions for students (e.g. negative marks, calculator allowed, etc.)..."
               value={description}
               onChange={e => setDescription(e.target.value)}
-              className="rounded-xl text-xs leading-relaxed border-neutral-200 dark:border-neutral-800"
+              className="text-xs leading-relaxed"
             />
           </div>
 
           {/* Question Builder List */}
           <div className="space-y-4 pt-2">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold font-heading text-neutral-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-base font-black font-display text-[#111111] dark:text-white flex items-center gap-2">
                 Questions Builder
               </h3>
               <Button
@@ -383,7 +383,7 @@ export function QuizCreationModal({
                 variant="outline"
                 size="sm"
                 onClick={addQuestion}
-                className="rounded-xl text-xs font-semibold h-8"
+                className="text-xs h-8"
               >
                 <Plus className="w-3.5 h-3.5 mr-1" />
                 Add Question
@@ -394,14 +394,14 @@ export function QuizCreationModal({
               {questions.map((q, qIdx) => (
                 <div
                   key={qIdx}
-                  className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-800/50 border border-neutral-200 dark:border-neutral-800 space-y-3"
+                  className="p-5 neo-card-secondary bg-white dark:bg-neutral-800/50 space-y-3"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="w-6 h-6 rounded-full bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 flex items-center justify-center text-xs font-bold">
+                      <span className="w-6 h-6 bg-[#111111] text-white flex items-center justify-center text-xs font-black font-display">
                         {qIdx + 1}
                       </span>
-                      <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300">
+                      <span className="text-xs font-black uppercase tracking-wider text-[#111111] dark:text-neutral-300 font-display">
                         Question #{qIdx + 1}
                       </span>
                     </div>
@@ -411,28 +411,30 @@ export function QuizCreationModal({
                         type="button"
                         onClick={() => moveQuestion(qIdx, 'up')}
                         disabled={qIdx === 0}
-                        className="p-1 rounded-lg text-neutral-400 hover:text-neutral-600 disabled:opacity-30"
+                        className="w-8 h-8 rounded-lg border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#EEE8FF] disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                        title="Move Question Up"
                       >
-                        <ArrowUp className="w-3.5 h-3.5" />
+                        <ArrowUp className="w-4 h-4 stroke-[2.5]" />
                       </button>
                       <button
                         type="button"
                         onClick={() => moveQuestion(qIdx, 'down')}
                         disabled={qIdx === questions.length - 1}
-                        className="p-1 rounded-lg text-neutral-400 hover:text-neutral-600 disabled:opacity-30"
+                        className="w-8 h-8 rounded-lg border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#EEE8FF] disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                        title="Move Question Down"
                       >
-                        <ArrowDown className="w-3.5 h-3.5" />
+                        <ArrowDown className="w-4 h-4 stroke-[2.5]" />
                       </button>
 
                       <div className="flex items-center gap-1.5 ml-2">
-                        <Label className="text-[11px] text-neutral-400 font-normal">Marks:</Label>
+                        <Label className="text-[11px] text-[#434343] font-bold">Marks:</Label>
                         <Input
                           type="number"
                           min="1"
                           max="20"
                           value={q.marks}
                           onChange={e => updateQuestionMarks(qIdx, parseInt(e.target.value, 10) || 1)}
-                          className="w-14 h-7 text-xs rounded-lg text-center p-0 border-neutral-300 dark:border-neutral-700"
+                          className="w-14 h-7 text-xs text-center p-0"
                         />
                       </div>
 
@@ -440,7 +442,7 @@ export function QuizCreationModal({
                         <button
                           type="button"
                           onClick={() => removeQuestion(qIdx)}
-                          className="p-1 text-red-500 hover:text-red-700 ml-1"
+                          className="p-1 text-red-600 hover:text-red-800 ml-1 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -453,22 +455,22 @@ export function QuizCreationModal({
                     placeholder="Enter question text here..."
                     value={q.question_text}
                     onChange={e => updateQuestionText(qIdx, e.target.value)}
-                    className="rounded-xl text-xs border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900"
+                    className="text-xs bg-white dark:bg-neutral-900"
                   />
 
                   {/* Options */}
                   <div className="space-y-2 pt-1">
-                    <span className="text-[11px] font-semibold text-neutral-400 block">
+                    <span className="text-[11px] font-bold text-[#434343] block">
                       Options (Click radio to select correct answer):
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {q.options.map((opt, oIdx) => (
                         <div
                           key={oIdx}
-                          className={`flex items-center gap-2 p-2.5 rounded-xl border transition-all ${
+                          className={`flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#111111] transition-all ${
                             opt.is_correct
-                              ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-500 text-emerald-900 dark:text-emerald-200'
-                              : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-700'
+                              ? 'bg-emerald-50 dark:bg-emerald-950/30 shadow-[2px_2px_0_#111111] text-emerald-950 dark:text-emerald-200'
+                              : 'bg-white dark:bg-neutral-900'
                           }`}
                         >
                           <input
@@ -482,13 +484,13 @@ export function QuizCreationModal({
                             placeholder={`Option ${String.fromCharCode(65 + oIdx)}`}
                             value={opt.option_text}
                             onChange={e => updateOptionText(qIdx, oIdx, e.target.value)}
-                            className="h-8 text-xs border-0 bg-transparent focus-visible:ring-0 p-1 flex-1"
+                            className="h-8 text-xs border-0 shadow-none focus:shadow-none bg-transparent focus-visible:ring-0 p-1 flex-1"
                           />
                           {q.options.length > 2 && (
                             <button
                               type="button"
                               onClick={() => removeOption(qIdx, oIdx)}
-                              className="text-neutral-400 hover:text-red-500 p-1"
+                              className="text-[#434343] hover:text-red-600 p-1 cursor-pointer"
                             >
                               <Trash2 className="w-3 h-3" />
                             </button>
@@ -501,7 +503,7 @@ export function QuizCreationModal({
                       <button
                         type="button"
                         onClick={() => addOption(qIdx)}
-                        className="text-[11px] font-semibold text-purple-600 dark:text-purple-400 hover:underline pt-1 inline-flex items-center gap-1"
+                        className="text-[11px] font-extrabold text-[#6B45B8] dark:text-purple-400 hover:underline pt-1 inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Plus className="w-3 h-3" /> Add another option
                       </button>
@@ -513,7 +515,7 @@ export function QuizCreationModal({
           </div>
         </div>
 
-        <DialogFooter className="p-6 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between sm:justify-between bg-neutral-50/50 dark:bg-neutral-900">
+        <DialogFooter className="p-6 pt-4 border-t-[3px] border-[#111111] dark:border-neutral-800 flex items-center justify-between sm:justify-between bg-white dark:bg-neutral-900">
           <Button
             type="button"
             variant="ghost"
@@ -522,7 +524,7 @@ export function QuizCreationModal({
               onOpenChange(false);
             }}
             disabled={submitting}
-            className="rounded-xl text-xs font-semibold"
+            className="text-xs"
           >
             Cancel
           </Button>
@@ -533,15 +535,16 @@ export function QuizCreationModal({
               variant="outline"
               onClick={() => handleSave(false)}
               disabled={submitting}
-              className="rounded-xl text-xs font-semibold"
+              className="text-xs"
             >
               Save Draft
             </Button>
             <Button
               type="button"
+              variant="primary"
               onClick={() => handleSave(true)}
               disabled={submitting}
-              className="rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white shadow-md shadow-purple-600/20"
+              className="text-xs"
             >
               {submitting ? (
                 <>

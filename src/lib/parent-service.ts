@@ -1,10 +1,12 @@
 import { createClient } from '@supabase/supabase-js';
 import { StudentIdService } from './student-id-service';
+import { buildStudentWeeklyTrend } from './learning-trends';
 import {
   ParentStudentRelation,
   ChildLearningAnalytics,
   ChildCourseProgress,
   ChildAssessment,
+  SubscribedSubjectProgress,
 } from '@/types';
 
 function getAdminSupabase() {
@@ -310,16 +312,22 @@ export class ParentService {
           .eq('student_id', student.id)
           .eq('status', 'active');
 
-        // 2. Video progress
+        // 2. Content progress across videos, quizzes, and homework
         const { data: progressRows } = await supabase
           .from('student_content_progress')
-          .select('progress_percent, is_completed')
+          .select('status, progress_percent')
           .eq('student_id', student.id);
 
         let overallProgress = 0;
         if (progressRows && progressRows.length > 0) {
           const totalProgress = progressRows.reduce(
-            (sum, p) => sum + (p.progress_percent || (p.is_completed ? 100 : 0)),
+            (sum, p) =>
+              sum +
+              (p.status === 'completed'
+                ? 100
+                : typeof p.progress_percent === 'number'
+                ? p.progress_percent
+                : 0),
             0
           );
           overallProgress = Math.round(totalProgress / progressRows.length);
@@ -388,18 +396,20 @@ export class ParentService {
       studentProf.student_id_code ||
       (await StudentIdService.getOrAssignStudentId(studentId));
 
-    // 3. Resolve Class & Board Names
-    const [classesRes, boardsRes] = await Promise.all([
+    // 3. Resolve Class, Board & Subject Names
+    const [classesRes, boardsRes, subjectsRes] = await Promise.all([
       supabase.from('classes').select('id, name'),
       supabase.from('boards').select('id, name'),
+      supabase.from('subjects').select('id, name'),
     ]);
     const classMap = new Map((classesRes.data || []).map((c) => [c.id, c.name]));
     const boardMap = new Map((boardsRes.data || []).map((b) => [b.id, b.name]));
+    const subjectMap = new Map((subjectsRes.data || []).map((s) => [s.id, s.name]));
 
     // 4. Fetch Enrolled Channels / Courses
     const { data: subscriptions } = await supabase
       .from('channel_subscriptions')
-      .select('id, channel_id, package_type, status, created_at')
+      .select('id, channel_id, package_type, subject_name, status, created_at')
       .eq('student_id', studentId)
       .order('created_at', { ascending: false });
 
@@ -407,13 +417,15 @@ export class ParentService {
       (s) => s.status === 'active' || !s.status
     );
 
-    const channelIds = activeSubs.map((s) => s.channel_id);
+    const channelIds = Array.from(new Set(activeSubs.map((s) => s.channel_id).filter(Boolean)));
 
     // Fetch Channel Details
-    const { data: channelData } = await supabase
-      .from('channels')
-      .select('id, name, description, photo_url, teacher_id, class_id, board_id, subject_id')
-      .in('id', channelIds);
+    const { data: channelData } = channelIds.length > 0
+      ? await supabase
+          .from('channels')
+          .select('id, name, description, photo_url, teacher_id, class_id, board_id, subject_id')
+          .in('id', channelIds)
+      : { data: [] };
 
     const channelMap = new Map((channelData || []).map((c) => [c.id, c]));
 
@@ -421,67 +433,188 @@ export class ParentService {
     const teacherIds = Array.from(
       new Set((channelData || []).map((c) => c.teacher_id).filter(Boolean))
     );
-    const { data: teacherProfiles } = await supabase
-      .from('profiles')
-      .select('id, name, photo_url')
-      .in('id', teacherIds);
+    const { data: teacherProfiles } = teacherIds.length > 0
+      ? await supabase
+          .from('profiles')
+          .select('id, name, photo_url')
+          .in('id', teacherIds)
+      : { data: [] };
 
     const teacherMap = new Map((teacherProfiles || []).map((t) => [t.id, t]));
 
-    // Fetch Published Videos per Channel
-    const { data: allVideos } = await supabase
-      .from('videos')
-      .select('id, channel_id, title, duration_seconds, is_free')
-      .in('channel_id', channelIds);
+    // Fetch Channel Learning Items (Videos, Quizzes, Homework) & Student Content Progress
+    const [videosRes, quizzesRes, homeworkRes, progressRes] = await Promise.allSettled([
+      channelIds.length > 0
+        ? supabase
+            .from('videos')
+            .select('id, channel_id, title, subject_name, is_published')
+            .in('channel_id', channelIds)
+        : Promise.resolve({ data: [] }),
+      channelIds.length > 0
+        ? supabase
+            .from('quizzes')
+            .select('id, channel_id, title, subject_name, is_published')
+            .in('channel_id', channelIds)
+        : Promise.resolve({ data: [] }),
+      channelIds.length > 0
+        ? supabase
+            .from('homework')
+            .select('id, channel_id, title, subject_name, is_published')
+            .in('channel_id', channelIds)
+        : Promise.resolve({ data: [] }),
+      supabase
+        .from('student_content_progress')
+        .select('channel_id, content_type, content_id, status, progress_percent, updated_at')
+        .eq('student_id', studentId),
+    ]);
 
-    // Fetch Progress for all videos
-    const videoIds = (allVideos || []).map((v) => v.id);
-    const { data: videoProgress } = await supabase
-      .from('student_content_progress')
-      .select('video_id, progress_percent, is_completed, updated_at')
-      .eq('student_id', studentId)
-      .in('video_id', videoIds);
+    const allVideos =
+      videosRes.status === 'fulfilled' && Array.isArray(videosRes.value?.data)
+        ? (videosRes.value.data as Array<{
+            id: string;
+            channel_id: string;
+            title?: string | null;
+            subject_name?: string | null;
+            is_published?: boolean | null;
+          }>).filter((v) => v.is_published !== false)
+        : [];
 
-    const progressMap = new Map((videoProgress || []).map((p) => [p.video_id, p]));
+    const allChannelQuizzes =
+      quizzesRes.status === 'fulfilled' && Array.isArray(quizzesRes.value?.data)
+        ? (quizzesRes.value.data as Array<{
+            id: string;
+            channel_id: string;
+            title?: string | null;
+            subject_name?: string | null;
+            is_published?: boolean | null;
+          }>).filter((q) => q.is_published !== false)
+        : [];
 
-    // Calculate per-course progress
+    const allHomework =
+      homeworkRes.status === 'fulfilled' && Array.isArray(homeworkRes.value?.data)
+        ? (homeworkRes.value.data as Array<{
+            id: string;
+            channel_id: string;
+            title?: string | null;
+            subject_name?: string | null;
+            is_published?: boolean | null;
+          }>).filter((h) => h.is_published !== false)
+        : [];
+
+    const progressRows =
+      progressRes.status === 'fulfilled' && Array.isArray(progressRes.value?.data)
+        ? (progressRes.value.data as Array<{
+            channel_id?: string | null;
+            content_type?: string | null;
+            content_id: string;
+            status?: string | null;
+            progress_percent?: number | null;
+            updated_at?: string | null;
+          }>)
+        : [];
+
+    const progressByContentId = new Map(progressRows.map((p) => [p.content_id, p]));
+
+    // Calculate per-course & per-subject progress matching Student Dashboard analysis
     let totalLessonsAcrossCourses = 0;
     let completedLessonsAcrossCourses = 0;
     let completedCoursesCount = 0;
     let inProgressCoursesCount = 0;
 
+    const subjects: SubscribedSubjectProgress[] = [];
+    const seenSubjectKeys = new Set<string>();
+
     const coursesProgress: ChildCourseProgress[] = activeSubs.map((sub) => {
       const channel = channelMap.get(sub.channel_id);
       const teacher = channel ? teacherMap.get(channel.teacher_id) : null;
+      const defaultSubject =
+        sub.subject_name ||
+        (channel?.subject_id ? subjectMap.get(channel.subject_id) : null) ||
+        'General';
 
-      const channelVideos = (allVideos || []).filter(
-        (v) => v.channel_id === sub.channel_id
-      );
-      const totalLessons = channelVideos.length;
+      const channelItems = [
+        ...allVideos
+          .filter((v) => v.channel_id === sub.channel_id)
+          .map((v) => ({ id: v.id, subject: v.subject_name || defaultSubject })),
+        ...allChannelQuizzes
+          .filter((q) => q.channel_id === sub.channel_id)
+          .map((q) => ({ id: q.id, subject: q.subject_name || defaultSubject })),
+        ...allHomework
+          .filter((h) => h.channel_id === sub.channel_id)
+          .map((h) => ({ id: h.id, subject: h.subject_name || defaultSubject })),
+      ];
+
+      const totalLessons = channelItems.length;
       totalLessonsAcrossCourses += totalLessons;
 
       let completedLessons = 0;
       let lastActivity: string | null = null;
+      const bySubject: Record<string, { total: number; completed: number }> = {};
 
-      for (const v of channelVideos) {
-        const prog = progressMap.get(v.id);
-        if (prog) {
-          if (prog.is_completed || (prog.progress_percent && prog.progress_percent >= 90)) {
-            completedLessons++;
-          }
-          if (prog.updated_at && (!lastActivity || prog.updated_at > lastActivity)) {
-            lastActivity = prog.updated_at;
-          }
+      for (const item of channelItems) {
+        if (!bySubject[item.subject]) {
+          bySubject[item.subject] = { total: 0, completed: 0 };
+        }
+        bySubject[item.subject].total += 1;
+
+        const prog = progressByContentId.get(item.id);
+        const isDone =
+          prog?.status === 'completed' ||
+          (typeof prog?.progress_percent === 'number' && prog.progress_percent >= 90);
+
+        if (isDone) {
+          completedLessons += 1;
+          bySubject[item.subject].completed += 1;
+        }
+        if (prog?.updated_at && (!lastActivity || prog.updated_at > lastActivity)) {
+          lastActivity = prog.updated_at;
         }
       }
 
       completedLessonsAcrossCourses += completedLessons;
 
+      const subjectEntries = Object.entries(bySubject);
+      if (subjectEntries.length > 0) {
+        for (const [subj, counts] of subjectEntries) {
+          if (sub.package_type === 'class_subject' && sub.subject_name) {
+            if (subj.toLowerCase() !== sub.subject_name.toLowerCase()) {
+              continue;
+            }
+          }
+          const key = `${sub.channel_id}::${subj.toLowerCase()}`;
+          if (seenSubjectKeys.has(key)) continue;
+          seenSubjectKeys.add(key);
+          subjects.push({
+            channelId: sub.channel_id,
+            channelName: channel?.name || 'Classroom Channel',
+            subjectName: subj,
+            percentage: counts.total > 0 ? Math.round((counts.completed / counts.total) * 100) : 0,
+            totalItems: counts.total,
+            completedItems: counts.completed,
+            enrollmentStatus: 'active',
+          });
+        }
+      } else {
+        const key = `${sub.channel_id}::${defaultSubject.toLowerCase()}`;
+        if (!seenSubjectKeys.has(key)) {
+          seenSubjectKeys.add(key);
+          subjects.push({
+            channelId: sub.channel_id,
+            channelName: channel?.name || 'Classroom Channel',
+            subjectName: defaultSubject,
+            percentage: 0,
+            totalItems: 0,
+            completedItems: 0,
+            enrollmentStatus: 'active',
+          });
+        }
+      }
+
       const progressPercent =
         totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
 
       let status: 'completed' | 'in_progress' | 'not_started' = 'not_started';
-      if (progressPercent >= 100) {
+      if (totalLessons > 0 && progressPercent >= 100) {
         status = 'completed';
         completedCoursesCount++;
       } else if (progressPercent > 0) {
@@ -497,7 +630,7 @@ export class ParentService {
         teacher_name: teacher?.name || 'Assigned Instructor',
         teacher_photo_url: teacher?.photo_url || null,
         teacher_bio: channel?.description || null,
-        subject_name: 'Core Curriculum',
+        subject_name: defaultSubject,
         class_name: channel?.class_id ? classMap.get(channel.class_id) || null : null,
         board_name: channel?.board_id ? boardMap.get(channel.board_id) || null : null,
         package_type: sub.package_type || 'standard',
@@ -519,10 +652,12 @@ export class ParentService {
 
     // Fetch quiz titles
     const quizIds = (quizAttempts || []).map((q) => q.quiz_id).filter(Boolean);
-    const { data: quizzes } = await supabase
-      .from('quizzes')
-      .select('id, title')
-      .in('id', quizIds);
+    const { data: quizzes } = quizIds.length > 0
+      ? await supabase
+          .from('quizzes')
+          .select('id, title')
+          .in('id', quizIds)
+      : { data: [] };
 
     const quizMap = new Map((quizzes || []).map((q) => [q.id, q.title]));
 
@@ -548,12 +683,29 @@ export class ParentService {
       assessments.length > 0 ? Math.round(totalScoreSum / assessments.length) : 0;
 
     const overallPct =
-      coursesProgress.length > 0
-        ? Math.round(
-            coursesProgress.reduce((sum, c) => sum + c.progress_percent, 0) /
-              coursesProgress.length
-          )
+      totalLessonsAcrossCourses > 0
+        ? Math.round((completedLessonsAcrossCourses / totalLessonsAcrossCourses) * 100)
         : 0;
+
+    // 6. Compute weekly progress trend timestamps identical to Student Dashboard
+    const completionTimestamps: string[] = [];
+    for (const row of progressRows) {
+      const isDone =
+        row.status === 'completed' ||
+        (typeof row.progress_percent === 'number' && row.progress_percent >= 90);
+      if (isDone && row.updated_at) {
+        completionTimestamps.push(row.updated_at);
+      }
+    }
+    for (const qa of quizAttempts || []) {
+      if (qa.submitted_at) {
+        completionTimestamps.push(qa.submitted_at);
+      }
+    }
+    const weeklyTrend = buildStudentWeeklyTrend(
+      completionTimestamps,
+      totalLessonsAcrossCourses
+    );
 
     return {
       student: {
@@ -578,7 +730,9 @@ export class ParentService {
         average_assessment_score: avgAssessmentScore,
       },
       courses: coursesProgress,
+      subjects,
       assessments,
+      weeklyTrend,
       relationship: {
         id: acceptedRel.id,
         relationship_type: this.parseRelationshipLabel(acceptedRel.relationship_type),

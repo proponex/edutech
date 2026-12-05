@@ -101,17 +101,17 @@ export default function AdminTeachersPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b-2 border-[#111111]/15 dark:border-neutral-800">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg border-2 border-[#111111] bg-indigo-100 text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300">
               Educator Directory
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white">
             Teacher Management
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1">
             Inspect verified teacher profiles, channels created, course performance, and account states.
           </p>
         </div>
@@ -131,25 +131,25 @@ export default function AdminTeachersPage() {
       </div>
 
       {/* Search and Filters Bar */}
-      <Card className="shadow-sm border-neutral-200 dark:border-neutral-800">
+      <Card variant="secondary">
         <CardContent className="p-4">
           <form
             onSubmit={handleSearchSubmit}
             className="flex flex-col sm:flex-row items-center justify-between gap-3"
           >
             <div className="relative w-full sm:w-80">
-              <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#111111] dark:text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 z-10" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by educator name or email..."
-                className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500 text-neutral-900 dark:text-white"
+                className="neo-input w-full pl-9 pr-3 py-2 text-xs text-[#111111] dark:text-white"
               />
             </div>
 
             <div className="flex items-center gap-2 w-full sm:w-auto">
-              <div className="flex items-center gap-1.5 text-xs text-neutral-500">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                 <Filter className="w-3.5 h-3.5" />
                 <span>Status:</span>
               </div>
@@ -159,7 +159,7 @@ export default function AdminTeachersPage() {
                   setStatusFilter(e.target.value);
                   setPage(1);
                 }}
-                className="text-xs px-2.5 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="neo-input text-xs px-2.5 py-1.5 text-[#111111] dark:text-white"
               >
                 <option value="all">All Accounts</option>
                 <option value="active">Active Only</option>
@@ -175,11 +175,11 @@ export default function AdminTeachersPage() {
       </Card>
 
       {/* Teachers Data Table */}
-      <Card className="shadow-sm border-neutral-200 dark:border-neutral-800 overflow-hidden">
+      <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-neutral-50 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400 font-semibold uppercase tracking-wider text-[11px]">
+              <tr className="bg-white dark:bg-neutral-900/80 border-b-2 border-[#111111] text-[#111111] dark:text-neutral-200 font-extrabold uppercase tracking-wider text-[11px]">
                 <th className="py-3.5 px-4">Educator</th>
                 <th className="py-3.5 px-4">Contact Info</th>
                 <th className="py-3.5 px-4">Role</th>
@@ -188,21 +188,21 @@ export default function AdminTeachersPage() {
                 <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/80 text-neutral-700 dark:text-neutral-300">
+            <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80 text-neutral-800 dark:text-neutral-300">
               {loading ? (
                 Array.from({ length: 4 }).map((_, i) => (
                   <tr key={i} className="animate-pulse">
                     <td colSpan={6} className="py-4 px-4">
-                      <div className="h-6 bg-neutral-100 dark:bg-neutral-800 rounded-lg w-full" />
+                      <div className="h-6 rounded-lg bg-neutral-100 dark:bg-neutral-800 w-full" />
                     </td>
                   </tr>
                 ))
               ) : teachers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-neutral-400">
+                  <td colSpan={6} className="py-12 text-center text-neutral-500">
                     <GraduationCap className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                    <p className="font-semibold text-sm">No teachers found</p>
-                    <p className="text-xs text-neutral-500 mt-1">Try resetting filters or search terms.</p>
+                    <p className="font-black font-display text-sm text-[#111111] dark:text-white">No teachers found</p>
+                    <p className="text-xs text-neutral-600 mt-1">Try resetting filters or search terms.</p>
                   </td>
                 </tr>
               ) : (
@@ -219,18 +219,18 @@ export default function AdminTeachersPage() {
                   return (
                     <tr
                       key={teacher.id}
-                      className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/40 transition-colors"
+                      className="hover:bg-[#FBF9F2] dark:hover:bg-neutral-900/40 transition-colors"
                     >
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-950/80 border border-indigo-300 dark:border-indigo-700 flex items-center justify-center font-bold text-xs text-indigo-800 dark:text-indigo-300 shrink-0">
+                          <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-950/80 rounded-lg border-2 border-[#111111] flex items-center justify-center font-black text-xs text-indigo-900 dark:text-indigo-300 shrink-0">
                             {teacher.name ? teacher.name.slice(0, 2).toUpperCase() : 'TC'}
                           </div>
                           <div className="min-w-0">
-                            <p className="font-semibold text-neutral-900 dark:text-white truncate">
+                            <p className="font-bold text-[#111111] dark:text-white truncate">
                               {teacher.name || 'Educator'}
                             </p>
-                            <p className="text-[11px] font-mono text-neutral-400 truncate">
+                            <p className="text-[11px] font-mono text-neutral-500 truncate">
                               ID: {teacher.id.slice(0, 8)}...
                             </p>
                           </div>
@@ -238,14 +238,14 @@ export default function AdminTeachersPage() {
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <p className="text-neutral-900 dark:text-neutral-100">{teacher.email}</p>
-                        <p className="text-[11px] text-neutral-400">
+                        <p className="font-semibold text-[#111111] dark:text-neutral-100">{teacher.email}</p>
+                        <p className="text-[11px] text-neutral-500">
                           {teacher.phone ? `Phone: ${teacher.phone}` : 'No phone specified'}
                         </p>
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <span className="inline-flex items-center gap-1 font-medium text-indigo-600 dark:text-indigo-400">
+                        <span className="inline-flex items-center gap-1 font-bold text-[#744AC8] dark:text-[#C8B8F0]">
                           <GraduationCap className="w-3.5 h-3.5" />
                           Teacher
                         </span>
@@ -255,7 +255,7 @@ export default function AdminTeachersPage() {
                         <StatusBadge status={teacher.status || 'active'} type="account" />
                       </td>
 
-                      <td className="py-3.5 px-4 text-neutral-500 whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 whitespace-nowrap font-medium">
                         {dateStr}
                       </td>
 
@@ -277,8 +277,8 @@ export default function AdminTeachersPage() {
                             }}
                             className={`h-8 px-2.5 text-xs flex items-center gap-1 ${
                               isSuspended
-                                ? 'text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/30'
-                                : 'text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30'
+                                ? 'text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30'
+                                : 'text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30'
                             }`}
                           >
                             {isSuspended ? (
@@ -304,8 +304,8 @@ export default function AdminTeachersPage() {
         </div>
 
         {/* Pagination Footer */}
-        <div className="p-4 border-t border-neutral-100 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
-          <div>
+        <div className="p-4 border-t-2 border-[#111111]/15 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+          <div className="font-semibold">
             Showing {teachers.length > 0 ? (page - 1) * limit + 1 : 0} to{' '}
             {Math.min(page * limit, total)} of {total} registered educators
           </div>
@@ -320,7 +320,7 @@ export default function AdminTeachersPage() {
             >
               <ChevronLeft className="w-4 h-4" />
             </Button>
-            <span className="px-3 font-semibold text-neutral-800 dark:text-neutral-200">
+            <span className="px-3 font-extrabold text-[#111111] dark:text-neutral-200">
               Page {page} of {totalPages}
             </span>
             <Button

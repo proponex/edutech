@@ -131,33 +131,33 @@ export function HelpMeFindMyTutor({
   const StepIcon = currentStep.icon;
 
   return (
-    <Card className="border border-[#E9DDF8] bg-white shadow-xs rounded-3xl overflow-hidden">
+    <Card className="neo-container">
       <CardContent className="p-6 sm:p-8 space-y-6">
         {/* Header with Title & Reset Button */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E9DDF8]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-[#111111]">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Badge className="text-xs uppercase tracking-wider font-bold bg-[#F3E8FF] text-[#9333EA] border-0">
+              <Badge className="text-xs uppercase tracking-wider font-extrabold bg-[#EEE8FF] text-[#111111]">
                 Smart Tutor Match
               </Badge>
-              <span className="text-xs text-[#68647D]">
+              <span className="text-xs font-semibold text-[#434343]">
                 Question {activeStep + 1} of {steps.length}
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#17133A] font-display flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#9333EA]" />
+            <h2 className="font-display text-2xl sm:text-3xl font-black text-[#111111] tracking-tight flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-[#6244A6]" />
               Help Me Find My Tutor
             </h2>
-            <p className="text-xs sm:text-sm text-[#68647D]">
-              Answer 6 quick preferences to find teacher channels tailored to your exact learning needs.
+            <p className="text-xs sm:text-sm text-[#434343]">
+              Answer 5 quick preferences to find teacher channels tailored to your exact learning needs.
             </p>
           </div>
 
           <Button
-            variant="ghost"
+            variant="outline"
             size="sm"
             onClick={handleReset}
-            className="text-xs text-[#68647D] hover:text-[#17133A] hover:bg-[#FAF9FF] rounded-xl flex items-center gap-1.5 self-start sm:self-center"
+            className="text-xs flex items-center gap-1.5 self-start sm:self-center"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset All
@@ -165,7 +165,7 @@ export function HelpMeFindMyTutor({
         </div>
 
         {/* Step Progress Pills */}
-        <div className="grid grid-cols-6 gap-1.5 w-full">
+        <div className="grid grid-cols-5 gap-2 w-full">
           {steps.map((st, idx) => {
             const isDone = idx < activeStep;
             const isCurrent = idx === activeStep;
@@ -174,11 +174,11 @@ export function HelpMeFindMyTutor({
                 key={st.id}
                 type="button"
                 onClick={() => setActiveStep(idx)}
-                className={`h-2 rounded-full transition-all cursor-pointer ${isCurrent
-                    ? 'bg-[#9333EA] ring-2 ring-[#9333EA]/20'
+                className={`h-2.5 rounded-full border border-[#111111] transition-all cursor-pointer ${isCurrent
+                    ? 'bg-[#111111]'
                     : isDone
-                      ? 'bg-[#C084FC]'
-                      : 'bg-[#E9DDF8]'
+                      ? 'bg-[#9677D9]'
+                      : 'bg-[#F5F0FF]'
                   }`}
                 title={`Go to Question ${idx + 1}: ${st.title}`}
               />
@@ -187,16 +187,16 @@ export function HelpMeFindMyTutor({
         </div>
 
         {/* Active Question Box */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-[#FAF9FF] border border-[#E9DDF8] space-y-4">
+        <div className="neo-card-secondary p-5 sm:p-6 bg-white space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#F3E8FF] text-[#9333EA] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl border-2 border-[#111111] bg-[#EEE8FF] text-[#111111] flex items-center justify-center shrink-0">
               <StepIcon className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-[#17133A]">
+              <h3 className="font-display text-base sm:text-lg font-black text-[#111111]">
                 {currentStep.title}
               </h3>
-              <p className="text-xs text-[#68647D]">
+              <p className="text-xs text-[#434343]">
                 {currentStep.subtitle}
               </p>
             </div>
@@ -217,9 +217,9 @@ export function HelpMeFindMyTutor({
                         setDailyStudyTime(time);
                         applyChanges({ dailyStudyTime: time });
                       }}
-                      className={`p-3.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer flex items-center justify-between ${isSelected
-                          ? 'bg-[#9333EA] text-white border-[#9333EA] shadow-2xs font-bold'
-                          : 'bg-white text-[#68647D] border-[#E9DDF8] hover:border-[#9333EA]/40 hover:bg-white/80'
+                      className={`p-3.5 rounded-xl border-2 border-[#111111] text-sm font-extrabold transition-all cursor-pointer flex items-center justify-between ${isSelected
+                          ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                          : 'bg-white text-[#111111] hover:bg-[#EEE8FF] shadow-[2px_2px_0_#111111]'
                         }`}
                     >
                       <span>{time}</span>
@@ -243,9 +243,9 @@ export function HelpMeFindMyTutor({
                         setPreferredLanguage(lang);
                         applyChanges({ preferredLanguage: lang });
                       }}
-                      className={`px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${isSelected
-                          ? 'bg-[#9333EA] text-white border-[#9333EA] shadow-2xs font-bold'
-                          : 'bg-white text-[#68647D] border-[#E9DDF8] hover:border-[#9333EA]/40 hover:bg-white/80'
+                      className={`px-4 py-2.5 rounded-xl border-2 border-[#111111] text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 ${isSelected
+                          ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                          : 'bg-white text-[#111111] hover:bg-[#EEE8FF] shadow-[2px_2px_0_#111111]'
                         }`}
                     >
                       <span>{lang}</span>
@@ -273,9 +273,9 @@ export function HelpMeFindMyTutor({
                           setClassId(cls.id);
                           applyChanges({ classId: cls.id });
                         }}
-                        className={`py-2 px-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer text-center truncate ${isSelected
-                            ? 'bg-[#9333EA] text-white border-[#9333EA] shadow-2xs font-extrabold'
-                            : 'bg-white text-[#68647D] border-[#E9DDF8] hover:border-[#9333EA]/40 hover:bg-white/80'
+                        className={`py-2 px-1.5 rounded-xl border-2 border-[#111111] text-xs font-extrabold transition-all cursor-pointer text-center truncate ${isSelected
+                            ? 'bg-[#111111] text-white shadow-[2px_2px_0_#A394C5]'
+                            : 'bg-white text-[#111111] hover:bg-[#EEE8FF]'
                           }`}
                         title={cls.name}
                       >
@@ -299,9 +299,9 @@ export function HelpMeFindMyTutor({
                         setBoardId(b.id);
                         applyChanges({ boardId: b.id });
                       }}
-                      className={`p-3.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center justify-between text-left ${isSelected
-                          ? 'bg-[#9333EA] text-white border-[#9333EA] shadow-2xs font-bold'
-                          : 'bg-white text-[#68647D] border-[#E9DDF8] hover:border-[#9333EA]/40 hover:bg-white/80'
+                      className={`p-3.5 rounded-xl border-2 border-[#111111] text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-between text-left ${isSelected
+                          ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                          : 'bg-white text-[#111111] hover:bg-[#EEE8FF] shadow-[2px_2px_0_#111111]'
                         }`}
                     >
                       <div className="truncate">
@@ -330,9 +330,9 @@ export function HelpMeFindMyTutor({
                         setLanguageWantedToLearn(lang);
                         applyChanges({ languageWantedToLearn: lang });
                       }}
-                      className={`px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${isSelected
-                          ? 'bg-[#9333EA] text-white border-[#9333EA] shadow-2xs font-bold'
-                          : 'bg-white text-[#68647D] border-[#E9DDF8] hover:border-[#9333EA]/40 hover:bg-white/80'
+                      className={`px-4 py-2.5 rounded-xl border-2 border-[#111111] text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 ${isSelected
+                          ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                          : 'bg-white text-[#111111] hover:bg-[#EEE8FF] shadow-[2px_2px_0_#111111]'
                         }`}
                     >
                       <span>{lang}</span>
@@ -345,22 +345,22 @@ export function HelpMeFindMyTutor({
           </div>
 
           {/* Wizard Navigation: Back & Next */}
-          <div className="flex items-center justify-between pt-3 border-t border-[#E9DDF8]">
+          <div className="flex items-center justify-between pt-3 border-t-2 border-[#111111]/15">
             <Button
               type="button"
               variant="outline"
               size="sm"
               disabled={activeStep === 0}
               onClick={() => setActiveStep((prev) => Math.max(0, prev - 1))}
-              className="text-xs flex items-center gap-1 border-[#E9DDF8] text-[#17133A] hover:bg-white rounded-xl"
+              className="text-xs flex items-center gap-1"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               Previous
             </Button>
 
-            <span className="text-xs text-[#68647D] hidden sm:inline">
-              Selected: <strong className="text-[#17133A]">{allClasses.find((c) => c.id === classId)?.name || 'Class'}</strong> •{' '}
-              <strong className="text-[#17133A]">{preferredLanguage}</strong>
+            <span className="text-xs text-[#434343] hidden sm:inline">
+              Selected: <strong className="text-[#111111]">{allClasses.find((c) => c.id === classId)?.name || 'Class'}</strong> •{' '}
+              <strong className="text-[#111111]">{preferredLanguage}</strong>
             </span>
 
             {activeStep < steps.length - 1 ? (
@@ -368,7 +368,7 @@ export function HelpMeFindMyTutor({
                 type="button"
                 size="sm"
                 onClick={() => setActiveStep((prev) => Math.min(steps.length - 1, prev + 1))}
-                className="text-xs flex items-center gap-1 font-bold bg-[#9333EA] hover:bg-[#7E22CE] text-white rounded-xl shadow-xs"
+                className="text-xs flex items-center gap-1"
               >
                 Next Step
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -381,7 +381,7 @@ export function HelpMeFindMyTutor({
                   const target = document.getElementById('results-section');
                   if (target) target.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="text-xs flex items-center gap-1 font-bold bg-[#9333EA] hover:bg-[#7E22CE] text-white rounded-xl shadow-xs"
+                className="text-xs flex items-center gap-1"
               >
                 <Check className="w-3.5 h-3.5" />
                 View Matched Tutors

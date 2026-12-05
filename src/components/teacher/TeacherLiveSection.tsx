@@ -47,8 +47,8 @@ const STATUS_CONFIG = {
 function LiveStatusBadge({ status }: { status: string }) {
   const cfg = STATUS_CONFIG[status as keyof typeof STATUS_CONFIG] || STATUS_CONFIG.scheduled;
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${cfg.color}`}>
-      <span className={`w-2 h-2 rounded-full ${cfg.dot}`} />
+    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border-2 border-[#111111] text-xs font-black uppercase tracking-wider ${cfg.color}`}>
+      <span className={`w-2 h-2 ${cfg.dot}`} />
       {cfg.label}
     </span>
   );
@@ -160,15 +160,15 @@ function TeacherChatPanel({ session, teacherName }: { session: LiveSessionTeache
   };
 
   return (
-    <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between px-3 py-2 border-b border-neutral-200 dark:border-neutral-800">
-        <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5">
+    <div className="flex flex-col h-full bg-white dark:bg-neutral-900">
+      <div className="flex items-center justify-between px-3 py-2 bg-white dark:bg-neutral-900 border-b-2 border-[#111111] dark:border-neutral-800">
+        <span className="text-xs font-black uppercase tracking-wider text-[#111111] dark:text-neutral-300 font-display flex items-center gap-1.5">
           <MessageSquare className="w-3.5 h-3.5" />
           Live Chat
-          <span className="text-neutral-400 font-normal">({messages.length})</span>
+          <span className="text-[#434343] font-bold">({messages.length})</span>
         </span>
         {!chatEnabled && (
-          <span className="text-[10px] text-neutral-400 font-medium">Chat disabled</span>
+          <span className="text-[10px] text-[#434343] font-bold uppercase">Chat disabled</span>
         )}
       </div>
 
@@ -176,38 +176,38 @@ function TeacherChatPanel({ session, teacherName }: { session: LiveSessionTeache
       <div className="flex-1 overflow-y-auto px-3 py-2 space-y-2 min-h-0">
         {loadingMsgs ? (
           <div className="flex items-center justify-center h-20">
-            <Loader2 className="w-5 h-5 animate-spin text-neutral-400" />
+            <Loader2 className="w-5 h-5 animate-spin text-[#434343]" />
           </div>
         ) : messages.length === 0 ? (
-          <div className="text-center py-6 text-xs text-neutral-400">
+          <div className="text-center py-6 text-xs font-medium text-[#434343]">
             No messages yet. Students will appear here once the session is live.
           </div>
         ) : (
           messages.map((msg) => (
             <div key={msg.id} className={`group flex gap-2 ${msg.sender_role === 'teacher' ? 'flex-row-reverse' : ''}`}>
               <div
-                className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${
+                className={`w-6 h-6 rounded-lg border-2 border-[#111111] flex items-center justify-center text-[10px] font-black shrink-0 ${
                   msg.sender_role === 'teacher'
-                    ? 'bg-primary-500 text-white'
-                    : 'bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-200'
+                    ? 'bg-[#9677D9] text-white'
+                    : 'bg-[#FAF8FF] dark:bg-neutral-700 text-[#111111] dark:text-neutral-200'
                 }`}
               >
                 {(msg.sender as { name?: string })?.name?.charAt(0).toUpperCase() || '?'}
               </div>
               <div className={`max-w-[75%] ${msg.sender_role === 'teacher' ? 'items-end' : 'items-start'} flex flex-col`}>
-                <span className={`text-[10px] font-semibold mb-0.5 ${msg.sender_role === 'teacher' ? 'text-right text-primary-600 dark:text-primary-400' : 'text-neutral-500'}`}>
+                <span className={`text-[10px] font-bold mb-0.5 ${msg.sender_role === 'teacher' ? 'text-right text-[#6B45B8] dark:text-primary-400' : 'text-[#434343]'}`}>
                   {msg.sender_role === 'teacher' ? 'You' : (msg.sender as { name?: string })?.name || 'Student'}
                 </span>
-                <div className={`relative rounded-xl px-2.5 py-1.5 text-xs leading-relaxed ${
+                <div className={`relative rounded-lg border-2 border-[#111111] px-2.5 py-1.5 text-xs leading-relaxed ${
                   msg.sender_role === 'teacher'
-                    ? 'bg-primary-500 text-white rounded-tr-none'
-                    : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-tl-none'
+                    ? 'bg-[#111111] text-white'
+                    : 'bg-[#FAF8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200'
                 }`}>
                   {msg.message}
                   {msg.sender_role !== 'teacher' && (
                     <button
                       onClick={() => handleDeleteMessage(msg.id)}
-                      className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 text-white rounded-full items-center justify-center hidden group-hover:flex"
+                      className="absolute -top-2 -right-2 w-5 h-5 bg-red-600 text-white border border-[#111111] items-center justify-center hidden group-hover:flex cursor-pointer"
                       title="Remove message"
                     >
                       <X className="w-3 h-3" />
@@ -222,18 +222,18 @@ function TeacherChatPanel({ session, teacherName }: { session: LiveSessionTeache
       </div>
 
       {/* Send message */}
-      <form onSubmit={handleSend} className="border-t border-neutral-200 dark:border-neutral-800 p-2 flex gap-2">
+      <form onSubmit={handleSend} className="border-t-2 border-[#111111] dark:border-neutral-800 bg-white p-2 flex gap-2">
         <Input
           value={messageText}
           onChange={(e) => setMessageText(e.target.value)}
           placeholder={chatEnabled ? 'Say something to students…' : 'Chat disabled'}
           disabled={!chatEnabled || sending}
           maxLength={500}
-          className="h-8 text-xs rounded-xl"
+          className="h-8 text-xs"
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(e); }}}
         />
-        <Button type="submit" size="sm" disabled={!chatEnabled || sending || !messageText.trim()} className="h-8 w-8 p-0 rounded-xl">
-          {sending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+        <Button type="submit" size="icon" disabled={!chatEnabled || sending || !messageText.trim()} className="h-9 w-9 shrink-0">
+          {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4 stroke-[2.25]" />}
         </Button>
       </form>
     </div>
@@ -292,18 +292,18 @@ function CreateSessionForm({
   return (
     <div className="p-4 sm:p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-bold text-neutral-900 dark:text-white">Create Live Session</h3>
-        <button onClick={onCancel} className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300">
+        <h3 className="text-lg font-black text-[#111111] dark:text-white font-display">Create Live Session</h3>
+        <button onClick={onCancel} className="p-1 rounded-xl border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#EEE8FF] cursor-pointer">
           <X className="w-4 h-4" />
         </button>
       </div>
       <form onSubmit={handleCreate} className="space-y-3">
         <div>
-          <label className="text-xs font-semibold text-neutral-600 dark:text-neutral-400 block mb-1">Channel *</label>
+          <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 font-display block mb-1">Channel *</label>
           <select
             value={channelId}
             onChange={(e) => setChannelId(e.target.value)}
-            className="w-full text-xs h-9 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 text-neutral-900 dark:text-white"
+            className="neo-input w-full text-xs h-9 px-3"
             required
           >
             {channels.map((ch) => (
@@ -312,48 +312,48 @@ function CreateSessionForm({
           </select>
         </div>
         <div>
-          <label className="text-xs font-semibold text-neutral-600 dark:text-neutral-400 block mb-1">Session Title *</label>
+          <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 font-display block mb-1">Session Title *</label>
           <Input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Chapter 5 — Motion & Laws of Physics"
             maxLength={200}
             required
-            className="h-9 text-xs rounded-xl"
+            className="h-9 text-xs"
           />
         </div>
         <div>
-          <label className="text-xs font-semibold text-neutral-600 dark:text-neutral-400 block mb-1">Description</label>
+          <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 font-display block mb-1">Description</label>
           <Textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="What will you cover in this session?"
             rows={2}
             maxLength={500}
-            className="text-xs rounded-xl resize-none"
+            className="text-xs resize-none"
           />
         </div>
         <div>
-          <label className="text-xs font-semibold text-neutral-600 dark:text-neutral-400 block mb-1">Subject</label>
+          <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 font-display block mb-1">Subject</label>
           <Input
             value={subjectName}
             onChange={(e) => setSubjectName(e.target.value)}
             placeholder="e.g. Physics"
-            className="h-9 text-xs rounded-xl"
+            className="h-9 text-xs"
           />
         </div>
         <div>
-          <label className="text-xs font-semibold text-neutral-600 dark:text-neutral-400 block mb-1">Start Time</label>
+          <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 font-display block mb-1">Start Time</label>
           <div className="flex gap-2">
             {(['now', 'later'] as const).map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setScheduleMode(m)}
-                className={`flex-1 text-xs h-8 rounded-xl border font-semibold transition-all ${
+                className={`flex-1 text-xs h-8 rounded-xl border-2 border-[#111111] font-extrabold transition-all cursor-pointer ${
                   scheduleMode === m
-                    ? 'bg-primary-500 text-white border-primary-500'
-                    : 'border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 hover:border-primary-300'
+                    ? 'bg-[#111111] text-white shadow-[2px_2px_0_#A394C5]'
+                    : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-400 hover:bg-[#FAF8FF]'
                 }`}
               >
                 {m === 'now' ? 'Start Immediately' : 'Schedule for Later'}
@@ -366,21 +366,21 @@ function CreateSessionForm({
               value={scheduledAt}
               onChange={(e) => setScheduledAt(e.target.value)}
               min={new Date().toISOString().slice(0, 16)}
-              className="mt-2 w-full text-xs h-9 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 text-neutral-900 dark:text-white"
+              className="neo-input mt-2 w-full text-xs h-9 px-3"
             />
           )}
         </div>
         {error && (
-          <div className="flex items-center gap-2 p-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 text-xs">
+          <div className="flex items-center gap-2 p-2.5 bg-red-50 dark:bg-red-950/30 rounded-xl border-2 border-[#111111] text-red-800 dark:text-red-400 text-xs font-bold">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
             {error}
           </div>
         )}
         <div className="flex gap-2 pt-1">
-          <Button type="button" variant="outline" onClick={onCancel} className="flex-1 rounded-xl text-xs h-9">
+          <Button type="button" variant="outline" onClick={onCancel} className="flex-1 text-xs h-9">
             Cancel
           </Button>
-          <Button type="submit" disabled={creating} className="flex-1 rounded-xl text-xs h-9">
+          <Button type="submit" disabled={creating} className="flex-1 text-xs h-9">
             {creating ? <><Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />Creating…</> : 'Create Session'}
           </Button>
         </div>
@@ -405,13 +405,13 @@ function BroadcastPanel({ session }: { session: LiveSessionTeacherView }) {
 
   return (
     <div className="p-4 space-y-3">
-      <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50">
+      <div className="p-3 bg-white dark:bg-amber-950/30 rounded-xl border-2 border-[#111111] dark:border-amber-900/50">
         <div className="flex items-start gap-2">
-          <Monitor className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-          <div className="text-xs text-amber-800 dark:text-amber-300">
-            <p className="font-bold mb-1">How to broadcast</p>
+          <Monitor className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
+          <div className="text-xs text-amber-900 dark:text-amber-300">
+            <p className="font-black font-display mb-1">How to broadcast</p>
             <p>Open <strong>OBS Studio</strong>, go to Settings → Stream, and set:</p>
-            <ul className="list-disc list-inside mt-1 space-y-0.5 text-amber-700 dark:text-amber-400">
+            <ul className="list-disc list-inside mt-1 space-y-0.5 text-amber-800 dark:text-amber-400">
               <li>Service: <strong>Custom</strong></li>
               <li>Server: the RTMP URL below</li>
               <li>Stream Key: the key below</li>
@@ -424,31 +424,31 @@ function BroadcastPanel({ session }: { session: LiveSessionTeacherView }) {
       <div className="space-y-2">
         <div>
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">RTMP Server URL</span>
+            <span className="text-[10px] font-black uppercase tracking-wider text-[#111111] font-display">RTMP Server URL</span>
             <CopyButton value={rtmpUrl} label="URL" />
           </div>
-          <div className="font-mono text-xs bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl px-3 py-2 text-neutral-700 dark:text-neutral-300 select-all break-all">
+          <div className="font-mono text-xs bg-white dark:bg-neutral-900 rounded-xl border-2 border-[#111111] px-3 py-2 text-[#111111] dark:text-neutral-300 select-all break-all">
             {rtmpUrl}
           </div>
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">Stream Key</span>
+            <span className="text-[10px] font-black uppercase tracking-wider text-[#111111] font-display">Stream Key</span>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setShowKey(!showKey)}
-                className="text-xs text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300"
+                className="text-xs font-bold text-[#434343] hover:text-[#111111] dark:hover:text-neutral-300 cursor-pointer"
               >
                 {showKey ? 'Hide' : 'Show'}
               </button>
               <CopyButton value={streamKey} label="Key" />
             </div>
           </div>
-          <div className="font-mono text-xs bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl px-3 py-2 text-neutral-700 dark:text-neutral-300 select-all break-all">
+          <div className="font-mono text-xs bg-white dark:bg-neutral-900 rounded-xl border-2 border-[#111111] px-3 py-2 text-[#111111] dark:text-neutral-300 select-all break-all">
             {showKey ? streamKey : '•'.repeat(Math.min(streamKey.length, 40))}
           </div>
-          <p className="text-[10px] text-red-500 dark:text-red-400 mt-1">
+          <p className="text-[10px] font-bold text-red-600 dark:text-red-400 mt-1">
             ⚠ Keep this key private. Never share it with students.
           </p>
         </div>
@@ -534,29 +534,29 @@ function ActiveSessionCard({
   const isActive = session.status === 'live' || session.status === 'idle' || session.status === 'starting';
 
   return (
-    <Card className="border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden">
+    <Card className="neo-container overflow-hidden">
       {/* Header */}
-      <div className={`px-4 py-3 flex items-center justify-between ${
-        session.status === 'live' ? 'bg-red-500/10 dark:bg-red-950/30 border-b border-red-200/50 dark:border-red-900/50'
-        : session.status === 'starting' ? 'bg-amber-500/10 border-b border-amber-200/50 dark:border-amber-900/50'
-        : 'bg-neutral-50 dark:bg-neutral-900/50 border-b border-neutral-200 dark:border-neutral-800'
+      <div className={`px-4 py-3 flex items-center justify-between rounded-t-[14px] border-b-[3px] border-[#111111] ${
+        session.status === 'live' ? 'bg-red-50 dark:bg-red-950/30'
+        : session.status === 'starting' ? 'bg-amber-50'
+        : 'bg-white dark:bg-neutral-900/50'
       }`}>
         <div className="flex items-center gap-2.5 min-w-0">
           <LiveStatusBadge status={session.status} />
           <div className="min-w-0">
-            <p className="text-sm font-bold text-neutral-900 dark:text-white truncate">{session.title}</p>
+            <p className="text-sm font-black text-[#111111] dark:text-white font-display truncate">{session.title}</p>
             {session.subject_name && (
-              <p className="text-xs text-neutral-500">{session.subject_name}</p>
+              <p className="text-xs font-semibold text-[#434343]">{session.subject_name}</p>
             )}
           </div>
         </div>
         <div className="flex items-center gap-3 shrink-0">
-          <div className="flex items-center gap-1 text-xs text-neutral-500">
+          <div className="flex items-center gap-1 text-xs font-bold text-[#111111]">
             <Users className="w-3.5 h-3.5" />
             <span>{session.viewer_count}</span>
           </div>
           {session.started_at && (
-            <div className="flex items-center gap-1 text-xs text-neutral-500">
+            <div className="flex items-center gap-1 text-xs font-bold text-[#111111]">
               <Clock className="w-3.5 h-3.5" />
               <span>{formatTime(session.started_at)}</span>
             </div>
@@ -567,41 +567,41 @@ function ActiveSessionCard({
       <CardContent className="p-0">
         <div className="flex flex-col lg:flex-row">
           {/* Left: Controls */}
-          <div className="flex-1 p-4 space-y-3 lg:border-r border-neutral-200 dark:border-neutral-800">
+          <div className="flex-1 p-4 space-y-3 lg:border-r-2 border-[#111111] dark:border-neutral-800">
             {/* Status info */}
             {session.status === 'scheduled' && (
-              <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 text-xs text-blue-700 dark:text-blue-300">
-                <p className="font-semibold">Session ready to go live</p>
-                <p className="mt-0.5 text-blue-600 dark:text-blue-400">Click <strong>Go Live</strong> to create your Mux stream and get your OBS stream key.</p>
+              <div className="p-3 bg-white dark:bg-blue-950/30 rounded-xl border-2 border-[#111111] text-xs text-[#111111] dark:text-blue-300">
+                <p className="font-black font-display">Session ready to go live</p>
+                <p className="mt-0.5 text-[#434343] dark:text-blue-400">Click <strong>Go Live</strong> to create your Mux stream and get your OBS stream key.</p>
                 {session.scheduled_start_at && (
-                  <p className="mt-1 text-blue-500">Scheduled: {new Date(session.scheduled_start_at).toLocaleString()}</p>
+                  <p className="mt-1 font-bold text-[#6B45B8]">Scheduled: {new Date(session.scheduled_start_at).toLocaleString()}</p>
                 )}
               </div>
             )}
 
             {session.status === 'starting' && (
-              <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50 text-xs text-amber-700 dark:text-amber-300">
-                <p className="font-semibold flex items-center gap-1.5"><Loader2 className="w-3.5 h-3.5 animate-spin" /> Waiting for your broadcast…</p>
+              <div className="p-3 bg-white dark:bg-amber-950/30 rounded-xl border-2 border-[#111111] text-xs text-amber-950 dark:text-amber-300">
+                <p className="font-black font-display flex items-center gap-1.5"><Loader2 className="w-3.5 h-3.5 animate-spin" /> Waiting for your broadcast…</p>
                 <p className="mt-0.5">Enter your stream key in OBS and start streaming. The session will go LIVE automatically once Mux detects your stream.</p>
               </div>
             )}
 
             {session.status === 'live' && (
-              <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50 text-xs text-emerald-700 dark:text-emerald-300">
-                <p className="font-semibold flex items-center gap-1.5"><Wifi className="w-3.5 h-3.5" /> You are live!</p>
+              <div className="p-3 bg-white dark:bg-emerald-950/30 rounded-xl border-2 border-[#111111] text-xs text-emerald-950 dark:text-emerald-300">
+                <p className="font-black font-display flex items-center gap-1.5"><Wifi className="w-3.5 h-3.5" /> You are live!</p>
                 <p className="mt-0.5">{session.viewer_count} student{session.viewer_count !== 1 ? 's' : ''} watching. Mux has confirmed your stream is active.</p>
               </div>
             )}
 
             {session.status === 'idle' && (
-              <div className="p-3 rounded-xl bg-orange-50 dark:bg-orange-950/30 border border-orange-100 dark:border-orange-900/50 text-xs text-orange-700 dark:text-orange-300">
-                <p className="font-semibold flex items-center gap-1.5"><WifiOff className="w-3.5 h-3.5" /> Stream disconnected</p>
+              <div className="p-3 bg-white dark:bg-orange-950/30 rounded-xl border-2 border-[#111111] text-xs text-orange-950 dark:text-orange-300">
+                <p className="font-black font-display flex items-center gap-1.5"><WifiOff className="w-3.5 h-3.5" /> Stream disconnected</p>
                 <p className="mt-0.5">Your broadcast stopped. Re-connect in OBS to resume — you have 60 seconds before the session auto-ends.</p>
               </div>
             )}
 
             {error && (
-              <div className="flex items-center gap-2 p-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 text-xs">
+              <div className="flex items-center gap-2 p-2.5 bg-red-50 dark:bg-red-950/30 rounded-xl border-2 border-[#111111] text-red-800 dark:text-red-400 text-xs font-bold">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 {error}
               </div>
@@ -610,7 +610,7 @@ function ActiveSessionCard({
             {/* Actions */}
             <div className="flex flex-wrap gap-2">
               {session.status === 'scheduled' && (
-                <Button onClick={handleGoLive} disabled={goingLive} className="rounded-xl text-sm flex-1 sm:flex-none">
+                <Button onClick={handleGoLive} disabled={goingLive} className="text-sm flex-1 sm:flex-none">
                   {goingLive ? <><Loader2 className="w-4 h-4 mr-1.5 animate-spin" />Creating Stream…</> : <><Radio className="w-4 h-4 mr-1.5" />Go Live</>}
                 </Button>
               )}
@@ -619,11 +619,11 @@ function ActiveSessionCard({
                 <Button
                   variant="outline"
                   onClick={() => setShowBroadcast(!showBroadcast)}
-                  className="rounded-xl text-xs"
+                  className="text-xs"
                 >
-                  <Monitor className="w-3.5 h-3.5 mr-1.5" />
+                  <Monitor className="w-4 h-4 mr-1.5" />
                   {showBroadcast ? 'Hide' : 'Show'} OBS Setup
-                  {showBroadcast ? <ChevronUp className="w-3 h-3 ml-1" /> : <ChevronDown className="w-3 h-3 ml-1" />}
+                  {showBroadcast ? <ChevronUp className="w-4 h-4 stroke-[2.5] ml-1.5" /> : <ChevronDown className="w-4 h-4 stroke-[2.5] ml-1.5" />}
                 </Button>
               )}
 
@@ -631,7 +631,7 @@ function ActiveSessionCard({
                 <Button
                   onClick={handleEnd}
                   disabled={ending}
-                  className={`rounded-xl text-xs ${endConfirm ? 'bg-red-600 hover:bg-red-700 border-red-600' : 'bg-red-100 dark:bg-red-950/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900/50 hover:bg-red-200'}`}
+                  className={`text-xs ${endConfirm ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-red-100 dark:bg-red-950/30 text-red-800 dark:text-red-400 hover:bg-red-200'}`}
                 >
                   {ending ? (
                     <><Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" />Ending…</>
@@ -643,7 +643,7 @@ function ActiveSessionCard({
                 </Button>
               )}
               {endConfirm && !ending && (
-                <Button variant="outline" onClick={() => setEndConfirm(false)} className="rounded-xl text-xs">
+                <Button variant="outline" onClick={() => setEndConfirm(false)} className="text-xs">
                   Cancel
                 </Button>
               )}
@@ -651,23 +651,23 @@ function ActiveSessionCard({
 
             {/* OBS Broadcast Setup */}
             {showBroadcast && (session.status !== 'scheduled') && (
-              <div className="rounded-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden">
+              <div className="rounded-xl border-2 border-[#111111]">
                 <BroadcastPanel session={session} />
               </div>
             )}
           </div>
 
           {/* Right: Chat */}
-          <div className="w-full lg:w-80 border-t lg:border-t-0 border-neutral-200 dark:border-neutral-800">
+          <div className="w-full lg:w-80 border-t-2 lg:border-t-0 border-[#111111] dark:border-neutral-800">
             <div
-              className="px-3 py-2 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between cursor-pointer lg:cursor-default"
+              className="px-3 py-2 border-b-2 border-[#111111] dark:border-neutral-800 bg-white flex items-center justify-between cursor-pointer lg:cursor-default"
               onClick={() => setChatExpanded(!chatExpanded)}
             >
-              <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5">
+              <span className="text-xs font-black uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300 flex items-center gap-1.5">
                 <MessageSquare className="w-3.5 h-3.5" />
                 Live Chat
               </span>
-              <ChevronDown className={`w-3.5 h-3.5 text-neutral-400 lg:hidden transition-transform ${chatExpanded ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-4 h-4 stroke-[2.5] text-[#111111] lg:hidden transition-transform ${chatExpanded ? 'rotate-180' : ''}`} />
             </div>
             {chatExpanded && (
               <div className="h-64 lg:h-80 flex flex-col">
@@ -722,16 +722,16 @@ export function TeacherLiveSection({ teacherId, channels }: TeacherLiveSectionPr
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-            <Radio className="w-5 h-5 text-red-500" />
+          <h2 className="text-xl sm:text-2xl font-black text-[#111111] dark:text-white font-display flex items-center gap-2">
+            <Radio className="w-5 h-5 text-red-600" />
             Live Classes
           </h2>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+          <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-0.5">
             Broadcast live lessons to your subscribed students
           </p>
         </div>
         {!showCreate && channels.length > 0 && (
-          <Button onClick={() => setShowCreate(true)} size="sm" className="rounded-xl text-xs gap-1.5">
+          <Button onClick={() => setShowCreate(true)} size="sm" className="text-xs gap-1.5">
             <Plus className="w-3.5 h-3.5" />
             New Live Session
           </Button>
@@ -740,18 +740,18 @@ export function TeacherLiveSection({ teacherId, channels }: TeacherLiveSectionPr
 
       {/* No channels warning */}
       {channels.length === 0 && (
-        <Card className="rounded-2xl border border-neutral-200 dark:border-neutral-800">
+        <Card variant="secondary">
           <CardContent className="p-6 text-center">
-            <Video className="w-10 h-10 text-neutral-300 dark:text-neutral-700 mx-auto mb-3" />
-            <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-300">No Channels Yet</p>
-            <p className="text-xs text-neutral-500 mt-1">Create a channel first before starting a live session.</p>
+            <Video className="w-10 h-10 text-[#111111] dark:text-neutral-700 mx-auto mb-3" />
+            <p className="text-base font-black font-display text-[#111111] dark:text-neutral-300">No Channels Yet</p>
+            <p className="text-xs font-medium text-[#434343] mt-1">Create a channel first before starting a live session.</p>
           </CardContent>
         </Card>
       )}
 
       {/* Create Form */}
       {showCreate && (
-        <Card className="rounded-2xl border border-primary-200 dark:border-primary-900/50 shadow-lg">
+        <Card className="neo-container overflow-hidden">
           <CardContent className="p-0">
             <CreateSessionForm
               channels={channels}
@@ -765,14 +765,14 @@ export function TeacherLiveSection({ teacherId, channels }: TeacherLiveSectionPr
       {/* Loading */}
       {loading && (
         <div className="flex items-center justify-center py-10">
-          <Loader2 className="w-6 h-6 animate-spin text-neutral-400" />
+          <Loader2 className="w-6 h-6 animate-spin text-[#9677D9]" />
         </div>
       )}
 
       {/* Active Sessions */}
       {!loading && activeSessions.length > 0 && (
         <div className="space-y-3">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Active & Scheduled</h3>
+          <h3 className="text-xs font-black uppercase tracking-wider text-[#111111] dark:text-neutral-400 font-display">Active & Scheduled</h3>
           {activeSessions.map((session) => (
             <ActiveSessionCard
               key={session.id}
@@ -787,16 +787,16 @@ export function TeacherLiveSection({ teacherId, channels }: TeacherLiveSectionPr
 
       {/* Empty state */}
       {!loading && activeSessions.length === 0 && !showCreate && channels.length > 0 && (
-        <Card className="rounded-2xl border border-neutral-200 dark:border-neutral-800 border-dashed">
+        <Card className="neo-container overflow-hidden">
           <CardContent className="p-8 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-100 dark:border-red-900/50 flex items-center justify-center mx-auto mb-3">
-              <Radio className="w-7 h-7 text-red-500" />
+            <div className="w-14 h-14 bg-red-50 dark:bg-red-950/30 rounded-xl border-2 border-[#111111] flex items-center justify-center mx-auto mb-3">
+              <Radio className="w-7 h-7 text-red-600" />
             </div>
-            <p className="text-sm font-bold text-neutral-700 dark:text-neutral-300">No Active Live Sessions</p>
-            <p className="text-xs text-neutral-500 mt-1 max-w-sm mx-auto">
+            <p className="text-lg font-black text-[#111111] dark:text-neutral-300 font-display">No Active Live Sessions</p>
+            <p className="text-xs font-medium text-[#434343] mt-1 max-w-sm mx-auto">
               Start a live class session to broadcast to your students in real time. They&apos;ll be notified immediately.
             </p>
-            <Button onClick={() => setShowCreate(true)} size="sm" className="mt-4 rounded-xl gap-1.5">
+            <Button onClick={() => setShowCreate(true)} size="sm" className="mt-4 gap-1.5">
               <Plus className="w-3.5 h-3.5" />
               Create Your First Live Session
             </Button>
@@ -807,11 +807,11 @@ export function TeacherLiveSection({ teacherId, channels }: TeacherLiveSectionPr
       {/* Past Sessions */}
       {!loading && endedSessions.length > 0 && (
         <div className="space-y-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Recent Sessions</h3>
+          <h3 className="text-xs font-black uppercase tracking-wider text-[#111111] dark:text-neutral-400 font-display">Recent Sessions</h3>
           {endedSessions.map((session) => (
             <div
               key={session.id}
-              className="p-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-between gap-3"
+              className="p-3 neo-card-secondary bg-white dark:bg-neutral-900/30 flex items-center justify-between gap-3"
             >
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-300 truncate">{session.title}</p>

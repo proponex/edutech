@@ -1,38 +1,38 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import {
   GraduationCap,
   BookOpen,
   ArrowRight,
   ChevronRight,
-  ChevronLeft,
-  Atom,
-  Calculator,
-  Pencil,
-  Book,
-  Sprout,
   Play,
   Clock,
-  Sparkles,
-  Layers,
-  CheckCircle2,
-  Star,
-  Award,
-  Compass,
-  Smile,
-  Sun,
+  Atom,
 } from 'lucide-react';
-import { Profile, ChannelItem, ClassItem, BannerItem } from '@/types';
+import { Profile, ChannelItem, ClassItem, BannerItem, ChannelSubscription } from '@/types';
+import { DEFAULT_CLASSES } from '@/lib/teacher-service';
+import { doesBannerMatchPlacement } from '@/lib/banner-placement';
+import { SemicircularBookshelf } from '@/components/student/SemicircularBookshelf';
+import { SelectedClassCourses } from '@/components/student/SelectedClassCourses';
+import {
+  ClassChannelWithMeta,
+  doesChannelMatchClass,
+} from '@/components/student/bookshelf-theme';
 
 interface PrepnxStudentHomeProps {
   profile: Profile | null;
   studentId: string;
   allClasses: ClassItem[];
+  initialBanners?: BannerItem[];
+  initialClassId?: string;
+  subscriptions?: {
+    subscription: ChannelSubscription;
+    channel: ChannelItem | null;
+  }[];
   onOpenProfile: () => void;
   onLogout: () => void;
 }
@@ -51,76 +51,60 @@ interface WatchHistoryItem {
   updated_at?: string;
 }
 
-const DEFAULT_BANNER: BannerItem = {
-  id: '251b8f79-0eed-4edf-bafa-c75893d211df',
-  title: 'Learn • Practice • Achieve',
-  description: 'Live Classes, Recorded Lessons, Tests & More for School and Competitive Exams.',
-  image_url: 'https://dkvmkywtqaahtvwrkahe.supabase.co/storage/v1/object/public/banners/uploads/1788596661874-1iju6n.png',
-  storage_path: 'uploads/1788596661874-1iju6n.png',
-  display_order: 1,
-  is_active: true,
-};
-
-export interface ClassCardItem {
+interface RawHomeChannelRow {
   id: string;
-  name: string; // "LKG", "UKG", "Class 1", ... "Class 12"
-  grade: string;
-  stage: string;
-  iconName: 'sun' | 'smile' | 'star' | 'book' | 'compass' | 'layers' | 'award' | 'cap';
+  teacher_id: string;
+  class_id: string | null;
+  name: string;
+  description: string | null;
+  photo_url: string | null;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+  class?: { id: string; name: string; display_order: number } | null;
+  channel_classes?: Array<{ class_id: string }> | null;
+  channel_specializations?: Array<{ subject_name: string }> | null;
 }
 
-export const SEPARATE_CLASSES: ClassCardItem[] = [
-  { id: 'lkg', name: 'LKG', grade: 'Pre-K', stage: 'Early Years', iconName: 'sun' },
-  { id: 'ukg', name: 'UKG', grade: 'Kindergarten', stage: 'Early Years', iconName: 'smile' },
-  { id: 'class-1', name: 'Class 1', grade: 'Grade 1', stage: 'Primary School', iconName: 'star' },
-  { id: 'class-2', name: 'Class 2', grade: 'Grade 2', stage: 'Primary School', iconName: 'star' },
-  { id: 'class-3', name: 'Class 3', grade: 'Grade 3', stage: 'Primary School', iconName: 'book' },
-  { id: 'class-4', name: 'Class 4', grade: 'Grade 4', stage: 'Primary School', iconName: 'book' },
-  { id: 'class-5', name: 'Class 5', grade: 'Grade 5', stage: 'Primary School', iconName: 'book' },
-  { id: 'class-6', name: 'Class 6', grade: 'Grade 6', stage: 'Middle School', iconName: 'compass' },
-  { id: 'class-7', name: 'Class 7', grade: 'Grade 7', stage: 'Middle School', iconName: 'compass' },
-  { id: 'class-8', name: 'Class 8', grade: 'Grade 8', stage: 'Middle School', iconName: 'layers' },
-  { id: 'class-9', name: 'Class 9', grade: 'Grade 9', stage: 'High School', iconName: 'award' },
-  { id: 'class-10', name: 'Class 10', grade: 'Grade 10', stage: 'Board Exams', iconName: 'award' },
-  { id: 'class-11', name: 'Class 11', grade: 'Grade 11', stage: 'Senior Secondary', iconName: 'cap' },
-  { id: 'class-12', name: 'Class 12', grade: 'Grade 12', stage: 'Higher Secondary', iconName: 'cap' },
-];
-
-function renderClassIcon(iconName: string, isSelected: boolean) {
-  const iconClass = isSelected ? 'w-6 h-6 text-white stroke-[2.2]' : 'w-5 h-5 text-[#6244A6] stroke-[2]';
-  switch (iconName) {
-    case 'sun':
-      return <Sun className={iconClass} />;
-    case 'smile':
-      return <Smile className={iconClass} />;
-    case 'star':
-      return <Star className={iconClass} />;
-    case 'book':
-      return <BookOpen className={iconClass} />;
-    case 'compass':
-      return <Compass className={iconClass} />;
-    case 'layers':
-      return <Layers className={iconClass} />;
-    case 'award':
-      return <Award className={iconClass} />;
-    case 'cap':
-    default:
-      return <GraduationCap className={iconClass} />;
+function findInitialClass(
+  availableClasses: ClassItem[],
+  initialClassId?: string,
+  profileClassId?: string | null
+): ClassItem | null {
+  if (availableClasses.length === 0) return null;
+  if (initialClassId) {
+    const byInitial = availableClasses.find((c) => c.id === initialClassId);
+    if (byInitial) return byInitial;
   }
+  if (profileClassId) {
+    const byProfile = availableClasses.find((c) => c.id === profileClassId);
+    if (byProfile) return byProfile;
+  }
+  const c12 = availableClasses.find((c) => c.name.toLowerCase().includes('12'));
+  return c12 || availableClasses[availableClasses.length - 1] || availableClasses[0];
 }
 
 export function PrepnxStudentHome({
   profile,
-  studentId,
   allClasses,
-  onOpenProfile,
-  onLogout,
+  initialBanners,
+  initialClassId,
+  subscriptions = [],
 }: PrepnxStudentHomeProps) {
-  const router = useRouter();
   const supabase = createClient();
 
-  // 1. Banners from Supabase database
-  const [banners, setBanners] = useState<BannerItem[]>([DEFAULT_BANNER]);
+  // Dynamic database classes ordered cleanly (never hardcoded)
+  const availableClasses = useMemo(() => {
+    const active = (allClasses || []).filter((c) => c.is_active !== false);
+    const source = active.length > 0 ? active : DEFAULT_CLASSES;
+    return [...source].sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0));
+  }, [allClasses]);
+
+  // 1. Banners from Supabase database filtered strictly for Student Home Page
+  const [banners, setBanners] = useState<BannerItem[]>(() =>
+    (initialBanners ?? []).filter((b) => doesBannerMatchPlacement(b, 'home'))
+  );
+  const [bannersLoading, setBannersLoading] = useState<boolean>(() => initialBanners === undefined);
   const [heroSlideIdx, setHeroSlideIdx] = useState(0);
   const [isHeroPaused, setIsHeroPaused] = useState(false);
   const autoResumeTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -145,90 +129,296 @@ export function PrepnxStudentHome({
     };
   }, []);
 
-  // 2. Channels loaded from Supabase
-  const [channels, setChannels] = useState<ChannelItem[]>([]);
-  const [selectedPill, setSelectedPill] = useState<string>('Class 12');
+  // 2. 3D Bookshelf & Dynamic Class Courses State
+  const initialClassItem = useMemo(
+    () => findInitialClass(availableClasses, initialClassId, profile?.class_id),
+    [availableClasses, initialClassId, profile?.class_id]
+  );
+  const [focusState, setFocusState] = useState<{ id: string; prevId: string }>(() => {
+    const startId = initialClassItem?.id || '';
+    return { id: startId, prevId: startId };
+  });
+  const [selectedClassId, setSelectedClassId] = useState<string>(() => initialClassItem?.id || '');
+  const [clickPop, setClickPop] = useState<{ classId: string; pulse: number }>({
+    classId: '',
+    pulse: 0,
+  });
 
-  // Semicircle Carousel Track Refs & Transforms State
-  const carouselTrackRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const [cardTransforms, setCardTransforms] = useState<Record<string, { y: number; rot: number; scale: number }>>({});
+  const [selectedCourses, setSelectedCourses] = useState<ClassChannelWithMeta[]>([]);
+  const [coursesLoading, setCoursesLoading] = useState<boolean>(true);
+  const [courseCountsByClassId, setCourseCountsByClassId] = useState<Record<string, number>>({});
 
-  const updateArcTransforms = useCallback(() => {
-    const track = carouselTrackRef.current;
-    if (!track) return;
-    const trackRect = track.getBoundingClientRect();
-    const centerX = trackRect.left + trackRect.width / 2;
-    const maxRadius = Math.max(trackRect.width * 0.44, 200);
+  // Refs for unmount and stale-request cancellation
+  const mountedRef = useRef(true);
+  const latestCourseRequestIdRef = useRef(0);
 
-    const newTransforms: Record<string, { y: number; rot: number; scale: number }> = {};
-
-    SEPARATE_CLASSES.forEach((cls) => {
-      const el = cardRefs.current[cls.id];
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const cardCenter = rect.left + rect.width / 2;
-      const offset = (cardCenter - centerX) / maxRadius;
-      const clamped = Math.max(-1.4, Math.min(1.4, offset));
-
-      // Semicircle arc formula: cards in the center crest upwards, while side cards curve down along the arc
-      const y = Math.min(38, Math.pow(clamped, 2) * 26);
-      const rot = clamped * 6.5;
-      const scale = Math.max(0.88, 1.05 - Math.abs(clamped) * 0.1);
-
-      newTransforms[cls.id] = { y, rot, scale };
-    });
-
-    setCardTransforms(newTransforms);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
   }, []);
 
+  const focusedClassId = useMemo(() => {
+    if (focusState.id && availableClasses.some((c) => c.id === focusState.id)) {
+      return focusState.id;
+    }
+    return initialClassItem?.id || '';
+  }, [availableClasses, focusState.id, initialClassItem?.id]);
+
+  const prevFocusedClassId = useMemo(() => {
+    if (focusState.prevId && availableClasses.some((c) => c.id === focusState.prevId)) {
+      return focusState.prevId;
+    }
+    return focusedClassId;
+  }, [availableClasses, focusState.prevId, focusedClassId]);
+
+  const focusedIndex = useMemo(() => {
+    const idx = availableClasses.findIndex((c) => c.id === focusedClassId);
+    return idx >= 0 ? idx : 0;
+  }, [availableClasses, focusedClassId]);
+
+  const prevFocusedIndex = useMemo(() => {
+    const idx = availableClasses.findIndex((c) => c.id === prevFocusedClassId);
+    return idx >= 0 ? idx : focusedIndex;
+  }, [availableClasses, prevFocusedClassId, focusedIndex]);
+
+  const selectedClass = useMemo(() => {
+    if (selectedClassId) {
+      const matched = availableClasses.find((c) => c.id === selectedClassId);
+      if (matched) return matched;
+    }
+    return initialClassItem || availableClasses[0] || null;
+  }, [availableClasses, selectedClassId, initialClassItem]);
+
+  // Fast active subscription channel-ID set for preserving Paid/Subscribed indicators
+  const activeSubscribedChannelIds = useMemo(() => {
+    const set = new Set<string>();
+    const now = new Date();
+    for (const item of subscriptions) {
+      const sub = item.subscription;
+      if (!sub) continue;
+      const notExpired = !sub.expires_at || new Date(sub.expires_at) > now;
+      if (sub.status === 'active' && notExpired && sub.channel_id) {
+        set.add(sub.channel_id);
+      }
+    }
+    return set;
+  }, [subscriptions]);
+
+  // Fetch active courses strictly for the selected class (race-safe with monotonic request ID)
+  const fetchCoursesForClass = useCallback(
+    async (targetClass: ClassItem) => {
+      const reqId = ++latestCourseRequestIdRef.current;
+      setCoursesLoading(true);
+
+      try {
+        const { data: rawChannels, error } = await supabase
+          .from('channels')
+          .select(`
+            id, teacher_id, class_id, name, description, photo_url, is_active, created_at, updated_at,
+            class:classes(id, name, display_order),
+            channel_classes(class_id),
+            channel_specializations(subject_name)
+          `)
+          .eq('is_active', true)
+          .order('created_at', { ascending: false });
+
+        if (!mountedRef.current || reqId !== latestCourseRequestIdRef.current) return;
+
+        if (error || !rawChannels) {
+          setSelectedCourses([]);
+          setCoursesLoading(false);
+          return;
+        }
+
+        const matchedRaw = (rawChannels as unknown as RawHomeChannelRow[]).filter((ch) =>
+          doesChannelMatchClass(ch, targetClass)
+        );
+
+        const teacherIds = Array.from(
+          new Set(matchedRaw.map((ch) => ch.teacher_id).filter(Boolean))
+        );
+        const channelIds = matchedRaw.map((ch) => ch.id);
+
+        const teacherNameMap: Record<string, string> = {};
+        const minPricingMap: Record<string, number> = {};
+
+        if (teacherIds.length > 0 && channelIds.length > 0) {
+          const [teachersRes, pricingRes] = await Promise.all([
+            supabase.from('teachers').select('id, name').in('id', teacherIds),
+            supabase
+              .from('teacher_content_pricing')
+              .select('channel_id, scope, amount_paise, is_active')
+              .in('channel_id', channelIds)
+              .eq('is_active', true),
+          ]);
+
+          if (!mountedRef.current || reqId !== latestCourseRequestIdRef.current) return;
+
+          if (!teachersRes.error && teachersRes.data) {
+            for (const t of teachersRes.data as Array<{ id: string; name: string }>) {
+              if (t.id && t.name) {
+                teacherNameMap[t.id] = t.name;
+              }
+            }
+          }
+
+          if (!pricingRes.error && pricingRes.data) {
+            for (const p of pricingRes.data as Array<{
+              channel_id: string;
+              amount_paise: number;
+            }>) {
+              const paise = Number(p.amount_paise);
+              if (p.channel_id && paise > 0) {
+                const studentPaise = Math.round(paise * 1.2);
+                const prevMin = minPricingMap[p.channel_id];
+                if (prevMin === undefined || studentPaise < prevMin) {
+                  minPricingMap[p.channel_id] = studentPaise;
+                }
+              }
+            }
+          }
+        }
+
+        const enriched: ClassChannelWithMeta[] = matchedRaw.map((ch) => {
+          const specs = (ch.channel_specializations || []).map((s) => s.subject_name);
+          const minStudentPaise = minPricingMap[ch.id] ?? null;
+
+          return {
+            id: ch.id,
+            teacher_id: ch.teacher_id,
+            class_id: ch.class_id || undefined,
+            class: ch.class
+              ? {
+                  id: ch.class.id,
+                  name: ch.class.name,
+                  display_order: ch.class.display_order,
+                  is_active: true,
+                }
+              : undefined,
+            name: ch.name,
+            description: ch.description || '',
+            photo_url: ch.photo_url,
+            is_active: ch.is_active,
+            created_at: ch.created_at,
+            updated_at: ch.updated_at,
+            specializations: specs,
+            teacherName: teacherNameMap[ch.teacher_id] || 'Prepnx Faculty',
+            minStudentMonthlyPaise: minStudentPaise,
+            hasPaidPlan: minStudentPaise !== null && minStudentPaise > 0,
+            isSubscribed: activeSubscribedChannelIds.has(ch.id),
+          };
+        });
+
+        if (!mountedRef.current || reqId !== latestCourseRequestIdRef.current) return;
+        setSelectedCourses(enriched);
+      } catch {
+        if (!mountedRef.current || reqId !== latestCourseRequestIdRef.current) return;
+        setSelectedCourses([]);
+      } finally {
+        if (mountedRef.current && reqId === latestCourseRequestIdRef.current) {
+          setCoursesLoading(false);
+        }
+      }
+    },
+    [supabase, activeSubscribedChannelIds]
+  );
+
+  // Compute course counts per class across active DB channels (populates book inside-page stamps)
   useEffect(() => {
-    updateArcTransforms();
-    const handleResize = () => updateArcTransforms();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [updateArcTransforms]);
+    let ignore = false;
+    async function loadClassCourseCounts() {
+      try {
+        const { data, error } = await supabase
+          .from('channels')
+          .select('id, name, class_id, class:classes(id, name), channel_classes(class_id)')
+          .eq('is_active', true);
 
-  const handleTrackScroll = () => {
-    updateArcTransforms();
-  };
+        if (ignore || error || !data) return;
 
-  const scrollToCard = useCallback((id: string, smooth = true) => {
-    const track = carouselTrackRef.current;
-    const el = cardRefs.current[id];
-    if (track && el) {
-      const targetScroll = el.offsetLeft - track.offsetWidth / 2 + el.offsetWidth / 2;
-      track.scrollTo({ left: targetScroll, behavior: smooth ? 'smooth' : 'auto' });
-      setTimeout(updateArcTransforms, 180);
+        const counts: Record<string, number> = {};
+        for (const cls of availableClasses) {
+          counts[cls.id] = 0;
+        }
+
+        for (const ch of data as unknown as RawHomeChannelRow[]) {
+          for (const cls of availableClasses) {
+            if (doesChannelMatchClass(ch, cls)) {
+              counts[cls.id] = (counts[cls.id] || 0) + 1;
+            }
+          }
+        }
+        setCourseCountsByClassId(counts);
+      } catch {
+        // Non-blocking metadata
+      }
     }
-  }, [updateArcTransforms]);
+    if (availableClasses.length > 0) {
+      loadClassCourseCounts();
+    }
+    return () => {
+      ignore = true;
+    };
+  }, [availableClasses, supabase]);
 
-  // Center selected card when selectedPill changes
+  // Initial course load when selectedClass becomes available
+  const hasLoadedInitialCoursesRef = useRef(false);
   useEffect(() => {
-    const item = SEPARATE_CLASSES.find((c) => c.name === selectedPill);
-    if (item) {
-      scrollToCard(item.id, true);
+    if (selectedClass && !hasLoadedInitialCoursesRef.current) {
+      hasLoadedInitialCoursesRef.current = true;
+      fetchCoursesForClass(selectedClass);
     }
-  }, [selectedPill, scrollToCard]);
+  }, [selectedClass, fetchCoursesForClass]);
 
-  const handleScrollTrack = (direction: 'left' | 'right') => {
-    const track = carouselTrackRef.current;
-    if (track) {
-      track.scrollBy({ left: direction === 'left' ? -260 : 260, behavior: 'smooth' });
-      setTimeout(updateArcTransforms, 200);
-    }
-  };
+  // Update centered book highlight cleanly as the user scrolls horizontally across the shelf
+  const handleScrollFocusChange = useCallback(
+    (classItem: ClassItem) => {
+      setFocusState((prev) =>
+        prev.id === classItem.id
+          ? prev
+          : { id: classItem.id, prevId: prev.id || focusedClassId }
+      );
+    },
+    [focusedClassId]
+  );
 
-  const handleCardClick = (cls: ClassCardItem) => {
-    setSelectedPill(cls.name);
-    scrollToCard(cls.id, true);
-  };
+  const triggerBookClickPopup = useCallback((classId: string) => {
+    setClickPop((prev) => ({ classId, pulse: prev.pulse + 1 }));
+  }, []);
+
+  // User clicks front centered book: select class and trigger click pop-up animation
+  const handleCenterBookClick = useCallback(
+    (classItem: ClassItem) => {
+      setFocusState((prev) => ({ id: classItem.id, prevId: prev.id || focusedClassId }));
+      setSelectedClassId(classItem.id);
+      triggerBookClickPopup(classItem.id);
+      fetchCoursesForClass(classItem);
+    },
+    [fetchCoursesForClass, focusedClassId, triggerBookClickPopup]
+  );
+
+  // User clicks any standing book on the shelf: focus & select immediately; shelf arrival triggers click pop-up
+  const handleAdjacentBookClick = useCallback(
+    (classItem: ClassItem) => {
+      setFocusState((prev) => ({ id: classItem.id, prevId: prev.id || focusedClassId }));
+      setSelectedClassId(classItem.id);
+      fetchCoursesForClass(classItem);
+    },
+    [fetchCoursesForClass, focusedClassId]
+  );
+
+  const handleClickedBookSettled = useCallback(
+    (classItem: ClassItem) => {
+      triggerBookClickPopup(classItem.id);
+    },
+    [triggerBookClickPopup]
+  );
 
   // 3. Watch History State
   const [lastWatched, setLastWatched] = useState<WatchHistoryItem | null>(null);
-  const [loadingWatchHistory, setLoadingWatchHistory] = useState(true);
 
-  // Fetch active banners from Supabase
+  // Sync active banners from Supabase (prevents flashing stale/deleted default images)
   useEffect(() => {
     let ignore = false;
     async function loadBanners() {
@@ -239,41 +429,24 @@ export function PrepnxStudentHome({
           .eq('is_active', true)
           .order('display_order', { ascending: true });
 
-        if (!ignore && !error && data && data.length > 0) {
-          setBanners(data as BannerItem[]);
+        if (!ignore && !error && data) {
+          setBanners((data as BannerItem[]).filter((b) => doesBannerMatchPlacement(b, 'home')));
         }
       } catch {
-        // Keep DEFAULT_BANNER
+        if (!ignore && initialBanners === undefined) {
+          setBanners([]);
+        }
+      } finally {
+        if (!ignore) {
+          setBannersLoading(false);
+        }
       }
     }
     loadBanners();
     return () => {
       ignore = true;
     };
-  }, [supabase]);
-
-  // Load channels from Supabase
-  useEffect(() => {
-    let ignore = false;
-    async function loadChannels() {
-      try {
-        const { data, error } = await supabase
-          .from('channels')
-          .select('*, class:classes(id, name, display_order)')
-          .order('created_at', { ascending: false });
-
-        if (!ignore && !error && data) {
-          setChannels(data as ChannelItem[]);
-        }
-      } catch {
-        // Fail silently
-      }
-    }
-    loadChannels();
-    return () => {
-      ignore = true;
-    };
-  }, [supabase]);
+  }, [supabase, initialBanners]);
 
   // Banner Carousel auto-rotation (every 4 seconds, pauses on hover, only when slides.length > 1)
   useEffect(() => {
@@ -293,15 +466,11 @@ export function PrepnxStudentHome({
     const targetUserId = profile?.id;
 
     if (!targetUserId) {
-      setLastWatched(null);
-      setLoadingWatchHistory(false);
       return;
     }
 
     async function loadWatchHistory() {
       try {
-        setLoadingWatchHistory(true);
-
         // Check student_content_progress strictly for the current authenticated student UUID
         const { data: progressData, error: pErr } = await supabase
           .from('student_content_progress')
@@ -320,7 +489,11 @@ export function PrepnxStudentHome({
             .maybeSingle();
 
           if (!ignore && !vErr && vData) {
-            const ch = vData.channel as any;
+            const ch = vData.channel as unknown as {
+              name?: string;
+              photo_url?: string | null;
+              class?: { name?: string } | null;
+            } | null;
             setLastWatched({
               id: vData.id,
               title: vData.title,
@@ -334,21 +507,17 @@ export function PrepnxStudentHome({
               watched_seconds: rec.watched_seconds,
               updated_at: rec.updated_at,
             });
-            setLoadingWatchHistory(false);
             return;
           }
         }
 
         // STRICT ISOLATION: If student has not watched any videos, watch history is null.
-        // NEVER fall back to another student's or platform-wide videos!
         if (!ignore) {
           setLastWatched(null);
         }
       } catch (err) {
         console.error('Error loading watch history:', err);
         if (!ignore) setLastWatched(null);
-      } finally {
-        if (!ignore) setLoadingWatchHistory(false);
       }
     }
 
@@ -358,54 +527,44 @@ export function PrepnxStudentHome({
     };
   }, [profile?.id, supabase]);
 
-  // Popular class click: Selects pill & smoothly scrolls to explore courses section
-  const handleSelectPopularClass = (className: string) => {
-    setSelectedPill(className);
+  // Top 3 dynamic Popular Classes mapped from real DB classes
+  const popularClasses = useMemo(() => {
+    const preferredOrder = ['class 12', 'class 11', 'class 10'];
+    const picked: ClassItem[] = [];
+    for (const target of preferredOrder) {
+      const found = availableClasses.find((c) => c.name.toLowerCase().trim() === target);
+      if (found) picked.push(found);
+    }
+    if (picked.length < 3) {
+      for (let i = availableClasses.length - 1; i >= 0 && picked.length < 3; i--) {
+        const candidate = availableClasses[i];
+        if (!picked.some((p) => p.id === candidate.id)) {
+          picked.push(candidate);
+        }
+      }
+    }
+    return picked;
+  }, [availableClasses]);
+
+  // Popular class click: Scrolls smoothly to bookshelf, rotates to class, selects book & plays popup
+  const handleSelectPopularClass = (classItem: ClassItem) => {
     const elem = document.getElementById('explore-courses');
     if (elem) {
       elem.scrollIntoView({ behavior: 'smooth' });
     }
+    if (classItem.id === focusedClassId) {
+      handleCenterBookClick(classItem);
+      return;
+    }
+    handleAdjacentBookClick(classItem);
   };
 
-  // Filter channels strictly for the selected separate class
-  const filteredCoursesForPill = channels.filter((ch) => {
-    const chClassName = (ch.class?.name || '').toLowerCase().trim();
-    const chName = (ch.name || '').toLowerCase().trim();
-    const pill = selectedPill.toLowerCase().trim();
+  const safeSlideIdx = banners.length > 0 ? heroSlideIdx % banners.length : 0;
+  const currentBanner = banners.length > 0 ? banners[safeSlideIdx] : null;
+  const showBannerSection = bannersLoading || currentBanner !== null;
 
-    // LKG
-    if (pill === 'lkg') {
-      return (
-        chClassName.includes('lkg') ||
-        chName.includes('lkg') ||
-        (chClassName.includes('kindergarten') && !chClassName.includes('ukg'))
-      );
-    }
-
-    // UKG
-    if (pill === 'ukg') {
-      return (
-        chClassName.includes('ukg') ||
-        chName.includes('ukg')
-      );
-    }
-
-    // Specific Class: e.g. "Class 1", "Class 2", ..., "Class 12"
-    const pillMatch = pill.match(/class\s*([0-9]+)/i);
-    if (pillMatch) {
-      const num = pillMatch[1];
-      const regex = new RegExp(`\\bclass\\s*${num}\\b|\\b${num}th\\b`, 'i');
-      return (
-        regex.test(chClassName) ||
-        regex.test(chName) ||
-        chClassName === `class ${num}`
-      );
-    }
-
-    return chClassName === pill || chName.includes(pill);
-  });
-
-  const currentBanner = banners[heroSlideIdx] || DEFAULT_BANNER;
+  const firstClassName = availableClasses[0]?.name || 'Foundation';
+  const lastClassName = availableClasses[availableClasses.length - 1]?.name || 'Class 12';
 
   const formatDuration = (seconds: number | null) => {
     if (!seconds) return '0:43';
@@ -415,94 +574,104 @@ export function PrepnxStudentHome({
   };
 
   return (
-    <div className="w-[92%] sm:w-[92%] md:w-[90%] max-w-[1440px] mx-auto py-6 sm:py-8 space-y-10 sm:space-y-12 text-[#1E1035] font-sans">
+    <div className="w-[92%] sm:w-[92%] md:w-[90%] max-w-[1440px] mx-auto py-6 sm:py-8 space-y-10 sm:space-y-12 text-[#111111] font-sans">
       {/* ========================================================================= */}
       {/* SECTION 1 & 2: HERO BANNER + OVERLAYING POPULAR CLASSES                   */}
       {/* ========================================================================= */}
       <div className="relative">
         {/* SECTION 1: HERO BANNER */}
-        <section
-          aria-label="Hero Promotion Banner"
-          onMouseEnter={() => setIsHeroPaused(true)}
-          onMouseLeave={() => setIsHeroPaused(false)}
-          className="relative rounded-2xl sm:rounded-[32px] overflow-hidden bg-gradient-to-r from-[#F5EDFF] via-[#EEE8FF] to-[#FAF9FF] border border-[#DCCFFF]/80 shadow-md transition-all duration-300"
-        >
-          {/* Full-width Responsive Banner Image */}
-          <div className="relative w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[3.2/1] min-h-[180px] sm:min-h-[220px] md:min-h-[280px] lg:min-h-[320px]">
-            {currentBanner.button_link ? (
-              <Link
-                href={currentBanner.button_link}
-                className="block w-full h-full relative cursor-pointer group"
-                title={currentBanner.title || 'Educational Banner'}
-              >
+        {showBannerSection && (
+          <section
+            aria-label="Hero Promotion Banner"
+            onMouseEnter={() => setIsHeroPaused(true)}
+            onMouseLeave={() => setIsHeroPaused(false)}
+            className="neo-container transition-all duration-300"
+          >
+            {/* Full-width Responsive Banner Image or Loading Skeleton */}
+            <div className="relative w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[3.2/1] min-h-[180px] sm:min-h-[220px] md:min-h-[280px] lg:min-h-[320px] rounded-[14px] overflow-hidden bg-gradient-to-br from-[#F3ECFF] via-[#FAF7FF] to-[#E6DCFF]">
+              {!currentBanner ? (
+                <div
+                  aria-label="Loading banner"
+                  className="w-full h-full animate-pulse bg-gradient-to-r from-[#EEE7FF] via-[#F7F3FF] to-[#E5D9FF]"
+                />
+              ) : currentBanner.button_link ? (
+                <Link
+                  href={currentBanner.button_link}
+                  className="block w-full h-full relative cursor-pointer group"
+                  title={currentBanner.title || 'Educational Banner'}
+                >
+                  <Image
+                    src={currentBanner.image_url}
+                    alt={currentBanner.title || 'EduTech Learning Banner'}
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.01]"
+                    unoptimized
+                  />
+                </Link>
+              ) : (
                 <Image
                   src={currentBanner.image_url}
                   alt={currentBanner.title || 'EduTech Learning Banner'}
                   fill
                   priority
                   sizes="100vw"
-                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.01]"
+                  className="w-full h-full object-cover object-center"
                   unoptimized
                 />
-              </Link>
-            ) : (
-              <Image
-                src={currentBanner.image_url}
-                alt={currentBanner.title || 'EduTech Learning Banner'}
-                fill
-                priority
-                sizes="100vw"
-                className="w-full h-full object-cover object-center"
-                unoptimized
-              />
-            )}
-          </div>
-
-          {/* Carousel Indicator Dots Overlay on Poster Bottom Center - Moved up to be visible above Popular Classes */}
-          {banners.length >= 1 && (
-            <div className="absolute bottom-16 sm:bottom-20 md:bottom-24 left-0 right-0 flex items-center justify-center z-20 pointer-events-none">
-              <div className="pointer-events-auto flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/25 shadow-[0_4px_16px_rgba(0,0,0,0.35)] transition-all">
-                {banners.map((_, idx) => {
-                  const isCurrent = heroSlideIdx === idx;
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => handleDotClick(idx)}
-                      disabled={banners.length <= 1}
-                      aria-label={`Banner slide ${idx + 1}`}
-                      title={`Slide ${idx + 1} of ${banners.length}`}
-                      className={`transition-all duration-300 ${
-                        banners.length <= 1 ? 'cursor-default' : 'cursor-pointer'
-                      } ${
-                        isCurrent
-                          ? 'w-6 h-2.5 rounded-full bg-white shadow-md'
-                          : 'w-2.5 h-2.5 rounded-full bg-white/60 hover:bg-white border border-white/40 shadow-xs hover:scale-110'
-                      }`}
-                    />
-                  );
-                })}
-              </div>
+              )}
             </div>
-          )}
-        </section>
 
-        {/* SECTION 2: POPULAR CLASSES - 50% OVERLAY ON SLIDE, 50% BELOW SLIDE */}
-        <div className="relative z-30 -mt-12 sm:-mt-14 md:-mt-16 px-2 sm:px-6">
+            {/* Carousel Indicator Dots Overlay on Poster Bottom Center - Circular Dots Container */}
+            {banners.length >= 1 && (
+              <div className="absolute bottom-16 sm:bottom-20 md:bottom-24 left-0 right-0 flex items-center justify-center z-20 pointer-events-none">
+                <div className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border-2 border-[#111111] shadow-[3px_3px_0_#111111] transition-all">
+                  {banners.map((_, idx) => {
+                    const isCurrent = safeSlideIdx === idx;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => handleDotClick(idx)}
+                        disabled={banners.length <= 1}
+                        aria-label={`Banner slide ${idx + 1}`}
+                        title={`Slide ${idx + 1} of ${banners.length}`}
+                        className={`w-2.5 h-2.5 rounded-full transition-transform duration-200 ${
+                          banners.length <= 1 ? 'cursor-default' : 'cursor-pointer'
+                        } ${
+                          isCurrent
+                            ? 'bg-[#6244A6] scale-125'
+                            : 'bg-[#D6CCF2] hover:bg-[#9677D9]'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* SECTION 2: POPULAR CLASSES - 50% OVERLAY ON SLIDE WHEN BANNER IS VISIBLE */}
+        <div
+          className={`relative z-30 px-2 sm:px-6 pb-2 ${
+            showBannerSection ? '-mt-12 sm:-mt-14 md:-mt-16' : ''
+          }`}
+        >
           <section
             aria-label="Popular Classes"
-            className="max-w-5xl mx-auto w-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 shadow-xl shadow-purple-950/10 border border-[#E9DDF8] backdrop-blur-sm"
+            className="max-w-5xl mx-auto w-full neo-container p-4 sm:p-5 lg:p-6"
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               {/* Heading */}
               <div className="flex items-center justify-between lg:justify-start gap-3 shrink-0">
-                <h2 className="text-xl sm:text-2xl font-bold text-[#1E1035] tracking-tight font-display flex items-center gap-2">
+                <h2 className="font-display text-2xl sm:text-3xl font-black text-[#111111] tracking-tight flex items-center gap-2">
                   <span>Popular Classes</span>
-                  <span className="text-sm font-normal text-[#6244A6]">✨</span>
                 </h2>
                 <Link
                   href="/student?tab=channels"
-                  className="text-xs font-bold text-[#6244A6] hover:text-[#4E338A] flex items-center gap-1 group lg:hidden"
+                  className="text-xs font-extrabold text-[#111111] hover:text-[#6244A6] underline flex items-center gap-1 group lg:hidden"
                 >
                   <span>View all</span>
                   <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -510,69 +679,40 @@ export function PrepnxStudentHome({
               </div>
 
               {/* 3 Prominent Class Cards (Horizontal Grid on Larger Screens) */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1 lg:max-w-3xl">
-                {/* Class 12 */}
-                <button
-                  type="button"
-                  onClick={() => handleSelectPopularClass('Class 12')}
-                  className={`group flex items-center justify-between px-4 py-3 sm:py-3.5 rounded-2xl transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5 ${
-                    selectedPill === 'Class 12'
-                      ? 'bg-[#EEE8FF] text-[#130924] border-2 border-[#6244A6] shadow-md'
-                      : 'bg-[#FAF9FF] text-[#1E1035] border border-[#DCCFFF] hover:bg-[#EEE8FF] hover:text-[#130924] hover:border-[#6244A6] hover:shadow-md'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform ${
-                      selectedPill === 'Class 12' ? 'bg-[#DCCFFF] text-[#130924]' : 'bg-[#EEE8FF] text-[#6244A6]'
-                    }`}>
-                      <GraduationCap className="w-4.5 h-4.5" />
-                    </div>
-                    <span className="text-sm sm:text-base font-bold text-[#1E1035] group-hover:text-[#130924] transition-colors">Class 12</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#6244A6] group-hover:text-[#130924] group-hover:translate-x-1 transition-all stroke-[2.5]" />
-                </button>
-
-                {/* Class 11 */}
-                <button
-                  type="button"
-                  onClick={() => handleSelectPopularClass('Class 11')}
-                  className={`group flex items-center justify-between px-4 py-3 sm:py-3.5 rounded-2xl transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5 ${
-                    selectedPill === 'Class 11'
-                      ? 'bg-[#EEE8FF] text-[#130924] border-2 border-[#6244A6] shadow-md'
-                      : 'bg-[#FAF9FF] text-[#1E1035] border border-[#DCCFFF] hover:bg-[#EEE8FF] hover:text-[#130924] hover:border-[#6244A6] hover:shadow-md'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform ${
-                      selectedPill === 'Class 11' ? 'bg-[#DCCFFF] text-[#130924]' : 'bg-[#EEE8FF] text-[#6244A6]'
-                    }`}>
-                      <BookOpen className="w-4.5 h-4.5" />
-                    </div>
-                    <span className="text-sm sm:text-base font-bold text-[#1E1035] group-hover:text-[#130924] transition-colors">Class 11</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#6244A6] group-hover:text-[#130924] group-hover:translate-x-1 transition-all stroke-[2.5]" />
-                </button>
-
-                {/* Class 10 */}
-                <button
-                  type="button"
-                  onClick={() => handleSelectPopularClass('Class 10')}
-                  className={`group flex items-center justify-between px-4 py-3 sm:py-3.5 rounded-2xl transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5 ${
-                    selectedPill === 'Class 10'
-                      ? 'bg-[#EEE8FF] text-[#130924] border-2 border-[#6244A6] shadow-md'
-                      : 'bg-[#FAF9FF] text-[#1E1035] border border-[#DCCFFF] hover:bg-[#EEE8FF] hover:text-[#130924] hover:border-[#6244A6] hover:shadow-md'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform ${
-                      selectedPill === 'Class 10' ? 'bg-[#DCCFFF] text-[#130924]' : 'bg-[#EEE8FF] text-[#6244A6]'
-                    }`}>
-                      <Atom className="w-4.5 h-4.5" />
-                    </div>
-                    <span className="text-sm sm:text-base font-bold text-[#1E1035] group-hover:text-[#130924] transition-colors">Class 10</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#6244A6] group-hover:text-[#130924] group-hover:translate-x-1 transition-all stroke-[2.5]" />
-                </button>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 flex-1 lg:max-w-3xl">
+                {popularClasses.map((popCls, idx) => {
+                  const isActive = selectedClass?.id === popCls.id;
+                  const PopIcon =
+                    idx === 0 ? GraduationCap : idx === 1 ? BookOpen : Atom;
+                  return (
+                    <button
+                      key={popCls.id}
+                      type="button"
+                      onClick={() => handleSelectPopularClass(popCls)}
+                      className={`group flex items-center justify-between px-4 py-3 sm:py-3.5 rounded-xl border-2 border-[#111111] transition-all duration-150 cursor-pointer text-left hover:-translate-x-0.5 hover:-translate-y-0.5 ${
+                        isActive
+                          ? 'bg-[#EEE8FF] text-[#111111] shadow-[5px_5px_0_#9677D9]'
+                          : 'bg-white text-[#111111] shadow-[4px_4px_0_#111111] hover:bg-[#FAF8FF] hover:shadow-[6px_6px_0_#111111]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`w-9 h-9 rounded-lg border-2 border-[#111111] flex items-center justify-center shrink-0 transition-colors ${
+                            isActive
+                              ? 'bg-[#111111] text-white'
+                              : 'bg-[#EEE8FF] text-[#111111]'
+                          }`}
+                        >
+                          <PopIcon className="w-4.5 h-4.5" />
+                        </div>
+                        <span className="font-display text-sm sm:text-base font-black text-[#111111]">
+                          {popCls.name}
+                        </span>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-[#111111] stroke-[2.5] group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </section>
@@ -583,37 +723,27 @@ export function PrepnxStudentHome({
       {/* SECTION 3: WATCH HISTORY / CONTINUE WATCHING                              */}
       {/* (After Popular Classes & Before Explore Courses)                          */}
       {/* ========================================================================= */}
-      {lastWatched && (
-        <section aria-label="Watch History" className="space-y-4 pt-1">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#EEE8FF] text-[#6244A6] flex items-center justify-center shadow-2xs">
-                <Clock className="w-4.5 h-4.5" />
-              </div>
-              <div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E1035] tracking-tight font-display">
-                  Continue Watching
-                </h2>
-                <p className="text-xs text-[#5F5875]">
-                  Pick up right where you left off in your learning journey
-                </p>
-              </div>
+      {profile?.id && lastWatched && (
+        <section aria-label="Watch History" className="space-y-4 pt-1 pb-2">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-white border-2 border-[#111111] text-[#111111] flex items-center justify-center shadow-[3px_3px_0_#111111]">
+              <Clock className="w-5 h-5" />
             </div>
-
-            <Link
-              href={`/channels/${lastWatched.channel_id}`}
-              className="text-xs font-bold text-[#6244A6] hover:text-[#4E338A] flex items-center gap-1 group"
-            >
-              <span>View Channel</span>
-              <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
+            <div>
+              <h2 className="font-display text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
+                Continue Watching
+              </h2>
+              <p className="text-xs sm:text-sm text-[#434343] font-normal">
+                Pick up right where you left off in your learning journey
+              </p>
+            </div>
           </div>
 
           {/* Continue Watching Video Card */}
-          <div className="bg-gradient-to-r from-white via-[#F8F6FF] to-white rounded-3xl p-5 sm:p-6 border border-[#DCCFFF] shadow-md hover:shadow-xl transition-all duration-300 flex flex-col md:flex-row items-center justify-between gap-6 group">
+          <div className="neo-container p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-6 group">
             {/* Left: Thumbnail & Play Preview */}
             <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 w-full md:w-auto">
-              <div className="relative w-full sm:w-56 aspect-video rounded-2xl overflow-hidden bg-gradient-to-tr from-[#EEE8FF] via-[#F4F0FF] to-[#DCCFFF] shrink-0 border border-[#DCCFFF] shadow-md flex items-center justify-center group-hover:shadow-lg transition-shadow">
+              <div className="relative w-full sm:w-56 aspect-video rounded-xl overflow-hidden bg-[#F5F0FF] shrink-0 border-2 border-[#111111] shadow-[4px_4px_0_#111111] flex items-center justify-center transition-shadow">
                 {lastWatched.thumbnail_url ? (
                   <Image
                     src={lastWatched.thumbnail_url}
@@ -623,31 +753,31 @@ export function PrepnxStudentHome({
                     unoptimized
                   />
                 ) : (
-                  <div className="flex flex-col items-center justify-center text-center p-3 text-[#1E1035]">
-                    <GraduationCap className="w-8 h-8 text-[#6244A6] mb-1" />
-                    <span className="text-[11px] font-black tracking-wider uppercase text-[#1E1035]">
+                  <div className="flex flex-col items-center justify-center text-center p-3 text-[#111111]">
+                    <GraduationCap className="w-8 h-8 text-[#111111] mb-1" />
+                    <span className="text-[11px] font-black tracking-wider uppercase text-[#111111]">
                       {lastWatched.subject_name}
                     </span>
                   </div>
                 )}
 
                 {/* Play Button Overlay */}
-                <div className="absolute inset-0 bg-violet-950/10 flex items-center justify-center backdrop-blur-[1px]">
-                  <div className="w-11 h-11 rounded-full bg-white text-[#1E1035] shadow-lg flex items-center justify-center group-hover:scale-110 group-hover:bg-[#EEE8FF] transition-all pl-0.5">
-                    <Play className="w-5 h-5 fill-[#1E1035] text-[#1E1035] group-hover:fill-[#130924] group-hover:text-[#130924]" />
+                <div className="absolute inset-0 bg-[#111111]/15 flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-full border-2 border-[#111111] bg-white text-[#111111] shadow-[3px_3px_0_#111111] flex items-center justify-center group-hover:scale-105 transition-all pl-0.5">
+                    <Play className="w-5 h-5 fill-[#111111] text-[#111111]" />
                   </div>
                 </div>
 
-                {/* Duration Badge (Dark Font Theme) */}
-                <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-white/95 border border-[#DCCFFF] text-[#1E1035] text-[10px] font-bold font-mono tracking-wide shadow-xs">
+                {/* Duration Badge */}
+                <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-white border-2 border-[#111111] text-[#111111] text-[10px] font-extrabold font-mono tracking-wide">
                   {formatDuration(lastWatched.duration_seconds)}
                 </div>
 
                 {/* Progress bar on bottom edge */}
                 {lastWatched.progress_percent > 0 && (
-                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/40">
+                  <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-[#111111]">
                     <div
-                      className="h-full bg-[#8060CE]"
+                      className="h-full bg-[#B08CFF]"
                       style={{ width: `${Math.min(100, Math.max(5, lastWatched.progress_percent))}%` }}
                     />
                   </div>
@@ -657,37 +787,37 @@ export function PrepnxStudentHome({
               {/* Video Details */}
               <div className="space-y-1.5 text-center sm:text-left w-full sm:w-auto">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EEE8FF] text-[#6244A6] border border-[#DCCFFF] uppercase tracking-wide">
+                  <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#EEE8FF] text-[#111111] border-2 border-[#111111] uppercase tracking-wide">
                     {lastWatched.subject_name}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F4F0FF] text-[#3D1E6D] border border-[#DCCFFF]">
+                  <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-white text-[#111111] border-2 border-[#111111]">
                     {lastWatched.class_name}
                   </span>
                   {lastWatched.progress_percent > 0 && (
-                    <span className="text-[11px] font-semibold text-[#8060CE]">
+                    <span className="text-[11px] font-extrabold text-[#6244A6]">
                       {lastWatched.progress_percent}% completed
                     </span>
                   )}
                 </div>
 
-                <h3 className="text-base sm:text-lg font-bold text-[#1E1035] group-hover:text-[#6244A6] transition-colors leading-snug">
+                <h3 className="font-display text-lg sm:text-xl font-black text-[#111111] group-hover:text-[#6244A6] transition-colors leading-snug">
                   {lastWatched.title}
                 </h3>
 
-                <p className="text-xs text-[#5F5875] font-medium flex items-center justify-center sm:justify-start gap-1.5">
+                <p className="text-xs text-[#434343] font-medium flex items-center justify-center sm:justify-start gap-1.5">
                   <span>Channel:</span>
-                  <span className="font-bold text-[#1E1035]">{lastWatched.channel_name}</span>
+                  <span className="font-extrabold text-[#111111]">{lastWatched.channel_name}</span>
                 </p>
               </div>
             </div>
 
-            {/* Right: Continue Button (Dark Font Theme) */}
+            {/* Right: Continue Button */}
             <div className="shrink-0 w-full sm:w-auto flex justify-center sm:justify-end">
               <Link
                 href={`/watch/video/${lastWatched.id}?channelId=${lastWatched.channel_id}`}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-sm font-black text-[#1E1035] hover:text-[#130924] bg-gradient-to-r from-[#EEE8FF] via-[#E4D8FC] to-[#EEE8FF] hover:from-[#DCCFFF] hover:to-[#EEE8FF] border border-[#BBA5F0] shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer group/btn"
+                className="neo-button w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 text-sm cursor-pointer group/btn"
               >
-                <Play className="w-4 h-4 fill-[#1E1035] text-[#1E1035] group-hover/btn:fill-[#130924] group-hover/btn:text-[#130924] transition-colors" />
+                <Play className="w-4 h-4 fill-white text-white transition-colors" />
                 <span>Continue</span>
               </Link>
             </div>
@@ -696,221 +826,53 @@ export function PrepnxStudentHome({
       )}
 
       {/* ========================================================================= */}
-      {/* SECTION 4: EXPLORE COURSES (STRICT FILTER BY CLASS + EMPTY MESSAGE)       */}
+      {/* SECTION 4: 3D SEMICIRCULAR BOOKSHELF + SELECTED CLASS COURSES BELOW       */}
       {/* ========================================================================= */}
-      <section id="explore-courses" aria-label="Explore Courses by Grade" className="space-y-6 pt-2">
+      <section
+        id="explore-courses"
+        aria-label="Explore Courses by Grade"
+        className="neo-container p-5 sm:p-8 lg:p-10 space-y-6"
+      >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E1035] tracking-tight font-display">
-              Explore Courses (LKG – Class 12)
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#111111] tracking-tight">
+              Explore Courses ({firstClassName} &ndash; {lastClassName})
             </h2>
-            <p className="text-xs sm:text-sm text-[#5F5875] font-medium mt-1">
-              Select your academic standard to view syllabus and video channels
+            <p className="text-xs sm:text-sm text-[#434343] font-normal mt-1">
+              Drag or scroll horizontally across the endless bookshelf, click any book to select its class, and explore courses below
             </p>
           </div>
 
           <Link
             href="/student?tab=channels"
-            className="text-xs font-bold text-[#6244A6] hover:text-[#130924] flex items-center gap-1 group self-start sm:self-auto transition-colors"
+            className="neo-button-secondary px-4 py-2 text-xs flex items-center gap-1 group self-start sm:self-auto"
           >
             <span>Browse All Courses</span>
             <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </div>
 
-        {/* Semicircle Class Cards Carousel Section */}
-        <div className="relative py-4 select-none">
-          {/* Subtle Ambient Dashed Semicircle Arc Line */}
-          <div className="absolute top-[48%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-44 border-t-2 border-dashed border-[#DCCFFF] rounded-[100%] pointer-events-none -z-10 opacity-70" />
+        {/* 3D Straight Scrollable Vertical-Spine Bookshelf */}
+        <SemicircularBookshelf
+          classes={availableClasses}
+          focusedIndex={focusedIndex}
+          prevFocusedIndex={prevFocusedIndex}
+          selectedClassId={selectedClass?.id || ''}
+          clickedClassId={clickPop.classId}
+          clickPopPulse={clickPop.pulse}
+          courseCountsByClassId={courseCountsByClassId}
+          onScrollFocusChange={handleScrollFocusChange}
+          onCenterBookClick={handleCenterBookClick}
+          onAdjacentBookClick={handleAdjacentBookClick}
+          onClickedBookSettled={handleClickedBookSettled}
+        />
 
-          {/* Floating Left Navigation Button */}
-          <button
-            type="button"
-            onClick={() => handleScrollTrack('left')}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 backdrop-blur-md border border-[#DCCFFF] shadow-md shadow-[#1E1035]/10 flex items-center justify-center text-[#1E1035] hover:text-[#130924] hover:bg-[#EEE8FF] hover:border-[#6244A6] hover:scale-110 active:scale-95 transition-all cursor-pointer"
-            aria-label="Scroll left to previous classes"
-            title="Previous classes"
-          >
-            <ChevronLeft className="w-5 h-5 text-[#1E1035]" />
-          </button>
-
-          {/* Floating Right Navigation Button */}
-          <button
-            type="button"
-            onClick={() => handleScrollTrack('right')}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 backdrop-blur-md border border-[#DCCFFF] shadow-md shadow-[#1E1035]/10 flex items-center justify-center text-[#1E1035] hover:text-[#130924] hover:bg-[#EEE8FF] hover:border-[#6244A6] hover:scale-110 active:scale-95 transition-all cursor-pointer"
-            aria-label="Scroll right to next classes"
-            title="Next classes"
-          >
-            <ChevronRight className="w-5 h-5 text-[#1E1035]" />
-          </button>
-
-          {/* Semicircle Curved Scrolling Track */}
-          <div
-            ref={carouselTrackRef}
-            onScroll={handleTrackScroll}
-            className="flex items-center gap-4 sm:gap-6 overflow-x-auto scrollbar-none py-8 px-12 sm:px-16 scroll-smooth"
-            style={{ perspective: '1000px' }}
-          >
-            {SEPARATE_CLASSES.map((cls) => {
-              const isSelected = selectedPill === cls.name;
-              const transform = cardTransforms[cls.id] || { y: 0, rot: 0, scale: 1 };
-
-              return (
-                <div
-                  key={cls.id}
-                  ref={(el) => {
-                    cardRefs.current[cls.id] = el;
-                  }}
-                  onClick={() => handleCardClick(cls)}
-                  className={`w-36 sm:w-44 h-48 sm:h-52 rounded-3xl p-4 sm:p-5 flex flex-col justify-between items-center text-center shrink-0 cursor-pointer transition-all duration-200 ${
-                    isSelected
-                      ? 'bg-gradient-to-b from-[#EEE8FF] to-[#DCCFFF] border-2 border-[#6244A6] shadow-xl shadow-[#6244A6]/20'
-                      : 'bg-white border border-[#DCCFFF] hover:border-[#6244A6] hover:bg-[#F8F6FF] shadow-xs hover:shadow-md'
-                  }`}
-                  style={{
-                    transform: `translate3d(0, ${transform.y}px, 0) rotate(${transform.rot}deg) scale(${transform.scale})`,
-                    transformOrigin: '50% 120%',
-                    transition: 'transform 0.12s ease-out, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
-                  }}
-                >
-                  {/* Top Icon Badge */}
-                  <div
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-transform ${
-                      isSelected
-                        ? 'bg-gradient-to-tr from-[#3D1E6D] to-[#6244A6] text-white shadow-md scale-105'
-                        : 'bg-[#EEE8FF] border border-[#DCCFFF] text-[#6244A6]'
-                    }`}
-                  >
-                    {renderClassIcon(cls.iconName, isSelected)}
-                  </div>
-
-                  {/* Class Title & Stage */}
-                  <div className="space-y-1">
-                    <h3 className={`font-display font-extrabold text-lg sm:text-xl tracking-tight ${isSelected ? 'text-[#130924]' : 'text-[#1E1035]'}`}>
-                      {cls.name}
-                    </h3>
-                    <p className={`text-[11px] font-semibold leading-tight ${isSelected ? 'text-[#6244A6]' : 'text-[#5F5875]'}`}>
-                      {cls.stage}
-                    </p>
-                  </div>
-
-                  {/* Status Indicator */}
-                  <div className="pt-1">
-                    {isSelected ? (
-                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-black bg-[#6244A6] text-white shadow-xs tracking-wide">
-                        <CheckCircle2 className="w-3 h-3 text-white" />
-                        Selected
-                      </span>
-                    ) : (
-                      <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#6244A6] bg-[#EEE8FF] border border-[#DCCFFF]">
-                        {cls.grade}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Course Cards Container: Shows ONLY That Class's Courses OR Clean Empty Message */}
-        {filteredCoursesForPill.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCoursesForPill.map((course) => {
-              return (
-                <div
-                  key={course.id}
-                  className="group relative bg-white rounded-3xl p-6 sm:p-7 border border-[#DCCFFF] hover:border-[#6244A6] shadow-sm hover:shadow-2xl hover:shadow-[#6244A6]/15 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer"
-                >
-                  {/* Top Animated Accent Border on Hover */}
-                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#6244A6] via-[#8060CE] to-[#A485E8] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                  <div className="space-y-4">
-                    {/* Header: Class Badge & Avatar Icon */}
-                    <div className="flex items-center justify-between">
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#EEE8FF] to-[#F8F6FF] border border-[#DCCFFF] text-[#6244A6] flex items-center justify-center group-hover:scale-110 group-hover:shadow-md transition-all">
-                        {course.photo_url ? (
-                          <div className="relative w-full h-full rounded-2xl overflow-hidden">
-                            <Image
-                              src={course.photo_url}
-                              alt={course.name}
-                              fill
-                              className="object-cover"
-                              unoptimized
-                            />
-                          </div>
-                        ) : (
-                          <BookOpen className="w-7 h-7 text-[#6244A6]" />
-                        )}
-                      </div>
-
-                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#EEE8FF] text-[#1E1035] border border-[#DCCFFF]">
-                        {selectedPill}
-                      </span>
-                    </div>
-
-                    {/* Course Title & Description */}
-                    <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-[#1E1035] group-hover:text-[#130924] transition-colors font-display line-clamp-1">
-                        {course.name}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#5F5875] font-medium mt-1.5 line-clamp-2 leading-relaxed">
-                        {course.description ||
-                          'Comprehensive video lectures, chapter notes, and practice tests designed for academic excellence.'}
-                      </p>
-                    </div>
-
-                    {/* Feature Highlights */}
-                    <div className="flex items-center gap-3 pt-2 text-xs font-semibold text-[#5F5875]">
-                      <span className="flex items-center gap-1 text-[#6244A6]">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        Full Syllabus
-                      </span>
-                      <span>&bull;</span>
-                      <span>HD Video Lessons</span>
-                    </div>
-                  </div>
-
-                  {/* Bottom Action Button (Dark Font Theme) */}
-                  <div className="pt-6">
-                    <Link
-                      href={`/channels/${course.id}`}
-                      className="w-full py-3 px-5 rounded-full text-xs sm:text-sm font-black text-[#1E1035] hover:text-[#130924] bg-gradient-to-r from-[#EEE8FF] via-[#E4D8FC] to-[#EEE8FF] hover:from-[#DCCFFF] hover:to-[#EEE8FF] border border-[#BBA5F0] hover:border-[#6244A6] shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer group/btn"
-                    >
-                      <span>Explore Course</span>
-                      <ArrowRight className="w-4 h-4 text-[#1E1035] group-hover/btn:text-[#130924] group-hover/btn:translate-x-1 transition-all stroke-[2.5]" />
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          /* Empty state when NO courses exist for this class */
-          <div className="w-full bg-gradient-to-br from-[#FAF8FF] via-[#F5EEFF] to-[#FAF8FF] rounded-3xl p-10 sm:p-14 border border-dashed border-[#DCCFFF] text-center space-y-4 shadow-xs">
-            <div className="w-16 h-16 rounded-2xl bg-white border border-[#E9DDF8] text-[#8060CE] flex items-center justify-center mx-auto shadow-sm">
-              <BookOpen className="w-8 h-8 text-[#6244A6]" />
-            </div>
-            <div className="space-y-2 max-w-md mx-auto">
-              <h3 className="text-xl sm:text-2xl font-bold text-[#1E1035] font-display">
-                No courses currently available for {selectedPill}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#5F5875] leading-relaxed">
-                Our master educators are actively preparing high-definition video lessons and test series for {selectedPill}. Please check back shortly or explore our other active channels.
-              </p>
-            </div>
-            <div className="pt-3">
-              <Link
-                href="/student?tab=channels"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-black text-[#1E1035] hover:text-[#130924] bg-gradient-to-r from-[#EEE8FF] via-[#E4D8FC] to-[#EEE8FF] hover:from-[#DCCFFF] hover:to-[#EEE8FF] border border-[#BBA5F0] hover:border-[#6244A6] shadow-xs transition-all hover:scale-105 cursor-pointer group/btn"
-              >
-                <span>Browse All Active Channels</span>
-                <ArrowRight className="w-4 h-4 text-[#1E1035] group-hover/btn:text-[#130924] transition-colors" />
-              </Link>
-            </div>
-          </div>
-        )}
+        {/* Lower Courses Container Strictly Filtered to Selected Class */}
+        <SelectedClassCourses
+          classNameTitle={selectedClass?.name || 'Selected Class'}
+          courses={selectedCourses}
+          loading={coursesLoading}
+        />
       </section>
 
       {/* ========================================================================= */}
@@ -918,19 +880,19 @@ export function PrepnxStudentHome({
       {/* ========================================================================= */}
       <section
         aria-label="Start Learning Call to Action"
-        className="rounded-3xl sm:rounded-[32px] bg-gradient-to-r from-[#FAF8FF] via-[#EEE8FF] to-[#FAF8FF] border border-[#DCCFFF] p-7 sm:p-10 lg:p-12 shadow-sm"
+        className="neo-container p-7 sm:p-10 lg:p-12 transition-all"
       >
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex items-center gap-6">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-[#DCCFFF] text-[#6244A6] flex items-center justify-center shadow-sm shrink-0">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#EEE8FF] border-2 border-[#111111] text-[#111111] flex items-center justify-center shadow-[5px_5px_0_#111111] shrink-0">
               <GraduationCap className="w-9 h-9" />
             </div>
 
             <div className="space-y-1.5 text-center md:text-left">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E1035] tracking-tight font-display">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#111111] tracking-tight">
                 Start Your Learning Journey with Prepnx
               </h2>
-              <p className="text-xs sm:text-sm text-[#5F5875] font-medium">
+              <p className="text-xs sm:text-sm text-[#434343] font-medium">
                 Expert teachers &bull; Structured courses &bull; Better results
               </p>
             </div>
@@ -939,10 +901,10 @@ export function PrepnxStudentHome({
           <div className="shrink-0 w-full md:w-auto">
             <Link
               href="/student?tab=channels"
-              className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm sm:text-base font-black text-[#1E1035] hover:text-[#130924] bg-gradient-to-r from-[#EEE8FF] via-[#E4D8FC] to-[#EEE8FF] hover:from-[#DCCFFF] hover:to-[#EEE8FF] border border-[#BBA5F0] hover:border-[#6244A6] shadow-md shadow-violet-700/15 hover:shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer group/btn"
+              className="neo-button w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm sm:text-base cursor-pointer group/btn"
             >
               <span>Explore Courses</span>
-              <ArrowRight className="w-4 h-4 text-[#1E1035] group-hover/btn:text-[#130924] transition-colors stroke-[2.5]" />
+              <ArrowRight className="w-4 h-4 text-white transition-colors stroke-[2.5]" />
             </Link>
           </div>
         </div>

@@ -31,7 +31,7 @@ export function Badge({
 
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${variants[variant]} ${className}`}
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-extrabold border-2 border-[#111111] ${variants[variant]} ${className}`}
       {...props}
     >
       {children}

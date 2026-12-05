@@ -5,28 +5,63 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { GraduationCap, Menu, X, LogOut, LayoutDashboard, User, Bell, HelpCircle, CreditCard, ChevronDown } from 'lucide-react';
+import { GraduationCap, Menu, X, LogOut, LayoutDashboard, User, Bell, HelpCircle, ChevronDown } from 'lucide-react';
 import { Profile } from '@/types';
 import { StudentNotificationsPopover } from '@/components/layout/student-notifications-popover';
+import { TeacherNotificationsPopover } from '@/components/teacher/TeacherNotificationsPopover';
+import { ParentNotificationsPopover } from '@/components/parent/ParentNotificationsPopover';
+import { NavbarWaveBackdrop } from '@/components/layout/navbar-wave-backdrop';
+import { useScrolledNavbar } from '@/components/layout/use-scrolled-navbar';
 import { performFullLogout } from '@/lib/auth-logout';
+import { TeacherProfileModal } from '@/components/teacher/TeacherProfileModal';
+import { ParentProfileModal } from '@/components/parent/ParentProfileModal';
+import { ParentSupportModal } from '@/components/parent/ParentSupportModal';
+
+type HeaderAuthSession = {
+  user?: {
+    id: string;
+    email?: string;
+    user_metadata?: {
+      role?: string;
+      name?: string;
+    };
+  } | null;
+} | null;
+
+let cachedHeaderProfile: Profile | null = null;
 
 export function Header() {
   const router = useRouter();
   const pathname = usePathname();
-  const supabase = createClient();
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [loading, setLoading] = useState(true);
+  const isScrolled = useScrolledNavbar();
+  const pathnameRef = useRef(pathname);
+  const [supabase] = useState(() => createClient());
+  const [profile, setProfile] = useState<Profile | null>(() =>
+    typeof window !== 'undefined' ? cachedHeaderProfile : null
+  );
+  const [loading, setLoading] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? !cachedHeaderProfile : true
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [teacherMenuOpen, setTeacherMenuOpen] = useState(false);
+  const [teacherProfileOpen, setTeacherProfileOpen] = useState(false);
   const [studentMenuOpen, setStudentMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notificationsUnreadCount, setNotificationsUnreadCount] = useState(0);
+  const [parentMenuOpen, setParentMenuOpen] = useState(false);
+  const [parentProfileOpen, setParentProfileOpen] = useState(false);
+  const [parentSupportOpen, setParentSupportOpen] = useState(false);
   const studentMenuRef = useRef<HTMLDivElement>(null);
   const teacherMenuRef = useRef<HTMLDivElement>(null);
+  const parentMenuRef = useRef<HTMLDivElement>(null);
   const notificationsRef = useRef<HTMLDivElement>(null);
+  const authRequestIdRef = useRef(0);
+
+  useEffect(() => {
+    pathnameRef.current = pathname;
+  }, [pathname]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -35,6 +70,9 @@ export function Header() {
       }
       if (teacherMenuRef.current && !teacherMenuRef.current.contains(event.target as Node)) {
         setTeacherMenuOpen(false);
+      }
+      if (parentMenuRef.current && !parentMenuRef.current.contains(event.target as Node)) {
+        setParentMenuOpen(false);
       }
       if (notificationsRef.current && !notificationsRef.current.contains(event.target as Node)) {
         setNotificationsOpen(false);
@@ -45,27 +83,83 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    const clearCached = () => {
+      cachedHeaderProfile = null;
+      setProfile(null);
+    };
+    const handleTeacherUpdated = (event: Event) => {
+      const updated = (event as CustomEvent<Profile>).detail;
+      if (updated) {
+        cachedHeaderProfile = updated;
+        setProfile(updated);
+      }
+    };
+    const handleOpenTeacherProfile = () => {
+      setTeacherMenuOpen(false);
+      setTeacherProfileOpen(true);
+    };
+    const handleParentUpdated = (event: Event) => {
+      const updated = (event as CustomEvent<Profile>).detail;
+      if (updated) {
+        cachedHeaderProfile = updated;
+        setProfile(updated);
+      }
+    };
+    const handleOpenParentProfile = () => {
+      setParentMenuOpen(false);
+      setParentProfileOpen(true);
+    };
+    window.addEventListener('edutech-clear-profile-cache', clearCached);
+    window.addEventListener('teacher-profile-updated', handleTeacherUpdated);
+    window.addEventListener('open-teacher-profile', handleOpenTeacherProfile);
+    window.addEventListener('parent-profile-updated', handleParentUpdated);
+    window.addEventListener('open-parent-profile', handleOpenParentProfile);
+    return () => {
+      window.removeEventListener('edutech-clear-profile-cache', clearCached);
+      window.removeEventListener('teacher-profile-updated', handleTeacherUpdated);
+      window.removeEventListener('open-teacher-profile', handleOpenTeacherProfile);
+      window.removeEventListener('parent-profile-updated', handleParentUpdated);
+      window.removeEventListener('open-parent-profile', handleOpenParentProfile);
+    };
+  }, []);
+
+  const isLandingRoute = pathname === '/';
+  const isTeacherRoute = pathname?.startsWith('/teacher') ?? false;
+  const isStudentRoute = pathname?.startsWith('/student') ?? false;
+  const isParentRoute = pathname?.startsWith('/parent') ?? false;
+  const isTeacher = !isLandingRoute && (profile?.role === 'teacher' || (!profile && isTeacherRoute));
+  const isStudent = !isLandingRoute && (profile?.role === 'student' || (!profile && isStudentRoute));
+  const isParent = !isLandingRoute && (profile?.role === 'parent' || (!profile && isParentRoute));
+
+  useEffect(() => {
     let mounted = true;
 
-    async function loadUser(session: any) {
+    async function loadUser(session: HeaderAuthSession, explicitSignedOut = false) {
+      const requestId = ++authRequestIdRef.current;
+
       if (!session?.user) {
-        if (mounted) {
-          setProfile(null);
+        if (mounted && requestId === authRequestIdRef.current) {
+          if (explicitSignedOut) {
+            cachedHeaderProfile = null;
+            setProfile(null);
+          }
           setLoading(false);
         }
         return;
       }
-      
+
       try {
-        const { data } = await supabase
+        const { data, error } = await supabase
           .from('profiles')
           .select('*')
           .eq('id', session.user.id)
           .single();
 
-        if (data && mounted) {
+        if (!mounted || requestId !== authRequestIdRef.current) return;
+
+        if (data && !error) {
           let mergedProfile = { ...data };
-          
+
           if (data.role === 'teacher') {
             const { data: tData } = await supabase.from('teachers').select('*').eq('id', session.user.id).single();
             if (tData) mergedProfile = { ...mergedProfile, ...tData };
@@ -73,23 +167,51 @@ export function Header() {
             const { data: sData } = await supabase.from('students').select('*').eq('id', session.user.id).single();
             if (sData) mergedProfile = { ...mergedProfile, ...sData };
           }
-          
+
+          if (!mounted || requestId !== authRequestIdRef.current) return;
+          cachedHeaderProfile = mergedProfile as Profile;
           setProfile(mergedProfile as Profile);
-        } else if (mounted) {
-          setProfile(null);
+        } else if (cachedHeaderProfile?.id === session.user.id) {
+          // Preserve verified user profile across transient Supabase query blips
+          setProfile(cachedHeaderProfile);
+        } else {
+          const metaRole = session.user.user_metadata?.role;
+          const activePath = pathnameRef.current;
+          const inferredRole =
+            metaRole === 'teacher' || metaRole === 'student' || metaRole === 'parent' || metaRole === 'admin'
+              ? metaRole
+              : activePath?.startsWith('/teacher')
+              ? 'teacher'
+              : activePath?.startsWith('/parent')
+              ? 'parent'
+              : 'student';
+          const resilientProfile = {
+            id: session.user.id,
+            email: session.user.email || '',
+            name: session.user.user_metadata?.name || session.user.email?.split('@')[0] || 'User',
+            role: inferredRole,
+          } as Profile;
+          cachedHeaderProfile = resilientProfile;
+          setProfile(resilientProfile);
         }
       } catch {
-        if (mounted) setProfile(null);
+        if (mounted && requestId === authRequestIdRef.current && cachedHeaderProfile?.id === session.user.id) {
+          setProfile(cachedHeaderProfile);
+        }
       } finally {
-        if (mounted) setLoading(false);
+        if (mounted && requestId === authRequestIdRef.current) {
+          setLoading(false);
+        }
       }
     }
 
     // 1. Check initial session
     supabase.auth
       .getSession()
-      .then((res: { data: { session: any } }) => {
-        if (mounted) loadUser(res?.data?.session);
+      .then((res: { data: { session: HeaderAuthSession }; error?: unknown }) => {
+        if (!mounted) return;
+        const hasSessionError = Boolean(res?.error);
+        loadUser(res?.data?.session, !hasSessionError && !res?.data?.session);
       })
       .catch(() => {
         if (mounted) setLoading(false);
@@ -98,8 +220,10 @@ export function Header() {
     // 2. Listen for auth changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event: any, session: any) => {
-      if (mounted) loadUser(session);
+    } = supabase.auth.onAuthStateChange(async (event: string, session: HeaderAuthSession) => {
+      if (mounted) {
+        loadUser(session, event === 'SIGNED_OUT');
+      }
     });
 
     return () => {
@@ -108,15 +232,45 @@ export function Header() {
     };
   }, [supabase]);
 
-  // If on public landing page ('/'), do not render any navbar at all
-  if (pathname === '/') {
-    return null;
-  }
+  // Fetch unread notifications count for authenticated students, teachers & parents
+  useEffect(() => {
+    if (isLandingRoute || (!isStudent && !isTeacher && !isParent) || !profile?.id) return;
+    let ignore = false;
+    async function checkUnread() {
+      try {
+        const endpoint = isTeacher
+          ? '/api/teacher/notifications?page=1&limit=1'
+          : isParent
+          ? '/api/parent/notifications?page=1&limit=1'
+          : '/api/student/notifications?page=1&limit=1';
+        const res = await fetch(endpoint, {
+          cache: 'no-store',
+        });
+        if (res.ok && !ignore) {
+          const data = await res.json();
+          if (data?.unreadCount !== undefined) {
+            setNotificationsUnreadCount(data.unreadCount);
+          }
+        }
+      } catch {
+        // fail silently
+      }
+    }
+    checkUnread();
+    return () => {
+      ignore = true;
+    };
+  }, [isLandingRoute, isStudent, isTeacher, isParent, profile?.id]);
+
+  const [activeLandingHref, setActiveLandingHref] = useState<string>('/#home');
 
   const handleLogout = async () => {
+    cachedHeaderProfile = null;
     setProfile(null);
     setTeacherMenuOpen(false);
     setStudentMenuOpen(false);
+    setParentMenuOpen(false);
+    setNotificationsOpen(false);
     await performFullLogout('/?auth=login#hero-login');
   };
 
@@ -146,15 +300,14 @@ export function Header() {
     }
   };
 
-  const isTeacherRoute = pathname?.startsWith('/teacher');
-  const isStudentRoute = pathname?.startsWith('/student');
-  const isParentRoute = pathname?.startsWith('/parent');
-  const isTeacher = profile?.role === 'teacher' || (loading && isTeacherRoute);
-  const isStudent = profile?.role === 'student' || (loading && isStudentRoute);
-  const isParent = profile?.role === 'parent' || (loading && isParentRoute);
-
-  // Navigation Links based on user role
-  const navLinks = isTeacher
+  // Portal or landing navigation links
+  const navLinks = isLandingRoute
+    ? [
+        { name: 'Home', href: '/#home' },
+        { name: 'How It Works', href: '/#how-it-works' },
+        { name: 'Features', href: '/#features' },
+      ]
+    : isTeacher
     ? [
         { name: 'Overview', href: '/teacher?tab=overview' },
         { name: 'Students', href: '/teacher?tab=students' },
@@ -171,85 +324,42 @@ export function Header() {
     : isParent
     ? [
         { name: 'Overview', href: '/parent?tab=overview' },
-        { name: 'My Children', href: '/parent?tab=children' },
         { name: 'Child Analysis', href: '/parent?tab=analysis' },
       ]
-    : [
-        { name: 'How It Works', href: '/#how-it-works' },
-        { name: 'Features', href: '/#features' },
-      ];
+    : [];
 
-  const brandLink = isTeacher ? '/teacher' : isStudent ? '/student' : isParent ? '/parent' : '/';
-
-  // Fetch unread notifications count for student
-  useEffect(() => {
-    let ignore = false;
-    async function checkUnread() {
-      try {
-        const res = await fetch('/api/student/notifications?page=1&limit=1', {
-          cache: 'no-store',
-        });
-        if (res.ok && !ignore) {
-          const data = await res.json();
-          if (data?.unreadCount !== undefined) {
-            setNotificationsUnreadCount(data.unreadCount);
-          }
-        }
-      } catch {
-        // fail silently
-      }
-    }
-    if (isStudent) {
-      checkUnread();
-    }
-    return () => {
-      ignore = true;
-    };
-  }, [isStudent]);
+  const brandLink = isLandingRoute
+    ? '/'
+    : isTeacher
+    ? '/teacher'
+    : isStudent
+    ? '/student'
+    : isParent
+    ? '/parent'
+    : '/';
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all relative border-b shadow-xs text-[#1E1035] ${
-        isStudent
-          ? 'backdrop-blur-2xl border-white/50 bg-[#FAF9FF]/70 shadow-[0_4px_30px_rgba(98,68,166,0.05)]'
-          : 'backdrop-blur-xl border-[#DCCFFF] bg-[#EEE8FF]/95 shadow-sm'
-      }`}
-    >
-      {/* Animated Fast-Moving Particles Across All Dashboards */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10 select-none">
-        {/* Ambient Glowing Orbs */}
-        <div className="absolute -top-10 left-1/4 w-80 h-32 bg-[#BBA5F0]/25 rounded-full blur-2xl animate-glow-pulse" />
-        <div className="absolute -top-10 right-1/4 w-80 h-32 bg-[#DCCFFF]/35 rounded-full blur-2xl animate-glow-pulse" style={{ animationDelay: '2s' }} />
-
-        {/* Fast-Streaming Flying Particles Across The Navbar */}
-        <div className="absolute top-3 left-[4%] w-2 h-2 rounded-full bg-[#6244A6] opacity-80 animate-particle-fast-stream shadow-[0_0_12px_#6244A6]" />
-        <div className="absolute top-10 left-[22%] w-2.5 h-2.5 rounded-full bg-[#8060CE] opacity-75 animate-particle-fast-stream shadow-[0_0_10px_#8060CE]" style={{ animationDelay: '0.9s' }} />
-        <div className="absolute top-4 left-[42%] w-2 h-2 rounded-full bg-[#4C268F] opacity-75 animate-particle-fast-stream shadow-[0_0_12px_#4C268F]" style={{ animationDelay: '1.6s' }} />
-
-        {/* Fast Reverse-Streaming Flying Particles */}
-        <div className="absolute top-5 right-[8%] w-2 h-2 rounded-full bg-[#4C268F] opacity-75 animate-particle-fast-stream-rev shadow-[0_0_10px_#4C268F]" style={{ animationDelay: '0.3s' }} />
-        <div className="absolute top-11 right-[28%] w-2.5 h-2.5 rounded-full bg-[#6244A6] opacity-70 animate-particle-fast-stream-rev shadow-[0_0_12px_#6244A6]" style={{ animationDelay: '1.4s' }} />
-        <div className="absolute top-3 right-[48%] w-2 h-2 rounded-full bg-[#8060CE] opacity-75 animate-particle-fast-stream-rev shadow-[0_0_10px_#8060CE]" style={{ animationDelay: '2.1s' }} />
-
-        {/* Drifting & Shimmering Nodes */}
-        <div className="absolute top-2 left-[12%] w-2 h-2 rounded-full bg-[#8060CE] opacity-65 animate-particle-drift-right shadow-[0_0_8px_#8060CE]" />
-        <div className="absolute top-11 left-[32%] w-2.5 h-2.5 rounded-full bg-[#6244A6] opacity-60 animate-particle-drift-left shadow-[0_0_10px_#6244A6]" style={{ animationDelay: '0.6s' }} />
-        <div className="absolute top-4 left-[58%] w-1.5 h-1.5 rounded-full bg-[#4C268F] opacity-80 animate-particle-shimmer shadow-[0_0_8px_#4C268F]" style={{ animationDelay: '0.4s' }} />
-        <div className="absolute top-12 left-[72%] w-2 h-2 rounded-full bg-[#8060CE] opacity-65 animate-particle-drift-right shadow-[0_0_10px_#8060CE]" style={{ animationDelay: '1.3s' }} />
-        <div className="absolute top-4 left-[88%] w-1.5 h-1.5 rounded-full bg-[#4C268F] opacity-80 animate-particle-shimmer shadow-[0_0_8px_#4C268F]" style={{ animationDelay: '1.8s' }} />
-      </div>
-
-      <div className="h-20 flex items-center justify-between relative z-10 w-[92%] sm:w-[92%] md:w-[90%] max-w-[1440px] mx-auto">
+    <>
+    <header className="sticky top-0 z-50 w-full pointer-events-none">
+      <div
+        className={`pointer-events-auto relative mx-auto border-4 border-[#111111] bg-[#270A63] text-white transition-[transform,width,border-radius,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+          isScrolled
+            ? 'translate-y-2.5 sm:translate-y-3 w-[calc(100%-16px)] sm:w-[calc(100%-32px)] rounded-2xl shadow-[6px_6px_0_#111111]'
+            : 'translate-y-0 w-full rounded-none shadow-none'
+        }`}
+      >
+        <NavbarWaveBackdrop isRounded={isScrolled} />
+        <div className="h-20 flex items-center justify-between relative z-10 w-[92%] sm:w-[92%] md:w-[90%] max-w-[1440px] mx-auto">
         {/* Brand Logo */}
         <Link href={brandLink} className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#3D1E6D] via-[#6244A6] to-[#A485E8] flex items-center justify-center text-white border border-[#DCCFFF] shadow-md shadow-violet-900/15 group-hover:scale-105 transition-transform ring-2 ring-[#EEE8FF]">
+          <div className="w-10 h-10 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#111111] flex items-center justify-center text-white bg-[#7C42F5]">
             <GraduationCap className="w-5 h-5 text-white" />
           </div>
           <div className="flex flex-col">
-            <span className="font-display font-black text-xl tracking-tight text-[#1E1035] group-hover:text-[#130924] transition-colors">
+            <span className="font-display font-black text-xl tracking-tight text-white nav-brand-title-outline">
               EDUTECH
             </span>
-            <span className="text-[10px] font-bold text-[#6244A6] tracking-widest uppercase">
+            <span className="text-[10px] font-extrabold tracking-widest uppercase text-[#DCCFFF] nav-brand-subtitle-outline">
               {isStudent
                 ? 'Student Portal'
                 : isTeacher
@@ -264,22 +374,63 @@ export function Header() {
         </Link>
 
         {/* Center Nav Links */}
-        <NavLinksWrapper navLinks={navLinks} isTeacher={isTeacher} isStudent={isStudent} />
+        <NavLinksWrapper
+          navLinks={navLinks}
+          isLanding={isLandingRoute}
+          isTeacher={isTeacher}
+          isStudent={isStudent}
+          activeLandingHref={activeLandingHref}
+          onLandingSelect={setActiveLandingHref}
+        />
 
-        {/* Right Section: For Teachers: Only Profile Photo. For Students: Bell + Profile Dropdown. For Others: Auth */}
+        {/* Right Section: For Teachers: Bell + Profile Photo. For Students: Bell + Profile Dropdown. For Others: Auth */}
         <div className="hidden sm:flex items-center gap-3">
 
           {!loading && profile ? (
             isTeacher ? (
-              /* Requirement 1: Teacher profile photo only in header */
-              <div className="relative" ref={teacherMenuRef}>
-                <button
-                  type="button"
-                  onClick={() => setTeacherMenuOpen(!teacherMenuOpen)}
-                  className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#6244A6] hover:border-[#4C268F] focus:outline-none focus:ring-2 focus:ring-[#6244A6] transition-all hover:scale-105 shadow-sm shrink-0 flex items-center justify-center bg-white cursor-pointer"
-                  title="Teacher Profile & Account"
-                  aria-label="Open teacher profile menu"
-                >
+              /* Teacher Header: Notifications Bell + Profile Avatar */
+              <div className="flex items-center gap-2.5">
+                <div className="relative" ref={notificationsRef}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNotificationsOpen(!notificationsOpen);
+                      setTeacherMenuOpen(false);
+                    }}
+                    className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-150 cursor-pointer border-2 border-[#111111] ${
+                      notificationsOpen
+                        ? 'bg-[#EEE8FF] text-[#111111]'
+                        : 'bg-white text-[#111111] hover:bg-[#F5F0FF]'
+                    }`}
+                    title="Notifications"
+                    aria-label="View teacher notifications"
+                  >
+                    <Bell className="w-4.5 h-4.5 stroke-[2.25] text-[#111111]" />
+                    {notificationsUnreadCount > 0 && (
+                      <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full border border-[#111111] bg-[#7C42F5] text-white text-[10px] font-black flex items-center justify-center">
+                        {notificationsUnreadCount > 9 ? '9+' : notificationsUnreadCount}
+                      </span>
+                    )}
+                  </button>
+
+                  <TeacherNotificationsPopover
+                    isOpen={notificationsOpen}
+                    onClose={() => setNotificationsOpen(false)}
+                    onUnreadCountChange={(count) => setNotificationsUnreadCount(count)}
+                  />
+                </div>
+
+                <div className="relative" ref={teacherMenuRef}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTeacherMenuOpen(!teacherMenuOpen);
+                      setNotificationsOpen(false);
+                    }}
+                    className="relative w-10 h-10 rounded-xl overflow-hidden border-2 border-[#111111] hover:bg-[#F5F0FF] focus:outline-none focus:ring-2 focus:ring-[#A394C5] transition-all shrink-0 flex items-center justify-center bg-white cursor-pointer"
+                    title="Teacher Profile & Account"
+                    aria-label="Open teacher profile menu"
+                  >
                   {profile.photo_url ? (
                     <Image
                       src={profile.photo_url}
@@ -290,57 +441,53 @@ export function Header() {
                       unoptimized
                     />
                   ) : (
-                    <User className="w-5 h-5 text-[#6244A6]" />
+                    <User className="w-5 h-5 text-[#111111]" />
                   )}
                 </button>
 
                 {/* Dropdown Menu */}
                 {teacherMenuOpen && (
-                  <div className="absolute right-0 mt-3 w-60 rounded-2xl bg-white border border-[#DCCFFF] shadow-2xl shadow-[#1E1035]/15 py-2 z-[100] animate-in fade-in zoom-in-95 backdrop-blur-xl text-[#1E1035]">
-                    <div className="px-4 py-2.5 border-b border-[#EEE8FF]">
-                      <p className="text-sm font-bold text-[#1E1035] truncate">
+                  <div className="absolute right-0 mt-3 w-64 rounded-2xl bg-white border-[3px] border-[#111111] shadow-[6px_6px_0_#111111] py-2 z-[100] animate-in fade-in zoom-in-95 text-[#111111]">
+                    <div className="px-4 py-2.5 border-b-2 border-[#111111]/15">
+                      <p className="font-display text-sm font-black text-[#111111] truncate">
                         {profile.name || 'Educator'}
                       </p>
-                      <p className="text-xs text-[#5F5875] truncate font-mono">
+                      <p className="text-xs text-[#434343] truncate font-mono">
                         {profile.email}
                       </p>
-                      <span className="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEE8FF] text-[#6244A6] border border-[#DCCFFF] uppercase tracking-wide">
+                      <span className="inline-block mt-1.5 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#EEE8FF] text-[#111111] border border-[#111111] uppercase tracking-wide">
                         Teacher Portal
                       </span>
                     </div>
-                    <div className="py-1 text-xs font-semibold">
-                      <Link
-                        href="/teacher?tab=overview"
-                        onClick={() => setTeacherMenuOpen(false)}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#EEE8FF] text-[#1E1035] hover:text-[#130924] transition-colors text-left cursor-pointer"
-                      >
-                        <LayoutDashboard className="w-4 h-4 text-[#6244A6]" />
-                        Teacher Dashboard
-                      </Link>
-                      <Link
-                        href="/teacher/earnings"
-                        onClick={() => setTeacherMenuOpen(false)}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#EEE8FF] text-[#1E1035] hover:text-[#130924] transition-colors text-left cursor-pointer"
-                      >
-                        <CreditCard className="w-4 h-4 text-[#6244A6]" />
-                        Earnings &amp; Payouts
-                      </Link>
-                    </div>
-                    <div className="pt-1 border-t border-[#EEE8FF]">
+                    <div className="py-1 text-xs font-bold">
                       <button
                         type="button"
-                        onClick={handleLogout}
-                        className="w-full flex items-center gap-2 px-4 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer text-left"
+                        onClick={() => {
+                          setTeacherMenuOpen(false);
+                          setTeacherProfileOpen(true);
+                        }}
+                        className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#F5F0FF] text-[#111111] transition-colors text-left cursor-pointer"
                       >
-                        <LogOut className="w-4 h-4" />
-                        Sign Out
+                        <User className="w-4 h-4 text-[#6244A6]" />
+                        Profile
                       </button>
                     </div>
-                  </div>
-                )}
+                      <div className="pt-1 border-t-2 border-[#111111]/15">
+                        <button
+                          type="button"
+                          onClick={handleLogout}
+                          className="w-full flex items-center gap-2 px-4 py-2 text-xs font-extrabold text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer text-left"
+                        >
+                          <LogOut className="w-4 h-4" />
+                          Sign Out
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
             ) : isStudent ? (
-              /* Prepnx Student Header: Bell + Dropdown Avatar in Glassmorphism Theme */
+              /* Prepnx Student Header: Bell + Dropdown Avatar */
               <div className="flex items-center gap-2.5">
                 {/* Notifications Dropdown with Paginated View All Updates */}
                 <div className="relative" ref={notificationsRef}>
@@ -350,17 +497,17 @@ export function Header() {
                       setNotificationsOpen(!notificationsOpen);
                       setStudentMenuOpen(false);
                     }}
-                    className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer backdrop-blur-xl shadow-xs ${
+                    className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-150 cursor-pointer border-2 border-[#111111] ${
                       notificationsOpen
-                        ? 'bg-neutral-900/15 text-[#130924] border-2 border-neutral-900/25 font-bold shadow-sm'
-                        : 'bg-white/40 text-[#1E1035] hover:bg-black/[0.04] hover:text-[#130924] border border-white/70'
+                        ? 'bg-[#EEE8FF] text-[#111111]'
+                        : 'bg-white text-[#111111] hover:bg-[#F5F0FF]'
                     }`}
                     title="Notifications"
                     aria-label="View notifications"
                   >
-                    <Bell className="w-4.5 h-4.5 text-[#1E1035]" />
+                    <Bell className="w-4.5 h-4.5 text-[#111111]" />
                     {notificationsUnreadCount > 0 && (
-                      <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#6244A6] text-white text-[10px] font-black flex items-center justify-center ring-2 ring-white shadow-xs animate-pulse">
+                      <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full border border-[#111111] bg-[#7C42F5] text-white text-[10px] font-black flex items-center justify-center">
                         {notificationsUnreadCount > 9 ? '9+' : notificationsUnreadCount}
                       </span>
                     )}
@@ -381,83 +528,75 @@ export function Header() {
                       setStudentMenuOpen(!studentMenuOpen);
                       setNotificationsOpen(false);
                     }}
-                    className={`flex items-center gap-2 p-1 pr-2.5 rounded-full transition-all duration-300 cursor-pointer group shadow-xs backdrop-blur-xl ${
+                    className={`flex items-center gap-2 p-1 pr-2.5 rounded-xl transition-all duration-150 cursor-pointer group border-2 border-[#111111] ${
                       studentMenuOpen
-                        ? 'bg-neutral-900/15 text-[#130924] border-2 border-neutral-900/25'
-                        : 'border border-white/70 hover:border-black/15 bg-white/40 text-[#1E1035] hover:bg-black/[0.04] hover:text-[#130924]'
+                        ? 'bg-[#EEE8FF] text-[#111111]'
+                        : 'bg-white text-[#111111] hover:bg-[#F5F0FF]'
                     }`}
                     title="Student Profile & Menu"
                     aria-label="Open student menu"
                   >
-                    <div className="relative w-8 h-8 rounded-full overflow-hidden border border-white/80 flex items-center justify-center bg-[#EEE8FF] shrink-0 shadow-2xs">
+                    <div className="relative w-7 h-7 rounded-lg overflow-hidden border border-[#111111] flex items-center justify-center bg-[#F5F0FF] shrink-0">
                       {profile.photo_url ? (
                         <Image
                           src={profile.photo_url}
                           alt={profile.name || 'Student'}
-                          width={32}
-                          height={32}
+                          width={28}
+                          height={28}
                           className="w-full h-full object-cover"
                           unoptimized
                         />
                       ) : (
-                        <User className="w-4 h-4 text-[#6244A6]" />
+                        <User className="w-4 h-4 text-[#111111]" />
                       )}
                     </div>
-                    <ChevronDown className="w-3.5 h-3.5 text-[#1E1035] group-hover:text-[#130924] transition-colors" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[#111111] transition-colors" />
                   </button>
 
                   {studentMenuOpen && (
-                    <div className="absolute right-0 mt-3 w-60 rounded-2xl bg-white border border-[#DCCFFF] shadow-2xl shadow-[#1E1035]/15 py-2 z-[100] animate-in fade-in zoom-in-95 backdrop-blur-xl text-[#1E1035]">
-                      <div className="px-4 py-2.5 border-b border-[#EEE8FF]">
-                        <p className="text-sm font-bold text-[#1E1035] truncate">
+                    <div className="absolute right-0 mt-3 w-64 rounded-2xl bg-white border-[3px] border-[#111111] shadow-[6px_6px_0_#111111] py-2 z-[100] animate-in fade-in zoom-in-95 text-[#111111]">
+                      <div className="px-4 py-2.5 border-b-2 border-[#111111]/15">
+                        <p className="font-display text-sm font-black text-[#111111] truncate">
                           {profile.name || 'Prepnx Student'}
                         </p>
-                        <p className="text-xs text-[#5F5875] truncate font-mono">
+                        <p className="text-xs text-[#434343] truncate font-mono">
                           {profile.email}
                         </p>
-                        <span className="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEE8FF] text-[#6244A6] border border-[#DCCFFF] uppercase tracking-wide">
+                        <span className="inline-block mt-1.5 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#EEE8FF] text-[#111111] border border-[#111111] uppercase tracking-wide">
                           Student Portal
                         </span>
                       </div>
 
-                      <div className="py-1 text-xs font-semibold">
+                      <div className="py-1 text-xs font-bold">
                         <button
                           type="button"
                           onClick={() => {
                             setStudentMenuOpen(false);
                             handleStudentProfileClick();
                           }}
-                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#EEE8FF] text-[#1E1035] hover:text-[#130924] transition-colors text-left cursor-pointer"
+                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#F5F0FF] text-[#111111] transition-colors text-left cursor-pointer"
                         >
                           <User className="w-4 h-4 text-[#6244A6]" />
                           My Profile
                         </button>
                         <Link
-                          href="/student/payments"
-                          onClick={() => setStudentMenuOpen(false)}
-                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#EEE8FF] text-[#1E1035] hover:text-[#130924] transition-colors text-left cursor-pointer"
-                        >
-                          <CreditCard className="w-4 h-4 text-[#6244A6]" />
-                          My Subscriptions
-                        </Link>
-                        <Link
                           href="/#help-center"
                           onClick={() => setStudentMenuOpen(false)}
-                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#EEE8FF] text-[#1E1035] hover:text-[#130924] transition-colors text-left cursor-pointer"
+                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#F5F0FF] text-[#111111] transition-colors text-left cursor-pointer"
                         >
                           <HelpCircle className="w-4 h-4 text-[#6244A6]" />
                           Help &amp; Support
                         </Link>
                       </div>
 
-                      <div className="pt-1 border-t border-[#EEE8FF]">
+                      <div className="pt-1 border-t-2 border-[#111111]/15">
                         <button
                           type="button"
                           onClick={() => {
                             setStudentMenuOpen(false);
                             handleLogout();
                           }}
-                          className="w-full flex items-center gap-2 px-4 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer text-left"
+                          className="w-full flex items-center gap-2 px-4 py-2 text-xs font-extrabold text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer text-left"
                         >
                           <LogOut className="w-4 h-4" />
                           Sign Out
@@ -467,15 +606,130 @@ export function Header() {
                   )}
                 </div>
               </div>
+            ) : isParent ? (
+              /* Parent Header: Notifications Bell + Profile Icon Dropdown (Profile, Support, Logout) */
+              <div className="flex items-center gap-2.5">
+                <div className="relative" ref={notificationsRef}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNotificationsOpen(!notificationsOpen);
+                      setParentMenuOpen(false);
+                    }}
+                    className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-150 cursor-pointer border-2 border-[#111111] ${
+                      notificationsOpen
+                        ? 'bg-[#EEE8FF] text-[#111111]'
+                        : 'bg-white text-[#111111] hover:bg-[#F5F0FF]'
+                    }`}
+                    title="Notifications"
+                    aria-label="View parent notifications"
+                    aria-expanded={notificationsOpen}
+                  >
+                    <Bell className="w-4.5 h-4.5 stroke-[2.25] text-[#111111]" />
+                    {notificationsUnreadCount > 0 && (
+                      <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full border border-[#111111] bg-[#7C42F5] text-white text-[10px] font-black flex items-center justify-center">
+                        {notificationsUnreadCount > 9 ? '9+' : notificationsUnreadCount}
+                      </span>
+                    )}
+                  </button>
+
+                  <ParentNotificationsPopover
+                    isOpen={notificationsOpen}
+                    onClose={() => setNotificationsOpen(false)}
+                    onUnreadCountChange={(count) => setNotificationsUnreadCount(count)}
+                  />
+                </div>
+
+                <div className="relative" ref={parentMenuRef}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setParentMenuOpen((prev) => !prev);
+                      setNotificationsOpen(false);
+                    }}
+                    className="relative w-10 h-10 rounded-xl overflow-hidden border-2 border-[#111111] hover:bg-[#F5F0FF] focus:outline-none focus:ring-2 focus:ring-[#A394C5] transition-all shrink-0 flex items-center justify-center bg-white cursor-pointer"
+                    title="Parent Profile & Support"
+                    aria-label="Open parent profile menu"
+                    aria-expanded={parentMenuOpen}
+                    aria-haspopup="menu"
+                  >
+                    {profile.photo_url ? (
+                      <Image
+                        src={profile.photo_url}
+                        alt={profile.name || 'Parent'}
+                        width={40}
+                        height={40}
+                        className="w-full h-full object-cover"
+                        unoptimized
+                      />
+                    ) : (
+                      <User className="w-5 h-5 text-[#111111]" />
+                    )}
+                  </button>
+
+                  {parentMenuOpen && (
+                    <div
+                      role="menu"
+                      className="absolute right-0 mt-3 w-64 rounded-2xl bg-white border-[3px] border-[#111111] shadow-[6px_6px_0_#111111] py-2 z-[100] animate-in fade-in zoom-in-95 text-[#111111]"
+                    >
+                      <div className="px-4 py-2.5 border-b-2 border-[#111111]/15">
+                        <p className="font-display text-sm font-black text-[#111111] truncate">
+                          {profile.name || 'Parent Account'}
+                        </p>
+                        <p className="text-xs text-[#434343] truncate font-mono">
+                          {profile.email}
+                        </p>
+                      </div>
+                      <div className="py-1 text-xs font-bold">
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setParentMenuOpen(false);
+                            setParentProfileOpen(true);
+                          }}
+                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#F5F0FF] text-[#111111] transition-colors text-left cursor-pointer"
+                        >
+                          <User className="w-4 h-4 text-[#6244A6]" />
+                          Profile
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setParentMenuOpen(false);
+                            setParentSupportOpen(true);
+                          }}
+                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#F5F0FF] text-[#111111] transition-colors text-left cursor-pointer"
+                        >
+                          <HelpCircle className="w-4 h-4 text-[#6244A6]" />
+                          Support
+                        </button>
+                      </div>
+                      <div className="pt-1 border-t-2 border-[#111111]/15">
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={handleLogout}
+                          className="w-full flex items-center gap-2 px-4 py-2 text-xs font-extrabold text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer text-left"
+                        >
+                          <LogOut className="w-4 h-4" />
+                          Logout
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
             ) : (
               <div className="flex items-center gap-2.5">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-white text-[#1E1035] border border-[#DCCFFF] capitalize shadow-xs">
+                <span className="px-3 py-1 rounded-xl text-xs font-extrabold bg-[#35186A] text-white border-2 border-[#111111] capitalize">
                   {profile.role}
                 </span>
                 <Link href={getDashboardUrl()}>
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-[#1E1035] hover:bg-[#DCCFFF] hover:text-[#130924] border border-[#DCCFFF] transition-all cursor-pointer shadow-xs hover:border-[#6244A6]"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-[#111111] hover:bg-[#F5F0FF] border-2 border-[#111111] transition-all cursor-pointer"
                   >
                     <LayoutDashboard className="w-3.5 h-3.5 text-[#6244A6]" />
                     Dashboard
@@ -484,30 +738,30 @@ export function Header() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border-2 border-[#111111] bg-white text-xs font-extrabold text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   Logout
                 </button>
               </div>
             )
-          ) : !loading ? (
-            <div className="flex items-center gap-3">
+          ) : (isLandingRoute || (!loading && !isStudentRoute && !isTeacherRoute && !isParentRoute)) ? (
+            <div className="flex items-center gap-2.5">
               <Link
-                href="/?auth=login#hero-login"
-                className="inline-flex items-center justify-center font-bold rounded-xl transition-all duration-200 px-4 py-2.5 text-sm text-[#3D1E6D] hover:text-[#1E1035] hover:bg-[#EEE8FF]/80"
+                href="/#hero-login"
+                className="inline-flex items-center justify-center rounded-xl border-2 border-[#111111] bg-white hover:bg-[#F5F0FF] px-4 py-2 text-xs sm:text-sm font-display font-extrabold text-[#111111] shadow-[3px_3px_0_#111111] transition-all cursor-pointer"
               >
                 Sign In
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex items-center justify-center font-bold rounded-xl transition-all duration-200 bg-gradient-to-r from-[#3D1E6D] via-[#6244A6] to-[#7A54CF] hover:from-[#4C268F] hover:to-[#6244A6] text-white shadow-md shadow-violet-900/20 px-5 py-2.5 text-sm hover:scale-[1.02] active:scale-[0.98]"
+                className="inline-flex items-center justify-center rounded-xl border-2 border-[#111111] bg-[#7C42F5] hover:bg-[#6A32E0] px-4 py-2 text-xs sm:text-sm font-display font-extrabold text-white shadow-[3px_3px_0_#111111] transition-all cursor-pointer"
               >
                 Create Account
               </Link>
             </div>
           ) : (
-            <div className="w-10 h-10 bg-neutral-100 dark:bg-neutral-800 animate-pulse rounded-full" />
+            <div className="w-10 h-10 bg-white/20 animate-pulse rounded-xl border-2 border-[#111111]" />
           )}
         </div>
 
@@ -516,74 +770,95 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2 rounded-lg focus:outline-none transition-colors ${
-              isStudent
-                ? 'text-[#1E1035] hover:bg-[#EEE8FF] hover:text-[#130924]'
-                : 'text-neutral-700 hover:bg-violet-50'
-            }`}
+            className="w-10 h-10 p-0 rounded-xl border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#EEE8FF] flex items-center justify-center focus:outline-none transition-colors cursor-pointer"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? (
-              <X className="w-6 h-6 text-[#1E1035]" />
+              <X className="w-5 h-5 stroke-[2.5] text-[#111111]" />
             ) : (
-              <Menu className="w-6 h-6 text-[#1E1035]" />
+              <Menu className="w-5 h-5 stroke-[2.5] text-[#111111]" />
             )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div
-          className={`md:hidden border-b px-4 py-4 space-y-3 ${
-            isStudent
-              ? 'bg-white border-[#DCCFFF] text-[#1E1035]'
-              : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950'
-          }`}
-        >
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div
+            className={`md:hidden relative z-10 border-t-2 border-[#111111] px-4 py-4 space-y-3 bg-[#270A63] text-white ${
+              isScrolled ? 'rounded-b-[12px]' : 'rounded-none'
+            }`}
+          >
           <NavLinksWrapper
             navLinks={navLinks}
+            isLanding={isLandingRoute}
             isTeacher={isTeacher}
             isStudent={isStudent}
+            activeLandingHref={activeLandingHref}
+            onLandingSelect={setActiveLandingHref}
             mobile
             onNavigate={() => setMobileMenuOpen(false)}
           />
-          <div className="pt-3 border-t border-[#EEE8FF] flex flex-col gap-2">
+          <div className="pt-3 border-t-2 border-white/20 flex flex-col gap-2">
             {profile ? (
               <>
                 <div className="flex items-center justify-between px-2 py-1">
-                  <span className="text-sm font-medium text-[#5F5875]">
-                    Logged in as <strong className="text-[#1E1035]">{profile.name}</strong>
+                  <span className="text-sm font-medium text-[#EAE2F8]">
+                    Logged in as <strong className="text-white">{profile.name}</strong>
                   </span>
-                  <Badge variant="primary" className="capitalize text-[#1E1035]">
-                    {profile.role}
-                  </Badge>
+                  {!isParent && (
+                    <Badge variant="primary" className="capitalize text-[#111111]">
+                      {profile.role}
+                    </Badge>
+                  )}
                 </div>
                 {isStudent ? (
-                  <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      handleStudentProfileClick();
+                    }}
+                    className="neo-button-lavender w-full py-2.5 px-4 text-sm"
+                  >
+                    View Student Profile
+                  </button>
+                ) : isTeacher ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setTeacherProfileOpen(true);
+                    }}
+                    className="neo-button-lavender w-full py-2.5 px-4 text-sm cursor-pointer"
+                  >
+                    Profile
+                  </button>
+                ) : isParent ? (
+                  <div className="flex flex-col gap-2">
                     <button
                       type="button"
                       onClick={() => {
                         setMobileMenuOpen(false);
-                        handleStudentProfileClick();
+                        setParentProfileOpen(true);
                       }}
-                      className="w-full py-2.5 px-4 rounded-xl text-sm font-black bg-[#EEE8FF] hover:bg-[#DCCFFF] text-[#1E1035] hover:text-[#130924] border border-[#BBA5F0] transition-colors"
+                      className="neo-button-lavender w-full py-2.5 px-4 text-sm cursor-pointer flex items-center justify-center gap-2"
                     >
-                      View Student Profile
+                      <User className="w-4 h-4" />
+                      Profile
                     </button>
-                    <Link
-                      href="/student/payments"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="w-full"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setParentSupportOpen(true);
+                      }}
+                      className="w-full py-2.5 px-4 rounded-xl border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#F5F0FF] text-sm font-extrabold cursor-pointer flex items-center justify-center gap-2 transition-colors"
                     >
-                      <button
-                        type="button"
-                        className="w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-white hover:bg-[#F8F6FF] text-[#1E1035] hover:text-[#130924] border border-[#DCCFFF] transition-colors"
-                      >
-                        My Subscriptions
-                      </button>
-                    </Link>
-                  </>
+                      <HelpCircle className="w-4 h-4 text-[#6244A6]" />
+                      Support
+                    </button>
+                  </div>
                 ) : (
                   <Link href={getDashboardUrl()} onClick={() => setMobileMenuOpen(false)}>
                     <Button variant="primary" size="md" className="w-full">
@@ -598,58 +873,113 @@ export function Header() {
                     handleLogout();
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full text-red-600 dark:text-red-400"
+                  className="w-full text-red-600"
                 >
                   <LogOut className="w-4 h-4 mr-2" />
                   Logout
                 </Button>
               </>
-            ) : (
+            ) : isStudent ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  handleStudentProfileClick();
+                }}
+                className="neo-button-lavender w-full py-2.5 px-4 text-sm"
+              >
+                View Student Profile
+              </button>
+            ) : (isLandingRoute || (!loading && !isTeacherRoute && !isParentRoute)) ? (
               <div className="flex gap-2">
-                <Link href="/" className="flex-1" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="outline" size="md" className="w-full">
-                    Login
-                  </Button>
+                <Link
+                  href="/#hero-login"
+                  className="flex-1 inline-flex items-center justify-center rounded-xl border-2 border-[#111111] bg-white px-4 py-2.5 text-sm font-display font-extrabold text-[#111111] shadow-[3px_3px_0_#111111]"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Sign In
                 </Link>
-                <Link href="/signup" className="flex-1" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="primary" size="md" className="w-full">
-                    Sign Up
-                  </Button>
+                <Link
+                  href="/signup"
+                  className="flex-1 inline-flex items-center justify-center rounded-xl border-2 border-[#111111] bg-[#7C42F5] px-4 py-2.5 text-sm font-display font-extrabold text-white shadow-[3px_3px_0_#111111]"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Create Account
                 </Link>
               </div>
-            )}
+            ) : null}
           </div>
         </div>
-      )}
+        )}
+      </div>
     </header>
+    {isTeacher && profile && teacherProfileOpen && (
+      <TeacherProfileModal
+        key={profile.id}
+        isOpen={teacherProfileOpen}
+        profile={profile}
+        onClose={() => setTeacherProfileOpen(false)}
+        onProfileUpdated={(updated) => {
+          cachedHeaderProfile = updated;
+          setProfile(updated);
+        }}
+        onLogout={handleLogout}
+      />
+    )}
+    {isParent && profile && parentProfileOpen && (
+      <ParentProfileModal
+        key={profile.id}
+        isOpen={parentProfileOpen}
+        profile={profile}
+        onClose={() => setParentProfileOpen(false)}
+        onProfileUpdated={(updated) => {
+          cachedHeaderProfile = updated;
+          setProfile(updated);
+        }}
+        onLogout={handleLogout}
+      />
+    )}
+    {isParent && profile && parentSupportOpen && (
+      <ParentSupportModal
+        isOpen={parentSupportOpen}
+        onClose={() => setParentSupportOpen(false)}
+      />
+    )}
+    </>
   );
 }
 
 function NavLinksWrapper({
   navLinks,
+  isLanding = false,
   isTeacher,
   isStudent = false,
+  activeLandingHref = '/#home',
+  onLandingSelect,
   mobile = false,
   onNavigate,
 }: {
   navLinks: { name: string; href: string }[];
+  isLanding?: boolean;
   isTeacher: boolean;
   isStudent?: boolean;
+  activeLandingHref?: string;
+  onLandingSelect?: (href: string) => void;
   mobile?: boolean;
   onNavigate?: () => void;
 }) {
+  if (navLinks.length === 0) {
+    return null;
+  }
+
   return (
     <Suspense
       fallback={
         <nav
           className={
             mobile
-              ? isStudent
-                ? 'flex flex-col gap-1.5 p-1.5 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/60'
-                : 'flex flex-col gap-2'
-              : isStudent
-              ? 'hidden md:flex items-center gap-1.5 p-1.5 rounded-full bg-white/35 dark:bg-black/20 backdrop-blur-xl border border-white/70 dark:border-white/10 shadow-[0_8px_32px_0_rgba(110,89,165,0.08),inset_0_1px_1px_0_rgba(255,255,255,0.8)]'
-              : 'hidden md:flex items-center gap-2 p-1.5 rounded-full bg-white/80 border border-[#DCCFFF]'
+              ? 'flex flex-col gap-2 p-2 rounded-2xl bg-[#F1ECE0] border-2 border-[#111111] shadow-[3px_3px_0_#111111]'
+              : 'hidden md:flex items-center gap-2 p-1.5 rounded-full bg-[#F1ECE0] border-2 border-[#111111] shadow-[3px_3px_0_#111111]'
           }
         >
           {navLinks.map((link) => (
@@ -659,12 +989,8 @@ function NavLinksWrapper({
               onClick={onNavigate}
               className={
                 mobile
-                  ? isStudent
-                    ? 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/40 text-[#3D2C59] border border-white/60'
-                    : 'px-4 py-2 rounded-xl text-sm font-bold bg-white text-[#1E1035] border border-[#DCCFFF]'
-                  : isStudent
-                  ? 'px-4.5 py-1.5 rounded-full text-sm font-semibold text-[#3D2C59] border border-transparent'
-                  : 'px-4 py-1.5 rounded-full text-sm font-bold bg-white text-[#1E1035] border border-[#DCCFFF]'
+                  ? 'px-4 py-2.5 rounded-full text-sm font-display font-extrabold bg-white text-[#111111] border-2 border-[#111111]/20'
+                  : 'px-4 py-1.5 rounded-full text-sm font-display font-extrabold bg-white text-[#111111] border-2 border-[#111111]/20'
               }
             >
               {link.name}
@@ -675,8 +1001,11 @@ function NavLinksWrapper({
     >
       <NavLinksContent
         navLinks={navLinks}
+        isLanding={isLanding}
         isTeacher={isTeacher}
         isStudent={isStudent}
+        activeLandingHref={activeLandingHref}
+        onLandingSelect={onLandingSelect}
         mobile={mobile}
         onNavigate={onNavigate}
       />
@@ -686,25 +1015,48 @@ function NavLinksWrapper({
 
 function NavLinksContent({
   navLinks,
+  isLanding = false,
   isTeacher,
   isStudent = false,
+  activeLandingHref = '/#home',
+  onLandingSelect,
   mobile = false,
   onNavigate,
 }: {
   navLinks: { name: string; href: string }[];
+  isLanding?: boolean;
   isTeacher: boolean;
   isStudent?: boolean;
+  activeLandingHref?: string;
+  onLandingSelect?: (href: string) => void;
   mobile?: boolean;
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const currentTab = searchParams?.get('tab') || 'overview';
+  const rawTabParam = searchParams?.get('tab') || '';
+  const currentTab = rawTabParam || 'overview';
+  const normalizedTeacherTab =
+    pathname === '/teacher/monetization' ||
+    pathname === '/teacher/earnings' ||
+    rawTabParam === 'monetization' ||
+    rawTabParam === 'pricing' ||
+    rawTabParam === 'earnings' ||
+    rawTabParam === 'payout'
+      ? 'monetization'
+      : rawTabParam === 'students'
+      ? 'students'
+      : rawTabParam === 'analysis'
+      ? 'analysis'
+      : 'overview';
 
   const checkIsActive = (link: { name: string; href: string }) => {
+    if (isLanding) {
+      return activeLandingHref === link.href;
+    }
     const linkTab = link.href.includes('tab=') ? link.href.split('tab=')[1] : null;
     if (isTeacher) {
-      return currentTab === (linkTab || 'overview');
+      return normalizedTeacherTab === (linkTab || 'overview');
     }
     if (isStudent) {
       if (link.name === 'Home') {
@@ -723,95 +1075,54 @@ function NavLinksContent({
     return pathname === link.href;
   };
 
-  if (mobile) {
-    if (isStudent) {
+  const renderTabLink = (link: { name: string; href: string }, isMobileLayout: boolean) => {
+    const isActive = checkIsActive(link);
+    const sizeClasses = isMobileLayout ? 'px-4 py-2.5 text-center' : 'px-5 py-1.5';
+
+    if (isActive) {
       return (
-        <nav className="flex flex-col gap-1.5 p-1.5 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/60">
-          {navLinks.map((link) => {
-            const isActive = checkIsActive(link);
-            return (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={onNavigate}
-                className={`px-4 py-2.5 rounded-xl text-sm transition-all duration-300 ${
-                  isActive
-                    ? 'font-extrabold bg-neutral-900/15 text-[#130924] border border-neutral-900/20 shadow-xs backdrop-blur-md'
-                    : 'font-semibold text-[#493963] hover:text-[#130924] hover:bg-black/[0.04] border border-transparent'
-                }`}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
-        </nav>
+        <Link
+          key={link.name}
+          href={link.href}
+          onClick={() => {
+            if (isLanding && onLandingSelect) onLandingSelect(link.href);
+            if (isMobileLayout && onNavigate) onNavigate();
+          }}
+          className={`nav-tubelight-pill inline-flex items-center justify-center rounded-full ${sizeClasses} text-sm font-display font-black text-white transition-all duration-150 cursor-pointer`}
+        >
+          <span aria-hidden="true" className="nav-tubelight-bar" />
+          <span aria-hidden="true" className="nav-tubelight-wash" />
+          <span className="nav-tubelight-label">{link.name}</span>
+        </Link>
       );
     }
 
     return (
-      <nav className="flex flex-col gap-1.5">
-        {navLinks.map((link) => {
-          const isActive = checkIsActive(link);
-          return (
-            <Link
-              key={link.name}
-              href={link.href}
-              onClick={onNavigate}
-              className={`px-4 py-2.5 rounded-xl text-sm transition-all duration-200 ${
-                isActive
-                  ? 'font-black bg-[#DCCFFF] text-[#130924] border-2 border-[#6244A6] shadow-sm'
-                  : 'font-bold bg-white text-[#1E1035] border border-[#DCCFFF] hover:bg-[#DCCFFF] hover:text-[#130924]'
-              }`}
-            >
-              {link.name}
-            </Link>
-          );
-        })}
-      </nav>
+      <Link
+        key={link.name}
+        href={link.href}
+        onClick={() => {
+          if (isLanding && onLandingSelect) onLandingSelect(link.href);
+          if (isMobileLayout && onNavigate) onNavigate();
+        }}
+        className={`inline-flex items-center justify-center rounded-full ${sizeClasses} text-sm font-display font-extrabold bg-white text-[#111111] border-2 border-[#111111]/20 hover:border-[#111111] hover:bg-[#FAF7FF] transition-all duration-150 cursor-pointer`}
+      >
+        {link.name}
+      </Link>
     );
-  }
+  };
 
-  if (isStudent) {
+  if (mobile) {
     return (
-      <nav className="hidden md:flex items-center gap-1.5 p-1.5 rounded-full bg-white/35 dark:bg-black/20 border border-white/70 dark:border-white/10 shadow-[0_8px_32px_0_rgba(110,89,165,0.08),inset_0_1px_1px_0_rgba(255,255,255,0.8)] backdrop-blur-xl ring-1 ring-black/[0.03]">
-        {navLinks.map((link) => {
-          const isActive = checkIsActive(link);
-          return (
-            <Link
-              key={link.name}
-              href={link.href}
-              className={`px-4.5 py-1.5 rounded-full text-sm font-semibold transition-all duration-300 ease-out cursor-pointer ${
-                isActive
-                  ? 'bg-neutral-900/15 dark:bg-white/20 text-[#130924] dark:text-white font-extrabold border border-neutral-900/20 dark:border-white/25 shadow-[inset_0_1px_1px_0_rgba(255,255,255,0.7),0_2px_8px_0_rgba(0,0,0,0.08)] backdrop-blur-md scale-[1.02]'
-                  : 'text-[#493963] dark:text-neutral-300 hover:text-[#130924] dark:hover:text-white hover:bg-neutral-900/5 dark:hover:bg-white/10 border border-transparent hover:border-black/5 hover:scale-[1.01]'
-              }`}
-            >
-              {link.name}
-            </Link>
-          );
-        })}
+      <nav className="flex flex-col gap-2 p-2 rounded-2xl bg-[#F1ECE0] border-2 border-[#111111] shadow-[3px_3px_0_#111111]">
+        {navLinks.map((link) => renderTabLink(link, true))}
       </nav>
     );
   }
 
   return (
-    <nav className="hidden md:flex items-center gap-2 p-1.5 rounded-full bg-white/80 border border-[#DCCFFF] shadow-inner backdrop-blur-md">
-      {navLinks.map((link) => {
-        const isActive = checkIsActive(link);
-        return (
-          <Link
-            key={link.name}
-            href={link.href}
-            className={`px-4 py-1.5 rounded-full text-sm transition-all duration-200 cursor-pointer ${
-              isActive
-                ? 'bg-[#DCCFFF] text-[#130924] border-2 border-[#6244A6] font-black shadow-xs scale-[1.02] hover:text-[#130924]'
-                : 'bg-white text-[#1E1035] border border-[#DCCFFF] font-bold hover:bg-[#DCCFFF] hover:text-[#130924] hover:border-[#6244A6] hover:shadow-xs hover:-translate-y-0.5 hover:scale-[1.03]'
-            }`}
-          >
-            {link.name}
-          </Link>
-        );
-      })}
+    <nav className="hidden md:flex items-center gap-2 p-1.5 rounded-full bg-[#F1ECE0] border-2 border-[#111111] shadow-[3px_3px_0_#111111]">
+      {navLinks.map((link) => renderTabLink(link, false))}
     </nav>
   );
 }

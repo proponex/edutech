@@ -394,11 +394,11 @@ export default function ChannelStudioPage({
   // Loading State
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+      <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100">
         <Header />
         <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-20 text-center">
-          <Loader2 className="w-8 h-8 animate-spin text-emerald-600 mx-auto mb-3" />
-          <p className="text-xs font-semibold text-neutral-500">Loading channel studio...</p>
+          <Loader2 className="w-8 h-8 animate-spin text-[#9677D9] mx-auto mb-3" />
+          <p className="text-xs font-bold text-neutral-600 dark:text-neutral-400">Loading channel studio...</p>
         </main>
       </div>
     );
@@ -406,17 +406,19 @@ export default function ChannelStudioPage({
 
   if (!channel) {
     return (
-      <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+      <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100">
         <Header />
         <main className="flex-1 max-w-xl w-full mx-auto px-4 py-20 text-center">
-          <Tv className="w-12 h-12 text-neutral-400 mx-auto mb-4" />
-          <h1 className="text-xl font-bold font-heading mb-2">Channel Not Found</h1>
-          <p className="text-sm text-neutral-500 mb-6">
-            The requested teaching channel does not exist or you do not have permission to manage it.
-          </p>
-          <Button asChild className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white">
-            <Link href="/teacher">Back to Teacher Studio</Link>
-          </Button>
+          <Card className="p-8">
+            <Tv className="w-12 h-12 text-[#111111] dark:text-neutral-300 mx-auto mb-4" />
+            <h1 className="text-xl font-black font-display tracking-tight mb-2">Channel Not Found</h1>
+            <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-6">
+              The requested teaching channel does not exist or you do not have permission to manage it.
+            </p>
+            <Button asChild>
+              <Link href="/teacher">Back to Teacher Studio</Link>
+            </Button>
+          </Card>
         </main>
       </div>
     );
@@ -428,7 +430,7 @@ export default function ChannelStudioPage({
     : ['General'];
 
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+    <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100">
       <Header />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
@@ -436,7 +438,7 @@ export default function ChannelStudioPage({
         <div className="mb-6 flex items-center justify-between">
           <Link
             href="/teacher"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide text-[#111111] dark:text-neutral-300 hover:text-[#9677D9] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to All Channels
@@ -444,10 +446,10 @@ export default function ChannelStudioPage({
         </div>
 
         {/* CHANNEL HEADER CARD */}
-        <Card className="border-neutral-200 dark:border-neutral-800 shadow-md rounded-3xl overflow-hidden bg-white dark:bg-neutral-900 mb-8">
+        <Card className="mb-8">
           <CardContent className="p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 shrink-0 flex items-center justify-center">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 overflow-hidden bg-[#EEE8FF] dark:bg-neutral-800 rounded-2xl border-2 border-[#111111] shrink-0 flex items-center justify-center">
                 {channel.photo_url ? (
                   <Image
                     src={channel.photo_url}
@@ -457,38 +459,38 @@ export default function ChannelStudioPage({
                     unoptimized
                   />
                 ) : (
-                  <Tv className="w-10 h-10 text-emerald-600 dark:text-emerald-400" />
+                  <Tv className="w-10 h-10 text-[#111111] dark:text-neutral-200" />
                 )}
               </div>
 
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
-                  <h1 className="text-2xl sm:text-3xl font-bold font-heading text-neutral-900 dark:text-white truncate">
+                  <h1 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white truncate">
                     {channel.name}
                   </h1>
                   {/* ONE CHANNEL = ONE CLASS BADGE */}
-                  <Badge className="bg-emerald-600 text-white rounded-lg text-xs font-bold px-3 py-0.5">
+                  <Badge className="bg-[#EEE8FF] text-[#111111] text-xs font-extrabold px-3 py-0.5">
                     <GraduationCap className="w-3.5 h-3.5 mr-1" />
                     {channelClassName}
                   </Badge>
                 </div>
 
-                <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2 max-w-3xl leading-relaxed mb-3">
+                <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-400 line-clamp-2 max-w-3xl leading-relaxed mb-3">
                   {channel.description}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-neutral-500">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-neutral-600 dark:text-neutral-400">
                   {channel.boards && channel.boards.length > 0 && (
-                    <Badge variant="outline" className="rounded-lg text-[11px]">
+                    <Badge variant="outline" className="text-[11px]">
                       {channel.boards.map(b => b.name).join(', ')}
                     </Badge>
                   )}
                   {channel.languages && channel.languages.length > 0 && (
-                    <Badge variant="secondary" className="rounded-lg text-[11px]">
+                    <Badge variant="secondary" className="text-[11px]">
                       {channel.languages.join(' • ')}
                     </Badge>
                   )}
-                  <span className="text-neutral-300 dark:text-neutral-700">|</span>
+                  <span className="text-neutral-400">|</span>
                   <span>{videos.length} Videos</span>
                   <span>•</span>
                   <span>{quizzes.length} Quizzes</span>
@@ -502,17 +504,17 @@ export default function ChannelStudioPage({
 
         {/* SUBJECT-BY-SUBJECT STUDIO BAR (Requirement 6) */}
         <div className="space-y-6">
-          <div className="border-b border-neutral-200 dark:border-neutral-800 pb-3">
+          <div className="border-b-2 border-[#111111]/15 dark:border-neutral-800 pb-3">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                 Subjects in this Channel
               </span>
-              <span className="text-xs text-neutral-500">
-                Class: <strong className="text-neutral-900 dark:text-white">{channelClassName}</strong>
+              <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+                Class: <strong className="text-[#111111] dark:text-white">{channelClassName}</strong>
               </span>
             </div>
 
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+            <div className="flex items-center gap-2.5 overflow-x-auto pb-2 no-scrollbar">
               {channelSubjects.map(sub => {
                 const isSelected = selectedSubject.toLowerCase() === sub.toLowerCase();
                 return (
@@ -520,10 +522,10 @@ export default function ChannelStudioPage({
                     key={sub}
                     type="button"
                     onClick={() => setSelectedSubject(sub)}
-                    className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold font-heading transition-all whitespace-nowrap flex items-center gap-2 ${
+                    className={`px-4 py-2 rounded-xl border-2 border-[#111111] text-xs sm:text-sm font-extrabold font-display transition-all whitespace-nowrap flex items-center gap-2 ${
                       isSelected
-                        ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25 ring-2 ring-emerald-600/30'
-                        : 'bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700'
+                        ? 'bg-[#111111] text-white shadow-[3px_3px_0_#A394C5]'
+                        : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] shadow-[2px_2px_0_#111111]'
                     }`}
                   >
                     <BookOpen className="w-3.5 h-3.5" />
@@ -538,13 +540,13 @@ export default function ChannelStudioPage({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold font-heading text-neutral-900 dark:text-white flex items-center gap-2">
+                <h2 className="text-lg font-black font-display tracking-tight text-[#111111] dark:text-white flex items-center gap-2">
                   <span>{selectedSubject} Units</span>
-                  <Badge variant="secondary" className="rounded-lg text-xs font-semibold">
+                  <Badge variant="secondary" className="text-xs font-extrabold">
                     {units.length}
                   </Badge>
                 </h2>
-                <p className="text-xs text-neutral-500">
+                <p className="text-xs text-neutral-600 dark:text-neutral-400">
                   Manage your lesson units and educational materials for {selectedSubject}
                 </p>
               </div>
@@ -552,7 +554,7 @@ export default function ChannelStudioPage({
               <Button
                 type="button"
                 onClick={() => setCreateUnitModalOpen(true)}
-                className="rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 flex items-center gap-1.5 h-9"
+                className="text-xs flex items-center gap-1.5 h-9"
               >
                 <Plus className="w-4 h-4" />
                 Create Unit
@@ -561,25 +563,25 @@ export default function ChannelStudioPage({
 
             {loadingUnits ? (
               <div className="p-12 text-center">
-                <Loader2 className="w-6 h-6 animate-spin text-emerald-600 mx-auto mb-2" />
-                <p className="text-xs text-neutral-500">Loading units...</p>
+                <Loader2 className="w-6 h-6 animate-spin text-[#9677D9] mx-auto mb-2" />
+                <p className="text-xs font-bold text-neutral-600 dark:text-neutral-400">Loading units...</p>
               </div>
             ) : units.length === 0 ? (
               /* EMPTY STATE: No pre-created units! (Requirement 5) */
-              <Card className="border-2 border-dashed border-neutral-200 dark:border-neutral-800 rounded-3xl p-10 text-center bg-white/50 dark:bg-neutral-900/50">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
+              <Card className="p-10 text-center">
+                <div className="w-14 h-14 bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white rounded-xl border-2 border-[#111111] flex items-center justify-center mx-auto mb-4">
                   <BookOpen className="w-7 h-7" />
                 </div>
-                <h3 className="text-base font-bold font-heading text-neutral-900 dark:text-white mb-1">
+                <h3 className="text-base font-black font-display tracking-tight text-[#111111] dark:text-white mb-1">
                   No units created yet for {selectedSubject}
                 </h3>
-                <p className="text-xs text-neutral-500 max-w-md mx-auto mb-6">
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 max-w-md mx-auto mb-6">
                   You have not created any units for this subject yet. Create your first unit to start adding videos, quizzes, and homework.
                 </p>
                 <Button
                   type="button"
                   onClick={() => setCreateUnitModalOpen(true)}
-                  className="rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 inline-flex items-center gap-1.5"
+                  className="text-xs inline-flex items-center gap-1.5"
                 >
                   <Plus className="w-4 h-4" />
                   Create First Unit
@@ -598,37 +600,43 @@ export default function ChannelStudioPage({
                   return (
                     <Card
                       key={unit.id}
-                      className="border-neutral-200 dark:border-neutral-800 shadow-sm hover:shadow-md transition-shadow rounded-3xl overflow-hidden bg-white dark:bg-neutral-900"
+                      className="transition-all"
                     >
                       <CardContent className="p-0">
                         {/* Unit Title Bar */}
-                        <div className="p-4 sm:p-5 flex items-center justify-between gap-3 border-b border-neutral-100 dark:border-neutral-800/60 bg-neutral-50/50 dark:bg-neutral-900/60">
+                        <div
+                          className={`p-4 sm:p-5 flex items-center justify-between gap-3 bg-white dark:bg-neutral-900/60 ${
+                            isExpanded
+                              ? 'rounded-t-[14px] border-b-2 border-[#111111]/15 dark:border-neutral-800'
+                              : 'rounded-[14px]'
+                          }`}
+                        >
                           <button
                             type="button"
                             onClick={() => toggleUnitAccordion(unit.id)}
                             className="flex items-center gap-3 text-left flex-1 min-w-0 group"
                           >
-                            <div className="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0">
+                            <div className="w-7 h-7 bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white rounded-lg border-2 border-[#111111] flex items-center justify-center text-xs font-extrabold shrink-0">
                               {unit.unit_number || uIdx + 1}
                             </div>
                             <div className="min-w-0">
-                              <h3 className="text-sm sm:text-base font-bold font-heading text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors truncate">
+                              <h3 className="text-sm sm:text-base font-black font-display tracking-tight text-[#111111] dark:text-white group-hover:text-[#9677D9] transition-colors truncate">
                                 {unit.title}
                               </h3>
                               {unit.description && (
-                                <p className="text-xs text-neutral-500 truncate max-w-xl">
+                                <p className="text-xs text-neutral-600 dark:text-neutral-400 truncate max-w-xl">
                                   {unit.description}
                                 </p>
                               )}
                             </div>
-                            <span className="text-xs text-neutral-400 ml-2 shrink-0">
-                              {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                            <span className="text-[#111111] dark:text-neutral-400 ml-2 p-1 rounded-lg border border-[#111111]/20 bg-[#FAF8FF] shrink-0">
+                              {isExpanded ? <ChevronDown className="w-5 h-5 stroke-[2.5]" /> : <ChevronRight className="w-5 h-5 stroke-[2.5]" />}
                             </span>
                           </button>
 
                           {/* Unit Actions: [+] Menu and [⋮] Options */}
                           <div className="flex items-center gap-2 relative shrink-0">
-                            <Badge variant="secondary" className="text-[11px] font-semibold rounded-lg hidden sm:inline-flex">
+                            <Badge variant="secondary" className="text-[11px] font-bold hidden sm:inline-flex">
                               {totalItems} Items
                             </Badge>
 
@@ -636,47 +644,47 @@ export default function ChannelStudioPage({
                             <div className="relative">
                               <Button
                                 type="button"
-                                size="sm"
+                                size="icon"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setActivePlusMenuUnitId(activePlusMenuUnitId === unit.id ? null : unit.id);
                                   setActiveDotsMenuUnitId(null);
                                 }}
-                                className="w-8 h-8 p-0 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
+                                className="w-9 h-9"
                                 title="Add Content to this Unit"
                               >
-                                <Plus className="w-4 h-4" />
+                                <Plus className="w-5 h-5 stroke-[2.5]" />
                               </Button>
 
                               {/* Small [+] Dropdown */}
                               {activePlusMenuUnitId === unit.id && (
                                 <div
                                   onClick={(e) => e.stopPropagation()}
-                                  className="absolute right-0 top-10 w-48 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-2xl p-1.5 z-30 animate-in fade-in zoom-in-95 duration-100"
+                                  className="absolute right-0 top-10 w-48 bg-white dark:bg-neutral-900 rounded-xl border-2 border-[#111111] shadow-[4px_4px_0_#111111] p-1.5 z-30 animate-in fade-in zoom-in-95 duration-100"
                                 >
                                   <button
                                     type="button"
                                     onClick={() => handleOpenContentModal(unit, 'video')}
-                                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl text-neutral-800 dark:text-neutral-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-700 transition-colors"
+                                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] dark:hover:bg-neutral-800 transition-colors"
                                   >
-                                    <Video className="w-3.5 h-3.5 text-blue-500" />
+                                    <Video className="w-3.5 h-3.5 text-blue-600" />
                                     Add Video
                                   </button>
 
                                   <button
                                     type="button"
                                     onClick={() => handleOpenContentModal(unit, 'quiz')}
-                                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl text-neutral-800 dark:text-neutral-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-700 transition-colors"
+                                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] dark:hover:bg-neutral-800 transition-colors"
                                   >
-                                    <FileQuestion className="w-3.5 h-3.5 text-purple-500" />
+                                    <FileQuestion className="w-3.5 h-3.5 text-[#9677D9]" />
                                     Create Quiz
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => handleOpenContentModal(unit, 'homework')}
-                                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl text-neutral-800 dark:text-neutral-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-700 transition-colors"
+                                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] dark:hover:bg-neutral-800 transition-colors"
                                   >
-                                    <FileText className="w-3.5 h-3.5 text-amber-500" />
+                                    <FileText className="w-3.5 h-3.5 text-amber-600" />
                                     Assign HW
                                   </button>
                                 </div>
@@ -687,22 +695,23 @@ export default function ChannelStudioPage({
                             <div className="relative">
                               <Button
                                 type="button"
-                                variant="ghost"
-                                size="sm"
+                                variant="outline"
+                                size="icon"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setActiveDotsMenuUnitId(activeDotsMenuUnitId === unit.id ? null : unit.id);
                                   setActivePlusMenuUnitId(null);
                                 }}
-                                className="w-8 h-8 p-0 rounded-xl text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200"
+                                className="w-9 h-9 text-[#111111] dark:text-neutral-300"
+                                title="Unit Options"
                               >
-                                <MoreVertical className="w-4 h-4" />
+                                <MoreVertical className="w-5 h-5 stroke-[2.5]" />
                               </Button>
 
                               {activeDotsMenuUnitId === unit.id && (
                                 <div
                                   onClick={(e) => e.stopPropagation()}
-                                  className="absolute right-0 top-10 w-44 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-2xl p-1.5 z-30"
+                                  className="absolute right-0 top-10 w-44 bg-white dark:bg-neutral-900 rounded-xl border-2 border-[#111111] shadow-[4px_4px_0_#111111] p-1.5 z-30"
                                 >
                                   <button
                                     type="button"
@@ -712,7 +721,7 @@ export default function ChannelStudioPage({
                                       setUnitDeleteInput('');
                                       setActiveDotsMenuUnitId(null);
                                     }}
-                                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
+                                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                     Delete Unit
@@ -725,33 +734,33 @@ export default function ChannelStudioPage({
 
                         {/* Accordion Body: Content items inside this Unit */}
                         {isExpanded && (
-                          <div className="p-4 sm:p-5 space-y-3">
+                          <div className="p-4 sm:p-5 space-y-3 rounded-b-[14px]">
                             {totalItems === 0 ? (
-                              <div className="py-6 text-center text-xs text-neutral-400">
+                              <div className="py-6 text-center text-xs text-neutral-600 dark:text-neutral-400">
                                 No educational content added to this unit yet.
                                 <br />
-                                Click <strong className="text-emerald-600">[ + ]</strong> above to add a video, quiz, or homework.
+                                Click <strong className="text-[#111111] dark:text-white">[ + ]</strong> above to add a video, quiz, or homework.
                               </div>
                             ) : (
-                              <div className="space-y-2">
+                              <div className="space-y-2.5">
                                 {/* Videos */}
                                 {unitVideos.map(vid => (
                                   <div
                                     key={vid.id}
-                                    className="flex items-center justify-between p-3 rounded-2xl border border-neutral-200/70 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors"
+                                    className="flex items-center justify-between p-3 neo-card-secondary transition-colors"
                                   >
                                     <div className="flex items-center gap-3 min-w-0">
-                                      <div className="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                                      <div className="w-8 h-8 bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 rounded-lg border-2 border-[#111111] flex items-center justify-center shrink-0">
                                         <Video className="w-4 h-4" />
                                       </div>
                                       <div className="min-w-0">
-                                        <p className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white truncate">
+                                        <p className="text-xs sm:text-sm font-bold text-[#111111] dark:text-white truncate">
                                           {vid.title}
                                         </p>
-                                        <p className="text-[11px] text-neutral-400">
+                                        <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
                                           Video Lesson {vid.is_demo ? '• Free Demo' : ''} 
                                           {vid.mux_status && vid.mux_status !== 'ready' && (
-                                            <span className="text-amber-500 font-semibold ml-1">
+                                            <span className="text-amber-600 font-bold ml-1">
                                               • {vid.mux_status === 'uploading' ? 'Uploading...' : 
                                                  vid.mux_status === 'processing' ? 'Processing...' : 
                                                  vid.mux_status === 'waiting' ? 'Waiting...' : 
@@ -765,22 +774,22 @@ export default function ChannelStudioPage({
                                     <div className="flex items-center gap-2 shrink-0">
                                       {vid.mux_status === 'processing' || vid.mux_status === 'uploading' || vid.mux_status === 'waiting' ? (
                                         <>
-                                          <Badge variant="outline" className="text-[10px] rounded-md text-amber-600 border-amber-300 flex items-center gap-1">
+                                          <Badge variant="outline" className="text-[10px] text-amber-700 flex items-center gap-1">
                                             <Loader2 className="w-3 h-3 animate-spin" />
                                             Processing
                                           </Badge>
                                           <Button
                                             type="button"
                                             variant="ghost"
-                                            size="sm"
+                                            size="icon"
                                             title="Check if Mux has finished processing"
                                             onClick={() => reconcileVideo(vid.id)}
                                             disabled={reconcilingVideoId === vid.id}
-                                            className="w-7 h-7 p-0 rounded-lg text-amber-500 hover:text-amber-700 hover:bg-amber-50 dark:hover:bg-amber-950/30"
+                                            className="w-8 h-8 text-amber-600"
                                           >
                                             {reconcilingVideoId === vid.id
-                                              ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                                              : <RefreshCw className="w-3.5 h-3.5" />}
+                                              ? <Loader2 className="w-4 h-4 animate-spin" />
+                                              : <RefreshCw className="w-4 h-4 stroke-[2.25]" />}
                                           </Button>
                                         </>
                                       ) : vid.mux_status === 'errored' ? (
@@ -788,33 +797,33 @@ export default function ChannelStudioPage({
                                           <Badge
                                             variant="outline"
                                             title={vid.mux_error_message || 'Video processing failed'}
-                                            className="text-[10px] rounded-md text-red-600 border-red-300 cursor-help"
+                                            className="text-[10px] text-red-600 cursor-help"
                                           >
                                             Failed
                                           </Badge>
                                           <Button
                                             type="button"
                                             variant="ghost"
-                                            size="sm"
+                                            size="icon"
                                             title="Check real status with Mux"
                                             onClick={() => reconcileVideo(vid.id)}
                                             disabled={reconcilingVideoId === vid.id}
-                                            className="w-7 h-7 p-0 rounded-lg text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30"
+                                            className="w-8 h-8 text-red-600"
                                           >
                                             {reconcilingVideoId === vid.id ? (
-                                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                              <Loader2 className="w-4 h-4 animate-spin" />
                                             ) : (
-                                              <RefreshCw className="w-3.5 h-3.5" />
+                                              <RefreshCw className="w-4 h-4 stroke-[2.25]" />
                                             )}
                                           </Button>
                                         </div>
                                       ) : (
                                         <Badge
                                           variant="outline"
-                                          className={`text-[10px] rounded-md ${
+                                          className={`text-[10px] ${
                                             vid.is_published
-                                              ? 'text-emerald-600 border-emerald-300 dark:border-emerald-800'
-                                              : 'text-neutral-400'
+                                              ? 'text-emerald-700'
+                                              : 'text-neutral-500'
                                           }`}
                                         >
                                           {vid.is_published ? 'Published' : 'Draft'}
@@ -824,21 +833,22 @@ export default function ChannelStudioPage({
                                       <div className="relative">
                                         <Button
                                           type="button"
-                                          variant="ghost"
-                                          size="sm"
+                                          variant="outline"
+                                          size="icon"
                                           onClick={(e) => {
                                             e.stopPropagation();
                                             setActiveDotsMenuContentId(activeDotsMenuContentId === vid.id ? null : vid.id);
                                           }}
-                                          className="w-7 h-7 p-0 rounded-lg text-neutral-400"
+                                          className="w-9 h-9 text-[#111111] dark:text-neutral-300"
+                                          title="Video Options"
                                         >
-                                          <MoreVertical className="w-3.5 h-3.5" />
+                                          <MoreVertical className="w-5 h-5 stroke-[2.25]" />
                                         </Button>
 
                                         {activeDotsMenuContentId === vid.id && (
                                           <div
                                             onClick={(e) => e.stopPropagation()}
-                                            className="absolute right-0 top-8 w-40 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xl p-1 z-30 space-y-0.5"
+                                            className="absolute right-0 top-8 w-40 bg-white dark:bg-neutral-900 rounded-xl border-2 border-[#111111] shadow-[4px_4px_0_#111111] p-1 z-30 space-y-0.5"
                                           >
                                             <button
                                               type="button"
@@ -846,7 +856,7 @@ export default function ChannelStudioPage({
                                                 setActiveDotsMenuContentId(null);
                                                 router.push(`/watch/video/${vid.id}?channelId=${channelId}`);
                                               }}
-                                              className="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                                              className="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] dark:hover:bg-neutral-800"
                                             >
                                               <Play className="w-3.5 h-3.5" />
                                               Preview Lesson
@@ -857,7 +867,7 @@ export default function ChannelStudioPage({
                                                 setActiveDotsMenuContentId(null);
                                                 reconcileVideo(vid.id);
                                               }}
-                                              className="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                                              className="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] dark:hover:bg-neutral-800"
                                             >
                                               <RefreshCw className="w-3.5 h-3.5" />
                                               Sync Status
@@ -869,7 +879,7 @@ export default function ChannelStudioPage({
                                                 setContentDeleteInput('');
                                                 setActiveDotsMenuContentId(null);
                                               }}
-                                              className="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
+                                              className="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
                                             >
                                               <Trash2 className="w-3.5 h-3.5" />
                                               Delete
@@ -885,17 +895,17 @@ export default function ChannelStudioPage({
                                 {unitQuizzes.map(quiz => (
                                   <div
                                     key={quiz.id}
-                                    className="flex items-center justify-between p-3 rounded-2xl border border-neutral-200/70 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors"
+                                    className="flex items-center justify-between p-3 neo-card-secondary transition-colors"
                                   >
                                     <div className="flex items-center gap-3 min-w-0">
-                                      <div className="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+                                      <div className="w-8 h-8 bg-[#EEE8FF] dark:bg-purple-950/60 text-[#111111] dark:text-purple-400 rounded-lg border-2 border-[#111111] flex items-center justify-center shrink-0">
                                         <FileQuestion className="w-4 h-4" />
                                       </div>
                                       <div className="min-w-0">
-                                        <p className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white truncate">
+                                        <p className="text-xs sm:text-sm font-bold text-[#111111] dark:text-white truncate">
                                           {quiz.title}
                                         </p>
-                                        <p className="text-[11px] text-neutral-400">
+                                        <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
                                           Quiz • {quiz.total_marks} Marks
                                         </p>
                                       </div>
@@ -904,10 +914,10 @@ export default function ChannelStudioPage({
                                     <div className="flex items-center gap-2 shrink-0">
                                       <Badge
                                         variant="outline"
-                                        className={`text-[10px] rounded-md ${
+                                        className={`text-[10px] ${
                                           quiz.is_published
-                                            ? 'text-purple-600 border-purple-300'
-                                            : 'text-neutral-400'
+                                            ? 'text-[#744AC8]'
+                                            : 'text-neutral-500'
                                         }`}
                                       >
                                         {quiz.is_published ? 'Published' : 'Draft'}
@@ -916,21 +926,22 @@ export default function ChannelStudioPage({
                                       <div className="relative">
                                         <Button
                                           type="button"
-                                          variant="ghost"
-                                          size="sm"
+                                          variant="outline"
+                                          size="icon"
                                           onClick={(e) => {
                                             e.stopPropagation();
                                             setActiveDotsMenuContentId(activeDotsMenuContentId === quiz.id ? null : quiz.id);
                                           }}
-                                          className="w-7 h-7 p-0 rounded-lg text-neutral-400"
+                                          className="w-9 h-9 text-[#111111] dark:text-neutral-300"
+                                          title="Quiz Options"
                                         >
-                                          <MoreVertical className="w-3.5 h-3.5" />
+                                          <MoreVertical className="w-5 h-5 stroke-[2.25]" />
                                         </Button>
 
                                         {activeDotsMenuContentId === quiz.id && (
                                           <div
                                             onClick={(e) => e.stopPropagation()}
-                                            className="absolute right-0 top-8 w-36 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xl p-1 z-30"
+                                            className="absolute right-0 top-8 w-36 bg-white dark:bg-neutral-900 rounded-xl border-2 border-[#111111] shadow-[4px_4px_0_#111111] p-1 z-30"
                                           >
                                             <button
                                               type="button"
@@ -939,7 +950,7 @@ export default function ChannelStudioPage({
                                                 setContentDeleteInput('');
                                                 setActiveDotsMenuContentId(null);
                                               }}
-                                              className="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
+                                              className="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
                                             >
                                               <Trash2 className="w-3.5 h-3.5" />
                                               Delete
@@ -955,17 +966,17 @@ export default function ChannelStudioPage({
                                 {unitHomework.map(hw => (
                                   <div
                                     key={hw.id}
-                                    className="flex items-center justify-between p-3 rounded-2xl border border-neutral-200/70 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors"
+                                    className="flex items-center justify-between p-3 neo-card-secondary transition-colors"
                                   >
                                     <div className="flex items-center gap-3 min-w-0">
-                                      <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                                      <div className="w-8 h-8 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-400 rounded-lg border-2 border-[#111111] flex items-center justify-center shrink-0">
                                         <FileText className="w-4 h-4" />
                                       </div>
                                       <div className="min-w-0">
-                                        <p className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white truncate">
+                                        <p className="text-xs sm:text-sm font-bold text-[#111111] dark:text-white truncate">
                                           {hw.title}
                                         </p>
-                                        <p className="text-[11px] text-neutral-400">
+                                        <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
                                           Homework {hw.due_date ? `• Due ${hw.due_date}` : ''}
                                         </p>
                                       </div>
@@ -974,10 +985,10 @@ export default function ChannelStudioPage({
                                     <div className="flex items-center gap-2 shrink-0">
                                       <Badge
                                         variant="outline"
-                                        className={`text-[10px] rounded-md ${
+                                        className={`text-[10px] ${
                                           hw.is_published
-                                            ? 'text-amber-600 border-amber-300'
-                                            : 'text-neutral-400'
+                                            ? 'text-amber-700'
+                                            : 'text-neutral-500'
                                         }`}
                                       >
                                         {hw.is_published ? 'Assigned' : 'Draft'}
@@ -986,21 +997,22 @@ export default function ChannelStudioPage({
                                       <div className="relative">
                                         <Button
                                           type="button"
-                                          variant="ghost"
-                                          size="sm"
+                                          variant="outline"
+                                          size="icon"
                                           onClick={(e) => {
                                             e.stopPropagation();
                                             setActiveDotsMenuContentId(activeDotsMenuContentId === hw.id ? null : hw.id);
                                           }}
-                                          className="w-7 h-7 p-0 rounded-lg text-neutral-400"
+                                          className="w-9 h-9 text-[#111111] dark:text-neutral-300"
+                                          title="Homework Options"
                                         >
-                                          <MoreVertical className="w-3.5 h-3.5" />
+                                          <MoreVertical className="w-5 h-5 stroke-[2.25]" />
                                         </Button>
 
                                         {activeDotsMenuContentId === hw.id && (
                                           <div
                                             onClick={(e) => e.stopPropagation()}
-                                            className="absolute right-0 top-8 w-36 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xl p-1 z-30"
+                                            className="absolute right-0 top-8 w-36 bg-white dark:bg-neutral-900 rounded-xl border-2 border-[#111111] shadow-[4px_4px_0_#111111] p-1 z-30"
                                           >
                                             <button
                                               type="button"
@@ -1009,7 +1021,7 @@ export default function ChannelStudioPage({
                                                 setContentDeleteInput('');
                                                 setActiveDotsMenuContentId(null);
                                               }}
-                                              className="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
+                                              className="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
                                             >
                                               <Trash2 className="w-3.5 h-3.5" />
                                               Delete
@@ -1035,7 +1047,7 @@ export default function ChannelStudioPage({
                     type="button"
                     variant="outline"
                     onClick={() => setCreateUnitModalOpen(true)}
-                    className="w-full py-6 rounded-3xl border-2 border-dashed border-neutral-300 dark:border-neutral-700 hover:border-emerald-500 dark:hover:border-emerald-500 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 text-neutral-600 dark:text-neutral-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-bold text-sm transition-all"
+                    className="w-full py-6 rounded-xl border-2 border-dashed border-[#111111] hover:bg-[#EEE8FF] text-[#111111] dark:text-neutral-200 font-extrabold text-sm transition-all"
                   >
                     <Plus className="w-4 h-4 mr-2" />
                     + Create Unit
@@ -1049,26 +1061,26 @@ export default function ChannelStudioPage({
 
       {/* CREATE UNIT MODAL (Requirement 7: Asks only for Unit Name and optional Description) */}
       <Dialog open={createUnitModalOpen} onOpenChange={setCreateUnitModalOpen}>
-        <DialogContent className="max-w-md w-full p-6 rounded-3xl bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 shadow-2xl">
+        <DialogContent className="max-w-md w-full p-6">
           <DialogHeader className="pb-2">
-            <DialogTitle className="text-lg font-bold font-heading text-neutral-900 dark:text-white flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-emerald-600" />
+            <DialogTitle className="text-lg font-black font-display tracking-tight flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-[#9677D9]" />
               Create Unit in {selectedSubject}
             </DialogTitle>
-            <p className="text-xs text-neutral-500">
+            <p className="text-xs text-neutral-600 dark:text-neutral-400">
               Channel: {channel.name} • {channelClassName}
             </p>
           </DialogHeader>
 
           <form onSubmit={handleCreateUnit} className="space-y-4 pt-2">
             {unitCreateError && (
-              <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-xs">
+              <div className="p-3 bg-red-50 dark:bg-red-950/30 rounded-xl border-2 border-red-600 text-red-700 dark:text-red-400 text-xs font-bold">
                 {unitCreateError}
               </div>
             )}
 
             <div className="space-y-1.5">
-              <Label htmlFor="unitName" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+              <Label htmlFor="unitName">
                 Unit Name <span className="text-red-500">*</span>
               </Label>
               <Input
@@ -1076,13 +1088,13 @@ export default function ChannelStudioPage({
                 placeholder="e.g. Unit 1 — Electrostatics"
                 value={unitTitleInput}
                 onChange={e => setUnitTitleInput(e.target.value)}
-                className="rounded-xl h-11 text-sm border-neutral-200 dark:border-neutral-800"
+                className="h-11 text-sm"
                 autoFocus
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="unitDesc" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+              <Label htmlFor="unitDesc">
                 Unit Description (Optional)
               </Label>
               <Textarea
@@ -1091,24 +1103,24 @@ export default function ChannelStudioPage({
                 placeholder="Core topics, learning outcomes, or syllabus references covered in this unit..."
                 value={unitDescInput}
                 onChange={e => setUnitDescInput(e.target.value)}
-                className="rounded-xl text-xs border-neutral-200 dark:border-neutral-800"
+                className="text-xs"
               />
             </div>
 
             <DialogFooter className="pt-2 flex items-center justify-end gap-2">
               <Button
                 type="button"
-                variant="ghost"
+                variant="outline"
                 onClick={() => setCreateUnitModalOpen(false)}
                 disabled={creatingUnit}
-                className="rounded-xl text-xs font-semibold"
+                className="text-xs"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={creatingUnit || !unitTitleInput.trim()}
-                className="rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
+                className="text-xs"
               >
                 {creatingUnit ? (
                   <>
@@ -1134,30 +1146,30 @@ export default function ChannelStudioPage({
           }
         }}
       >
-        <DialogContent className="max-w-md w-full p-6 rounded-3xl bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 shadow-2xl">
+        <DialogContent className="max-w-md w-full p-6">
           <DialogHeader>
-            <div className="w-10 h-10 rounded-2xl bg-red-100 dark:bg-red-950/60 text-red-600 flex items-center justify-center mb-2">
+            <div className="w-10 h-10 bg-red-100 dark:bg-red-950/60 text-red-600 rounded-xl border-2 border-[#111111] flex items-center justify-center mb-2">
               <AlertTriangle className="w-5 h-5" />
             </div>
-            <DialogTitle className="text-base font-bold font-heading text-neutral-900 dark:text-white">
+            <DialogTitle className="text-base font-black font-display tracking-tight">
               Delete Content?
             </DialogTitle>
-            <p className="text-xs text-neutral-500">
+            <p className="text-xs text-neutral-600 dark:text-neutral-400">
               This action cannot be undone. To prevent accidental deletion, please confirm.
             </p>
           </DialogHeader>
 
           {contentToDelete && (
             <div className="space-y-4 py-2">
-              <div className="p-3 rounded-2xl bg-neutral-100 dark:bg-neutral-800 text-xs">
-                <span className="text-neutral-400 block mb-0.5">Content item to delete:</span>
-                <strong className="text-neutral-900 dark:text-white font-mono break-all">
+              <div className="p-3 bg-white dark:bg-neutral-800 rounded-xl border-2 border-[#111111] text-xs">
+                <span className="text-neutral-500 block mb-0.5 font-semibold">Content item to delete:</span>
+                <strong className="text-[#111111] dark:text-white font-mono break-all">
                   {contentToDelete.title}
                 </strong>
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="confirmContentName" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                <Label htmlFor="confirmContentName">
                   Type the exact content name to confirm:
                 </Label>
                 <Input
@@ -1165,7 +1177,7 @@ export default function ChannelStudioPage({
                   placeholder={contentToDelete.title}
                   value={contentDeleteInput}
                   onChange={e => setContentDeleteInput(e.target.value)}
-                  className="rounded-xl h-11 text-xs border-neutral-200 dark:border-neutral-800 font-mono"
+                  className="h-11 text-xs font-mono"
                   autoFocus
                 />
               </div>
@@ -1173,13 +1185,13 @@ export default function ChannelStudioPage({
               <DialogFooter className="pt-2 flex items-center justify-end gap-2">
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="outline"
                   onClick={() => {
                     setContentToDelete(null);
                     setContentDeleteInput('');
                   }}
                   disabled={deletingContent}
-                  className="rounded-xl text-xs font-semibold"
+                  className="text-xs"
                 >
                   Cancel
                 </Button>
@@ -1190,7 +1202,7 @@ export default function ChannelStudioPage({
                     deletingContent ||
                     contentDeleteInput.trim() !== contentToDelete.title.trim()
                   }
-                  className="rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white shadow-md shadow-red-600/20 disabled:opacity-40"
+                  className="text-xs bg-red-600 hover:bg-red-700 text-white disabled:opacity-40"
                 >
                   {deletingContent ? (
                     <>
@@ -1218,32 +1230,32 @@ export default function ChannelStudioPage({
           }
         }}
       >
-        <DialogContent className="max-w-md w-full p-6 rounded-3xl bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 shadow-2xl">
+        <DialogContent className="max-w-md w-full p-6">
           {unitToDelete && unitDeleteStage === 1 && (
             /* STAGE 1: SHOW WHAT EXISTS INSIDE & WARNING */
             <div>
               <DialogHeader>
-                <div className="w-10 h-10 rounded-2xl bg-red-100 dark:bg-red-950/60 text-red-600 flex items-center justify-center mb-2">
+                <div className="w-10 h-10 bg-red-100 dark:bg-red-950/60 text-red-600 rounded-xl border-2 border-[#111111] flex items-center justify-center mb-2">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
-                <DialogTitle className="text-base font-bold font-heading text-neutral-900 dark:text-white">
+                <DialogTitle className="text-base font-black font-display tracking-tight">
                   Delete Unit: {unitToDelete.title}?
                 </DialogTitle>
-                <p className="text-xs text-neutral-500">
+                <p className="text-xs text-neutral-600 dark:text-neutral-400">
                   Deleting this unit will permanently destroy all educational materials associated with it.
                 </p>
               </DialogHeader>
 
               <div className="py-4 space-y-3">
-                <div className="p-3.5 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 space-y-1.5 text-xs text-red-800 dark:text-red-300">
+                <div className="p-3.5 bg-red-50 dark:bg-red-950/30 rounded-xl border-2 border-red-600 space-y-1.5 text-xs text-red-800 dark:text-red-300">
                   <p className="font-bold">Content inside this unit:</p>
-                  <ul className="list-disc list-inside space-y-0.5 text-neutral-600 dark:text-neutral-400">
+                  <ul className="list-disc list-inside space-y-0.5 text-neutral-700 dark:text-neutral-400">
                     <li>{videos.filter(v => v.unit_id === unitToDelete.id).length} Video Lessons</li>
                     <li>{quizzes.filter(q => q.unit_id === unitToDelete.id).length} Quizzes & Questions</li>
                     <li>{homework.filter(h => h.unit_id === unitToDelete.id).length} Homework Assignments</li>
                   </ul>
                 </div>
-                <p className="text-xs text-neutral-500">
+                <p className="text-xs text-neutral-600 dark:text-neutral-400">
                   This destructive operation cannot be reversed. Are you sure you want to continue?
                 </p>
               </div>
@@ -1251,19 +1263,19 @@ export default function ChannelStudioPage({
               <DialogFooter className="pt-2 flex items-center justify-end gap-2">
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="outline"
                   onClick={() => {
                     setUnitToDelete(null);
                     setUnitDeleteStage(1);
                   }}
-                  className="rounded-xl text-xs font-semibold"
+                  className="text-xs"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="button"
                   onClick={() => setUnitDeleteStage(2)}
-                  className="rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white shadow-md shadow-red-600/20"
+                  className="text-xs bg-red-600 hover:bg-red-700 text-white"
                 >
                   Continue
                 </Button>
@@ -1275,27 +1287,27 @@ export default function ChannelStudioPage({
             /* STAGE 2: TYPE EXACT UNIT NAME TO CONFIRM */
             <div>
               <DialogHeader>
-                <div className="w-10 h-10 rounded-2xl bg-red-100 dark:bg-red-950/60 text-red-600 flex items-center justify-center mb-2">
+                <div className="w-10 h-10 bg-red-100 dark:bg-red-950/60 text-red-600 rounded-xl border-2 border-[#111111] flex items-center justify-center mb-2">
                   <Trash2 className="w-5 h-5" />
                 </div>
-                <DialogTitle className="text-base font-bold font-heading text-neutral-900 dark:text-white">
+                <DialogTitle className="text-base font-black font-display tracking-tight">
                   Final Confirmation: Delete Unit
                 </DialogTitle>
-                <p className="text-xs text-neutral-500">
+                <p className="text-xs text-neutral-600 dark:text-neutral-400">
                   Please type the exact unit name to confirm permanent removal.
                 </p>
               </DialogHeader>
 
               <div className="py-4 space-y-3">
-                <div className="p-3 rounded-2xl bg-neutral-100 dark:bg-neutral-800 text-xs">
-                  <span className="text-neutral-400 block mb-0.5">Unit name:</span>
-                  <strong className="text-neutral-900 dark:text-white font-mono break-all">
+                <div className="p-3 bg-white dark:bg-neutral-800 rounded-xl border-2 border-[#111111] text-xs">
+                  <span className="text-neutral-500 block mb-0.5 font-semibold">Unit name:</span>
+                  <strong className="text-[#111111] dark:text-white font-mono break-all">
                     {unitToDelete.title}
                   </strong>
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="confirmUnitName" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                  <Label htmlFor="confirmUnitName">
                     Type the name to confirm:
                   </Label>
                   <Input
@@ -1303,7 +1315,7 @@ export default function ChannelStudioPage({
                     placeholder={unitToDelete.title}
                     value={unitDeleteInput}
                     onChange={e => setUnitDeleteInput(e.target.value)}
-                    className="rounded-xl h-11 text-xs border-neutral-200 dark:border-neutral-800 font-mono"
+                    className="h-11 text-xs font-mono"
                     autoFocus
                   />
                 </div>
@@ -1312,14 +1324,14 @@ export default function ChannelStudioPage({
               <DialogFooter className="pt-2 flex items-center justify-end gap-2">
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="outline"
                   onClick={() => {
                     setUnitToDelete(null);
                     setUnitDeleteStage(1);
                     setUnitDeleteInput('');
                   }}
                   disabled={deletingUnit}
-                  className="rounded-xl text-xs font-semibold"
+                  className="text-xs"
                 >
                   Cancel
                 </Button>
@@ -1330,7 +1342,7 @@ export default function ChannelStudioPage({
                     deletingUnit ||
                     unitDeleteInput.trim() !== unitToDelete.title.trim()
                   }
-                  className="rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white shadow-md shadow-red-600/20 disabled:opacity-40"
+                  className="text-xs bg-red-600 hover:bg-red-700 text-white disabled:opacity-40"
                 >
                   {deletingUnit ? (
                     <>
