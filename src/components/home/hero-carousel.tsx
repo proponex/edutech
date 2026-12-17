@@ -111,7 +111,7 @@ export function HeroCarousel() {
       aria-label="Homepage Banners"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[18px] border-4 border-[#111111] shadow-[8px_8px_0_#111111] bg-neutral-950 min-h-[440px] sm:min-h-[500px] flex items-center transition-all">
+        <div className="relative overflow-hidden rounded-[18px] border border-[var(--border-soft)] shadow-[0_14px_32px_var(--glow)] bg-[var(--bg-deep)] min-h-[440px] sm:min-h-[500px] flex items-center transition-all">
           {/* Banner Images (stacked with smooth opacity transition) */}
           {banners.map((banner, index) => (
             <div
@@ -129,24 +129,24 @@ export function HeroCarousel() {
                 className="w-full h-full object-cover opacity-40 dark:opacity-30"
                 unoptimized
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/80 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#1B0A45] via-[#1B0A45]/80 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1B0A45] via-transparent to-transparent" />
             </div>
           ))}
 
           {/* Banner Content */}
           <div className="relative z-10 max-w-2xl px-6 sm:px-12 py-12 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111111] border-2 border-[#A394C5] text-[#EEE8FF] text-xs font-extrabold uppercase tracking-wider shadow-[3px_3px_0_#A394C5]">
-              <Sparkles className="w-3.5 h-3.5 text-[#A394C5]" />
+            <div className="landing-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 border border-white/30 text-white text-xs uppercase tracking-wider shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[var(--gold)]" />
               <span>Featured Program</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight font-display">
+            <h1 className="font-landing-title font-normal text-3xl sm:text-5xl tracking-[0.015em] text-white leading-[1.1]">
               {currentBanner.title}
             </h1>
 
             {currentBanner.description && (
-              <p className="text-base sm:text-lg text-neutral-200 font-medium leading-relaxed">
+              <p className="font-subheading font-medium text-base sm:text-lg text-white/80 leading-relaxed">
                 {currentBanner.description}
               </p>
             )}
@@ -162,7 +162,7 @@ export function HeroCarousel() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="bg-white text-[#111111] hover:bg-[#EEE8FF]"
+                  className="bg-white text-[var(--primary)] hover:bg-[var(--card-tint-1)]"
                 >
                   Explore Curriculum
                 </Button>
@@ -177,7 +177,7 @@ export function HeroCarousel() {
                 type="button"
                 onClick={prevSlide}
                 aria-label="Previous Slide"
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-white hover:bg-[#EEE8FF] text-[#111111] border-2 border-[#111111] shadow-[3px_3px_0_#111111] transition-all hidden sm:flex items-center justify-center cursor-pointer"
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-[var(--card-bg)]/95 hover:bg-[var(--card-tint-1)] text-[var(--text-dark)] border border-[var(--border-soft)] shadow-md transition-all hidden sm:flex items-center justify-center cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -185,7 +185,7 @@ export function HeroCarousel() {
                 type="button"
                 onClick={nextSlide}
                 aria-label="Next Slide"
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-white hover:bg-[#EEE8FF] text-[#111111] border-2 border-[#111111] shadow-[3px_3px_0_#111111] transition-all hidden sm:flex items-center justify-center cursor-pointer"
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-[var(--card-bg)]/95 hover:bg-[var(--card-tint-1)] text-[var(--text-dark)] border border-[var(--border-soft)] shadow-md transition-all hidden sm:flex items-center justify-center cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -194,7 +194,7 @@ export function HeroCarousel() {
 
           {/* Pagination Dots */}
           {banners.length >= 1 && (
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 border-2 border-[#111111] shadow-[3px_3px_0_#111111]">
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 rounded-full bg-[var(--card-bg)]/95 px-4 py-2 border border-[var(--border-soft)] shadow-md">
               {banners.map((_, dotIdx) => (
                 <button
                   key={dotIdx}
@@ -206,8 +206,8 @@ export function HeroCarousel() {
                     banners.length <= 1 ? 'cursor-default' : 'cursor-pointer'
                   } ${
                     dotIdx === currentIndex
-                      ? 'bg-[#6244A6] scale-125'
-                      : 'bg-[#D6CCF2] hover:bg-[#9677D9]'
+                      ? 'bg-[var(--primary)] scale-125'
+                      : 'bg-[var(--border-soft)] hover:bg-[var(--primary-light)]'
                   }`}
                 />
               ))}

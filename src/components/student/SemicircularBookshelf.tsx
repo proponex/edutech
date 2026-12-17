@@ -694,8 +694,8 @@ export function SemicircularBookshelf({
 
   if (classCount === 0) {
     return (
-      <div className="bg-white border-2 border-[#111111] shadow-[4px_4px_0px_#111111] rounded-2xl p-8 text-center">
-        <p className="text-sm font-bold text-[#111111]">
+      <div className="bg-[var(--card-bg)] border border-[var(--border-soft)] shadow-[0_8px_24px_rgba(124,58,237,0.10)] rounded-2xl p-8 text-center">
+        <p className="text-sm font-bold text-[var(--text-dark)]">
           No active classes found for the bookshelf.
         </p>
       </div>
@@ -712,12 +712,12 @@ export function SemicircularBookshelf({
   return (
     <section
       aria-label="Infinite 3D Class Bookshelf"
-      className="relative z-0 isolate overflow-x-clip bg-[#F7F4EC] border-2 border-[#111111] shadow-[4px_4px_0px_#111111] rounded-2xl"
+      className="relative z-0 isolate overflow-x-clip bg-[var(--page-bg)] dark:bg-[var(--bg-deep)] border border-[var(--border-soft)] shadow-[0_8px_24px_rgba(124,58,237,0.10)] rounded-2xl"
     >
       {/* Rounded corner & edge border guard above internal fades/caption without overflow:hidden 3D clipping */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-[2px] rounded-2xl border-2 border-[#111111] z-40"
+        className="pointer-events-none absolute -inset-[1px] rounded-2xl border border-[var(--border-soft)] z-40"
       />
       {/* Interactive Infinite 3D Stage */}
       <div
@@ -731,7 +731,7 @@ export function SemicircularBookshelf({
         onPointerUp={endPointerDrag}
         onPointerCancel={endPointerDrag}
         onKeyDown={handleKeyDown}
-        className="relative w-full overflow-x-clip rounded-t-[14px] cursor-grab active:cursor-grabbing outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#9677D9] select-none"
+        className="relative w-full overflow-x-clip rounded-t-[14px] cursor-grab active:cursor-grabbing outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--primary)] select-none"
         style={{
           height: `${stageHeight}px`,
           perspective: '1450px',
@@ -742,11 +742,11 @@ export function SemicircularBookshelf({
         {/* Edge fades framing the repeating book belt */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 rounded-tl-[14px] bg-gradient-to-r from-[#F7F4EC] via-[#F7F4EC]/75 to-transparent z-30"
+          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 rounded-tl-[14px] bg-gradient-to-r from-[var(--page-bg)] via-[var(--page-bg)]/75 to-transparent dark:from-[var(--bg-deep)] dark:via-[var(--bg-deep)]/75 z-30"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 rounded-tr-[14px] bg-gradient-to-l from-[#F7F4EC] via-[#F7F4EC]/75 to-transparent z-30"
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 rounded-tr-[14px] bg-gradient-to-l from-[var(--page-bg)] via-[var(--page-bg)]/75 to-transparent dark:from-[var(--bg-deep)] dark:via-[var(--bg-deep)]/75 z-30"
         />
 
         {/* Ambient Contact Shadow Under Shelf */}
@@ -756,7 +756,7 @@ export function SemicircularBookshelf({
           style={{
             bottom: isCompact ? '10px' : '14px',
             background:
-              'radial-gradient(ellipse at center, rgba(17,17,17,0.3) 0%, rgba(17,17,17,0.1) 55%, transparent 80%)',
+              'radial-gradient(ellipse at center, rgba(27,10,69,0.28) 0%, rgba(27,10,69,0.09) 55%, transparent 80%)',
           }}
         />
 
@@ -806,22 +806,22 @@ export function SemicircularBookshelf({
       </div>
 
       {/* Centered Editorial Caption Below Shelf (Updated directly in DOM during scroll) */}
-      <div className="relative z-[35] px-4 sm:px-6 pb-5 pt-2 text-center border-t border-[#111111]/12 bg-white rounded-b-[14px]">
+      <div className="relative z-[35] px-4 sm:px-6 pb-5 pt-2 text-center border-t border-[var(--border-soft)] bg-[var(--card-bg)] rounded-b-[14px]">
         <h3
           ref={titleNodeRef}
-          className="font-display text-xl sm:text-2xl font-black text-[#111111] tracking-tight leading-tight"
+          className="card-title-fredoka text-xl sm:text-2xl text-[var(--text-dark)] tracking-tight leading-tight"
         >
           {activeClass?.name || 'Select Class'}
         </h3>
-        <div className="mt-1 flex flex-wrap items-center justify-center gap-1 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest text-[#555555]">
+        <div className="mt-1 flex flex-wrap items-center justify-center gap-1 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest text-[var(--text-body)]">
           <span ref={subtitleNodeRef}>{activeSubtitle}</span>
-          <span ref={courseCountNodeRef} className="text-[#6244A6]">
+          <span ref={courseCountNodeRef} className="text-[var(--primary)]">
             {typeof activeCourseCount === 'number'
               ? ` · ${activeCourseCount} ${activeCourseCount === 1 ? 'Course' : 'Courses'}`
               : ''}
           </span>
         </div>
-        <p className="mt-1.5 text-[11px] font-semibold text-[#6B6B6B]">
+        <p className="mt-1.5 text-[11px] font-semibold text-[var(--text-body)]">
           Drag horizontally or click any book spine &middot; Loops endlessly &middot; Click any book to select
         </p>
       </div>

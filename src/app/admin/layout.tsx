@@ -75,8 +75,8 @@ function AdminNavPills({
       aria-label={mobile ? 'Mobile admin navigation' : 'Admin portal sections'}
       className={
         mobile
-          ? 'flex flex-col gap-2 p-2 rounded-2xl bg-[#F1ECE0] border-2 border-[#111111] shadow-[3px_3px_0_#111111]'
-          : 'hidden lg:flex items-center gap-1 xl:gap-1.5 p-1.5 rounded-full bg-[#F1ECE0] border-2 border-[#111111] shadow-[3px_3px_0_#111111]'
+          ? 'flex flex-col gap-2 p-2 rounded-2xl bg-white/10 border border-white/25 shadow-xs backdrop-blur-sm'
+          : 'hidden lg:flex items-center gap-1 xl:gap-1.5 p-1.5 rounded-full bg-white/10 border border-white/25 shadow-xs backdrop-blur-sm'
       }
     >
       {ADMIN_NAV_TABS.map((tab) => {
@@ -90,7 +90,7 @@ function AdminNavPills({
             key={tab.name}
             href={tab.href}
             onClick={onNavigate}
-            className={`nav-tubelight-pill inline-flex items-center justify-center rounded-full ${sizeClass} font-display font-black text-white transition-all duration-150 cursor-pointer`}
+            className={`nav-tubelight-pill inline-flex items-center justify-center rounded-full ${sizeClass} nav-ui-action text-[#5B21B6] transition-all duration-200 cursor-pointer`}
           >
             <span aria-hidden="true" className="nav-tubelight-bar" />
             <span aria-hidden="true" className="nav-tubelight-wash" />
@@ -101,7 +101,7 @@ function AdminNavPills({
             key={tab.name}
             href={tab.href}
             onClick={onNavigate}
-            className={`inline-flex items-center justify-center rounded-full ${sizeClass} font-display font-extrabold bg-white text-[#111111] border-2 border-[#111111]/20 hover:border-[#111111] hover:bg-[#FAF7FF] transition-all duration-150 cursor-pointer`}
+            className={`inline-flex items-center justify-center rounded-full ${sizeClass} nav-ui-action bg-transparent text-white border border-transparent hover:bg-white/[0.16] hover:border-white/25 hover:shadow-[0_0_16px_rgba(168,85,247,0.35)] transition-all duration-200 cursor-pointer`}
           >
             {tab.name}
           </Link>
@@ -192,8 +192,8 @@ export default function AdminLayout({
     return (
       <div className="min-h-screen flex items-center justify-center dashboard-background font-sans">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-4 border-[#9677D9] border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
+          <div className="w-10 h-10 border-4 border-[var(--primary)] border-t-transparent rounded-full animate-spin" />
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-dark)]">
             Verifying Admin Authorization...
           </p>
         </div>
@@ -202,29 +202,33 @@ export default function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen flex flex-col dashboard-background text-[#111111] font-sans">
+    <div className="min-h-screen flex flex-col dashboard-background text-[var(--text-dark)] font-sans">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-50 w-full pointer-events-none">
+      <header className="sticky top-0 z-50 w-full pointer-events-none pt-[10px] px-[10px]">
         <div
-          className={`pointer-events-auto relative mx-auto border-4 border-[#111111] bg-[#270A63] text-white transition-[transform,width,border-radius,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+          className={`pointer-events-auto relative mx-auto w-full border border-white/25 bg-[image:var(--grad-nav)] backdrop-blur-md text-white transition-[border-radius,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+            mobileMenuOpen ? 'rounded-[28px] lg:rounded-full' : 'rounded-full'
+          } ${
             isScrolled
-              ? 'translate-y-2.5 sm:translate-y-3 w-[calc(100%-16px)] sm:w-[calc(100%-32px)] rounded-2xl shadow-[6px_6px_0_#111111]'
-              : 'translate-y-0 w-full rounded-none shadow-none'
+              ? 'shadow-[0_12px_32px_-8px_var(--glow)]'
+              : 'shadow-[0_6px_20px_-6px_rgba(27,10,69,0.28)]'
           }`}
         >
-          <NavbarWaveBackdrop isRounded={isScrolled} />
+          <NavbarWaveBackdrop
+            roundedClassName={mobileMenuOpen ? 'rounded-[28px] lg:rounded-full' : 'rounded-full'}
+          />
 
-          <div className="h-20 flex items-center justify-between gap-3 relative z-10 w-[92%] md:w-[90%] max-w-[1440px] mx-auto">
+          <div className="h-20 flex items-center justify-between gap-3 relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-9">
             {/* Brand Logo */}
             <Link href="/admin" className="flex items-center gap-3 shrink-0 group">
-              <div className="w-10 h-10 bg-[#7C42F5] text-white rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#111111] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 bg-[image:var(--grad-button)] text-white rounded-xl border border-white/25 shadow-sm flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div className="flex flex-col">
-                <span className="font-display font-black text-xl tracking-tight text-white nav-brand-title-outline">
+                <span className="brand-wordmark text-xl tracking-tight text-white nav-brand-title-outline">
                   EDUTECH
                 </span>
-                <span className="text-[10px] font-extrabold tracking-widest uppercase text-[#DCCFFF] nav-brand-subtitle-outline">
+                <span className="brand-tagline text-[10px] uppercase text-[#E4DBFF] nav-brand-subtitle-outline">
                   Admin Dashboard
                 </span>
               </div>
@@ -239,7 +243,7 @@ export default function AdminLayout({
                 <button
                   type="button"
                   onClick={() => setAdminMenuOpen((prev) => !prev)}
-                  className="relative w-10 h-10 rounded-xl overflow-hidden border-2 border-[#111111] hover:bg-[#F5F0FF] focus:outline-none focus:ring-2 focus:ring-[#A394C5] transition-all shrink-0 flex items-center justify-center bg-white cursor-pointer"
+                  className="relative w-10 h-10 rounded-xl overflow-hidden border-2 border-[var(--magenta)] ring-2 ring-[var(--magenta)]/30 hover:bg-white/20 focus:outline-none focus:ring-[3px] focus:ring-[rgba(168,85,247,0.5)] transition-all shrink-0 flex items-center justify-center bg-white/15 cursor-pointer"
                   aria-label="Open admin profile menu"
                   title="Admin Profile & Account"
                   aria-expanded={adminMenuOpen}
@@ -255,24 +259,24 @@ export default function AdminLayout({
                       unoptimized
                     />
                   ) : (
-                    <User className="w-5 h-5 text-[#111111]" />
+                    <User className="w-5 h-5 text-white" />
                   )}
                 </button>
 
                 {adminMenuOpen && (
                   <div
                     role="menu"
-                    className="absolute right-0 mt-3 w-64 rounded-2xl bg-white border-[3px] border-[#111111] shadow-[6px_6px_0_#111111] py-2 z-[100] animate-in fade-in zoom-in-95 text-[#111111]"
+                    className="absolute right-0 mt-3 w-64 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-soft)] shadow-[0_14px_36px_var(--glow)] py-2 z-[100] animate-in fade-in zoom-in-95 text-[var(--text-dark)]"
                   >
-                    <div className="px-4 py-2.5 border-b-2 border-[#111111]/15">
-                      <p className="font-display text-sm font-black text-[#111111] truncate">
+                    <div className="px-4 py-2.5 border-b border-[var(--border-soft)]">
+                      <p className="font-section-heading text-sm font-bold text-[var(--text-dark)] truncate">
                         {profile?.name || 'Administrator'}
                       </p>
-                      <p className="text-xs text-[#434343] truncate font-mono">
+                      <p className="text-xs text-[var(--text-body)] truncate font-mono">
                         {profile?.email}
                       </p>
-                      <span className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#EEE8FF] text-[#111111] border border-[#111111] uppercase tracking-wide">
-                        <Sparkles className="w-3 h-3 text-[#744AC8]" />
+                      <span className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-lg text-[10px] font-extrabold badge-verified border uppercase tracking-wide">
+                        <Sparkles className="w-3 h-3 text-[var(--primary)]" />
                         Financial Ledger Active
                       </span>
                     </div>
@@ -285,14 +289,14 @@ export default function AdminLayout({
                           setAdminMenuOpen(false);
                           setAdminProfileOpen(true);
                         }}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#F5F0FF] text-[#111111] transition-colors cursor-pointer text-left"
+                        className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[var(--card-tint-1)] dark:hover:bg-white/10 text-[var(--text-dark)] transition-colors cursor-pointer text-left"
                       >
-                        <User className="w-4 h-4 text-[#6244A6]" />
+                        <User className="w-4 h-4 text-[var(--primary)]" />
                         <span>Profile</span>
                       </button>
                     </div>
 
-                    <div className="pt-1 border-t-2 border-[#111111]/15">
+                    <div className="pt-1 border-t border-[var(--border-soft)]">
                       <button
                         type="button"
                         role="menuitem"
@@ -300,7 +304,7 @@ export default function AdminLayout({
                           setAdminMenuOpen(false);
                           handleLogout();
                         }}
-                        className="w-full flex items-center gap-2 px-4 py-2 text-xs font-extrabold text-red-600 hover:bg-red-50 transition-colors cursor-pointer text-left"
+                        className="w-full flex items-center gap-2 px-4 py-2 text-xs font-extrabold text-[#EF4444] hover:bg-[#EF4444]/10 transition-colors cursor-pointer text-left"
                       >
                         <LogOut className="w-4 h-4" />
                         Sign Out
@@ -315,7 +319,7 @@ export default function AdminLayout({
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden p-2 rounded-xl border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#F5F0FF] transition-colors cursor-pointer"
+              className="lg:hidden p-2 rounded-xl border border-white/25 bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer"
               aria-label="Toggle admin navigation"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -324,19 +328,19 @@ export default function AdminLayout({
 
           {/* Mobile/Tablet Dropdown Drawer (below 1024px) */}
           {mobileMenuOpen && (
-            <div className={`lg:hidden relative z-10 border-t-2 border-[#111111] bg-white text-[#111111] px-4 py-4 space-y-3 ${isScrolled ? 'rounded-b-xl' : ''}`}>
+            <div className="lg:hidden relative z-10 border-t border-white/15 bg-[image:var(--grad-sidebar)] text-white/85 px-5 py-4 space-y-3 rounded-b-[28px]">
               <AdminNavPills
                 pathname={pathname}
                 mobile
                 onNavigate={() => setMobileMenuOpen(false)}
               />
 
-              <div className="flex items-center justify-between gap-3 px-2 pt-2 border-t border-[#111111]/15">
+              <div className="flex items-center justify-between gap-3 px-2 pt-2 border-t border-white/15">
                 <div className="min-w-0">
-                  <p className="text-xs font-black text-[#111111] truncate">
+                  <p className="text-xs font-black text-white truncate">
                     {profile?.name || 'Administrator'}
                   </p>
-                  <p className="text-[11px] text-[#434343] truncate">{profile?.email}</p>
+                  <p className="text-[11px] text-[#E4DBFF] truncate">{profile?.email}</p>
                 </div>
               </div>
 
@@ -359,7 +363,7 @@ export default function AdminLayout({
                   setMobileMenuOpen(false);
                   handleLogout();
                 }}
-                className="w-full text-red-600 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full text-[#EF4444] flex items-center justify-center gap-2 cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
                 Sign Out

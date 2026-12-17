@@ -15,7 +15,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-sm font-display font-extrabold text-[#111111] dark:text-neutral-200"
+            className="text-sm font-ui font-semibold text-[var(--text-dark)]"
           >
             {label}
           </label>
@@ -23,17 +23,17 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         <input
           id={inputId}
           ref={ref}
-          className={`w-full px-3.5 py-2.5 rounded-xl text-sm border-2 bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-100 placeholder:text-neutral-500 dark:placeholder:text-neutral-400 focus:outline-none focus:ring-0 focus:shadow-[4px_4px_0_#A394C5] transition-all ${
+          className={`font-sans w-full px-3.5 py-2.5 rounded-xl text-sm border bg-[var(--input-bg)] text-[var(--text-dark)] placeholder:text-[var(--text-body)]/65 focus:outline-none focus:ring-0 focus:shadow-[0_0_0_3px_rgba(124,58,237,0.2)] transition-all ${
             error
-              ? 'border-red-600 focus:border-red-600 focus:shadow-[4px_4px_0_#DC2626]'
-              : 'border-[#111111] dark:border-neutral-400 hover:border-[#111111]'
+              ? 'border-[#EF4444] focus:border-[#DC2626] focus:shadow-[0_0_0_3px_rgba(239,68,68,0.2)]'
+              : 'border-[var(--border-soft)] focus:border-[var(--primary)]'
           } ${className}`}
           {...props}
         />
         {error ? (
-          <p className="text-xs font-medium text-red-600 dark:text-red-400">{error}</p>
+          <p className="text-xs font-medium text-[#EF4444]">{error}</p>
         ) : helperText ? (
-          <p className="text-xs text-neutral-500 dark:text-neutral-400">{helperText}</p>
+          <p className="text-xs text-[var(--text-body)]">{helperText}</p>
         ) : null}
       </div>
     );

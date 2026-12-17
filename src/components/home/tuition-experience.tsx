@@ -55,17 +55,17 @@ const TUITION_FEATURES = [
 
 export function TuitionExperienceSection() {
   return (
-    <section id="teachers" className="py-16 sm:py-20 bg-[#FBF9F2] dark:bg-neutral-950 border-t-4 border-[#111111] dark:border-neutral-800 transition-colors">
+    <section id="teachers" className="py-16 sm:py-20 bg-[var(--page-bg)] dark:bg-[var(--bg-deep)] border-t border-[var(--border-soft)] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <Badge variant="primary" className="mx-auto">
             The Digital Tuition Revolution
           </Badge>
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#111111] dark:text-white font-display">
-            Everything Great Tuition Needs
+          <h2 className="text-[var(--text-dark)] dark:text-white">
+            Everything Great Tuition <span className="funky heading-accent-grad">Needs</span>
           </h2>
-          <p className="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed font-medium">
+          <p className="landing-subheading dark:text-white/75">
             Edutech is designed as a complete digital replacement for traditional tuition centers — an immersive learning experience with accountability, expert guidance, and personalized care.
           </p>
         </div>
@@ -80,13 +80,13 @@ export function TuitionExperienceSection() {
                 className="hover:-translate-y-0.5 transition-transform group"
               >
                 <CardContent className="p-7 space-y-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] dark:bg-primary-950/80 border-2 border-[#111111] dark:border-primary-700 shadow-[3px_3px_0_#111111] flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <Icon className="w-6 h-6 text-[#111111] dark:text-primary-400" />
+                  <div className="w-12 h-12 rounded-xl bg-[var(--card-tint-1)] dark:bg-[#2A1068] border border-[var(--border-soft)] shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <Icon className="w-6 h-6 text-[var(--primary)] dark:text-[var(--primary-light)]" />
                   </div>
-                  <h3 className="text-lg font-black text-[#111111] dark:text-white font-display">
+                  <h3 className="landing-card-title text-[var(--text-dark)] dark:text-white">
                     {feature.title}
                   </h3>
-                  <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                  <p className="landing-body dark:text-white/75">
                     {feature.description}
                   </p>
                 </CardContent>
@@ -95,16 +95,16 @@ export function TuitionExperienceSection() {
           })}
 
           {/* Value Proposition Callout Card */}
-          <Card className="bg-white dark:bg-neutral-900 flex flex-col justify-center p-7">
+          <Card className="bg-[image:var(--grad-card)] dark:bg-[#2A1068] flex flex-col justify-center p-7">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-extrabold text-[#111111] dark:text-primary-400 uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold text-[var(--primary)] dark:text-[var(--primary-light)] uppercase tracking-wider">
                 <Sparkles className="w-4 h-4" />
                 <span>Better than Offline Tuition</span>
               </div>
-              <h3 className="text-lg font-black text-[#111111] dark:text-white font-display">
+              <h3 className="landing-card-title text-[var(--text-dark)] dark:text-white">
                 No Commute, Full Safety, Zero Compromise
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-medium">
+              <p className="landing-body dark:text-white/75">
                 Save hours of daily travel while learning from top educators in a comfortable home environment with complete parental oversight.
               </p>
             </div>

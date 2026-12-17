@@ -226,17 +226,17 @@ export function TeacherPricingManager({
   return (
     <div className="space-y-8">
       {/* Top Header & Channel Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b-[3px] border-[#111111] dark:border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[var(--border-soft)] dark:border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 bg-[#EEE8FF] text-[#111111] dark:bg-primary-950/80 dark:text-primary-300 rounded-lg border-2 border-[#111111]">
+            <span className="badge-verified text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)]">
               Monetization Center
             </span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#111111] dark:text-white font-display">
-            Course, Subject &amp; Chapter Pricing
+          <h2 className="section-heading-fredoka text-2xl sm:text-4xl tracking-tight text-[var(--text-dark)] dark:text-white">
+            Course, Subject &amp; Chapter <span className="funky">Pricing</span>
           </h2>
-          <p className="text-xs sm:text-sm font-medium text-[#434343] dark:text-neutral-400 mt-1">
+          <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)] dark:text-neutral-400 mt-1">
             Configure independent subscription pricing tiers for full channel access, individual subjects, and specific chapters.
           </p>
         </div>
@@ -245,7 +245,7 @@ export function TeacherPricingManager({
           {/* Channel Selector */}
           {channels.length > 1 && (
             <div className="flex items-center gap-2">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] font-display">Channel:</label>
+              <label className="text-xs ui-eyebrow uppercase tracking-wider text-[var(--text-dark)]">Channel:</label>
               <select
                 value={activeChannelId}
                 onChange={(e) => handleSelectChannel(e.target.value)}
@@ -274,14 +274,14 @@ export function TeacherPricingManager({
 
       {/* Global Alerts */}
       {error && (
-        <div className="p-4 bg-red-50 dark:bg-red-950/40 rounded-xl border-2 border-[#111111] text-xs font-bold text-red-800 dark:text-red-300 flex items-center gap-2">
+        <div className="p-4 bg-red-50 dark:bg-red-950/40 rounded-xl border border-[var(--border-soft)] text-xs font-bold text-red-800 dark:text-red-300 flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {saveSuccess && (
-        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border-2 border-[#111111] text-xs text-emerald-900 dark:text-emerald-200 font-extrabold flex items-center gap-2">
+        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-[var(--border-soft)] text-xs text-emerald-900 dark:text-emerald-200 font-extrabold flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-700" />
           <span>{saveSuccess}</span>
         </div>
@@ -289,39 +289,39 @@ export function TeacherPricingManager({
 
       {/* STUDENT PRICING PREVIEW BANNER */}
       {showStudentPreview && selectedChannel && (
-        <div className="neo-container p-6 bg-white text-[#111111] space-y-4">
+        <div className="neo-container p-6 bg-white text-[var(--text-dark)] space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-black uppercase tracking-wider text-[#6B45B8] font-display flex items-center gap-1.5">
+            <span className="text-xs ui-eyebrow uppercase tracking-wider text-[var(--primary)] flex items-center gap-1.5">
               <Eye className="w-4 h-4" /> Live Earnings Pricing Preview
             </span>
-            <Badge variant="outline" className="text-[#111111] border-[#111111] text-[10px] bg-white">
+            <Badge variant="outline" className="text-[var(--text-dark)] border-[var(--border-soft)] text-[10px] bg-white">
               {selectedChannel.name}
             </Badge>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
             <div className="p-4 neo-card-secondary bg-white space-y-1">
-              <span className="text-xs text-[#434343] font-bold">Channel Monthly</span>
-              <div className="text-2xl font-black font-display text-[#111111]">
+              <span className="text-xs text-[var(--text-body)] font-bold">Channel Monthly</span>
+              <div className="kpi-number text-2xl text-[var(--text-dark)]">
                 ₹{channelIsPaid ? channelMonthlyRupees : '0.00 (Free)'}
               </div>
-              <p className="text-[11px] text-[#434343]">All subjects & chapters included</p>
+              <p className="text-[11px] text-[var(--text-body)]">All subjects & chapters included</p>
             </div>
 
             <div className="p-4 neo-card-secondary bg-white space-y-1">
-              <span className="text-xs text-[#434343] font-bold">Channel 6 Months</span>
-              <div className="text-2xl font-black font-display text-[#111111]">
+              <span className="text-xs text-[var(--text-body)] font-bold">Channel 6 Months</span>
+              <div className="kpi-number text-2xl text-[var(--text-dark)]">
                 ₹{channelIsPaid ? channelSixMonthRupees : '0.00 (Free)'}
               </div>
-              <p className="text-[11px] text-[#434343]">180 calendar days access</p>
+              <p className="text-[11px] text-[var(--text-body)]">180 calendar days access</p>
             </div>
 
             <div className="p-4 neo-card-secondary bg-white space-y-1">
-              <span className="text-xs text-[#434343] font-bold">Channel 12 Months</span>
-              <div className="text-2xl font-black font-display text-[#111111]">
+              <span className="text-xs text-[var(--text-body)] font-bold">Channel 12 Months</span>
+              <div className="kpi-number text-2xl text-[var(--text-dark)]">
                 ₹{channelIsPaid ? channelYearlyRupees : '0.00 (Free)'}
               </div>
-              <p className="text-[11px] text-[#434343]">365 calendar days access</p>
+              <p className="text-[11px] text-[var(--text-body)]">365 calendar days access</p>
             </div>
           </div>
         </div>
@@ -329,7 +329,7 @@ export function TeacherPricingManager({
 
       {loading ? (
         <div className="py-20 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 text-[#9677D9] animate-spin" />
+          <Loader2 className="w-8 h-8 text-[var(--primary)] animate-spin" />
         </div>
       ) : (
         <div className="space-y-10">
@@ -337,18 +337,18 @@ export function TeacherPricingManager({
           {/* SECTION A: CHANNEL-LEVEL PRICING */}
           {/* ======================================================================= */}
           <Card className="neo-container overflow-hidden">
-            <CardHeader className="rounded-t-[14px] bg-white dark:bg-neutral-900/50 border-b-[3px] border-[#111111] dark:border-neutral-800/80 p-6 sm:p-8">
+            <CardHeader className="rounded-t-[14px] bg-white dark:bg-neutral-900/50 border-b border-[var(--border-soft)] dark:border-white/10 p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <Tv className="w-5 h-5 text-[#6B45B8]" />
-                    <CardTitle className="text-xl font-black text-[#111111] dark:text-white font-display">
+                    <Tv className="w-5 h-5 text-[var(--primary)]" />
+                    <CardTitle className="card-title-fredoka text-xl text-[var(--text-dark)] dark:text-white">
                       Section A: Channel Subscription Pricing
                     </CardTitle>
                   </div>
-                  <CardDescription className="text-xs sm:text-sm font-medium text-[#434343]">
+                  <CardDescription className="text-xs sm:text-sm font-medium text-[var(--text-body)]">
                     Configure the master subscription price for{' '}
-                    <strong className="text-[#111111] dark:text-white">
+                    <strong className="text-[var(--text-dark)] dark:text-white">
                       {selectedChannel?.name || 'this channel'}
                     </strong>
                     . Students who purchase this gain access to all subjects, units, and paid videos in this channel.
@@ -367,12 +367,12 @@ export function TeacherPricingManager({
             <CardContent className="p-6 sm:p-8 space-y-6">
               <form onSubmit={handleSaveChannelPricing} className="space-y-6">
                 {/* Enable/Disable Paid Access Toggle */}
-                <div className="flex items-center justify-between p-4 bg-white dark:bg-neutral-950 rounded-xl border-2 border-[#111111]">
+                <div className="flex items-center justify-between p-4 bg-white dark:bg-neutral-950 rounded-xl border border-[var(--border-soft)]">
                   <div>
-                    <label className="text-sm font-black font-display text-[#111111] dark:text-white cursor-pointer">
+                    <label className="text-sm font-ui font-semibold text-[var(--text-dark)] dark:text-white cursor-pointer">
                       Enable Paid Channel Access
                     </label>
-                    <p className="text-xs font-medium text-[#434343]">
+                    <p className="text-xs font-medium text-[var(--text-body)]">
                       When disabled, all published channel videos remain completely free for all students.
                     </p>
                   </div>
@@ -380,7 +380,7 @@ export function TeacherPricingManager({
                     type="checkbox"
                     checked={channelIsPaid}
                     onChange={(e) => setChannelIsPaid(e.target.checked)}
-                    className="w-5 h-5 text-[#6B45B8] cursor-pointer"
+                    className="w-5 h-5 text-[var(--primary)] cursor-pointer"
                   />
                 </div>
 
@@ -388,11 +388,11 @@ export function TeacherPricingManager({
                 {channelIsPaid && (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300">
+                      <label className="text-xs ui-eyebrow uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300">
                         Monthly Earning (₹)
                       </label>
                       <div className="relative">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#434343]">
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[var(--text-body)]">
                           ₹
                         </span>
                         <Input
@@ -407,15 +407,15 @@ export function TeacherPricingManager({
                           placeholder="1000"
                         />
                       </div>
-                      <p className="text-[11px] font-medium text-[#434343]">Renews every 1 calendar month</p>
+                      <p className="text-[11px] font-medium text-[var(--text-body)]">Renews every 1 calendar month</p>
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300">
+                      <label className="text-xs ui-eyebrow uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300">
                         6-Month Earning (₹)
                       </label>
                       <div className="relative">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#434343]">
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[var(--text-body)]">
                           ₹
                         </span>
                         <Input
@@ -430,15 +430,15 @@ export function TeacherPricingManager({
                           placeholder="2499"
                         />
                       </div>
-                      <p className="text-[11px] font-medium text-[#434343]">Renews every 6 calendar months</p>
+                      <p className="text-[11px] font-medium text-[var(--text-body)]">Renews every 6 calendar months</p>
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300">
+                      <label className="text-xs ui-eyebrow uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300">
                         12-Month Earning (₹)
                       </label>
                       <div className="relative">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#434343]">
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[var(--text-body)]">
                           ₹
                         </span>
                         <Input
@@ -453,7 +453,7 @@ export function TeacherPricingManager({
                           placeholder="3999"
                         />
                       </div>
-                      <p className="text-[11px] font-medium text-[#434343]">Renews every 12 calendar months</p>
+                      <p className="text-[11px] font-medium text-[var(--text-body)]">Renews every 12 calendar months</p>
                     </div>
                   </div>
                 )}
@@ -477,15 +477,15 @@ export function TeacherPricingManager({
           {/* SECTION B: SUBJECT-LEVEL PRICING */}
           {/* ======================================================================= */}
           <Card className="neo-container overflow-hidden">
-            <CardHeader className="rounded-t-[14px] bg-white dark:bg-neutral-900/50 border-b-[3px] border-[#111111] dark:border-neutral-800/80 p-6 sm:p-8">
+            <CardHeader className="rounded-t-[14px] bg-white dark:bg-neutral-900/50 border-b border-[var(--border-soft)] dark:border-white/10 p-6 sm:p-8">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-[#6B45B8]" />
-                  <CardTitle className="text-xl font-black text-[#111111] dark:text-white font-display">
+                  <BookOpen className="w-5 h-5 text-[var(--primary)]" />
+                  <CardTitle className="card-title-fredoka text-xl text-[var(--text-dark)] dark:text-white">
                     Section B: Subject Subscription Pricing
                   </CardTitle>
                 </div>
-                <CardDescription className="text-xs sm:text-sm font-medium text-[#434343]">
+                <CardDescription className="text-xs sm:text-sm font-medium text-[var(--text-body)]">
                   Set independent prices for individual subjects in this channel. A student purchasing a subject receives access to all chapters and videos within that specific subject only.
                 </CardDescription>
               </div>
@@ -493,13 +493,13 @@ export function TeacherPricingManager({
 
             <CardContent className="p-0">
               {subjectsPricing.length === 0 ? (
-                <div className="p-8 text-center text-xs font-bold text-[#434343]">
+                <div className="p-8 text-center text-xs font-bold text-[var(--text-body)]">
                   No distinct academic subjects created in this channel yet. Create units with subject names to configure subject pricing.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs sm:text-sm">
-                    <thead className="bg-white dark:bg-neutral-950 text-[#111111] text-[11px] uppercase tracking-wider font-black border-b-2 border-[#111111] dark:border-neutral-800">
+                    <thead className="bg-white dark:bg-neutral-950 text-[var(--text-dark)] text-[11px] uppercase tracking-wider font-black border-b border-[var(--border-soft)] dark:border-white/10">
                       <tr>
                         <th className="py-3 px-6">Subject Name</th>
                         <th className="py-3 px-4">Status</th>
@@ -574,15 +574,15 @@ export function TeacherPricingManager({
           {/* SECTION C: CHAPTER-LEVEL PRICING */}
           {/* ======================================================================= */}
           <Card className="neo-container overflow-hidden">
-            <CardHeader className="rounded-t-[14px] bg-white dark:bg-neutral-900/50 border-b-[3px] border-[#111111] dark:border-neutral-800/80 p-6 sm:p-8">
+            <CardHeader className="rounded-t-[14px] bg-white dark:bg-neutral-900/50 border-b border-[var(--border-soft)] dark:border-white/10 p-6 sm:p-8">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <Layers className="w-5 h-5 text-emerald-700" />
-                  <CardTitle className="text-xl font-black text-[#111111] dark:text-white font-display">
+                  <CardTitle className="card-title-fredoka text-xl text-[var(--text-dark)] dark:text-white">
                     Section C: Chapter (Unit) Subscription Pricing
                   </CardTitle>
                 </div>
-                <CardDescription className="text-xs sm:text-sm font-medium text-[#434343]">
+                <CardDescription className="text-xs sm:text-sm font-medium text-[var(--text-body)]">
                   Monetize individual chapters separately. A chapter subscription grants access only to the selected chapter unless the student has an active broader subject or channel subscription.
                 </CardDescription>
               </div>
@@ -590,13 +590,13 @@ export function TeacherPricingManager({
 
             <CardContent className="p-0">
               {chaptersPricing.length === 0 ? (
-                <div className="p-8 text-center text-xs font-bold text-[#434343]">
+                <div className="p-8 text-center text-xs font-bold text-[var(--text-body)]">
                   No curriculum units (chapters) created in this channel yet. Go to your Channel Studio to add units.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs sm:text-sm">
-                    <thead className="bg-white dark:bg-neutral-950 text-[#111111] text-[11px] uppercase tracking-wider font-black border-b-2 border-[#111111] dark:border-neutral-800">
+                    <thead className="bg-white dark:bg-neutral-950 text-[var(--text-dark)] text-[11px] uppercase tracking-wider font-black border-b border-[var(--border-soft)] dark:border-white/10">
                       <tr>
                         <th className="py-3 px-6">Chapter Title</th>
                         <th className="py-3 px-4">Parent Subject</th>
@@ -677,19 +677,19 @@ export function TeacherPricingManager({
       {editModalOpen && editTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
           <div className="neo-container overflow-hidden flex flex-col max-w-lg w-full max-h-[90vh]">
-            <div className="shrink-0 flex items-center justify-between gap-4 px-6 pt-6 pb-3 sm:px-8 sm:pt-8 border-b-[3px] border-[#111111] dark:border-neutral-800 bg-white rounded-t-[14px]">
+            <div className="shrink-0 flex items-center justify-between gap-4 px-6 pt-6 pb-3 sm:px-8 sm:pt-8 border-b border-[var(--border-soft)] dark:border-white/10 bg-white rounded-t-[14px]">
               <div className="min-w-0">
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#6B45B8] dark:text-primary-400 font-display block">
+                <span className="text-[11px] ui-eyebrow uppercase tracking-wider text-[var(--primary)] dark:text-[var(--primary-light)] block">
                   Edit {editTarget.scope} Pricing
                 </span>
-                <h3 className="text-xl font-black text-[#111111] dark:text-white font-display truncate">
+                <h3 className="card-title-fredoka text-xl text-[var(--text-dark)] dark:text-white truncate">
                   {editTarget.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setEditModalOpen(false)}
-                className="shrink-0 w-8 h-8 rounded-lg border-2 border-[#111111] bg-white flex items-center justify-center text-[#111111] hover:bg-[#EEE8FF] transition-colors cursor-pointer"
+                className="shrink-0 w-8 h-8 rounded-lg border border-[var(--border-soft)] bg-white flex items-center justify-center text-[var(--text-dark)] hover:bg-[var(--card-tint-1)] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -698,7 +698,7 @@ export function TeacherPricingManager({
             <div className="flex-1 min-h-0 overflow-y-auto px-6 py-5 sm:px-8 sm:py-6 space-y-5">
 
             {modalError && (
-              <div className="p-3 bg-red-50 dark:bg-red-950/40 rounded-xl border-2 border-[#111111] text-xs font-bold text-red-800 dark:text-red-300 flex items-center gap-2">
+              <div className="p-3 bg-red-50 dark:bg-red-950/40 rounded-xl border border-[var(--border-soft)] text-xs font-bold text-red-800 dark:text-red-300 flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{modalError}</span>
               </div>
@@ -706,12 +706,12 @@ export function TeacherPricingManager({
 
             <form onSubmit={handleSaveModalPricing} className="space-y-4">
               {/* Paid / Free Toggle */}
-              <div className="flex items-center justify-between p-3.5 bg-white dark:bg-neutral-950 rounded-xl border-2 border-[#111111]">
+              <div className="flex items-center justify-between p-3.5 bg-white dark:bg-neutral-950 rounded-xl border border-[var(--border-soft)]">
                 <div>
-                  <label className="text-xs font-black font-display text-[#111111] dark:text-white cursor-pointer">
+                  <label className="text-xs font-ui font-semibold text-[var(--text-dark)] dark:text-white cursor-pointer">
                     Enable Paid Access
                   </label>
-                  <p className="text-[11px] font-medium text-[#434343]">
+                  <p className="text-[11px] font-medium text-[var(--text-body)]">
                     If disabled, content in this {editTarget.scope} is free.
                   </p>
                 </div>
@@ -719,7 +719,7 @@ export function TeacherPricingManager({
                   type="checkbox"
                   checked={modalIsPaid}
                   onChange={(e) => setModalIsPaid(e.target.checked)}
-                  className="w-5 h-5 text-[#6B45B8] cursor-pointer"
+                  className="w-5 h-5 text-[var(--primary)] cursor-pointer"
                 />
               </div>
 
@@ -727,11 +727,11 @@ export function TeacherPricingManager({
               {modalIsPaid && (
                 <div className="space-y-3">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300">
+                    <label className="text-xs ui-eyebrow uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300">
                       Monthly Earning (₹)
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#434343]">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[var(--text-body)]">
                         ₹
                       </span>
                       <Input
@@ -749,11 +749,11 @@ export function TeacherPricingManager({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300">
+                    <label className="text-xs ui-eyebrow uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300">
                       6-Month Earning (₹)
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#434343]">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[var(--text-body)]">
                         ₹
                       </span>
                       <Input
@@ -771,11 +771,11 @@ export function TeacherPricingManager({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-extrabold uppercase tracking-wider font-display text-[#111111] dark:text-neutral-300">
+                    <label className="text-xs ui-eyebrow uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300">
                       12-Month Earning (₹)
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#434343]">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[var(--text-body)]">
                         ₹
                       </span>
                       <Input

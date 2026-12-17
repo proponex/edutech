@@ -574,7 +574,7 @@ export function PrepnxStudentHome({
   };
 
   return (
-    <div className="w-[92%] sm:w-[92%] md:w-[90%] max-w-[1440px] mx-auto py-6 sm:py-8 space-y-10 sm:space-y-12 text-[#111111] font-sans">
+    <div className="w-[92%] sm:w-[92%] md:w-[90%] max-w-[1440px] mx-auto py-6 sm:py-8 space-y-10 sm:space-y-12 text-[var(--text-dark)] font-sans">
       {/* ========================================================================= */}
       {/* SECTION 1 & 2: HERO BANNER + OVERLAYING POPULAR CLASSES                   */}
       {/* ========================================================================= */}
@@ -588,11 +588,11 @@ export function PrepnxStudentHome({
             className="neo-container transition-all duration-300"
           >
             {/* Full-width Responsive Banner Image or Loading Skeleton */}
-            <div className="relative w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[3.2/1] min-h-[180px] sm:min-h-[220px] md:min-h-[280px] lg:min-h-[320px] rounded-[14px] overflow-hidden bg-gradient-to-br from-[#F3ECFF] via-[#FAF7FF] to-[#E6DCFF]">
+            <div className="relative w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[3.2/1] min-h-[180px] sm:min-h-[220px] md:min-h-[280px] lg:min-h-[320px] rounded-[14px] overflow-hidden bg-gradient-to-br from-[#2E1070] via-[#7C3AED] to-[#C026D3]">
               {!currentBanner ? (
                 <div
                   aria-label="Loading banner"
-                  className="w-full h-full animate-pulse bg-gradient-to-r from-[#EEE7FF] via-[#F7F3FF] to-[#E5D9FF]"
+                  className="w-full h-full animate-brand-shimmer"
                 />
               ) : currentBanner.button_link ? (
                 <Link
@@ -626,7 +626,7 @@ export function PrepnxStudentHome({
             {/* Carousel Indicator Dots Overlay on Poster Bottom Center - Circular Dots Container */}
             {banners.length >= 1 && (
               <div className="absolute bottom-16 sm:bottom-20 md:bottom-24 left-0 right-0 flex items-center justify-center z-20 pointer-events-none">
-                <div className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border-2 border-[#111111] shadow-[3px_3px_0_#111111] transition-all">
+                <div className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[var(--border-soft)] shadow-sm transition-all">
                   {banners.map((_, idx) => {
                     const isCurrent = safeSlideIdx === idx;
                     return (
@@ -641,8 +641,8 @@ export function PrepnxStudentHome({
                           banners.length <= 1 ? 'cursor-default' : 'cursor-pointer'
                         } ${
                           isCurrent
-                            ? 'bg-[#6244A6] scale-125'
-                            : 'bg-[#D6CCF2] hover:bg-[#9677D9]'
+                            ? 'bg-[var(--primary)] scale-125'
+                            : 'bg-[var(--border-soft)] hover:bg-[var(--primary-light)]'
                         }`}
                       />
                     );
@@ -666,12 +666,12 @@ export function PrepnxStudentHome({
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               {/* Heading */}
               <div className="flex items-center justify-between lg:justify-start gap-3 shrink-0">
-                <h2 className="font-display text-2xl sm:text-3xl font-black text-[#111111] tracking-tight flex items-center gap-2">
-                  <span>Popular Classes</span>
+                <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[var(--text-dark)] tracking-tight flex items-center gap-2">
+                  <span>Popular <span className="funky heading-accent-grad">Classes</span></span>
                 </h2>
                 <Link
                   href="/student?tab=channels"
-                  className="text-xs font-extrabold text-[#111111] hover:text-[#6244A6] underline flex items-center gap-1 group lg:hidden"
+                  className="text-xs font-extrabold text-[var(--primary)] hover:text-[var(--magenta)] underline flex items-center gap-1 group lg:hidden"
                 >
                   <span>View all</span>
                   <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -689,27 +689,27 @@ export function PrepnxStudentHome({
                       key={popCls.id}
                       type="button"
                       onClick={() => handleSelectPopularClass(popCls)}
-                      className={`group flex items-center justify-between px-4 py-3 sm:py-3.5 rounded-xl border-2 border-[#111111] transition-all duration-150 cursor-pointer text-left hover:-translate-x-0.5 hover:-translate-y-0.5 ${
+                      className={`group flex items-center justify-between px-4 py-3 sm:py-3.5 rounded-xl border transition-all duration-150 cursor-pointer text-left hover:-translate-y-0.5 ${
                         isActive
-                          ? 'bg-[#EEE8FF] text-[#111111] shadow-[5px_5px_0_#9677D9]'
-                          : 'bg-white text-[#111111] shadow-[4px_4px_0_#111111] hover:bg-[#FAF8FF] hover:shadow-[6px_6px_0_#111111]'
+                          ? 'bg-[image:var(--grad-card)] border-[var(--primary)] text-[var(--text-dark)] shadow-[0_6px_18px_-4px_var(--glow)]'
+                          : 'bg-[var(--card-bg)] border-[var(--border-soft)] text-[var(--text-dark)] shadow-xs hover:bg-[var(--card-tint-1)]/50 hover:border-[var(--primary-light)] hover:shadow-[0_8px_20px_var(--glow)]'
                       }`}
                     >
                       <div className="flex items-center gap-3">
                         <div
-                          className={`w-9 h-9 rounded-lg border-2 border-[#111111] flex items-center justify-center shrink-0 transition-colors ${
+                          className={`w-9 h-9 rounded-lg border border-[var(--border-soft)] flex items-center justify-center shrink-0 transition-colors ${
                             isActive
-                              ? 'bg-[#111111] text-white'
-                              : 'bg-[#EEE8FF] text-[#111111]'
+                              ? 'bg-[image:var(--grad-button)] text-white border-transparent'
+                              : 'bg-[var(--card-tint-1)] text-[var(--primary)]'
                           }`}
                         >
                           <PopIcon className="w-4.5 h-4.5" />
                         </div>
-                        <span className="font-display text-sm sm:text-base font-black text-[#111111]">
+                        <span className="nav-ui-action text-sm sm:text-base text-[var(--text-dark)]">
                           {popCls.name}
                         </span>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-[#111111] stroke-[2.5] group-hover:translate-x-1 transition-transform" />
+                      <ChevronRight className="w-4 h-4 text-[var(--primary)] stroke-[2.5] group-hover:translate-x-1 transition-transform" />
                     </button>
                   );
                 })}
@@ -726,14 +726,14 @@ export function PrepnxStudentHome({
       {profile?.id && lastWatched && (
         <section aria-label="Watch History" className="space-y-4 pt-1 pb-2">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white border-2 border-[#111111] text-[#111111] flex items-center justify-center shadow-[3px_3px_0_#111111]">
+            <div className="w-10 h-10 rounded-xl bg-white border border-[var(--border-soft)] text-[var(--text-dark)] flex items-center justify-center shadow-sm">
               <Clock className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
-                Continue Watching
+              <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[var(--text-dark)] tracking-tight">
+                Continue <span className="funky">Watching</span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#434343] font-normal">
+              <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)]">
                 Pick up right where you left off in your learning journey
               </p>
             </div>
@@ -743,7 +743,7 @@ export function PrepnxStudentHome({
           <div className="neo-container p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-6 group">
             {/* Left: Thumbnail & Play Preview */}
             <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 w-full md:w-auto">
-              <div className="relative w-full sm:w-56 aspect-video rounded-xl overflow-hidden bg-[#F5F0FF] shrink-0 border-2 border-[#111111] shadow-[4px_4px_0_#111111] flex items-center justify-center transition-shadow">
+              <div className="relative w-full sm:w-56 aspect-video rounded-xl overflow-hidden bg-[var(--card-tint-1)] shrink-0 border border-[var(--border-soft)] shadow-sm flex items-center justify-center transition-shadow">
                 {lastWatched.thumbnail_url ? (
                   <Image
                     src={lastWatched.thumbnail_url}
@@ -753,31 +753,31 @@ export function PrepnxStudentHome({
                     unoptimized
                   />
                 ) : (
-                  <div className="flex flex-col items-center justify-center text-center p-3 text-[#111111]">
-                    <GraduationCap className="w-8 h-8 text-[#111111] mb-1" />
-                    <span className="text-[11px] font-black tracking-wider uppercase text-[#111111]">
+                  <div className="flex flex-col items-center justify-center text-center p-3 text-[var(--text-dark)]">
+                    <GraduationCap className="w-8 h-8 text-[var(--text-dark)] mb-1" />
+                    <span className="text-[11px] font-black tracking-wider uppercase text-[var(--text-dark)]">
                       {lastWatched.subject_name}
                     </span>
                   </div>
                 )}
 
                 {/* Play Button Overlay */}
-                <div className="absolute inset-0 bg-[#111111]/15 flex items-center justify-center">
-                  <div className="w-11 h-11 rounded-full border-2 border-[#111111] bg-white text-[#111111] shadow-[3px_3px_0_#111111] flex items-center justify-center group-hover:scale-105 transition-all pl-0.5">
-                    <Play className="w-5 h-5 fill-[#111111] text-[#111111]" />
+                <div className="absolute inset-0 bg-[var(--bg-deep)]/25 flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-full border border-[var(--border-soft)] bg-white text-[var(--text-dark)] shadow-sm flex items-center justify-center group-hover:scale-105 transition-all pl-0.5">
+                    <Play className="w-5 h-5 fill-[var(--primary)] text-[var(--primary)]" />
                   </div>
                 </div>
 
                 {/* Duration Badge */}
-                <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-white border-2 border-[#111111] text-[#111111] text-[10px] font-extrabold font-mono tracking-wide">
+                <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-[var(--card-bg)] border border-[var(--border-soft)] text-[var(--text-dark)] text-[10px] font-extrabold font-mono tracking-wide">
                   {formatDuration(lastWatched.duration_seconds)}
                 </div>
 
                 {/* Progress bar on bottom edge */}
                 {lastWatched.progress_percent > 0 && (
-                  <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-[#111111]">
+                  <div className="absolute bottom-0 left-0 right-0 h-1.5 progress-track">
                     <div
-                      className="h-full bg-[#B08CFF]"
+                      className="h-full progress-bar-a"
                       style={{ width: `${Math.min(100, Math.max(5, lastWatched.progress_percent))}%` }}
                     />
                   </div>
@@ -787,26 +787,26 @@ export function PrepnxStudentHome({
               {/* Video Details */}
               <div className="space-y-1.5 text-center sm:text-left w-full sm:w-auto">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#EEE8FF] text-[#111111] border-2 border-[#111111] uppercase tracking-wide">
+                  <span className="badge-verified px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold border border-[var(--border-soft)] uppercase tracking-wide">
                     {lastWatched.subject_name}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-white text-[#111111] border-2 border-[#111111]">
+                  <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-[var(--card-bg)] text-[var(--text-dark)] border border-[var(--border-soft)]">
                     {lastWatched.class_name}
                   </span>
                   {lastWatched.progress_percent > 0 && (
-                    <span className="text-[11px] font-extrabold text-[#6244A6]">
+                    <span className="text-[11px] font-extrabold text-[var(--primary)]">
                       {lastWatched.progress_percent}% completed
                     </span>
                   )}
                 </div>
 
-                <h3 className="font-display text-lg sm:text-xl font-black text-[#111111] group-hover:text-[#6244A6] transition-colors leading-snug">
+                <h3 className="card-title-fredoka text-lg sm:text-xl text-[var(--text-dark)] group-hover:text-[var(--primary)] transition-colors leading-snug">
                   {lastWatched.title}
                 </h3>
 
-                <p className="text-xs text-[#434343] font-medium flex items-center justify-center sm:justify-start gap-1.5">
+                <p className="text-xs text-[var(--text-body)] font-medium flex items-center justify-center sm:justify-start gap-1.5">
                   <span>Channel:</span>
-                  <span className="font-extrabold text-[#111111]">{lastWatched.channel_name}</span>
+                  <span className="font-extrabold text-[var(--text-dark)]">{lastWatched.channel_name}</span>
                 </p>
               </div>
             </div>
@@ -835,10 +835,10 @@ export function PrepnxStudentHome({
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#111111] tracking-tight">
-              Explore Courses ({firstClassName} &ndash; {lastClassName})
+            <h2 className="section-heading-fredoka text-2xl sm:text-3xl lg:text-4xl text-[var(--text-dark)] tracking-tight">
+              Explore <span className="funky heading-accent-grad">Courses</span> ({firstClassName} &ndash; {lastClassName})
             </h2>
-            <p className="text-xs sm:text-sm text-[#434343] font-normal mt-1">
+            <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)] mt-1">
               Drag or scroll horizontally across the endless bookshelf, click any book to select its class, and explore courses below
             </p>
           </div>
@@ -880,19 +880,19 @@ export function PrepnxStudentHome({
       {/* ========================================================================= */}
       <section
         aria-label="Start Learning Call to Action"
-        className="neo-container p-7 sm:p-10 lg:p-12 transition-all"
+        className="hero-grad-surface neo-container p-7 sm:p-10 lg:p-12 transition-all border border-white/20"
       >
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex items-center gap-6">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#EEE8FF] border-2 border-[#111111] text-[#111111] flex items-center justify-center shadow-[5px_5px_0_#111111] shrink-0">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 border border-white/30 text-white flex items-center justify-center shadow-md shrink-0 backdrop-blur-xs">
               <GraduationCap className="w-9 h-9" />
             </div>
 
             <div className="space-y-1.5 text-center md:text-left">
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#111111] tracking-tight">
-                Start Your Learning Journey with Prepnx
+              <h2 className="section-heading-fredoka text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight">
+                Start Your Learning <span className="funky text-[var(--gold)]">Journey</span> with Prepnx
               </h2>
-              <p className="text-xs sm:text-sm text-[#434343] font-medium">
+              <p className="font-subheading font-medium text-xs sm:text-sm text-white/80">
                 Expert teachers &bull; Structured courses &bull; Better results
               </p>
             </div>
@@ -901,10 +901,10 @@ export function PrepnxStudentHome({
           <div className="shrink-0 w-full md:w-auto">
             <Link
               href="/student?tab=channels"
-              className="neo-button w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm sm:text-base cursor-pointer group/btn"
+              className="neo-button-secondary w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm sm:text-base cursor-pointer group/btn"
             >
               <span>Explore Courses</span>
-              <ArrowRight className="w-4 h-4 text-white transition-colors stroke-[2.5]" />
+              <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1 stroke-[2.5]" />
             </Link>
           </div>
         </div>

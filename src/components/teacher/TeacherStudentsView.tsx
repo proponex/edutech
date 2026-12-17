@@ -364,19 +364,19 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
   return (
     <div className="space-y-6 font-sans">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b-[3px] border-[#111111] dark:border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--border-soft)] dark:border-white/10">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#111111] dark:text-white font-display">
+          <h1 className="page-title-lilita text-3xl sm:text-4xl text-[var(--text-dark)] dark:text-white">
             Active Subscribed Students
           </h1>
-          <p className="text-xs sm:text-sm font-medium text-[#434343] dark:text-neutral-400 mt-1">
+          <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)] dark:text-neutral-400 mt-1">
             Organized by class and channel. Displays only learners with active subscriptions.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="relative w-64">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#434343]" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-body)]" />
             <Input
               placeholder="Search active students..."
               value={searchTerm}
@@ -405,9 +405,9 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
         </div>
       ) : groups.length === 0 ? (
         <Card className="neo-container p-12 text-center">
-          <Users className="w-10 h-10 text-[#111111] mx-auto mb-3" />
-          <h3 className="text-xl font-black text-[#111111] dark:text-white font-display">No Channels Found</h3>
-          <p className="text-xs font-medium text-[#434343] mt-1">Create a channel in Overview to start enrolling students.</p>
+          <Users className="w-10 h-10 text-[var(--text-dark)] mx-auto mb-3" />
+          <h3 className="card-title-fredoka text-xl text-[var(--text-dark)] dark:text-white">No Channels Found</h3>
+          <p className="page-body text-xs mt-1">Create a channel in Overview to start enrolling students.</p>
         </Card>
       ) : (
         <div className="space-y-6">
@@ -432,31 +432,31 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
                 <button
                   type="button"
                   onClick={() => toggleSection(group.channel.id)}
-                  className={`w-full px-6 py-4.5 bg-white dark:bg-neutral-800/40 hover:bg-[#EEE8FF] dark:hover:bg-neutral-800/70 transition-colors flex items-center justify-between gap-3 cursor-pointer text-left ${
+                  className={`w-full px-6 py-4.5 bg-white dark:bg-neutral-800/40 hover:bg-[var(--card-tint-1)]/60 dark:hover:bg-[#3B1590]/60 transition-colors flex items-center justify-between gap-3 cursor-pointer text-left ${
                     isExpanded
-                      ? 'rounded-t-[14px] border-b-[3px] border-[#111111] dark:border-neutral-800'
+                      ? 'rounded-t-[14px] border-b border-[var(--border-soft)] dark:border-white/10'
                       : 'rounded-[14px]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 bg-[#EEE8FF] rounded-xl border-2 border-[#111111] dark:bg-primary-950/80 text-[#111111] dark:text-primary-300 font-bold flex items-center justify-center text-sm">
+                    <div className="w-9 h-9 bg-[var(--card-tint-1)] rounded-xl border border-[var(--border-soft)] dark:bg-[#3B1590] text-[var(--text-dark)] dark:text-[var(--primary-light)] font-bold flex items-center justify-center text-sm">
                       <GraduationCap className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="text-base sm:text-lg font-black text-[#111111] dark:text-white font-display">
+                      <h3 className="card-title-fredoka text-base sm:text-lg text-[var(--text-dark)] dark:text-white">
                         Class {group.classLabel} – {group.channel.name} ({group.activeStudents.length} active students)
                       </h3>
-                      <p className="text-[11px] font-medium text-[#434343]">
+                      <p className="text-[11px] font-medium text-[var(--text-body)]">
                         {group.activeStudents.length} Active {group.activeStudents.length === 1 ? 'Student' : 'Students'}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-extrabold px-3 py-1 bg-white dark:bg-primary-950 text-[#111111] dark:text-primary-300 rounded-xl border-2 border-[#111111]">
+                    <span className="text-xs font-extrabold px-3 py-1 bg-white dark:bg-[#2A1068] text-[var(--text-dark)] dark:text-[var(--primary-light)] rounded-xl border border-[var(--border-soft)]">
                       {group.activeStudents.length} Active
                     </span>
-                    <div className="p-1.5 rounded-lg border border-[#111111]/25 bg-[#FAF8FF] text-[#111111]">
+                    <div className="p-1.5 rounded-lg border border-[var(--border-soft)] bg-[var(--input-bg)] text-[var(--text-dark)]">
                       {isExpanded ? <ChevronDown className="w-5 h-5 stroke-[2.5]" /> : <ChevronRight className="w-5 h-5 stroke-[2.5]" />}
                     </div>
                   </div>
@@ -467,7 +467,7 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
                   <div className="rounded-b-[14px] overflow-hidden animate-in fade-in duration-150">
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-white dark:bg-neutral-800/60 border-b-2 border-[#111111] dark:border-neutral-800 text-[#111111] uppercase font-black tracking-wider text-[10px]">
+                        <thead className="bg-white dark:bg-neutral-800/60 border-b border-[var(--border-soft)] dark:border-white/10 text-[var(--text-dark)] uppercase font-black tracking-wider text-[10px]">
                           <tr>
                             <th className="py-3 px-5 w-16 text-center">S.No</th>
                             <th className="py-3 px-5">Student Name</th>
@@ -475,10 +475,10 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
                             <th className="py-3 px-5 text-center w-24">View</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#111111]/15 dark:divide-neutral-800">
+                        <tbody className="divide-y divide-[var(--border-soft)] dark:divide-white/10">
                           {filteredStudents.length === 0 ? (
                             <tr>
-                              <td colSpan={4} className="py-10 text-center font-bold text-[#434343]">
+                              <td colSpan={4} className="py-10 text-center font-bold text-[var(--text-body)]">
                                 {searchTerm ? 'No active students matching search.' : 'No active subscribed students in this channel.'}
                               </td>
                             </tr>
@@ -486,30 +486,30 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
                             filteredStudents.map((student, sIdx) => (
                               <tr
                                 key={student.studentId}
-                                className="hover:bg-[#FAF8FF] dark:hover:bg-neutral-800/40 transition-colors"
+                                className="hover:bg-[var(--card-tint-1)]/40 dark:hover:bg-[#3B1590]/40 transition-colors"
                               >
                                 {/* S.No */}
-                                <td className="py-3.5 px-5 text-center font-black text-[#434343]">
+                                <td className="py-3.5 px-5 text-center font-black text-[var(--text-body)]">
                                   {sIdx + 1}
                                 </td>
 
                                 {/* Student Name */}
                                 <td className="py-3.5 px-5">
                                   <div className="flex items-center gap-2.5">
-                                    <div className="w-8 h-8 bg-[#111111] rounded-lg border-2 border-[#111111] text-white font-black font-display flex items-center justify-center text-xs shrink-0">
+                                    <div className="w-8 h-8 bg-[image:var(--grad-pill)] rounded-lg border border-white/20 text-white ui-eyebrow flex items-center justify-center text-xs shrink-0">
                                       {student.name.slice(0, 2).toUpperCase()}
                                     </div>
                                     <div>
-                                      <span className="font-black text-[#111111] dark:text-white font-display block text-sm">
+                                      <span className="card-title-fredoka text-[var(--text-dark)] dark:text-white block text-sm">
                                         {student.name}
                                       </span>
-                                      <span className="text-[10px] font-medium text-[#434343]">{student.email || 'No email provided'}</span>
+                                      <span className="text-[10px] font-medium text-[var(--text-body)]">{student.email || 'No email provided'}</span>
                                     </div>
                                   </div>
                                 </td>
 
                                 {/* Student ID */}
-                                <td className="py-3.5 px-5 font-mono text-[11px] font-bold text-[#111111] dark:text-neutral-300">
+                                <td className="py-3.5 px-5 font-mono text-[11px] font-bold text-[var(--text-dark)] dark:text-neutral-300">
                                   {student.studentId}
                                 </td>
 
@@ -546,16 +546,16 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="neo-container overflow-hidden flex flex-col w-full max-w-2xl max-h-[90vh]">
             {/* Modal Header */}
-            <div className="shrink-0 flex items-start justify-between gap-4 px-6 pt-6 pb-4 sm:px-7 sm:pt-7 border-b-[3px] border-[#111111] dark:border-neutral-800 bg-white rounded-t-[14px]">
+            <div className="shrink-0 flex items-start justify-between gap-4 px-6 pt-6 pb-4 sm:px-7 sm:pt-7 border-b border-[var(--border-soft)] dark:border-white/10 bg-white rounded-t-[14px]">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-12 h-12 bg-[#111111] rounded-xl border-2 border-[#111111] text-white font-black font-display flex items-center justify-center text-base shrink-0 shadow-[3px_3px_0_#A394C5]">
+                <div className="w-12 h-12 bg-[image:var(--grad-pill)] rounded-xl border border-white/20 text-white ui-eyebrow flex items-center justify-center text-base shrink-0 shadow-xs">
                   {selectedStudent.name.slice(0, 2).toUpperCase()}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-2xl font-black text-[#111111] dark:text-white font-display truncate">
+                  <h3 className="card-title-fredoka text-2xl text-[var(--text-dark)] dark:text-white truncate">
                     {selectedStudent.name}
                   </h3>
-                  <p className="text-xs font-medium text-[#434343] capitalize">
+                  <p className="font-subheading text-xs font-medium text-[var(--text-body)] capitalize">
                     Active Subscriber &bull; {selectedStudent.className} &bull; {selectedStudent.boardName}
                   </p>
                 </div>
@@ -563,7 +563,7 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
               <button
                 type="button"
                 onClick={() => setSelectedStudent(null)}
-                className="shrink-0 p-1.5 rounded-xl border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#EEE8FF] cursor-pointer"
+                className="shrink-0 p-1.5 rounded-xl border border-[var(--border-soft)] bg-white text-[var(--text-dark)] hover:bg-[var(--card-tint-1)] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -573,81 +573,81 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
 
             {/* 1. STUDENT INFORMATION */}
             <div className="space-y-3">
-              <span className="text-xs font-black uppercase tracking-wider text-[#111111] font-display flex items-center gap-1.5">
+              <span className="text-xs ui-eyebrow uppercase tracking-wider text-[var(--text-dark)] flex items-center gap-1.5">
                 <Users className="w-3.5 h-3.5" />
                 Student Information
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-white dark:bg-neutral-800/60 rounded-xl border border-[var(--border-soft)] text-xs">
                 <div>
-                  <span className="text-[10px] text-[#434343] uppercase font-bold block">Student ID</span>
-                  <span className="font-mono text-[#111111] dark:text-white font-bold">{selectedStudent.studentId}</span>
+                  <span className="text-[10px] text-[var(--text-body)] uppercase font-bold block">Student ID</span>
+                  <span className="font-mono text-[var(--text-dark)] dark:text-white font-bold">{selectedStudent.studentId}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#434343] uppercase font-bold block">Email Address</span>
-                  <span className="text-[#111111] dark:text-white font-medium">{selectedStudent.email || 'Not Provided'}</span>
+                  <span className="text-[10px] text-[var(--text-body)] uppercase font-bold block">Email Address</span>
+                  <span className="text-[var(--text-dark)] dark:text-white font-medium">{selectedStudent.email || 'Not Provided'}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#434343] uppercase font-bold block">Phone Number</span>
-                  <span className="text-[#111111] dark:text-white font-medium">{selectedStudent.phone || 'Not Provided'}</span>
+                  <span className="text-[10px] text-[var(--text-body)] uppercase font-bold block">Phone Number</span>
+                  <span className="text-[var(--text-dark)] dark:text-white font-medium">{selectedStudent.phone || 'Not Provided'}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#434343] uppercase font-bold block">Enrolled Channel</span>
-                  <span className="text-[#6B45B8] dark:text-primary-400 font-black">{selectedStudent.channelName}</span>
+                  <span className="text-[10px] text-[var(--text-body)] uppercase font-bold block">Enrolled Channel</span>
+                  <span className="text-[var(--primary)] dark:text-[var(--primary-light)] font-black">{selectedStudent.channelName}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#434343] uppercase font-bold block">Grade / Class</span>
-                  <span className="text-[#111111] dark:text-white font-semibold">{selectedStudent.className || 'General'}</span>
+                  <span className="text-[10px] text-[var(--text-body)] uppercase font-bold block">Grade / Class</span>
+                  <span className="text-[var(--text-dark)] dark:text-white font-semibold">{selectedStudent.className || 'General'}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#434343] uppercase font-bold block">Educational Board</span>
-                  <span className="text-[#111111] dark:text-white font-semibold">{selectedStudent.boardName || 'State Board'}</span>
+                  <span className="text-[10px] text-[var(--text-body)] uppercase font-bold block">Educational Board</span>
+                  <span className="text-[var(--text-dark)] dark:text-white font-semibold">{selectedStudent.boardName || 'State Board'}</span>
                 </div>
               </div>
             </div>
 
             {/* 2. ACADEMIC PERFORMANCE */}
             <div className="space-y-3">
-              <span className="text-xs font-black uppercase tracking-wider text-[#111111] font-display flex items-center gap-1.5">
+              <span className="text-xs ui-eyebrow uppercase tracking-wider text-[var(--text-dark)] flex items-center gap-1.5">
                 <TrendingUp className="w-3.5 h-3.5" />
                 Academic Performance &amp; Learning Progress
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-3.5 bg-white dark:bg-primary-950/40 rounded-xl border-2 border-[#111111] text-center">
-                  <span className="text-[10px] font-black text-[#111111] dark:text-primary-300 uppercase block">Completed</span>
-                  <span className="text-2xl font-black text-[#111111] dark:text-white font-display">
+                <div className="p-3.5 bg-white dark:bg-[#2A1068] rounded-xl border border-[var(--border-soft)] text-center">
+                  <span className="text-[10px] font-black text-[var(--text-dark)] dark:text-[var(--primary-light)] uppercase block">Completed</span>
+                  <span className="kpi-number text-2xl text-[var(--text-dark)] dark:text-white">
                     {selectedStudent.academic.percentageCompleted}%
                   </span>
-                  <span className="text-[10px] font-semibold text-[#434343] block mt-0.5">
+                  <span className="text-[10px] font-semibold text-[var(--text-body)] block mt-0.5">
                     {selectedStudent.academic.completedItems} / {selectedStudent.academic.totalContentItems} items
                   </span>
                 </div>
 
-                <div className="p-3.5 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] text-center">
-                  <span className="text-[10px] font-black text-[#434343] uppercase block">Videos Watched</span>
-                  <span className="text-2xl font-black text-[#111111] dark:text-white font-display">
+                <div className="p-3.5 bg-white dark:bg-neutral-800/60 rounded-xl border border-[var(--border-soft)] text-center">
+                  <span className="text-[10px] font-black text-[var(--text-body)] uppercase block">Videos Watched</span>
+                  <span className="kpi-number text-2xl text-[var(--text-dark)] dark:text-white">
                     {selectedStudent.academic.videosCompleted}
                   </span>
-                  <span className="text-[10px] font-semibold text-[#434343] block mt-0.5">
+                  <span className="text-[10px] font-semibold text-[var(--text-body)] block mt-0.5">
                     out of {selectedStudent.academic.totalVideos} videos
                   </span>
                 </div>
 
-                <div className="p-3.5 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] text-center">
-                  <span className="text-[10px] font-black text-[#434343] uppercase block">Quizzes Done</span>
-                  <span className="text-2xl font-black text-[#111111] dark:text-white font-display">
+                <div className="p-3.5 bg-white dark:bg-neutral-800/60 rounded-xl border border-[var(--border-soft)] text-center">
+                  <span className="text-[10px] font-black text-[var(--text-body)] uppercase block">Quizzes Done</span>
+                  <span className="kpi-number text-2xl text-[var(--text-dark)] dark:text-white">
                     {selectedStudent.academic.quizzesCompleted}
                   </span>
-                  <span className="text-[10px] font-semibold text-[#434343] block mt-0.5">
+                  <span className="text-[10px] font-semibold text-[var(--text-body)] block mt-0.5">
                     out of {selectedStudent.academic.totalQuizzes} quizzes
                   </span>
                 </div>
 
-                <div className="p-3.5 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] text-center">
-                  <span className="text-[10px] font-black text-[#434343] uppercase block">Avg Score</span>
-                  <span className="text-2xl font-black text-[#111111] dark:text-white font-display">
+                <div className="p-3.5 bg-white dark:bg-neutral-800/60 rounded-xl border border-[var(--border-soft)] text-center">
+                  <span className="text-[10px] font-black text-[var(--text-body)] uppercase block">Avg Score</span>
+                  <span className="kpi-number text-2xl text-[var(--text-dark)] dark:text-white">
                     {selectedStudent.academic.averageScore !== null ? `${selectedStudent.academic.averageScore}%` : 'N/A'}
                   </span>
-                  <span className="text-[10px] font-semibold text-[#434343] block mt-0.5">
+                  <span className="text-[10px] font-semibold text-[var(--text-body)] block mt-0.5">
                     {selectedStudent.academic.averageScore !== null ? 'Graded assessments' : 'No tests taken'}
                   </span>
                 </div>
@@ -655,8 +655,8 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
 
               {/* Subject-Wise & Chapter-Wise Breakdown */}
               {Object.keys(selectedStudent.academic.subjectWiseProgress).length > 0 && (
-                <div className="p-4 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] space-y-3">
-                  <span className="text-[11px] font-black text-[#111111] uppercase tracking-wider font-display block">
+                <div className="p-4 bg-white dark:bg-neutral-800/60 rounded-xl border border-[var(--border-soft)] space-y-3">
+                  <span className="text-[11px] ui-eyebrow text-[var(--text-dark)] uppercase tracking-wider block">
                     Subject-Wise Syllabus Progress
                   </span>
                   <div className="space-y-2">
@@ -664,13 +664,13 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
                       <div key={subj} className="space-y-1">
                         <div className="flex justify-between text-xs font-bold">
                           <span>{subj}</span>
-                          <span className="text-[#6B45B8] dark:text-primary-400 font-black">
+                          <span className="text-[var(--primary)] dark:text-[var(--primary-light)] font-black">
                             {prog.completed} / {prog.total} ({prog.percentage}%)
                           </span>
                         </div>
-                        <div className="w-full h-2 border border-[#111111] bg-white dark:bg-neutral-700 overflow-hidden">
+                        <div className="w-full h-2 border border-[var(--border-soft)] progress-track overflow-hidden">
                           <div
-                            className="h-full bg-[#9677D9] transition-all"
+                            className="h-full progress-bar-a transition-all"
                             style={{ width: `${prog.percentage}%` }}
                           />
                         </div>
@@ -683,7 +683,7 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
 
             {/* 3. SUBSCRIPTION INFORMATION */}
             <div className="space-y-3">
-              <span className="text-xs font-black uppercase tracking-wider text-[#111111] font-display flex items-center gap-1.5">
+              <span className="text-xs ui-eyebrow uppercase tracking-wider text-[var(--text-dark)] flex items-center gap-1.5">
                 <CreditCard className="w-3.5 h-3.5" />
                 Subscription &amp; Payment Information
               </span>
@@ -691,33 +691,33 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
                 {selectedStudent.subscriptions.map((sub, i) => (
                   <div
                     key={sub.id || i}
-                    className="p-4 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] space-y-2 text-xs"
+                    className="p-4 bg-white dark:bg-neutral-800/60 rounded-xl border border-[var(--border-soft)] space-y-2 text-xs"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-black text-sm text-[#111111] dark:text-white font-display">
+                      <span className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-white">
                         {sub.subjectName || 'Entire Channel'}
                       </span>
                       <LiveCountdownBadge expiresAt={sub.expiresAt} variant="full" />
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t-2 border-[#111111]/15">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-[var(--border-soft)]">
                       <div>
-                        <span className="text-[10px] text-[#434343] block font-bold uppercase">Payment Date</span>
-                        <span className="font-mono font-bold text-[#111111] dark:text-white">
+                        <span className="text-[10px] text-[var(--text-body)] block font-bold uppercase">Payment Date</span>
+                        <span className="font-mono font-bold text-[var(--text-dark)] dark:text-white">
                           {sub.paymentDate ? new Date(sub.paymentDate).toLocaleDateString() : 'Active'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-[#434343] block font-bold uppercase">Your Earning</span>
-                        <span className="font-black text-[#6B45B8] dark:text-primary-400">
+                        <span className="text-[10px] text-[var(--text-body)] block font-bold uppercase">Your Earning</span>
+                        <span className="font-black text-[var(--primary)] dark:text-[var(--primary-light)]">
                           {sub.teacherEarningsPaise && sub.teacherEarningsPaise > 0
                             ? formatRupees(sub.teacherEarningsPaise)
                             : 'Active'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-[#434343] block font-bold uppercase">Expires On</span>
-                        <span className="font-mono font-bold text-[#111111] dark:text-white">
+                        <span className="text-[10px] text-[var(--text-body)] block font-bold uppercase">Expires On</span>
+                        <span className="font-mono font-bold text-[var(--text-dark)] dark:text-white">
                           {sub.expiresAt ? new Date(sub.expiresAt).toLocaleDateString() : '28 days'}
                         </span>
                       </div>
@@ -729,7 +729,7 @@ export function TeacherStudentsView({ teacherId }: { teacherId: string }) {
             </div>
 
             {/* Modal Footer */}
-            <div className="shrink-0 flex justify-end px-6 py-4 sm:px-7 border-t-[3px] border-[#111111] dark:border-neutral-800 bg-white rounded-b-[14px]">
+            <div className="shrink-0 flex justify-end px-6 py-4 sm:px-7 border-t border-[var(--border-soft)] dark:border-white/10 bg-white rounded-b-[14px]">
               <Button
                 variant="outline"
                 size="sm"

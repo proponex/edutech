@@ -132,7 +132,7 @@ export default function StudentPaymentsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-[#241742] font-sans">
+    <div className="min-h-screen flex flex-col bg-transparent text-[var(--text-dark)] font-sans">
       <Header />
 
       <main className="flex-1 w-[92%] sm:w-[92%] md:w-[90%] max-w-[1440px] mx-auto py-8 space-y-8">
@@ -141,18 +141,18 @@ export default function StudentPaymentsPage() {
           <div>
             <Link
               href="/student"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#564878] hover:text-[#241742] mb-2 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-body)] hover:text-[var(--primary)] mb-2 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Student Dashboard</span>
             </Link>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#111111] font-display flex flex-wrap items-center gap-2.5">
+            <h1 className="page-title-lilita text-3xl sm:text-4xl text-[var(--text-dark)] flex flex-wrap items-center gap-2.5">
               <span>My Subscriptions &amp; Purchases</span>
-              <span className="text-xs px-2.5 py-1 rounded-lg bg-[#EEE8FF] text-[#111111] font-extrabold border-2 border-[#111111]">
+              <span className="badge-verified ui-eyebrow text-xs px-2.5 py-1 rounded-lg border border-[var(--border-soft)]">
                 Channel Subscriptions
               </span>
             </h1>
-            <p className="text-xs sm:text-sm text-[#564878] mt-1">
+            <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)] mt-1">
               Active channel access entitlements and transaction history verified by Razorpay.
             </p>
           </div>
@@ -164,14 +164,14 @@ export default function StudentPaymentsPage() {
             disabled={loading}
             className="flex items-center gap-1.5 self-start sm:self-center"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#9677D9]' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[var(--primary)]' : ''}`} />
             <span>Refresh</span>
           </Button>
         </div>
 
         {/* Global Error Banner */}
         {error && (
-          <div className="p-4 rounded-xl bg-rose-50 border-2 border-[#111111] text-rose-900 font-bold text-xs sm:text-sm flex items-center gap-2.5">
+          <div className="p-4 rounded-xl bg-rose-50 border border-[var(--border-soft)] text-rose-900 font-bold text-xs sm:text-sm flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
             <span>{error}</span>
           </div>
@@ -199,13 +199,13 @@ export default function StudentPaymentsPage() {
             <div
               className={`neo-container p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 transition-all ${
                 isExpired
-                  ? 'text-[#111111]'
-                  : 'text-[#111111]'
+                  ? 'text-[var(--text-dark)]'
+                  : 'text-[var(--text-dark)]'
               }`}
             >
               <div className="flex items-start gap-4 min-w-0">
                 <div
-                  className={`w-12 h-12 rounded-xl border-2 border-[#111111] flex items-center justify-center shrink-0 ${
+                  className={`w-12 h-12 rounded-xl border border-[var(--border-soft)] flex items-center justify-center shrink-0 ${
                     isExpired ? 'bg-rose-100 text-rose-600' : 'bg-amber-100 text-amber-600'
                   }`}
                 >
@@ -223,15 +223,15 @@ export default function StudentPaymentsPage() {
                       {isExpired ? 'Subscription Expired' : 'Expires Soon'}
                     </span>
                     <LiveCountdownBadge expiresAt={urgentSub.subscription.expires_at} variant="digital" />
-                    <span className="text-xs text-[#564878] font-medium">
+                    <span className="text-xs text-[var(--text-body)] font-medium">
                       Valid until: {expiryFormatted}
                     </span>
                   </div>
-                  <h3 className="text-xl font-black text-[#111111] truncate font-display">
+                  <h3 className="card-title-fredoka text-xl text-[var(--text-dark)] truncate">
                     {urgentSub.channel.name}
                     {urgentSub.subscription.subject_name ? ` • ${urgentSub.subscription.subject_name}` : ''}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#564878] max-w-xl leading-relaxed">
+                  <p className="page-body text-xs sm:text-sm max-w-xl">
                     {isExpired
                       ? 'Your subscription cycle has expired. Complete payment now to reactivate instant streaming and quiz access.'
                       : 'Renew now to extend your existing plan duration. Early renewal never loses remaining days.'}
@@ -264,13 +264,13 @@ export default function StudentPaymentsPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#111111] font-display flex items-center gap-2">
-                <span>Active Subscriptions</span>
-                <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-[#EEE8FF] text-[#111111] border-2 border-[#111111]">
+              <h2 className="section-heading-fredoka text-xl sm:text-2xl text-[var(--text-dark)] flex items-center gap-2">
+                <span>Active <span className="funky">Subscriptions</span></span>
+                <span className="kpi-number text-xs px-2.5 py-0.5 rounded-lg bg-[var(--card-tint-1)] text-[var(--text-dark)] border border-[var(--border-soft)]">
                   {subscriptions.length}
                 </span>
               </h2>
-              <p className="text-xs text-[#564878] font-medium">
+              <p className="font-subheading font-medium text-xs text-[var(--text-body)]">
                 Each channel subscription provides verified access for the full plan duration purchased from the educator.
               </p>
             </div>
@@ -290,14 +290,14 @@ export default function StudentPaymentsPage() {
               {[1, 2, 3].map((i) => (
                 <div key={i} className="h-56 neo-card-secondary p-6 animate-pulse space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-14 h-14 rounded-xl bg-[#F5F0FF] border-2 border-[#111111]/20" />
+                    <div className="w-14 h-14 rounded-xl bg-[var(--card-tint-1)] border border-[var(--border-soft)]" />
                     <div className="space-y-2 flex-1">
-                      <div className="h-4 rounded bg-[#F5F0FF] w-3/4" />
-                      <div className="h-3 rounded bg-[#F5F0FF] w-1/2" />
+                      <div className="h-4 rounded bg-[var(--card-tint-1)] w-3/4" />
+                      <div className="h-3 rounded bg-[var(--card-tint-1)] w-1/2" />
                     </div>
                   </div>
-                  <div className="h-2 rounded-full bg-[#F5F0FF] w-full" />
-                  <div className="h-9 rounded-xl bg-[#F5F0FF] w-full" />
+                  <div className="h-2 rounded-full bg-[var(--card-tint-1)] w-full" />
+                  <div className="h-9 rounded-xl bg-[var(--card-tint-1)] w-full" />
                 </div>
               ))}
             </div>
@@ -325,7 +325,7 @@ export default function StudentPaymentsPage() {
                     <div className="space-y-4">
                       {/* Top Channel Header */}
                       <div className="flex items-start gap-4">
-                        <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#EEE8FF] border-2 border-[#111111] shrink-0 flex items-center justify-center">
+                        <div className="w-16 h-16 rounded-xl overflow-hidden bg-[var(--card-tint-1)] border border-[var(--border-soft)] shrink-0 flex items-center justify-center">
                           {teacher?.photo_url || channel.photo_url ? (
                             <Image
                               src={teacher?.photo_url || channel.photo_url!}
@@ -336,13 +336,13 @@ export default function StudentPaymentsPage() {
                               unoptimized
                             />
                           ) : (
-                            <Tv className="w-8 h-8 text-[#9677D9]" />
+                            <Tv className="w-8 h-8 text-[var(--primary)]" />
                           )}
                         </div>
 
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2 flex-wrap mb-1">
-                            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#F5F0FF] text-[#9677D9] border border-[#E3D8FF]">
+                            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[var(--card-tint-1)] text-[var(--primary)] border border-[var(--border-soft)]">
                               {subscription.package_type ? subscription.package_type.replace(/_/g, ' ') : 'Full Channel'}
                             </span>
                             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -356,10 +356,10 @@ export default function StudentPaymentsPage() {
                             </span>
                             <LiveCountdownBadge expiresAt={subscription.expires_at} variant="pill" />
                           </div>
-                          <h3 className="text-base font-black text-[#111111] font-display truncate">
+                          <h3 className="card-title-fredoka text-base text-[var(--text-dark)] truncate">
                             {channel.name}
                           </h3>
-                          <p className="text-xs text-[#564878] truncate mt-0.5">
+                          <p className="text-xs text-[var(--text-body)] truncate mt-0.5">
                             By {teacher?.name || 'Educator'}
                             {subscription.subject_name ? ` • ${subscription.subject_name}` : ''}
                           </p>
@@ -367,27 +367,27 @@ export default function StudentPaymentsPage() {
                       </div>
 
                       {/* Expiry Details Box */}
-                      <div className="p-3.5 rounded-xl bg-white border-2 border-[#111111] space-y-2">
+                      <div className="p-3.5 rounded-xl bg-white border border-[var(--border-soft)] space-y-2">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-[#564878] font-medium flex items-center gap-1.5">
-                            <Calendar className="w-3.5 h-3.5 text-[#9677D9]" />
+                          <span className="text-[var(--text-body)] font-medium flex items-center gap-1.5">
+                            <Calendar className="w-3.5 h-3.5 text-[var(--primary)]" />
                             <span>Activated:</span>
                           </span>
-                          <span className="font-bold text-[#241742]">
+                          <span className="font-bold text-[var(--text-dark)]">
                             {subscription.starts_at ? new Date(subscription.starts_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Active'}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between text-xs pt-1 border-t-2 border-[#111111]/15">
-                          <span className="text-[#564878] font-medium flex items-center gap-1.5">
-                            <Clock className="w-3.5 h-3.5 text-[#9677D9]" />
+                        <div className="flex items-center justify-between text-xs pt-1 border-t border-[var(--border-soft)]">
+                          <span className="text-[var(--text-body)] font-medium flex items-center gap-1.5">
+                            <Clock className="w-3.5 h-3.5 text-[var(--primary)]" />
                             <span>Valid until:</span>
                           </span>
-                          <span className="font-bold text-[#241742]">
+                          <span className="font-bold text-[var(--text-dark)]">
                             {expiryDateFormatted}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between pt-1 border-t-2 border-[#111111]/15">
-                          <span className="text-[11px] font-semibold text-[#564878]">Time Remaining:</span>
+                        <div className="flex items-center justify-between pt-1 border-t border-[var(--border-soft)]">
+                          <span className="text-[11px] font-semibold text-[var(--text-body)]">Time Remaining:</span>
                           <LiveCountdownBadge expiresAt={subscription.expires_at} variant="digital" />
                         </div>
                       </div>
@@ -395,14 +395,14 @@ export default function StudentPaymentsPage() {
                       {/* Learning Progress */}
                       <div className="space-y-1.5">
                         <div className="flex justify-between text-xs font-semibold">
-                          <span className="text-[#564878]">Syllabus Progress</span>
-                          <span className="text-[#241742] font-bold">
+                          <span className="text-[var(--text-body)]">Syllabus Progress</span>
+                          <span className="text-[var(--text-dark)] font-bold">
                             {progress?.percentage || 0}%
                           </span>
                         </div>
-                        <div className="w-full h-2.5 rounded-full bg-white border-2 border-[#111111] overflow-hidden">
+                        <div className="w-full h-2.5 rounded-full progress-track border border-[var(--border-soft)] overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-[#9677D9] transition-all duration-300"
+                            className="h-full rounded-full progress-bar-a transition-all duration-300"
                             style={{ width: `${Math.max(progress?.percentage || 0, 3)}%` }}
                           />
                         </div>
@@ -410,7 +410,7 @@ export default function StudentPaymentsPage() {
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="pt-3 border-t border-[#EFECE4] flex items-center gap-2.5">
+                    <div className="pt-3 border-t border-[var(--border-soft)] flex items-center gap-2.5">
                       <Link href={`/channels/${channel.id}`} className="flex-1">
                         <Button
                           size="sm"
@@ -437,14 +437,14 @@ export default function StudentPaymentsPage() {
             </div>
           ) : (
             <div className="neo-container p-12 text-center space-y-4">
-              <div className="w-16 h-16 rounded-2xl bg-[#EEE8FF] text-[#111111] border-2 border-[#111111] flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-2xl bg-[var(--card-tint-1)] text-[var(--text-dark)] border border-[var(--border-soft)] flex items-center justify-center mx-auto">
                 <BookOpen className="w-8 h-8" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-xl font-black text-[#111111] font-display">
+                <h3 className="card-title-fredoka text-xl text-[var(--text-dark)]">
                   No Active Channel Subscriptions
                 </h3>
-                <p className="text-xs sm:text-sm text-[#564878] max-w-md mx-auto leading-relaxed">
+                <p className="page-body text-xs sm:text-sm max-w-md mx-auto">
                   You do not have any active 28-day subscriptions yet. Browse teacher channels to unlock full subject chapters, study resources, and quizzes.
                 </p>
               </div>
@@ -467,13 +467,13 @@ export default function StudentPaymentsPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-xl sm:text-2xl font-black text-[#111111] font-display flex items-center gap-2">
-                  <span>Expired Subscriptions</span>
-                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white text-rose-700 border border-rose-200 shadow-2xs">
+                <h2 className="section-heading-fredoka text-xl sm:text-2xl text-[var(--text-dark)] flex items-center gap-2">
+                  <span>Expired <span className="funky">Subscriptions</span></span>
+                  <span className="kpi-number text-xs px-2.5 py-0.5 rounded-full bg-white text-rose-700 border border-rose-200 shadow-2xs">
                     {expiredSubscriptions.length}
                   </span>
                 </h2>
-                <p className="text-xs text-[#564878] font-medium">
+                <p className="font-subheading font-medium text-xs text-[var(--text-body)]">
                   Previous subscription cycles. Renew at any time to restore full course access.
                 </p>
               </div>
@@ -497,7 +497,7 @@ export default function StudentPaymentsPage() {
                   >
                     <div className="space-y-3">
                       <div className="flex items-start gap-4">
-                        <div className="w-14 h-14 rounded-xl overflow-hidden bg-rose-50 border-2 border-[#111111] shrink-0 flex items-center justify-center grayscale">
+                        <div className="w-14 h-14 rounded-xl overflow-hidden bg-rose-50 border border-[var(--border-soft)] shrink-0 flex items-center justify-center grayscale">
                           {channel.photo_url ? (
                             <Image
                               src={channel.photo_url}
@@ -517,27 +517,27 @@ export default function StudentPaymentsPage() {
                             <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200">
                               Expired
                             </span>
-                            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#F5F0FF] text-[#564878]">
+                            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[var(--card-tint-1)] text-[var(--text-body)]">
                               {subscription.package_type ? subscription.package_type.replace(/_/g, ' ') : 'Channel'}
                             </span>
                           </div>
-                          <h3 className="text-base font-black text-[#111111] font-display truncate">
+                          <h3 className="card-title-fredoka text-base text-[var(--text-dark)] truncate">
                             {channel.name}
                           </h3>
-                          <p className="text-xs text-[#564878] truncate">
+                          <p className="text-xs text-[var(--text-body)] truncate">
                             By {teacher?.name || 'Educator'}
                             {subscription.subject_name ? ` • ${subscription.subject_name}` : ''}
                           </p>
                         </div>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-rose-50/60 border-2 border-[#111111] text-xs font-bold flex items-center justify-between">
-                        <span className="text-[#564878]">Access ended:</span>
+                      <div className="p-3 rounded-xl bg-rose-50/60 border border-[var(--border-soft)] text-xs font-bold flex items-center justify-between">
+                        <span className="text-[var(--text-body)]">Access ended:</span>
                         <span className="font-bold text-rose-700">{expiredFormatted}</span>
                       </div>
                     </div>
 
-                    <div className="pt-2 border-t border-[#EFECE4] flex items-center gap-2">
+                    <div className="pt-2 border-t border-[var(--border-soft)] flex items-center gap-2">
                       <Link href={`/channels/${channel.id}?action=subscribe`} className="w-full">
                         <Button
                           size="sm"
@@ -559,28 +559,28 @@ export default function StudentPaymentsPage() {
         {/* SECTION 2: PURCHASE HISTORY & INVOICES TABLE                             */}
         {/* ========================================================================= */}
         <div className="neo-container overflow-hidden">
-          <div className="border-b-[3px] border-[#111111] px-6 py-4.5 rounded-t-[14px] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="border-b border-[var(--border-soft)] px-6 py-4.5 rounded-t-[14px] bg-[image:var(--grad-card)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#F5F0FF] border border-[#E3D8FF] text-[#9677D9] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-[var(--card-tint-1)] border border-[var(--border-soft)] text-[var(--primary)] flex items-center justify-center">
                 <Receipt className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-[#111111] font-display">
+                <h3 className="card-title-fredoka text-lg text-[var(--text-dark)]">
                   Purchases &amp; Invoices
                 </h3>
-                <p className="text-xs text-[#564878]">
+                <p className="page-body text-xs">
                   Every payment is verified and cleared with an official Razorpay payment ID.
                 </p>
               </div>
             </div>
-            <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FAF8FF] border-2 border-[#111111] text-[#111111] self-start sm:self-auto">
+            <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-[var(--input-bg)] border border-[var(--border-soft)] text-[var(--text-dark)] self-start sm:self-auto">
               {payments.length} {payments.length === 1 ? 'Record' : 'Records'}
             </span>
           </div>
 
           <div className="overflow-x-auto bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-white text-[#111111] text-[11px] uppercase tracking-wider font-black border-b-2 border-[#111111]">
+              <thead className="bg-white text-[var(--text-dark)] text-[11px] uppercase tracking-wider font-black border-b border-[var(--border-soft)]">
                 <tr>
                   <th className="py-3.5 px-5">Course / Item</th>
                   <th className="py-3.5 px-4">Package</th>
@@ -591,21 +591,21 @@ export default function StudentPaymentsPage() {
                   <th className="py-3.5 px-5 text-right">Invoice</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFECE4] bg-white">
+              <tbody className="divide-y divide-[var(--border-soft)] bg-white">
                 {loading ? (
                   Array.from({ length: 3 }).map((_, i) => (
                     <tr key={i} className="animate-pulse">
                       <td colSpan={7} className="py-4 px-5">
-                        <div className="h-6 bg-[#F5F0FF]/70 rounded w-full" />
+                        <div className="h-6 bg-[var(--card-tint-1)]/70 rounded w-full" />
                       </td>
                     </tr>
                   ))
                 ) : payments.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-12 text-center text-[#564878]">
-                      <Receipt className="w-8 h-8 mx-auto mb-2 opacity-40 text-[#9677D9]" />
-                      <p className="font-semibold text-sm text-[#241742]">No payment records found</p>
-                      <p className="text-xs text-[#564878] mt-1">
+                    <td colSpan={7} className="py-12 text-center text-[var(--text-body)]">
+                      <Receipt className="w-8 h-8 mx-auto mb-2 opacity-40 text-[var(--primary)]" />
+                      <p className="font-semibold text-sm text-[var(--text-dark)]">No payment records found</p>
+                      <p className="text-xs text-[var(--text-body)] mt-1">
                         When you purchase a course or subscription package, the verified receipt will appear here.
                       </p>
                       <Link href="/student?tab=channels">
@@ -634,14 +634,14 @@ export default function StudentPaymentsPage() {
                     return (
                       <tr
                         key={p.id}
-                        className="hover:bg-[#FAF9F5] transition-colors"
+                        className="hover:bg-[var(--card-tint-1)]/40 transition-colors"
                       >
-                        <td className="py-4 px-5 font-semibold text-[#241742]">
+                        <td className="py-4 px-5 font-semibold text-[var(--text-dark)]">
                           <div className="flex items-center gap-2">
                             <span>{p.itemTitle}</span>
                             <Link
                               href={`/channels/${p.itemId}`}
-                              className="text-[#9677D9] hover:text-[#241742]"
+                              className="text-[var(--primary)] hover:text-[var(--text-dark)]"
                               title="View Course"
                             >
                               <ExternalLink className="w-3.5 h-3.5" />
@@ -649,11 +649,11 @@ export default function StudentPaymentsPage() {
                           </div>
                         </td>
 
-                        <td className="py-4 px-4 text-[#564878] font-medium">
-                          <div className="capitalize font-semibold text-[#241742]">
+                        <td className="py-4 px-4 text-[var(--text-body)] font-medium">
+                          <div className="capitalize font-semibold text-[var(--text-dark)]">
                             {p.packageType ? p.packageType.replace(/_/g, ' ') : 'Standard'}
                           </div>
-                          <div className="text-[11px] text-[#9677D9] font-bold">
+                          <div className="text-[11px] text-[var(--primary)] font-bold">
                             {p.duration === '12_months' || p.duration === '1_year'
                               ? '1 Year Plan'
                               : p.duration === '6_months'
@@ -664,13 +664,13 @@ export default function StudentPaymentsPage() {
                           </div>
                         </td>
 
-                        <td className="py-4 px-4 font-extrabold text-[#241742]">
+                        <td className="py-4 px-4 font-extrabold text-[var(--text-dark)]">
                           ₹{amountFormatted}
                         </td>
 
-                        <td className="py-4 px-4 font-mono text-[11px] text-[#564878]">
-                          <div className="text-[#241742] font-semibold">{p.razorpayPaymentId || 'N/A'}</div>
-                          <div className="text-[10px] text-[#564878]">Ref: {p.orderId.slice(0, 14)}...</div>
+                        <td className="py-4 px-4 font-mono text-[11px] text-[var(--text-body)]">
+                          <div className="text-[var(--text-dark)] font-semibold">{p.razorpayPaymentId || 'N/A'}</div>
+                          <div className="text-[10px] text-[var(--text-body)]">Ref: {p.orderId.slice(0, 14)}...</div>
                         </td>
 
                         <td className="py-4 px-4">
@@ -683,12 +683,12 @@ export default function StudentPaymentsPage() {
                                 : 'bg-amber-50 text-amber-800 border-amber-200'
                             }`}
                           >
-                            {isSuccess && <CheckCircle2 className="w-3 h-3 mr-1 text-[#10B981]" />}
+                            {isSuccess && <CheckCircle2 className="w-3 h-3 mr-1 text-[var(--success)]" />}
                             {p.status}
                           </span>
                         </td>
 
-                        <td className="py-4 px-4 text-[#564878] whitespace-nowrap text-xs">
+                        <td className="py-4 px-4 text-[var(--text-body)] whitespace-nowrap text-xs">
                           {dateFormatted}
                         </td>
 
@@ -701,19 +701,19 @@ export default function StudentPaymentsPage() {
                               onClick={() => handleDownloadInvoice(p)}
                               disabled={downloadingInvoiceId === p.id}
                               aria-label={`Download invoice for ${p.itemTitle}`}
-                              className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 h-8 bg-white hover:bg-[#EEE8FF] text-[#111111] border-2 border-[#111111] rounded-xl cursor-pointer"
+                              className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 h-8 bg-white hover:bg-[var(--card-tint-1)] text-[var(--text-dark)] border border-[var(--border-soft)] rounded-xl cursor-pointer"
                             >
                               {downloadingInvoiceId === p.id ? (
-                                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#6244A6]" />
+                                <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--primary)]" />
                               ) : (
-                                <Download className="w-3.5 h-3.5 stroke-[2.25] text-[#6244A6]" />
+                                <Download className="w-3.5 h-3.5 stroke-[2.25] text-[var(--primary)]" />
                               )}
                               <span>
                                 {downloadingInvoiceId === p.id ? 'Generating...' : 'Download'}
                               </span>
                             </Button>
                           ) : (
-                            <span className="text-[11px] font-semibold text-[#564878]">
+                            <span className="text-[11px] font-semibold text-[var(--text-body)]">
                               Unavailable
                             </span>
                           )}

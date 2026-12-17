@@ -27,7 +27,7 @@ export function SimpleTrendChart({
 
   if (!data || data.length === 0) {
     return (
-      <div className="p-8 text-center text-xs font-bold text-neutral-600 dark:text-neutral-400 rounded-2xl border-2 border-dashed border-[#111111]/30">
+      <div className="p-8 text-center text-xs font-bold text-neutral-600 dark:text-neutral-400 rounded-2xl border border-dashed border-[var(--border-soft)]">
         No trend records available for this date range.
       </div>
     );
@@ -47,23 +47,23 @@ export function SimpleTrendChart({
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h3 className="text-sm font-black font-display tracking-tight text-[#111111] dark:text-white">{title}</h3>
-          {subtitle && <p className="text-xs text-neutral-600 dark:text-neutral-400">{subtitle}</p>}
+          <h3 className="card-title-fredoka text-sm tracking-tight text-[var(--text-dark)] dark:text-white">{title}</h3>
+          {subtitle && <p className="page-subheading text-xs dark:text-neutral-400">{subtitle}</p>}
         </div>
 
         {mode === 'multi' && (
           <div className="flex items-center gap-3 text-[11px] font-bold">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm border border-[#111111] bg-primary-500" />
-              <span className="text-[#111111] dark:text-neutral-300">Students</span>
+              <span className="w-2.5 h-2.5 rounded-sm border border-[var(--border-soft)] bg-[var(--primary)]" />
+              <span className="text-[var(--text-dark)] dark:text-neutral-300">Students</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm border border-[#111111] bg-indigo-500" />
-              <span className="text-[#111111] dark:text-neutral-300">Teachers</span>
+              <span className="w-2.5 h-2.5 rounded-sm border border-[var(--border-soft)] bg-[var(--blue-soft)]" />
+              <span className="text-[var(--text-dark)] dark:text-neutral-300">Teachers</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm border border-[#111111] bg-amber-500" />
-              <span className="text-[#111111] dark:text-neutral-300">Parents</span>
+              <span className="w-2.5 h-2.5 rounded-sm border border-[var(--border-soft)] bg-amber-500" />
+              <span className="text-[var(--text-dark)] dark:text-neutral-300">Parents</span>
             </div>
           </div>
         )}
@@ -96,19 +96,19 @@ export function SimpleTrendChart({
             >
               {/* Tooltip */}
               {isHovered && (
-                <div className="absolute bottom-full mb-2 z-20 pointer-events-none bg-[#111111] text-white text-[11px] py-1.5 px-2.5 shadow-[4px_4px_0_#A394C5] whitespace-nowrap rounded-xl border-2 border-[#A394C5]">
+                <div className="absolute bottom-full mb-2 z-20 pointer-events-none bg-[var(--bg-deep)] text-white text-[11px] py-1.5 px-2.5 shadow-md whitespace-nowrap rounded-xl border border-white/25">
                   <p className="font-bold">{item.date}</p>
                   {mode === 'multi' ? (
                     <div className="space-y-0.5 mt-1 text-[10px]">
-                      <p className="text-primary-400">Students: {item.students || 0}</p>
-                      <p className="text-indigo-400">Teachers: {item.teachers || 0}</p>
+                      <p className="text-[var(--primary-light)]">Students: {item.students || 0}</p>
+                      <p className="text-[var(--magenta)]">Teachers: {item.teachers || 0}</p>
                       <p className="text-amber-400">Parents: {item.parents || 0}</p>
                       <p className="font-bold border-t border-neutral-700 pt-0.5 mt-0.5">
                         Total: {totalInDay}
                       </p>
                     </div>
                   ) : (
-                    <p className="text-primary-400 mt-0.5">Enrollments: {item.count || 0}</p>
+                    <p className="text-[var(--primary-light)] mt-0.5">Enrollments: {item.count || 0}</p>
                   )}
                 </div>
               )}
@@ -116,8 +116,8 @@ export function SimpleTrendChart({
               {/* Bar */}
               <div
                 style={{ height: `${heightPercent}%` }}
-                className={`w-full max-w-[28px] rounded-t-lg rounded-b-sm border border-[#111111]/40 overflow-hidden flex flex-col transition-all duration-150 ${
-                  isHovered ? 'ring-2 ring-[#9677D9] scale-y-105' : 'opacity-95'
+                className={`w-full max-w-[28px] rounded-t-lg rounded-b-sm border border-[var(--border-soft)] overflow-hidden flex flex-col transition-all duration-150 ${
+                  isHovered ? 'ring-2 ring-[var(--primary)] scale-y-105' : 'opacity-95'
                 }`}
               >
                 {mode === 'multi' ? (
@@ -131,7 +131,7 @@ export function SimpleTrendChart({
                     {teacherH > 0 && (
                       <div
                         style={{ height: `${teacherH}%` }}
-                        className="bg-indigo-500 w-full"
+                        className="bg-[var(--blue-soft)] w-full"
                       />
                     )}
                     <div
@@ -139,7 +139,7 @@ export function SimpleTrendChart({
                       className={
                         totalInDay === 0
                           ? 'bg-neutral-200 dark:bg-neutral-800 w-full'
-                          : 'bg-primary-500 w-full'
+                          : 'bg-[var(--primary)] w-full'
                       }
                     />
                   </>
@@ -148,7 +148,7 @@ export function SimpleTrendChart({
                     className={
                       totalInDay === 0
                         ? 'bg-neutral-200 dark:bg-neutral-800 w-full h-full'
-                        : 'bg-gradient-to-t from-primary-600 to-primary-400 w-full h-full'
+                        : 'bg-gradient-to-t from-[#7C3AED] to-[#D946EF] w-full h-full'
                     }
                   />
                 )}

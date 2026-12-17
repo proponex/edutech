@@ -75,7 +75,7 @@ export function MuxVideoPlayer({
           }}
           streamType="on-demand"
           style={{ width: '100%', height: '100%' }}
-          accentColor="#10B981"
+          accentColor="#7C3AED"
           poster={posterUrl}
           startTime={startTime}
           onTimeUpdate={onTimeUpdate}
@@ -116,7 +116,7 @@ export function MuxVideoPlayer({
             <Loader2 className="w-7 h-7 text-blue-400 animate-spin" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-sm font-bold text-white font-heading">
+            <h3 className="card-title-fredoka text-sm text-white">
               {muxStatus === 'uploading' ? 'Video Upload in Progress' : 'Encoding High-Definition Video'}
             </h3>
             <p className="text-xs text-neutral-400 leading-relaxed">
@@ -152,7 +152,7 @@ export function MuxVideoPlayer({
             <AlertCircle className="w-7 h-7 text-red-400" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-sm font-bold text-white font-heading">Video Processing Failed</h3>
+            <h3 className="card-title-fredoka text-sm text-white">Video Processing Failed</h3>
             <p className="text-xs text-neutral-400 leading-relaxed">
               {errorMessage || 'There was an issue encoding this video on Mux. Please check the video format or re-upload.'}
             </p>
@@ -186,7 +186,7 @@ export function MuxVideoPlayer({
             <Clock className="w-7 h-7 text-amber-400" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-sm font-bold text-white font-heading">Waiting for Upload Completion</h3>
+            <h3 className="card-title-fredoka text-sm text-white">Waiting for Upload Completion</h3>
             <p className="text-xs text-neutral-400 leading-relaxed">
               The video upload is being prepared. Playback will begin as soon as processing completes.
             </p>

@@ -167,7 +167,7 @@ export function BookCover({
             <span>{volumeLabel}</span>
           </div>
           <h3
-            className={`font-display font-black tracking-tight text-[#111111] leading-none uppercase pt-0.5 break-words ${
+            className={`card-title-fredoka tracking-tight text-[#111111] leading-none uppercase pt-0.5 break-words ${
               classNameTitle.length > 9
                 ? 'text-xs sm:text-[15px]'
                 : 'text-sm sm:text-xl'

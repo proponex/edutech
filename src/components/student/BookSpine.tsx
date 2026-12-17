@@ -36,10 +36,10 @@ export function BookSpine({
         transform: 'rotateY(-90deg) translateZ(0.6px)',
         backgroundColor: palette.spineBg,
         border: isSelected
-          ? '2.5px solid #9677D9'
+          ? '2.5px solid #7C3AED'
           : isCentered
-          ? '2px solid #111111'
-          : '1.5px solid #111111',
+          ? '2px solid #1E1B4B'
+          : '1.5px solid #1E1B4B',
         boxShadow: isSelected ? 'inset 0 0 0 1.5px #FAF6EC' : 'none',
         borderRadius: '3px 2px 2px 3px',
       }}
@@ -78,7 +78,7 @@ export function BookSpine({
         style={{ writingMode: 'vertical-rl' }}
       >
         <span
-          className="font-display text-base sm:text-lg font-black uppercase tracking-[0.16em] whitespace-nowrap"
+          className="card-title-fredoka text-base sm:text-lg uppercase tracking-[0.16em] whitespace-nowrap"
           style={{ color: '#FAF6EC' }}
         >
           {spineTitle}
@@ -90,8 +90,8 @@ export function BookSpine({
         <div
           className={`w-full py-1 px-0.5 text-center border ${
             isSelected
-              ? 'bg-[#9677D9] border-[#111111] text-white'
-              : 'bg-[#FAF6EC]/92 border-[#111111]/65 text-[#111111]'
+              ? 'bg-[#7C3AED] border-[#1E1B4B] text-white'
+              : 'bg-[#FAF6EC]/92 border-[#1E1B4B]/65 text-[#1E1B4B]'
           }`}
         >
           <span className="block font-mono text-[8px] sm:text-[9px] font-black tracking-wider uppercase leading-none">

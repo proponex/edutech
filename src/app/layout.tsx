@@ -1,11 +1,23 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { Archivo, Inter, Manrope, JetBrains_Mono } from 'next/font/google';
+import {
+  Archivo,
+  Caveat,
+  Fredoka,
+  Inter,
+  JetBrains_Mono,
+  Lilita_One,
+  Manrope,
+  Plus_Jakarta_Sans,
+  Poppins,
+  Space_Grotesk,
+} from 'next/font/google';
 import './globals.css';
 import { AuthModal } from '@/components/auth/auth-modal';
 
 const inter = Inter({
   subsets: ['latin'],
+  weight: ['400', '500'],
   variable: '--font-inter',
   display: 'swap',
 });
@@ -30,6 +42,48 @@ const jetbrains = JetBrains_Mono({
   display: 'swap',
 });
 
+const lilitaOne = Lilita_One({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-lilita',
+  display: 'swap',
+});
+
+const fredoka = Fredoka({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-fredoka',
+  display: 'swap',
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: '500',
+  variable: '--font-plus-jakarta',
+  display: 'swap',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: '700',
+  variable: '--font-space-grotesk',
+  display: 'swap',
+});
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: '600',
+  variable: '--font-poppins',
+  display: 'swap',
+});
+
+const caveat = Caveat({
+  subsets: ['latin'],
+  weight: '700',
+  variable: '--font-caveat',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: 'Prepnx — Learn, Practice, Achieve',
   description: 'Empowering students, parents, and teachers with world-class education tools and resources.',
@@ -44,7 +98,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${archivo.variable} ${manrope.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${archivo.variable} ${manrope.variable} ${jetbrains.variable} ${lilitaOne.variable} ${fredoka.variable} ${plusJakartaSans.variable} ${spaceGrotesk.variable} ${poppins.variable} ${caveat.variable}`}
     >
       <head>
         <Script
@@ -55,7 +109,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased min-h-screen bg-[var(--background)] text-[var(--foreground)] selection:bg-primary-200 selection:text-primary-950">
+      <body className="antialiased min-h-screen bg-[var(--page-bg)] text-[var(--text-dark)] selection:bg-[#F3E8FF] selection:text-[#6D28D9]">
         {children}
         <AuthModal />
       </body>

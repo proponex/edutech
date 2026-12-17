@@ -39,13 +39,13 @@ export function AboutEdutechSection() {
   return (
     <section className="w-full space-y-6 pt-4 pb-8">
       <div className="text-center max-w-2xl mx-auto space-y-2">
-        <Badge variant="primary" className="mx-auto text-xs font-extrabold uppercase tracking-wider bg-[#EEE8FF] text-[#111111]">
+        <Badge variant="primary" className="mx-auto text-xs font-extrabold uppercase tracking-wider badge-verified">
           About Edutech
         </Badge>
-        <h2 className="font-display text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
-          Redefining Daily Tuition for School Excellence
+        <h2 className="section-heading-fredoka text-2xl sm:text-3xl tracking-tight text-[var(--text-dark)]">
+          Redefining Daily Tuition for School <span className="funky heading-accent-grad">Excellence</span>
         </h2>
-        <p className="text-xs sm:text-sm text-[#434343] leading-relaxed">
+        <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)] leading-relaxed">
           Edutech is India’s personalized learning companion connecting school students from Class 1 through Class 12 with dedicated, certified tutors for concept mastery and high-stakes exam preparation.
         </p>
       </div>
@@ -59,13 +59,13 @@ export function AboutEdutechSection() {
               variant="secondary"
               className="p-6 space-y-3 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
             >
-              <div className="w-12 h-12 rounded-xl border-2 border-[#111111] bg-[#EEE8FF] text-[#111111] flex items-center justify-center shadow-[3px_3px_0_#111111]">
+              <div className="w-12 h-12 rounded-xl border border-[var(--border-soft)] bg-[var(--card-tint-1)] text-[var(--primary)] flex items-center justify-center shadow-sm">
                 <Icon className="w-6 h-6" />
               </div>
-              <h3 className="font-display text-lg font-black text-[#111111]">
+              <h3 className="card-title-fredoka text-lg text-[var(--text-dark)]">
                 {f.title}
               </h3>
-              <p className="text-xs text-[#434343] leading-relaxed">
+              <p className="page-body text-xs">
                 {f.description}
               </p>
             </Card>

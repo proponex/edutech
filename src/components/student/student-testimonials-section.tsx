@@ -42,13 +42,13 @@ export function StudentTestimonialsSection() {
   return (
     <section className="w-full space-y-6 pt-4">
       <div className="text-center max-w-2xl mx-auto space-y-2">
-        <Badge variant="secondary" className="mx-auto text-xs font-extrabold uppercase tracking-wider bg-[#EEE8FF] text-[#111111]">
+        <Badge variant="secondary" className="mx-auto text-xs font-extrabold uppercase tracking-wider badge-verified">
           Verified Student Stories
         </Badge>
-        <h2 className="font-display text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
-          What Our Learners Say
+        <h2 className="section-heading-fredoka text-2xl sm:text-3xl tracking-tight text-[var(--text-dark)]">
+          What Our Learners <span className="funky heading-accent-grad">Say</span>
         </h2>
-        <p className="text-xs sm:text-sm text-[#434343]">
+        <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)]">
           Real feedback and score breakthroughs achieved with Edutech verified tutors.
         </p>
       </div>
@@ -62,9 +62,9 @@ export function StudentTestimonialsSection() {
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1 text-amber-400">
+                <div className="flex items-center gap-1 text-[var(--gold)]">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    <Star key={i} className="w-4 h-4 fill-[var(--gold)] text-[var(--gold)]" />
                   ))}
                 </div>
                 <Badge variant="success" className="text-[11px] font-extrabold flex items-center gap-1 py-0.5">
@@ -73,21 +73,21 @@ export function StudentTestimonialsSection() {
                 </Badge>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#434343] leading-relaxed italic">
+              <p className="page-body text-xs sm:text-sm italic">
                 &ldquo;{t.quote}&rdquo;
               </p>
             </div>
 
-            <div className="pt-4 mt-4 border-t-2 border-[#111111]/15 flex items-center justify-between">
+            <div className="pt-4 mt-4 border-t border-[var(--border-soft)] flex items-center justify-between">
               <div>
-                <span className="font-display text-sm font-black text-[#111111] block">
+                <span className="card-title-fredoka text-sm text-[var(--text-dark)] block">
                   {t.studentName}
                 </span>
-                <span className="text-xs text-[#434343] block">
+                <span className="text-xs text-[var(--text-body)] block">
                   {t.grade} • {t.subject}
                 </span>
               </div>
-              <div className="w-8 h-8 rounded-lg border-2 border-[#111111] bg-[#EEE8FF] text-[#111111] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg border border-[var(--border-soft)] bg-[var(--card-tint-1)] text-[var(--primary)] flex items-center justify-center">
                 <MessageSquareQuote className="w-4 h-4" />
               </div>
             </div>

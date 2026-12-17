@@ -80,16 +80,16 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="pb-6 border-b-2 border-[#111111]/15 dark:border-neutral-800">
+      <div className="pb-6 border-b border-[var(--border-soft)] dark:border-white/10">
         <div className="flex items-center gap-2 mb-1.5">
-          <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg border-2 border-[#111111] bg-[#EEE8FF] text-[#111111] dark:bg-neutral-800 dark:text-white">
+          <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)] bg-[var(--card-tint-1)] text-[var(--text-dark)] dark:bg-neutral-800 dark:text-white">
             System Configuration
           </span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white">
+        <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[var(--text-dark)] dark:text-white">
           Platform & Administrator Settings
         </h1>
-        <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+        <p className="page-subheading text-xs sm:text-sm dark:text-neutral-400 mt-1">
           Manage administrator profile details, verify cloud service connections, and review database migration status.
         </p>
       </div>
@@ -98,9 +98,9 @@ export default function AdminSettingsPage() {
         {/* Left Column: Admin Profile */}
         <div className="lg:col-span-1 space-y-6">
           <Card>
-            <CardHeader className="pb-3 border-b-2 border-[#111111]/15 dark:border-neutral-800">
-              <CardTitle className="text-sm font-black font-display flex items-center gap-2">
-                <User className="w-4 h-4 text-[#744AC8]" />
+            <CardHeader className="pb-3 border-b border-[var(--border-soft)] dark:border-white/10">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <User className="w-4 h-4 text-[var(--primary)]" />
                 Administrator Profile
               </CardTitle>
             </CardHeader>
@@ -120,7 +120,7 @@ export default function AdminSettingsPage() {
 
               <form onSubmit={handleUpdateProfile} className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
+                  <label className="block font-extrabold uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">
                     Admin Name
                   </label>
                   <input
@@ -128,19 +128,19 @@ export default function AdminSettingsPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
-                    className="neo-input w-full px-3 py-2 text-xs text-[#111111] dark:text-white"
+                    className="neo-input w-full px-3 py-2 text-xs text-[var(--text-dark)] dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
+                  <label className="block font-extrabold uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">
                     Email Address (Read Only)
                   </label>
                   <input
                     type="email"
                     value={profile?.email || 'admin@gmail.com'}
                     disabled
-                    className="w-full px-3 py-2 text-xs rounded-xl border-2 border-[#111111]/40 bg-neutral-100 dark:bg-neutral-800 text-neutral-500 cursor-not-allowed"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--border-soft)] bg-neutral-100 dark:bg-neutral-800 text-neutral-500 cursor-not-allowed"
                   />
                   <p className="text-[10px] text-neutral-500 mt-1">
                     Super Admin authentication email cannot be modified from the web console.
@@ -148,11 +148,11 @@ export default function AdminSettingsPage() {
                 </div>
 
                 <div>
-                  <label className="block font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
+                  <label className="block font-extrabold uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">
                     Role Tier
                   </label>
-                  <div className="flex items-center gap-1.5 p-2.5 rounded-xl border-2 border-[#111111] bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white font-extrabold">
-                    <ShieldCheck className="w-4 h-4 text-[#744AC8]" />
+                  <div className="flex items-center gap-1.5 p-2.5 rounded-xl border border-[var(--border-soft)] bg-[var(--card-tint-1)] dark:bg-neutral-800 text-[var(--text-dark)] dark:text-white font-extrabold">
+                    <ShieldCheck className="w-4 h-4 text-[var(--primary)]" />
                     <span>Super Administrator (Root)</span>
                   </div>
                 </div>
@@ -175,9 +175,9 @@ export default function AdminSettingsPage() {
         <div className="lg:col-span-2 space-y-6">
           {/* Cloud Services Health Card */}
           <Card>
-            <CardHeader className="pb-3 border-b-2 border-[#111111]/15 dark:border-neutral-800">
-              <CardTitle className="text-sm font-black font-display flex items-center gap-2">
-                <Database className="w-4 h-4 text-[#744AC8]" />
+            <CardHeader className="pb-3 border-b border-[var(--border-soft)] dark:border-white/10">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Database className="w-4 h-4 text-[var(--primary)]" />
                 Integrated Cloud Services Status
               </CardTitle>
               <CardDescription className="text-xs">
@@ -188,11 +188,11 @@ export default function AdminSettingsPage() {
               {/* Supabase Status */}
               <div className="p-3 neo-card-secondary flex items-center justify-between text-xs">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg border-2 border-[#111111] bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 flex items-center justify-center font-extrabold">
+                  <div className="w-8 h-8 rounded-lg border border-[var(--border-soft)] bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 flex items-center justify-center font-extrabold">
                     SB
                   </div>
                   <div>
-                    <p className="font-bold text-[#111111] dark:text-white">
+                    <p className="font-bold text-[var(--text-dark)] dark:text-white">
                       Supabase PostgreSQL & Auth
                     </p>
                     <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
@@ -209,11 +209,11 @@ export default function AdminSettingsPage() {
               {/* Mux Video Status */}
               <div className="p-3 neo-card-secondary flex items-center justify-between text-xs">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg border-2 border-[#111111] bg-[#EEE8FF] dark:bg-purple-950/80 text-[#744AC8] dark:text-purple-300 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg border border-[var(--border-soft)] bg-[var(--card-tint-1)] dark:bg-[#2A1068] text-[var(--primary)] dark:text-[var(--primary-light)] flex items-center justify-center">
                     <Video className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="font-bold text-[#111111] dark:text-white">
+                    <p className="font-bold text-[var(--text-dark)] dark:text-white">
                       Mux Video Pipeline
                     </p>
                     <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
@@ -230,11 +230,11 @@ export default function AdminSettingsPage() {
               {/* Razorpay Gateway Status */}
               <div className="p-3 neo-card-secondary flex items-center justify-between text-xs">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg border-2 border-[#111111] bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg border border-[var(--border-soft)] bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 flex items-center justify-center">
                     <Key className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="font-bold text-[#111111] dark:text-white">
+                    <p className="font-bold text-[var(--text-dark)] dark:text-white">
                       Razorpay Payment Gateway
                     </p>
                     <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
@@ -242,7 +242,7 @@ export default function AdminSettingsPage() {
                     </p>
                   </div>
                 </div>
-                <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-[#111111]">
+                <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-[var(--border-soft)]">
                   Planned Integration
                 </span>
               </div>
@@ -251,8 +251,8 @@ export default function AdminSettingsPage() {
 
           {/* Database Migration Instructions Card */}
           <Card>
-            <CardHeader className="pb-3 border-b-2 border-[#111111]/15 dark:border-neutral-800">
-              <CardTitle className="text-sm font-black font-display flex items-center gap-2">
+            <CardHeader className="pb-3 border-b border-[var(--border-soft)] dark:border-white/10">
+              <CardTitle className="text-sm flex items-center gap-2">
                 <Database className="w-4 h-4 text-emerald-600" />
                 Super Admin Database Migration Script
               </CardTitle>
@@ -261,12 +261,12 @@ export default function AdminSettingsPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="p-4 space-y-3 text-xs">
-              <p className="text-neutral-700 dark:text-neutral-400 leading-relaxed">
+              <p className="page-body text-xs dark:text-neutral-400 leading-relaxed">
                 The Super Admin Dashboard operates smoothly out-of-the-box. To initialize dedicated database tables for persistent audit logging and explicit parent-student links, execute the migration script in your Supabase SQL editor:
               </p>
 
-              <div className="flex items-center justify-between p-2.5 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border-2 border-[#111111] font-mono text-[11px]">
-                <span className="font-bold text-[#111111] dark:text-neutral-200">
+              <div className="flex items-center justify-between p-2.5 bg-[var(--card-tint-1)] dark:bg-neutral-800 rounded-xl border border-[var(--border-soft)] font-mono text-[11px]">
+                <span className="font-bold text-[var(--text-dark)] dark:text-neutral-200">
                   supabase/super_admin_schema.sql
                 </span>
                 <Button
@@ -281,11 +281,11 @@ export default function AdminSettingsPage() {
               </div>
 
               <div className="pt-2 text-neutral-600 dark:text-neutral-400 text-[11px] leading-relaxed">
-                <strong className="text-[#111111] dark:text-white">Steps:</strong>
+                <strong className="text-[var(--text-dark)] dark:text-white">Steps:</strong>
                 <ol className="list-decimal pl-4 mt-1 space-y-1">
-                  <li>Open your Supabase project dashboard at <a href="https://supabase.com" target="_blank" rel="noreferrer" className="text-[#744AC8] font-bold underline">supabase.com</a>.</li>
+                  <li>Open your Supabase project dashboard at <a href="https://supabase.com" target="_blank" rel="noreferrer" className="text-[var(--primary)] font-bold underline">supabase.com</a>.</li>
                   <li>Navigate to <strong>SQL Editor</strong> &gt; <strong>New Query</strong>.</li>
-                  <li>Copy and paste the contents of <code className="rounded-md bg-[#EEE8FF] dark:bg-neutral-800 px-1 py-0.5 border border-[#111111]/30">supabase/super_admin_schema.sql</code>.</li>
+                  <li>Copy and paste the contents of <code className="rounded-md bg-[var(--card-tint-1)] dark:bg-neutral-800 px-1 py-0.5 border border-[var(--border-soft)]">supabase/super_admin_schema.sql</code>.</li>
                   <li>Click <strong>Run</strong> to establish the schema extension.</li>
                 </ol>
               </div>

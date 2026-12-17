@@ -22,35 +22,23 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center [&_svg]:shrink-0 font-display font-extrabold tracking-tight rounded-xl transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#A394C5] focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer active:translate-x-0.5 active:translate-y-0.5';
+      'inline-flex items-center justify-center [&_svg]:shrink-0 font-ui font-semibold tracking-tight rounded-xl transition-all duration-200 focus:outline-none focus:ring-[3px] focus:ring-[rgba(168,85,247,0.5)] focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer active:translate-y-0';
 
     const variants: Record<string, string> = {
       primary:
-        size === 'sm'
-          ? 'bg-[#111111] hover:bg-[#1E1E1E] text-white border-2 border-[#111111] shadow-[3px_3px_0_#A394C5] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#A394C5]'
-          : 'bg-[#111111] hover:bg-[#1E1E1E] text-white border-[3px] border-[#111111] shadow-[5px_5px_0_#A394C5] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#A394C5]',
+        'bg-[image:var(--grad-button)] hover:bg-[image:var(--grad-button-hover)] active:bg-[image:var(--grad-button-active)] text-white border border-[var(--magenta)]/30 shadow-[0_6px_18px_-4px_var(--glow)] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_var(--glow)]',
       default:
-        size === 'sm'
-          ? 'bg-[#111111] hover:bg-[#1E1E1E] text-white border-2 border-[#111111] shadow-[3px_3px_0_#A394C5] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#A394C5]'
-          : 'bg-[#111111] hover:bg-[#1E1E1E] text-white border-[3px] border-[#111111] shadow-[5px_5px_0_#A394C5] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#A394C5]',
+        'bg-[image:var(--grad-button)] hover:bg-[image:var(--grad-button-hover)] active:bg-[image:var(--grad-button-active)] text-white border border-[var(--magenta)]/30 shadow-[0_6px_18px_-4px_var(--glow)] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_var(--glow)]',
       secondary:
-        size === 'sm'
-          ? 'bg-[#9677D9] hover:bg-[#8764D8] text-white border-2 border-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#111111]'
-          : 'bg-[#9677D9] hover:bg-[#8764D8] text-white border-[3px] border-[#111111] shadow-[5px_5px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#111111]',
+        'bg-[image:var(--grad-pill)] hover:bg-[image:var(--grad-button-hover)] text-white border border-[var(--primary-light)]/45 shadow-[0_4px_14px_-2px_var(--glow)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-4px_var(--glow)]',
       outline:
-        size === 'sm'
-          ? 'border-2 border-[#111111] bg-white hover:bg-[#F8F6FF] text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111111]'
-          : 'border-2 border-[#111111] bg-white hover:bg-[#F8F6FF] text-[#111111] shadow-[5px_5px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#111111]',
+        'border border-[var(--primary)] bg-[var(--card-bg)] hover:bg-[rgba(124,58,237,0.08)] dark:border-[var(--primary-light)] dark:text-[#E9D5FF] dark:hover:bg-[rgba(168,85,247,0.16)] text-[var(--primary)] shadow-[0_2px_8px_-2px_rgba(124,58,237,0.08)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-4px_var(--glow)]',
       ghost:
-        'border-2 border-transparent bg-transparent hover:bg-[#F5F0FF] hover:border-[#111111] text-[#111111] dark:text-neutral-200 dark:hover:bg-neutral-800',
+        'border border-transparent bg-transparent hover:bg-[rgba(124,58,237,0.08)] hover:text-[var(--magenta)] text-[var(--primary)] dark:text-[var(--primary-light)] dark:hover:bg-[rgba(168,85,247,0.14)]',
       danger:
-        size === 'sm'
-          ? 'bg-red-600 hover:bg-red-700 text-white border-2 border-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111111]'
-          : 'bg-red-600 hover:bg-red-700 text-white border-[3px] border-[#111111] shadow-[5px_5px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#111111]',
+        'bg-[#EF4444] hover:bg-[#DC2626] text-white border border-[#DC2626] shadow-[0_3px_10px_-2px_rgba(239,68,68,0.28)] hover:-translate-y-0.5 hover:shadow-[0_6px_16px_-3px_rgba(239,68,68,0.36)]',
       success:
-        size === 'sm'
-          ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111111]'
-          : 'bg-emerald-600 hover:bg-emerald-700 text-white border-[3px] border-[#111111] shadow-[5px_5px_0_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#111111]',
+        'bg-[var(--success)] hover:bg-[#16A34A] text-white border border-[#16A34A] shadow-[0_3px_10px_-2px_rgba(34,197,94,0.28)] hover:-translate-y-0.5 hover:shadow-[0_6px_16px_-3px_rgba(34,197,94,0.36)]',
     };
 
     const sizes: Record<'sm' | 'md' | 'lg' | 'icon', string> = {

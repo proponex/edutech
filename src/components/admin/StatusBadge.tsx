@@ -12,7 +12,7 @@ export function StatusBadge({ status, type = 'general' }: StatusBadgeProps) {
     const isSuspended = s === 'suspended';
     return (
       <span
-        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#111111] text-[11px] font-extrabold uppercase tracking-wider ${
+        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)] text-[11px] font-extrabold uppercase tracking-wider ${
           isSuspended
             ? 'bg-red-100 text-red-900 dark:bg-red-950/80 dark:text-red-300'
             : 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300'
@@ -32,7 +32,7 @@ export function StatusBadge({ status, type = 'general' }: StatusBadgeProps) {
     const isPublished = s === 'published' || s === 'true';
     return (
       <span
-        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#111111] text-[11px] font-extrabold uppercase tracking-wider ${
+        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)] text-[11px] font-extrabold uppercase tracking-wider ${
           isPublished
             ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300'
             : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-300'
@@ -55,7 +55,7 @@ export function StatusBadge({ status, type = 'general' }: StatusBadgeProps) {
 
     return (
       <span
-        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#111111] text-[11px] font-extrabold uppercase tracking-wider ${
+        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)] text-[11px] font-extrabold uppercase tracking-wider ${
           isReady
             ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300'
             : isProcessing
@@ -76,7 +76,7 @@ export function StatusBadge({ status, type = 'general' }: StatusBadgeProps) {
   }
 
   return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded-lg border border-[#111111] text-[11px] font-bold uppercase tracking-wider bg-[#EEE8FF] text-[#111111] dark:bg-neutral-800 dark:text-neutral-200 capitalize">
+    <span className="inline-flex items-center px-2 py-0.5 rounded-lg border border-[var(--border-soft)] text-[11px] font-bold uppercase tracking-wider bg-[var(--card-tint-1)] text-[var(--primary)] dark:bg-[#2A1068] dark:text-[var(--primary-light)] capitalize">
       {status || 'N/A'}
     </span>
   );
