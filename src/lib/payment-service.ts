@@ -12,6 +12,11 @@ import {
 } from '@/types';
 import { MonetizationService, calculateCommission } from './monetization-service';
 import { decomposeStudentPayment } from './pricing-calculator';
+import {
+  canonicalizeDuration,
+  formatDurationLabel,
+  validateSubscriptionDuration,
+} from './duration-utils';
 
 function getAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -170,25 +175,34 @@ export const PaymentService = {
   }> {
     const supabase = getAdminClient();
     const scope = params.scope || (params.itemType === 'chapter' ? 'chapter' : 'channel');
+    if (!['channel', 'subject', 'chapter'].includes(scope)) {
+      throw new Error(`Invalid monetization scope: "${scope}".`);
+    }
     if ((params.itemType === 'course' || params.itemType === 'chapter') && !params.duration) {
       throw new Error('Subscription duration is required for course or chapter subscriptions.');
     }
-    const duration = params.duration!;
-    if (duration && !['1_month', '6_months', '12_months', '1_year', '28_days'].includes(duration) && !/^\d+_(days|months|years)$/.test(duration)) {
-      throw new Error(`Invalid subscription duration: "${duration}".`);
-    }
+    const duration = params.duration ? canonicalizeDuration(params.duration) : (undefined as unknown as SubscriptionDuration);
 
-    // 1. Check for active enrollment (Renewal policy: active enrollments are permitted to renew/extend)
+    // 1. Check for active enrollment for the exact scope (Renewal policy: active enrollments may renew/extend)
     let isRenewal = false;
     if (params.itemType === 'course' || params.itemType === 'chapter') {
-      const { data: existingSub } = await supabase
+      const targetPackageType = scope === 'channel' ? 'entire_channel' : 'class_subject';
+      let renewalQuery = supabase
         .from('channel_subscriptions')
         .select('id, status, expires_at')
         .eq('student_id', params.studentId)
         .eq('channel_id', params.itemId)
+        .eq('package_type', targetPackageType)
         .eq('status', 'active')
-        .maybeSingle();
+        .gt('expires_at', new Date().toISOString());
 
+      if (scope === 'subject' && params.subjectName) {
+        renewalQuery = renewalQuery.eq('subject_name', params.subjectName);
+      } else if (scope === 'chapter' && params.unitId) {
+        renewalQuery = renewalQuery.eq('unit_id', params.unitId);
+      }
+
+      const { data: existingSub } = await renewalQuery.limit(1).maybeSingle();
       if (existingSub) {
         isRenewal = true;
       }
@@ -200,7 +214,7 @@ export const PaymentService = {
       itemId: params.itemId,
       packageType: params.packageType,
       scope,
-      duration,
+      duration: duration as SubscriptionDuration,
       subjectName: params.subjectName,
       unitId: params.unitId,
     });
@@ -233,8 +247,9 @@ export const PaymentService = {
         .select()
         .single();
 
-      if (orderErr) {
+      if (orderErr || !freeOrder) {
         console.error('[PaymentService] Error creating free order:', orderErr);
+        throw new Error('Failed to record free enrollment order. Please try again.');
       }
 
       // Activate subscription entitlement immediately
@@ -243,16 +258,16 @@ export const PaymentService = {
           studentId: params.studentId,
           channelId: params.itemId,
           scope,
-          duration,
+          duration: duration as SubscriptionDuration,
           subjectName: params.subjectName,
           unitId: params.unitId,
-          orderId: freeOrder?.id,
+          orderId: freeOrder.id,
         });
       }
 
       return {
         isFree: true,
-        internalOrderId: freeOrder?.id || 'free',
+        internalOrderId: freeOrder.id,
         amountPaise: 0,
         currency: 'INR',
         itemName: pricing.title,
@@ -324,8 +339,9 @@ export const PaymentService = {
       .select()
       .single();
 
-    if (dbOrderErr) {
-      console.warn('[PaymentService] Warning saving payment_orders record:', dbOrderErr.message);
+    if (dbOrderErr || !dbOrder) {
+      console.error('[PaymentService] Failed saving payment_orders record:', dbOrderErr?.message);
+      throw new Error('Failed to initialize payment order record. Please try again.');
     }
 
     const publicPublicId =
@@ -392,104 +408,177 @@ export const PaymentService = {
       throw new Error('Unauthorized: This payment order does not belong to your account.');
     }
 
-    // 4. Idempotency Check: Was this transaction already processed?
+    // 4. Idempotency Check: Verify reused razorpay_payment_id belongs to THIS order and student
     const { data: existingTrans } = await supabase
       .from('payment_transactions')
-      .select('id, status')
+      .select('id, order_id, student_id, status')
       .eq('razorpay_payment_id', params.razorpay_payment_id)
       .maybeSingle();
 
-    if (existingTrans && existingTrans.status === 'captured') {
-      return {
-        success: true,
-        message: 'Payment was already verified and processed.',
-        orderId: order.id,
-      };
-    }
+    if (existingTrans) {
+      if (existingTrans.order_id !== order.id || existingTrans.student_id !== params.studentId) {
+        console.error('[Payment Verification] Reused payment ID mismatch:', {
+          existingOrder: existingTrans.order_id,
+          currentOrder: order.id,
+        });
+        throw new Error('Payment ID is already associated with a different order.');
+      }
 
-    // 5. Query Razorpay API for authoritative payment metadata (optional/safe)
-    let paymentMethod = 'online';
-    const rzp = getRazorpayClient();
-    if (rzp) {
-      try {
-        const pDetails: any = await rzp.payments.fetch(params.razorpay_payment_id);
-        if (pDetails?.method) paymentMethod = pDetails.method;
-      } catch (e) {
-        // Fallback to signature proof if provider fetch times out
-        console.warn('[Payment Verification] Could not fetch payment metadata from provider:', e);
+      if (existingTrans.status === 'captured') {
+        return {
+          success: true,
+          message: 'Payment was already verified and processed.',
+          orderId: order.id,
+        };
       }
     }
 
-    // 6. Record Payment Transaction
-    const { data: trans, error: transErr } = await supabase
-      .from('payment_transactions')
-      .insert({
-        order_id: order.id,
-        razorpay_payment_id: params.razorpay_payment_id,
-        razorpay_order_id: params.razorpay_order_id,
-        razorpay_signature: params.razorpay_signature,
-        student_id: params.studentId,
-        amount_paise: order.amount_paise,
-        currency: order.currency,
-        status: 'captured',
-        method: paymentMethod,
-        verified_at: new Date().toISOString(),
-        verification_source: 'api',
-      })
-      .select()
-      .single();
+    // 5. Query Razorpay API to authoritatively confirm status, order_id, amount, and currency
+    const rzp = getRazorpayClient();
+    if (!rzp) {
+      throw new Error('Payment gateway client is not configured for server-side verification.');
+    }
 
-    if (transErr) {
-      console.warn('[Payment Verification] Warning inserting transaction:', transErr.message);
+    let pDetails: any;
+    try {
+      pDetails = await rzp.payments.fetch(params.razorpay_payment_id);
+    } catch (e: any) {
+      console.error('[Payment Verification] Razorpay API fetch failed:', e?.message || e);
+      throw new Error('Could not confirm payment status with Razorpay. Please retry verification shortly.');
+    }
+
+    if (!pDetails || pDetails.status !== 'captured') {
+      throw new Error(
+        `Payment has not been captured yet (status: ${pDetails?.status || 'unknown'}). Access cannot be granted.`
+      );
+    }
+    if (pDetails.order_id !== order.razorpay_order_id) {
+      throw new Error('Payment order ID mismatch with Razorpay records.');
+    }
+    const expectedAmount = Number(order.amount_paise);
+    const actualAmount = Number(pDetails.amount);
+    if (!Number.isFinite(actualAmount) || actualAmount !== expectedAmount) {
+      throw new Error('Payment amount does not match the expected order amount.');
+    }
+    const expectedCurrency = String(order.currency || 'INR').toUpperCase();
+    const actualCurrency = String(pDetails.currency || '').toUpperCase();
+    if (actualCurrency !== expectedCurrency) {
+      throw new Error('Payment currency does not match the expected order currency.');
+    }
+
+    const paymentMethod = pDetails.method || 'online';
+    const verifiedAtIso = new Date().toISOString();
+
+    // 6. Record Payment Transaction (idempotent under concurrent requests)
+    let trans: any = null;
+    if (existingTrans) {
+      const { data: updatedTrans } = await supabase
+        .from('payment_transactions')
+        .update({
+          razorpay_signature: params.razorpay_signature,
+          amount_paise: actualAmount,
+          currency: actualCurrency,
+          status: 'captured',
+          method: paymentMethod,
+          verified_at: verifiedAtIso,
+          verification_source: 'api',
+          updated_at: verifiedAtIso,
+        })
+        .eq('id', existingTrans.id)
+        .select()
+        .single();
+      trans = updatedTrans || existingTrans;
+    } else {
+      const { data: insertedTrans, error: transErr } = await supabase
+        .from('payment_transactions')
+        .insert({
+          order_id: order.id,
+          razorpay_payment_id: params.razorpay_payment_id,
+          razorpay_order_id: params.razorpay_order_id,
+          razorpay_signature: params.razorpay_signature,
+          student_id: params.studentId,
+          amount_paise: actualAmount,
+          currency: actualCurrency,
+          status: 'captured',
+          method: paymentMethod,
+          verified_at: verifiedAtIso,
+          verification_source: 'api',
+        })
+        .select()
+        .single();
+
+      if (transErr) {
+        if (transErr.code === '23505') {
+          const { data: raceTrans } = await supabase
+            .from('payment_transactions')
+            .select('id, order_id, student_id, status')
+            .eq('razorpay_payment_id', params.razorpay_payment_id)
+            .maybeSingle();
+
+          if (!raceTrans || raceTrans.order_id !== order.id || raceTrans.student_id !== params.studentId) {
+            throw new Error('Payment ID conflict detected for a different order.');
+          }
+          trans = raceTrans;
+        } else {
+          console.error('[Payment Verification] Failed inserting transaction:', transErr.message);
+          throw new Error('Failed to record verified payment transaction.');
+        }
+      } else {
+        trans = insertedTrans;
+      }
     }
 
     // 7. Update Order status to 'paid'
-    await supabase
+    const { error: orderUpdateErr } = await supabase
       .from('payment_orders')
       .update({
         status: 'paid',
-        updated_at: new Date().toISOString(),
+        updated_at: verifiedAtIso,
       })
       .eq('id', order.id);
 
-    // 8. Grant Entitlement using MonetizationService with dynamic teacher-controlled duration
+    if (orderUpdateErr) {
+      console.error('[Payment Verification] Failed updating order status:', orderUpdateErr.message);
+      throw new Error('Failed to update payment order status.');
+    }
+
+    // 8. Grant Entitlement using MonetizationService with strict validated dynamic duration
     let grantedEntitlement: any = null;
-    let purchasedDuration: SubscriptionDuration = '1_month';
+    let purchasedDuration: string | undefined;
     if (order.item_type === 'course' || order.metadata?.scope) {
       const scope: MonetizationScope = order.metadata?.scope || 'channel';
-      const rawDuration = order.metadata?.duration;
-      purchasedDuration =
-        (rawDuration === '12_months' || rawDuration === '6_months' || rawDuration === '1_month' || rawDuration === '28_days')
-          ? rawDuration
-          : '1_month';
+      purchasedDuration = canonicalizeDuration(order.metadata?.duration);
 
       grantedEntitlement = await MonetizationService.grantEntitlement({
         studentId: order.student_id,
         channelId: order.item_id,
         scope,
-        duration: purchasedDuration,
+        duration: purchasedDuration as SubscriptionDuration,
         subjectName: order.metadata?.subject_name || order.subject_name,
         unitId: order.metadata?.unit_id || null,
         orderId: order.id,
         transactionId: trans?.id,
+        verifiedAt: new Date(verifiedAtIso),
       });
     }
 
-    // 8b. Record in payments table (Section 7 schema)
-    try {
-      await supabase.from('payments').insert({
-        id: trans?.id,
-        student_id: params.studentId,
-        channel_id: order.item_id,
-        razorpay_order_id: params.razorpay_order_id,
-        razorpay_payment_id: params.razorpay_payment_id,
-        amount: Number(order.amount_paise),
-        currency: order.currency || 'INR',
-        status: 'captured',
-        created_at: new Date().toISOString(),
-      });
-    } catch (payErr: any) {
-      console.warn('[PaymentService] payments table insertion notice:', payErr.message);
+    // 8b. Record in payments table (idempotent best-effort mirror)
+    if (trans?.id) {
+      try {
+        await supabase.from('payments').insert({
+          id: trans.id,
+          student_id: params.studentId,
+          channel_id: order.item_id,
+          razorpay_order_id: params.razorpay_order_id,
+          razorpay_payment_id: params.razorpay_payment_id,
+          amount: actualAmount,
+          currency: actualCurrency,
+          status: 'captured',
+          created_at: verifiedAtIso,
+        });
+      } catch (payErr: any) {
+        console.warn('[PaymentService] payments table insertion notice:', payErr.message);
+      }
     }
 
     // 9. Allocate Teacher Earnings (80% educator, 20% platform commission)
@@ -499,7 +588,7 @@ export const PaymentService = {
         teacherId,
         orderId: order.id,
         transactionId: trans.id,
-        grossAmountPaise: Number(order.amount_paise),
+        grossAmountPaise: actualAmount,
       });
     }
 
@@ -520,6 +609,7 @@ export const PaymentService = {
   async processWebhook(params: {
     rawBody: string;
     signature: string;
+    eventIdHeader?: string | null;
   }): Promise<{
     processed: boolean;
     event?: string;
@@ -546,39 +636,67 @@ export const PaymentService = {
       throw new Error('Invalid JSON payload in webhook body.');
     }
 
-    const eventId = eventPayload.event_id || eventPayload.id || `evt_${Date.now()}`;
     const eventType = eventPayload.event;
+    const entityId =
+      eventPayload.payload?.payment?.entity?.id ||
+      eventPayload.payload?.refund?.entity?.id ||
+      eventPayload.payload?.order?.entity?.id ||
+      '';
+    const eventId =
+      (params.eventIdHeader && params.eventIdHeader.trim()) ||
+      eventPayload.event_id ||
+      eventPayload.id ||
+      (eventType && entityId ? `${eventType}:${entityId}` : '');
 
-    // 3. Deduplication Check via payment_webhook_events table
+    if (!eventId) {
+      throw new Error('Webhook event is missing a deduplication identifier.');
+    }
+
+    // 3. Atomic Deduplication Check via payment_webhook_events table
     try {
-      const { data: existingEvent } = await supabase
-        .from('payment_webhook_events')
-        .select('id, processed')
-        .eq('event_id', eventId)
-        .maybeSingle();
-
-      if (existingEvent && existingEvent.processed) {
-        return { processed: false, event: eventType, reason: 'Duplicate event already processed.' };
-      }
-
-      // Record incoming event
-      await supabase.from('payment_webhook_events').insert({
+      const { error: eventInsertErr } = await supabase.from('payment_webhook_events').insert({
         event_id: eventId,
         event_type: eventType,
         payload: eventPayload,
         processed: false,
       });
-    } catch {
-      // Table may not be created yet, proceed with event logic
+
+      if (eventInsertErr) {
+        if (eventInsertErr.code === '23505') {
+          const { data: existingEvent } = await supabase
+            .from('payment_webhook_events')
+            .select('processed')
+            .eq('event_id', eventId)
+            .maybeSingle();
+
+          if (existingEvent?.processed) {
+            return { processed: false, event: eventType, reason: 'Duplicate event already processed.' };
+          }
+          return { processed: false, event: eventType, reason: 'Event is already being processed.' };
+        }
+        // Only ignore if table itself does not exist (PGRST205)
+        if (eventInsertErr.code !== 'PGRST205') {
+          console.error('[Razorpay Webhook] Event log insert error:', eventInsertErr.message);
+        }
+      }
+    } catch (e: any) {
+      console.warn('[Razorpay Webhook] Event dedupe table unavailable:', e?.message);
     }
+
+    const nowIso = new Date().toISOString();
 
     // 4. Handle Event Types
     if (eventType === 'payment.captured') {
       const payment = eventPayload.payload?.payment?.entity;
       if (payment) {
+        if (payment.status && payment.status !== 'captured') {
+          return { processed: false, event: eventType, reason: `Ignored non-captured status: ${payment.status}` };
+        }
+
         const razorpayOrderId = payment.order_id;
         const razorpayPaymentId = payment.id;
-        const amountPaise = payment.amount;
+        const amountPaise = Number(payment.amount);
+        const currency = String(payment.currency || 'INR').toUpperCase();
 
         // Find internal order
         const { data: order } = await supabase
@@ -587,65 +705,96 @@ export const PaymentService = {
           .eq('razorpay_order_id', razorpayOrderId)
           .maybeSingle();
 
-        if (order) {
-          // Idempotent transaction recording
-          const { data: existingTrans } = await supabase
+        if (!order) {
+          throw new Error(`Order not found for razorpay_order_id: ${razorpayOrderId}`);
+        }
+
+        // Strict server-side binding: amount and currency MUST match original order
+        const expectedAmount = Number(order.amount_paise);
+        const expectedCurrency = String(order.currency || 'INR').toUpperCase();
+        if (!Number.isFinite(amountPaise) || amountPaise !== expectedAmount) {
+          throw new Error(`Webhook amount mismatch: expected ${expectedAmount}, got ${amountPaise}`);
+        }
+        if (currency !== expectedCurrency) {
+          throw new Error(`Webhook currency mismatch: expected ${expectedCurrency}, got ${currency}`);
+        }
+
+        // Idempotent transaction recording
+        const { data: existingTrans } = await supabase
+          .from('payment_transactions')
+          .select('id, order_id, student_id, status')
+          .eq('razorpay_payment_id', razorpayPaymentId)
+          .maybeSingle();
+
+        if (existingTrans && existingTrans.order_id !== order.id) {
+          throw new Error('Webhook payment ID is bound to a different order.');
+        }
+
+        let transId = existingTrans?.id;
+        if (!existingTrans) {
+          const { data: newTrans, error: transInsertErr } = await supabase
             .from('payment_transactions')
+            .insert({
+              order_id: order.id,
+              razorpay_payment_id: razorpayPaymentId,
+              razorpay_order_id: razorpayOrderId,
+              student_id: order.student_id,
+              amount_paise: amountPaise,
+              currency,
+              status: 'captured',
+              method: payment.method || 'online',
+              verified_at: nowIso,
+              verification_source: 'webhook',
+              raw_response: payment,
+            })
             .select('id')
-            .eq('razorpay_payment_id', razorpayPaymentId)
-            .maybeSingle();
+            .single();
 
-          let transId = existingTrans?.id;
-          if (!existingTrans) {
-            const { data: newTrans } = await supabase
-              .from('payment_transactions')
-              .insert({
-                order_id: order.id,
-                razorpay_payment_id: razorpayPaymentId,
-                razorpay_order_id: razorpayOrderId,
-                student_id: order.student_id,
-                amount_paise: amountPaise,
-                currency: payment.currency || 'INR',
-                status: 'captured',
-                method: payment.method || 'online',
-                verified_at: new Date().toISOString(),
-                verification_source: 'webhook',
-                raw_response: payment,
-              })
-              .select('id')
-              .single();
-
+          if (transInsertErr) {
+            if (transInsertErr.code === '23505') {
+              const { data: raceTrans } = await supabase
+                .from('payment_transactions')
+                .select('id, order_id')
+                .eq('razorpay_payment_id', razorpayPaymentId)
+                .maybeSingle();
+              if (!raceTrans || raceTrans.order_id !== order.id) {
+                throw new Error('Concurrent webhook payment ID conflict.');
+              }
+              transId = raceTrans.id;
+            } else {
+              throw new Error(`Failed to record webhook payment transaction: ${transInsertErr.message}`);
+            }
+          } else {
             transId = newTrans?.id;
           }
+        }
 
-          // Update order status
-          await supabase
-            .from('payment_orders')
-            .update({ status: 'paid', updated_at: new Date().toISOString() })
-            .eq('id', order.id);
+        // Update order status
+        await supabase
+          .from('payment_orders')
+          .update({ status: 'paid', updated_at: nowIso })
+          .eq('id', order.id);
 
-          // Grant entitlement using MonetizationService
-          if (order.item_type === 'course' || order.metadata?.scope) {
-            const scope: MonetizationScope = order.metadata?.scope || 'channel';
-            const rawDuration = order.metadata?.duration;
-            const duration: SubscriptionDuration =
-              (rawDuration === '12_months' || rawDuration === '6_months')
-                ? rawDuration
-                : '28_days';
+        // Grant entitlement using MonetizationService with validated dynamic duration (never force 28_days!)
+        if (order.item_type === 'course' || order.metadata?.scope) {
+          const scope: MonetizationScope = order.metadata?.scope || 'channel';
+          const validatedDuration = canonicalizeDuration(order.metadata?.duration);
 
-            await MonetizationService.grantEntitlement({
-              studentId: order.student_id,
-              channelId: order.item_id,
-              scope,
-              duration,
-              subjectName: order.metadata?.subject_name || order.subject_name,
-              unitId: order.metadata?.unit_id || null,
-              orderId: order.id,
-              transactionId: transId,
-            });
-          }
+          await MonetizationService.grantEntitlement({
+            studentId: order.student_id,
+            channelId: order.item_id,
+            scope,
+            duration: validatedDuration as SubscriptionDuration,
+            subjectName: order.metadata?.subject_name || order.subject_name,
+            unitId: order.metadata?.unit_id || null,
+            orderId: order.id,
+            transactionId: transId,
+            verifiedAt: new Date(nowIso),
+          });
+        }
 
-          // Record in payments table
+        // Record in payments table (idempotent)
+        if (transId) {
           try {
             await supabase.from('payments').insert({
               id: transId,
@@ -654,24 +803,24 @@ export const PaymentService = {
               razorpay_order_id: razorpayOrderId,
               razorpay_payment_id: razorpayPaymentId,
               amount: amountPaise,
-              currency: payment.currency || 'INR',
+              currency,
               status: 'captured',
-              created_at: new Date().toISOString(),
+              created_at: nowIso,
             });
           } catch {
-            // Optional
+            // Optional mirror
           }
+        }
 
-          // Allocate teacher earnings
-          const teacherId = order.metadata?.teacher_id;
-          if (teacherId && transId) {
-            await this.allocateTeacherEarnings({
-              teacherId,
-              orderId: order.id,
-              transactionId: transId,
-              grossAmountPaise: amountPaise,
-            });
-          }
+        // Allocate teacher earnings
+        const teacherId = order.metadata?.teacher_id;
+        if (teacherId && transId) {
+          await this.allocateTeacherEarnings({
+            teacherId,
+            orderId: order.id,
+            transactionId: transId,
+            grossAmountPaise: amountPaise,
+          });
         }
       }
     } else if (eventType === 'payment.failed') {
@@ -687,7 +836,7 @@ export const PaymentService = {
           .maybeSingle();
 
         if (order) {
-          await supabase.from('payment_transactions').insert({
+          const { error: failInsertErr } = await supabase.from('payment_transactions').insert({
             order_id: order.id,
             razorpay_payment_id: razorpayPaymentId,
             razorpay_order_id: razorpayOrderId,
@@ -699,45 +848,91 @@ export const PaymentService = {
             error_description: payment.error_description,
             verification_source: 'webhook',
           });
+          if (failInsertErr && failInsertErr.code !== '23505') {
+            console.warn('[Razorpay Webhook] Failed recording payment.failed transaction:', failInsertErr.message);
+          }
 
+          // Never overwrite an already 'paid' order with 'failed' (delayed webhook protection)
           await supabase
             .from('payment_orders')
-            .update({ status: 'failed', updated_at: new Date().toISOString() })
-            .eq('id', order.id);
+            .update({ status: 'failed', updated_at: nowIso })
+            .eq('id', order.id)
+            .neq('status', 'paid');
         }
       }
     } else if (eventType === 'refund.processed') {
       const refund = eventPayload.payload?.refund?.entity;
       if (refund) {
         const paymentId = refund.payment_id;
-        const refundAmount = refund.amount;
+        const refundAmount = Number(refund.amount || 0);
 
         const { data: trans } = await supabase
           .from('payment_transactions')
-          .select('id, order_id')
+          .select('id, order_id, amount_paise, status')
           .eq('razorpay_payment_id', paymentId)
           .maybeSingle();
 
-        if (trans) {
-          await supabase.from('refund_records').insert({
-            transaction_id: trans.id,
-            order_id: trans.order_id,
-            razorpay_refund_id: refund.id,
-            amount_paise: refundAmount,
-            currency: refund.currency || 'INR',
-            status: 'processed',
-            reason: refund.notes?.reason || 'Customer refund',
-          });
-
-          await supabase
-            .from('payment_transactions')
-            .update({ status: 'refunded', updated_at: new Date().toISOString() })
-            .eq('id', trans.id);
-
-          await supabase
-            .from('teacher_earnings')
-            .update({ status: 'refunded', updated_at: new Date().toISOString() })
+        if (trans && refundAmount > 0) {
+          // Check refund deduplication and cumulative cap
+          const { data: existingRefunds } = await supabase
+            .from('refund_records')
+            .select('id, razorpay_refund_id, amount_paise, status')
             .eq('transaction_id', trans.id);
+
+          const alreadyRecorded = (existingRefunds || []).some(
+            (r) => r.razorpay_refund_id === refund.id
+          );
+
+          if (!alreadyRecorded) {
+            const refundedSoFar = (existingRefunds || [])
+              .filter((r) => r.status === 'processed' || r.status === 'pending')
+              .reduce((acc, r) => acc + Number(r.amount_paise || 0), 0);
+
+            const capturedAmount = Number(trans.amount_paise || 0);
+            if (refundedSoFar + refundAmount > capturedAmount) {
+              throw new Error(
+                `Refund amount exceeds captured transaction amount (${refundedSoFar + refundAmount} > ${capturedAmount}).`
+              );
+            }
+
+            const { error: refErr } = await supabase.from('refund_records').insert({
+              transaction_id: trans.id,
+              order_id: trans.order_id,
+              razorpay_refund_id: refund.id,
+              amount_paise: refundAmount,
+              currency: refund.currency || 'INR',
+              status: 'processed',
+              reason: refund.notes?.reason || 'Customer refund',
+            });
+
+            if (refErr && refErr.code !== '23505') {
+              throw new Error(`Failed to record refund: ${refErr.message}`);
+            }
+
+            const totalRefunded = refundedSoFar + refundAmount;
+            if (totalRefunded >= capturedAmount) {
+              await supabase
+                .from('payment_transactions')
+                .update({ status: 'refunded', updated_at: nowIso })
+                .eq('id', trans.id);
+
+              await supabase
+                .from('teacher_earnings')
+                .update({ status: 'refunded', updated_at: nowIso })
+                .eq('transaction_id', trans.id);
+
+              // Revoke entitlements & subscriptions granted by this refunded order
+              await supabase
+                .from('content_entitlements')
+                .update({ status: 'revoked', updated_at: nowIso })
+                .eq('order_id', trans.order_id);
+
+              await supabase
+                .from('channel_subscriptions')
+                .update({ status: 'expired', updated_at: nowIso })
+                .eq('order_id', trans.order_id);
+            }
+          }
         }
       }
     }
@@ -764,61 +959,21 @@ export const PaymentService = {
     packageType: SubscriptionPackageType;
     classId?: string | null;
     subjectName?: string | null;
+    duration?: SubscriptionDuration;
+    orderId?: string | null;
+    transactionId?: string | null;
   }): Promise<void> {
-    const supabase = getAdminClient();
-    const DURATION_28_DAYS_MS = 28 * 24 * 60 * 60 * 1000;
-    const now = new Date();
-
-    // Check if subscription row already exists for this specific scope/subject
-    let query = supabase
-      .from('channel_subscriptions')
-      .select('id, status, expires_at')
-      .eq('student_id', params.studentId)
-      .eq('channel_id', params.channelId);
-
-    if (params.subjectName) {
-      query = query.eq('subject_name', params.subjectName);
-    } else {
-      query = query.is('subject_name', null);
-    }
-
-    const { data: existing } = await query.maybeSingle();
-
-    // 28-day cycle calculation
-    let newExpiry = new Date(now.getTime() + DURATION_28_DAYS_MS);
-    if (existing?.status === 'active' && existing.expires_at && new Date(existing.expires_at) > now) {
-      // Active renewal extends by 28 days from existing expiry
-      newExpiry = new Date(new Date(existing.expires_at).getTime() + DURATION_28_DAYS_MS);
-    }
-
-    if (existing) {
-      await supabase
-        .from('channel_subscriptions')
-        .update({
-          status: 'active',
-          package_type: params.packageType,
-          class_id: params.classId || null,
-          subject_name: params.subjectName || null,
-          expires_at: newExpiry.toISOString(),
-          duration: '28_days',
-          updated_at: now.toISOString(),
-        })
-        .eq('id', existing.id);
-    } else {
-      await supabase.from('channel_subscriptions').insert({
-        student_id: params.studentId,
-        channel_id: params.channelId,
-        package_type: params.packageType,
-        class_id: params.classId || null,
-        subject_name: params.subjectName || null,
-        status: 'active',
-        starts_at: now.toISOString(),
-        expires_at: newExpiry.toISOString(),
-        duration: '28_days',
-        created_at: now.toISOString(),
-        updated_at: now.toISOString(),
-      });
-    }
+    const duration = validateSubscriptionDuration(params.duration);
+    const scope: MonetizationScope = params.packageType === 'entire_channel' ? 'channel' : 'subject';
+    await MonetizationService.grantEntitlement({
+      studentId: params.studentId,
+      channelId: params.channelId,
+      scope,
+      duration: duration as SubscriptionDuration,
+      subjectName: params.subjectName || null,
+      orderId: params.orderId || null,
+      transactionId: params.transactionId || null,
+    });
   },
 
   async allocateTeacherEarnings(params: {
@@ -898,9 +1053,16 @@ export const PaymentService = {
       }
 
       return orders.map((o: any) => {
-        const trans = Array.isArray(o.payment_transactions)
-          ? o.payment_transactions[0]
-          : o.payment_transactions;
+        const transList = Array.isArray(o.payment_transactions)
+          ? o.payment_transactions
+          : o.payment_transactions
+          ? [o.payment_transactions]
+          : [];
+        const trans =
+          transList.find((t: any) => t?.status === 'captured') ||
+          transList.find((t: any) => t?.status === 'refunded') ||
+          transList[0] ||
+          null;
 
         return {
           id: o.id,
@@ -958,9 +1120,16 @@ export const PaymentService = {
       return null;
     }
 
-    const trans = Array.isArray((order as any).payment_transactions)
-      ? (order as any).payment_transactions[0]
-      : (order as any).payment_transactions;
+    const transList = Array.isArray((order as any).payment_transactions)
+      ? (order as any).payment_transactions
+      : (order as any).payment_transactions
+      ? [(order as any).payment_transactions]
+      : [];
+    const trans =
+      transList.find((t: any) => t?.status === 'captured') ||
+      transList.find((t: any) => t?.status === 'refunded') ||
+      transList[0] ||
+      null;
 
     let channelName = order.item_type === 'course' ? 'Channel Access' : 'Examination Fee';
     let educatorName: string | null = null;
@@ -1011,16 +1180,7 @@ export const PaymentService = {
     }
 
     const rawDuration = (order.metadata as any)?.duration || '';
-    const durationLabel =
-      rawDuration === '12_months' || rawDuration === '1_year'
-        ? '1 Year Plan'
-        : rawDuration === '6_months'
-        ? '6 Months Plan'
-        : rawDuration === '28_days'
-        ? '28 Days Plan'
-        : rawDuration === '1_month'
-        ? '1 Month Plan'
-        : 'Monthly Plan';
+    const durationLabel = formatDurationLabel(rawDuration);
 
     const rawPackage = order.package_type || (order.metadata as any)?.scope || 'entire_channel';
     const packageLabel = String(rawPackage)

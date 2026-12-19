@@ -6,14 +6,13 @@ import Image from 'next/image';
 import {
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   Lock,
   Search,
   Sparkles,
   Unlock,
-  User,
   X,
 } from 'lucide-react';
+import { FacultyLabel } from '@/components/student/FacultyLabel';
 import {
   ClassChannelWithMeta,
   filterClassChannelsByQuery,
@@ -55,7 +54,7 @@ export function SelectedClassCourses({
               Courses for {classNameTitle}
             </h3>
             <p className="text-xs text-[#434343] font-normal">
-              Verified educator channels and structured syllabus modules for {classNameTitle}
+              Verified educator channels and courses for {classNameTitle}
             </p>
           </div>
         </div>
@@ -183,19 +182,18 @@ export function SelectedClassCourses({
                     </div>
                   </div>
 
-                  {/* Course Title, Teacher Name, Subject & Description */}
+                  {/* Course Title, Faculty Label, Subject & Description */}
                   <div className="space-y-1.5">
                     <h4 className="font-display text-lg sm:text-xl font-black text-[#111111] group-hover:text-[#6244A6] transition-colors line-clamp-1">
                       {course.name}
                     </h4>
 
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#434343]">
-                      <span className="inline-flex items-center gap-1 text-[#111111]">
-                        <User className="w-3.5 h-3.5 text-[#6244A6]" />
-                        {course.teacherName || 'Prepnx Faculty'}
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+                      <FacultyLabel />
+                      <span className="text-[#434343]/50" aria-hidden="true">
+                        &bull;
                       </span>
-                      <span aria-hidden="true">&bull;</span>
-                      <span className="px-2 py-0.5 rounded-lg border border-[#111111]/40 bg-white text-[11px] font-extrabold text-[#111111]">
+                      <span className="font-medium text-[#434343] truncate">
                         {primarySubject}
                       </span>
                     </div>
@@ -205,20 +203,10 @@ export function SelectedClassCourses({
                         'Comprehensive video lectures, chapter notes, and practice tests designed for academic excellence.'}
                     </p>
                   </div>
-
-                  {/* Feature Highlights */}
-                  <div className="flex items-center gap-3 pt-1 text-xs font-bold text-[#434343]">
-                    <span className="flex items-center gap-1 text-[#111111]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#6244A6]" />
-                      Structured Syllabus
-                    </span>
-                    <span aria-hidden="true">&bull;</span>
-                    <span>HD Video Lessons</span>
-                  </div>
                 </div>
 
                 {/* Bottom Action Button (Preserves Existing Explore Course Navigation) */}
-                <div className="pt-6">
+                <div className="pt-5">
                   <Link
                     href={`/channels/${course.id}`}
                     className="neo-button w-full py-3 px-5 text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer group/btn"

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { requireStudent } from '@/lib/student-auth';
+import { formatDurationLabel } from '@/lib/duration-utils';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,16 +46,23 @@ export async function GET(req: NextRequest) {
     const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
     const limit = Math.max(1, parseInt(searchParams.get('limit') || '10', 10));
 
-    // 1. Fetch user's active channel subscriptions for isolated filtering
+    // 1. Fetch user's active, unexpired channel subscriptions for isolated filtering
+    const nowIso = new Date().toISOString();
     const { data: userSubs } = await supabase
       .from('channel_subscriptions')
-      .select('id, channel_id, subject_name, expires_at, created_at, channels:channel_id(name)')
+      .select('id, channel_id, subject_name, duration, expires_at, created_at, channels:channel_id(name)')
       .eq('student_id', userId)
-      .eq('status', 'active');
+      .eq('status', 'active')
+      .gt('expires_at', nowIso);
 
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     const subscribedList = userSubs || [];
     const subscribedChannelIds = Array.from(
-      new Set(subscribedList.map((s) => s.channel_id).filter(Boolean))
+      new Set(
+        subscribedList
+          .map((s) => s.channel_id)
+          .filter((cid): cid is string => typeof cid === 'string' && uuidRegex.test(cid))
+      )
     );
 
     // 2. Parallel fetch student-isolated resources
@@ -202,6 +210,7 @@ export async function GET(req: NextRequest) {
     // 4. Subscriptions
     for (const sub of subscribedList as any[]) {
       const subject = sub.subject_name || sub.channels?.name || 'Academic Channel';
+      const planLabel = sub.duration ? formatDurationLabel(sub.duration).replace(/ Plan$/, '') : 'Subscription';
       const expiryDate = sub.expires_at
         ? new Date(sub.expires_at).toLocaleDateString('en-IN')
         : 'Active';
@@ -209,7 +218,7 @@ export async function GET(req: NextRequest) {
         id: `sub-${sub.id}`,
         type: 'subscription',
         icon: '💳',
-        title: `28-Day Access Active: ${subject}`,
+        title: `${planLabel} Access Active: ${subject}`,
         message: `Your subscription cycle is fully active. Valid until ${expiryDate} with unlimited lesson access.`,
         created_at: sub.created_at,
         link: `/student/payments`,
@@ -303,8 +312,8 @@ export async function GET(req: NextRequest) {
         id: 'sys-28days',
         type: 'subscription',
         icon: '⏱️',
-        title: '28-Day Independent Access System',
-        message: 'Enjoy fair subject-wise billing. Early renewals always extend from your current expiration date.',
+        title: 'Independent Channel Access System',
+        message: 'Enjoy fair channel and subject-wise billing. Early renewals always extend from your current expiration date.',
         created_at: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
         link: '/student/payments',
         tag: 'Billing',

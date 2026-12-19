@@ -5,6 +5,7 @@ export async function POST(req: NextRequest) {
   try {
     const rawBody = await req.text();
     const signature = req.headers.get('x-razorpay-signature');
+    const eventIdHeader = req.headers.get('x-razorpay-event-id');
 
     if (!signature) {
       console.warn('[Razorpay Webhook] Missing x-razorpay-signature header.');
@@ -17,6 +18,7 @@ export async function POST(req: NextRequest) {
     const result = await PaymentService.processWebhook({
       rawBody,
       signature,
+      eventIdHeader,
     });
 
     return NextResponse.json({

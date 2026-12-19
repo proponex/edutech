@@ -625,7 +625,7 @@ export const StudentService = {
 
       if (sub.status === 'active' && !isPastExpiry) {
         if (!mostRecentActiveSub) mostRecentActiveSub = sub;
-        if (sub.package_type === 'entire_channel' || !sub.subject_name) {
+        if (sub.package_type === 'entire_channel') {
           hasChannelWideSubscription = true;
         } else if (sub.subject_name) {
           activeSubjectNames.push(sub.subject_name);
@@ -791,13 +791,19 @@ export const StudentService = {
     return [];
   },
 
-  async markMessageCompleted(messageId: string): Promise<boolean> {
+  async markMessageCompleted(messageId: string, studentId?: string): Promise<boolean> {
     const now = new Date().toISOString();
 
-    const { error } = await supabase
+    let query = supabase
       .from('teacher_messages')
       .update({ status: 'completed', completed_at: now })
       .eq('id', messageId);
+
+    if (studentId) {
+      query = query.or(`student_id.eq.${studentId},student_id.is.null`);
+    }
+
+    const { error } = await query;
 
     if (error) {
       console.error('Error marking message completed:', error);
@@ -833,33 +839,34 @@ export const StudentService = {
       const validActiveSubs: any[] = [];
 
       for (const sub of data) {
-        // Auto-heal missing expires_at or starts_at to enforce exact 28 days
-        if (!sub.expires_at) {
-          const startMs = new Date(sub.starts_at || sub.created_at || now.toISOString()).getTime();
-          sub.starts_at = sub.starts_at || new Date(startMs).toISOString();
-          sub.expires_at = new Date(startMs + DURATION_28_DAYS_MS).toISOString();
-          sub.duration = '28_days';
+        // Auto-heal missing expires_at ONLY when explicit duration is stored (never invent 28 days)
+        if (!sub.expires_at && sub.duration) {
           try {
+            const startDate = new Date(sub.starts_at || sub.created_at || now.toISOString());
+            const calcExpiry = calculateCalendarExpiry(startDate, sub.duration);
+            sub.starts_at = sub.starts_at || startDate.toISOString();
+            sub.expires_at = calcExpiry.toISOString();
             await supabase
               .from('channel_subscriptions')
               .update({
                 starts_at: sub.starts_at,
                 expires_at: sub.expires_at,
-                duration: '28_days',
                 updated_at: now.toISOString(),
               })
               .eq('id', sub.id);
           } catch {}
         }
 
-        // Expire if past expiry
-        if (new Date(sub.expires_at) <= now) {
-          try {
-            await supabase
-              .from('channel_subscriptions')
-              .update({ status: 'expired', updated_at: now.toISOString() })
-              .eq('id', sub.id);
-          } catch {}
+        // Expire if past expiry or missing expires_at
+        if (!sub.expires_at || new Date(sub.expires_at) <= now) {
+          if (sub.expires_at && new Date(sub.expires_at) <= now) {
+            try {
+              await supabase
+                .from('channel_subscriptions')
+                .update({ status: 'expired', updated_at: now.toISOString() })
+                .eq('id', sub.id);
+            } catch {}
+          }
           continue;
         }
 

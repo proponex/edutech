@@ -858,6 +858,22 @@ export const AdminService = {
       // Table may not exist yet
     }
 
+    // Fetch configured monetization pricing (entire channel & individual subjects)
+    let contentPricing: AdminCourseDetail['contentPricing'] = [];
+    try {
+      const { data: rows } = await supabase
+        .from('teacher_content_pricing')
+        .select('id, scope, subject_name, unit_id, duration, amount_paise, currency, is_active')
+        .eq('channel_id', courseId)
+        .order('scope', { ascending: true })
+        .order('subject_name', { ascending: true });
+      if (rows) {
+        contentPricing = rows as AdminCourseDetail['contentPricing'];
+      }
+    } catch {
+      // Table may not exist in older environments
+    }
+
     return {
       id: channel.id,
       name: channel.name,
@@ -895,6 +911,7 @@ export const AdminService = {
       })),
       subscribers_count: subscribersCount || 0,
       pricing,
+      contentPricing,
     };
   },
 

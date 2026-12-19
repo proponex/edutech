@@ -35,6 +35,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const normalizedScope = scope || (item_type === 'chapter' ? 'chapter' : 'channel');
+    if (!['channel', 'subject', 'chapter'].includes(normalizedScope)) {
+      return NextResponse.json(
+        { error: 'Invalid scope. Must be "channel", "subject", or "chapter".' },
+        { status: 400 }
+      );
+    }
+
     if ((item_type === 'course' || item_type === 'chapter') && !duration) {
       return NextResponse.json(
         { error: 'Missing required parameter: duration is mandatory for course/chapter subscriptions.' },
@@ -49,7 +57,7 @@ export async function POST(req: NextRequest) {
       packageType: package_type,
       classId: class_id,
       subjectName: subject_name,
-      scope: scope || (item_type === 'chapter' ? 'chapter' : 'channel'),
+      scope: normalizedScope,
       duration,
       unitId: unit_id || null,
     });
@@ -61,7 +69,16 @@ export async function POST(req: NextRequest) {
   } catch (err: any) {
     console.error('[API create-order Error]:', err);
     const message = err?.message || 'Failed to create payment order.';
-    const status = message.includes('already enrolled') ? 409 : 500;
+    const status = message.includes('already enrolled')
+      ? 409
+      : message.includes('Invalid') ||
+        message.includes('required') ||
+        message.includes('Unsupported') ||
+        message.includes('unavailable') ||
+        message.includes('not available') ||
+        message.includes('does not belong')
+      ? 400
+      : 500;
 
     return NextResponse.json(
       { error: message },

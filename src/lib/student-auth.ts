@@ -46,7 +46,7 @@ export async function requireStudent(): Promise<StudentAuthResult> {
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('id, name, email, role')
+      .select('id, name, email, role, onboarding_completed')
       .eq('id', user.id)
       .single();
 
@@ -55,6 +55,28 @@ export async function requireStudent(): Promise<StudentAuthResult> {
         authorized: false,
         response: NextResponse.json(
           { error: 'User profile not found.' },
+          { status: 403 }
+        ),
+      };
+    }
+
+    // Enforce onboarding completion so placeholder 'student' role during incomplete onboarding
+    // cannot access student APIs, and restrict access strictly to student accounts.
+    if (profile.role !== 'student') {
+      return {
+        authorized: false,
+        response: NextResponse.json(
+          { error: 'Forbidden: Access restricted to student accounts.' },
+          { status: 403 }
+        ),
+      };
+    }
+
+    if (profile.onboarding_completed === false) {
+      return {
+        authorized: false,
+        response: NextResponse.json(
+          { error: 'Forbidden: Please complete account onboarding first.' },
           { status: 403 }
         ),
       };
@@ -70,7 +92,7 @@ export async function requireStudent(): Promise<StudentAuthResult> {
         id: profile.id,
         name: profile.name || 'Student',
         email: profile.email || user.email || '',
-        role: profile.role || 'student',
+        role: profile.role,
       },
     };
   } catch (err: any) {

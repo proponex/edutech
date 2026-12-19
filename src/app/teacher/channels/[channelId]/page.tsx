@@ -37,6 +37,7 @@ import {
   Loader2,
   RefreshCw,
   Play,
+  IndianRupee,
 } from 'lucide-react';
 import {
   ChannelItem,
@@ -435,7 +436,7 @@ export default function ChannelStudioPage({
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
         {/* Navigation Breadcrumb */}
-        <div className="mb-6 flex items-center justify-between">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/teacher"
             className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide text-[#111111] dark:text-neutral-300 hover:text-[#9677D9] transition-colors"
@@ -443,6 +444,12 @@ export default function ChannelStudioPage({
             <ArrowLeft className="w-4 h-4" />
             Back to All Channels
           </Link>
+          <Button asChild variant="outline" size="sm" className="gap-1.5 text-xs">
+            <Link href={`/teacher/monetization?channelId=${channelId}`}>
+              <IndianRupee className="w-3.5 h-3.5 text-[#6244A6]" />
+              Manage Pricing
+            </Link>
+          </Button>
         </div>
 
         {/* CHANNEL HEADER CARD */}

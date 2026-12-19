@@ -88,6 +88,7 @@ import { AboutEdutechSection } from '@/components/student/about-edutech-section'
 import { StudentParentLinkingSection } from '@/components/student/student-parent-linking-section';
 import { StudentLiveSection } from '@/components/student/StudentLiveSection';
 import { PrepnxStudentHome } from '@/components/student/PrepnxStudentHome';
+import { FacultyLabel } from '@/components/student/FacultyLabel';
 
 function StudentDashboardContent() {
   const router = useRouter();
@@ -808,6 +809,7 @@ function StudentDashboardContent() {
                                   {channel.name}
                                 </h4>
                               </Link>
+                              <FacultyLabel className="mt-1" />
                               <p className="text-xs text-[#564878] mt-1 line-clamp-2 leading-relaxed">
                                 {channel.description || 'Comprehensive tuition lessons and assignments.'}
                               </p>
@@ -933,9 +935,7 @@ function StudentDashboardContent() {
                                   <h3 className="text-base font-black text-[#111111] font-display truncate">
                                     {channel.name}
                                   </h3>
-                                  <p className="text-xs text-[#564878] truncate">
-                                    By {teacher?.name || 'Educator'}
-                                  </p>
+                                  <FacultyLabel className="mt-0.5" />
                                 </div>
                               </div>
 
@@ -1053,7 +1053,8 @@ function StudentDashboardContent() {
                                 <h3 className="text-base font-black text-[#111111] font-display truncate">
                                   {channel.name}
                                 </h3>
-                                <p className="text-xs text-[#564878] line-clamp-2 mt-0.5">
+                                <FacultyLabel className="mt-0.5" />
+                                <p className="text-xs text-[#564878] line-clamp-2 mt-1">
                                   {channel.description || 'Comprehensive tuition lessons and syllabus.'}
                                 </p>
                               </div>

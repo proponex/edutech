@@ -59,7 +59,42 @@ if (!globalThis.__prepnx_otp_store) {
 
 const memoryStore = globalThis.__prepnx_otp_store;
 
-const OTP_SECRET = process.env.OTP_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || 'prepnx-auth-secret-key-2026';
+function getOtpSecret(): string {
+  const secret = process.env.OTP_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!secret || !secret.trim()) {
+    throw new Error('OTP_SECRET (or SUPABASE_SERVICE_ROLE_KEY) must be configured on the server.');
+  }
+  return secret.trim();
+}
+
+function derivePayloadEncryptionKey(): Buffer {
+  return crypto.createHash('sha256').update(`prepnx-otp-enc:${getOtpSecret()}`).digest();
+}
+
+function encryptSecretValue(plaintext: string): string {
+  const key = derivePayloadEncryptionKey();
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const encrypted = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return `${iv.toString('hex')}:${tag.toString('hex')}:${encrypted.toString('hex')}`;
+}
+
+function decryptSecretValue(ciphertext: string): string | null {
+  try {
+    const parts = ciphertext.split(':');
+    if (parts.length !== 3) return null;
+    const [ivHex, tagHex, encHex] = parts;
+    const key = derivePayloadEncryptionKey();
+    const decipher = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(ivHex, 'hex'));
+    decipher.setAuthTag(Buffer.from(tagHex, 'hex'));
+    const decrypted = Buffer.concat([decipher.update(Buffer.from(encHex, 'hex')), decipher.final()]);
+    return decrypted.toString('utf8');
+  } catch {
+    return null;
+  }
+}
+
 const OTP_EXPIRY_MS = 5 * 60 * 1000; // 5 minutes
 const RESEND_COOLDOWN_MS = 60 * 1000; // 60 seconds
 const MAX_ATTEMPTS = 5;
@@ -70,7 +105,7 @@ export function generateSecureOtp(): string {
 }
 
 export function hashValue(value: string): string {
-  return crypto.createHmac('sha256', OTP_SECRET).update(value).digest('hex');
+  return crypto.createHmac('sha256', getOtpSecret()).update(value).digest('hex');
 }
 
 function timingSafeMatch(a: string, b: string): boolean {
@@ -107,7 +142,7 @@ export async function createAndSendOtp({
   const now = Date.now();
   const memKey = getMemoryKey(normalizedEmail, purpose);
 
-  // 1. Check rate limit cooldown from memory store
+  // 1. Check rate limit cooldown from memory store and database
   const existing = memoryStore.otps.get(memKey);
   if (existing && existing.resendAvailableAt > now && !existing.verifiedAt) {
     const remainingSecs = Math.ceil((existing.resendAvailableAt - now) / 1000);
@@ -116,6 +151,33 @@ export async function createAndSendOtp({
       resendAvailableIn: remainingSecs,
       error: `Please wait ${remainingSecs} seconds before requesting a new code.`,
     };
+  }
+
+  try {
+    const supabase = createServiceClient();
+    const { data: recentDbOtp } = await supabase
+      .from('email_otps')
+      .select('resend_available_at, verified_at')
+      .eq('email', normalizedEmail)
+      .eq('purpose', purpose)
+      .is('verified_at', null)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (recentDbOtp?.resend_available_at) {
+      const dbResendAt = new Date(recentDbOtp.resend_available_at).getTime();
+      if (dbResendAt > now) {
+        const remainingSecs = Math.ceil((dbResendAt - now) / 1000);
+        return {
+          success: false,
+          resendAvailableIn: remainingSecs,
+          error: `Please wait ${remainingSecs} seconds before requesting a new code.`,
+        };
+      }
+    }
+  } catch {
+    // Table may not exist yet; continue with memory rate limit
   }
 
   // 2. Generate cryptographically secure OTP
@@ -141,7 +203,13 @@ export async function createAndSendOtp({
   // Always update memory store
   memoryStore.otps.set(memKey, otpRecord);
 
-  // 3. Attempt database persistence if email_otps table exists
+  // 3. Attempt database persistence if email_otps table exists (never persist plaintext password)
+  const dbPayload: OtpPayload = { ...payload };
+  if (typeof dbPayload.password === 'string' && dbPayload.password.length > 0) {
+    dbPayload.password_enc = encryptSecretValue(dbPayload.password);
+    delete dbPayload.password;
+  }
+
   try {
     const supabase = createServiceClient();
     await supabase.from('email_otps').insert({
@@ -149,7 +217,7 @@ export async function createAndSendOtp({
       email: normalizedEmail,
       otp_hash: otpHash,
       purpose,
-      payload,
+      payload: dbPayload,
       attempts: 0,
       max_attempts: MAX_ATTEMPTS,
       resend_available_at: new Date(resendAvailableAt).toISOString(),
@@ -213,12 +281,21 @@ export async function verifyOtp({
         .maybeSingle();
 
       if (data) {
+        const rawPayload = (data.payload as OtpPayload) || {};
+        const restoredPayload: OtpPayload = { ...rawPayload };
+        if (!restoredPayload.password && typeof restoredPayload.password_enc === 'string') {
+          const decrypted = decryptSecretValue(restoredPayload.password_enc);
+          if (decrypted) {
+            restoredPayload.password = decrypted;
+          }
+          delete restoredPayload.password_enc;
+        }
         record = {
           id: data.id,
           email: data.email,
           otpHash: data.otp_hash,
           purpose: data.purpose,
-          payload: (data.payload as OtpPayload) || {},
+          payload: restoredPayload,
           attempts: data.attempts || 0,
           maxAttempts: data.max_attempts || MAX_ATTEMPTS,
           resendAvailableAt: new Date(data.resend_available_at).getTime(),
@@ -282,6 +359,16 @@ export async function verifyOtp({
 
     if (remaining <= 0) {
       memoryStore.otps.delete(memKey);
+      // Mark exhausted in DB so subsequent calls cannot reload and retry past maxAttempts
+      try {
+        const supabase = createServiceClient();
+        await supabase
+          .from('email_otps')
+          .update({ attempts: record.maxAttempts, verified_at: new Date().toISOString() })
+          .eq('id', record.id);
+      } catch {
+        // ignore
+      }
       return {
         valid: false,
         error: 'Too many incorrect attempts. Please request a new code.',
@@ -296,16 +383,30 @@ export async function verifyOtp({
     };
   }
 
-  // SUCCESS: Mark as verified & single-use consumption
-  record.verifiedAt = now;
-  memoryStore.otps.delete(memKey);
-
+  // SUCCESS: Atomic single-use consumption in DB before clearing memory
+  const verifiedIso = new Date().toISOString();
   try {
     const supabase = createServiceClient();
-    await supabase.from('email_otps').update({ verified_at: new Date().toISOString() }).eq('id', record.id);
+    const { data: consumed, error: consumeErr } = await supabase
+      .from('email_otps')
+      .update({ verified_at: verifiedIso })
+      .eq('id', record.id)
+      .is('verified_at', null)
+      .select('id')
+      .maybeSingle();
+
+    if (!consumeErr && consumed === null && record.verifiedAt) {
+      return {
+        valid: false,
+        error: 'This code has already been used. Please request a new code.',
+      };
+    }
   } catch {
-    // ignore
+    // ignore if table not present
   }
+
+  record.verifiedAt = now;
+  memoryStore.otps.delete(memKey);
 
   return {
     valid: true,
@@ -330,16 +431,23 @@ export function createPasswordResetToken(userId: string, email: string): string 
 
   memoryStore.resetTokens.set(tokenHash, resetRecord);
 
-  // Optional DB write
+  // Best-effort DB write (prefer createPasswordResetTokenAsync for serverless safety)
   try {
     const supabase = createServiceClient();
-    supabase.from('password_reset_tokens').insert({
-      id: resetRecord.id,
-      user_id: userId,
-      email: resetRecord.email,
-      token_hash: tokenHash,
-      expires_at: new Date(expiresAt).toISOString(),
-    });
+    void supabase
+      .from('password_reset_tokens')
+      .insert({
+        id: resetRecord.id,
+        user_id: userId,
+        email: resetRecord.email,
+        token_hash: tokenHash,
+        expires_at: new Date(expiresAt).toISOString(),
+      })
+      .then(({ error }) => {
+        if (error) {
+          console.warn('[OtpService] Failed to persist password reset token:', error.message);
+        }
+      });
   } catch {
     // ignore
   }

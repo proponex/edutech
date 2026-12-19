@@ -1,24 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { requireTeacher } from '@/lib/teacher-auth';
 import { MonetizationService } from '@/lib/monetization-service';
 
 export async function GET(req: NextRequest) {
+  const auth = await requireTeacher();
+  if (!auth.authorized) {
+    return auth.response;
+  }
+
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
-    }
-
     const { searchParams } = new URL(req.url);
     const dateRange = searchParams.get('dateRange') || undefined;
     const scope = (searchParams.get('scope') as any) || undefined;
     const duration = (searchParams.get('duration') as any) || undefined;
 
-    const overview = await MonetizationService.getTeacherMonetizationOverview(user.id, {
+    const overview = await MonetizationService.getTeacherMonetizationOverview(auth.user.id, {
       dateRange,
       scope,
       duration,

@@ -169,6 +169,15 @@ function getPrepnxEmailTemplate(title: string, contentHtml: string): string {
   `;
 }
 
+function escapeHtml(value: string): string {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export async function sendOtpEmail({
   to,
   name,
@@ -181,7 +190,10 @@ export async function sendOtpEmail({
   purpose: 'signup' | 'password_reset' | 'email_verification';
 }): Promise<{ success: boolean; messageId?: string; simulated?: boolean }> {
   const config = getSmtpConfig();
+  const safeName = name ? escapeHtml(name.trim().slice(0, 120)) : '';
+  const safeOtp = escapeHtml(otp);
   const greeting = name ? `Hello ${name},` : 'Hello,';
+  const greetingHtml = safeName ? `Hello ${safeName},` : 'Hello,';
 
   let subject = 'Your Prepnx Verification Code';
   let intro = 'Thank you for registering with Prepnx. Use the 6-digit verification code below to verify your email address and activate your account.';
@@ -192,12 +204,12 @@ export async function sendOtpEmail({
   }
 
   const contentHtml = `
-    <h2 style="font-size: 20px; font-weight: 800; color: #1E1035; margin-top: 0;">${greeting}</h2>
+    <h2 style="font-size: 20px; font-weight: 800; color: #1E1035; margin-top: 0;">${greetingHtml}</h2>
     <p style="font-size: 14px; line-height: 1.6; color: #4B465C; margin: 12px 0;">${intro}</p>
     
     <div class="otp-box">
       <div class="otp-label">Verification Code</div>
-      <div class="otp-code">${otp}</div>
+      <div class="otp-code">${safeOtp}</div>
     </div>
 
     <p style="font-size: 13px; color: #68647D; text-align: center; margin: 0;">

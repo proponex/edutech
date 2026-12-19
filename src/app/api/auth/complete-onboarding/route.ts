@@ -42,12 +42,20 @@ export async function POST(request: Request) {
       .eq('id', user.id)
       .maybeSingle();
 
+    // Security check: Preserve admin accounts unconditionally & prevent unauthorized role switching
+    if (existingProfile && existingProfile.role === 'admin') {
+      return NextResponse.json({
+        success: true,
+        role: 'admin',
+        redirectUrl: '/admin',
+        message: 'Administrator account preserved.',
+      });
+    }
+
     if (existingProfile && existingProfile.onboarding_completed && existingProfile.role) {
       // User is already fully onboarded; preserve existing role
       const redirectUrl =
-        existingProfile.role === 'admin'
-          ? '/admin'
-          : existingProfile.role === 'teacher'
+        existingProfile.role === 'teacher'
           ? '/teacher'
           : existingProfile.role === 'parent'
           ? '/parent'
@@ -67,7 +75,7 @@ export async function POST(request: Request) {
       user.user_metadata?.picture ||
       null;
 
-    await serviceClient.from('profiles').upsert(
+    const { error: profileUpsertError } = await serviceClient.from('profiles').upsert(
       {
         id: user.id,
         name: name.trim(),
@@ -87,7 +95,16 @@ export async function POST(request: Request) {
       { onConflict: 'id' }
     );
 
+    if (profileUpsertError) {
+      console.error('[Complete Onboarding] Failed to save profile:', profileUpsertError);
+      return NextResponse.json(
+        { error: 'Failed to save your profile. Please try again.' },
+        { status: 500 }
+      );
+    }
+
     // 2. Role-specific table updates & cross-table cleanup
+    let roleUpsertError: { message: string } | null = null;
     if (role === 'student') {
       try {
         await Promise.all([
@@ -98,7 +115,7 @@ export async function POST(request: Request) {
         // Non-blocking
       }
 
-      await serviceClient.from('students').upsert(
+      const { error } = await serviceClient.from('students').upsert(
         {
           id: user.id,
           name: name.trim(),
@@ -115,6 +132,7 @@ export async function POST(request: Request) {
         },
         { onConflict: 'id' }
       );
+      roleUpsertError = error;
     } else if (role === 'teacher') {
       try {
         await Promise.all([
@@ -125,7 +143,7 @@ export async function POST(request: Request) {
         // Non-blocking
       }
 
-      await serviceClient.from('teachers').upsert(
+      const { error } = await serviceClient.from('teachers').upsert(
         {
           id: user.id,
           name: name.trim(),
@@ -138,6 +156,7 @@ export async function POST(request: Request) {
         },
         { onConflict: 'id' }
       );
+      roleUpsertError = error;
     } else if (role === 'parent') {
       try {
         await Promise.all([
@@ -148,7 +167,7 @@ export async function POST(request: Request) {
         // Non-blocking
       }
 
-      await serviceClient.from('parents').upsert(
+      const { error } = await serviceClient.from('parents').upsert(
         {
           id: user.id,
           name: name.trim(),
@@ -160,6 +179,15 @@ export async function POST(request: Request) {
           created_at: nowIso,
         },
         { onConflict: 'id' }
+      );
+      roleUpsertError = error;
+    }
+
+    if (roleUpsertError) {
+      console.error('[Complete Onboarding] Failed to save role record:', roleUpsertError);
+      return NextResponse.json(
+        { error: 'Failed to finalize account role record. Please try again.' },
+        { status: 500 }
       );
     }
 

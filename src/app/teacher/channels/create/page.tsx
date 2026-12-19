@@ -27,7 +27,9 @@ import {
   BookOpen,
   Layers,
   AlertCircle,
-  Loader2
+  Loader2,
+  IndianRupee,
+  AlertTriangle,
 } from 'lucide-react';
 import {
   TeacherService,
@@ -35,18 +37,67 @@ import {
 } from '@/lib/teacher-service';
 import { ClassItem, BoardItem, ReferenceSubjectItem } from '@/types';
 
-const TOTAL_STEPS = 5;
+const TOTAL_STEPS = 6;
+const MIN_PRICE_PAISE = 100;     // ₹1.00
+const MAX_PRICE_PAISE = 5000000; // ₹50,000.00
+
+interface TierDraft {
+  enabled: boolean;
+  monthly: string;
+  sixMonth: string;
+  yearly: string;
+}
+
+const EMPTY_TIER_DRAFT: TierDraft = {
+  enabled: false,
+  monthly: '',
+  sixMonth: '',
+  yearly: '',
+};
+
+const STEP_LABELS = ['Details', 'Class', 'Subject', 'Language', 'Boards', 'Pricing'] as const;
+
+function parseRupeesToPaise(
+  raw: string,
+  label: string
+): { paise: number | null; error: string | null } {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return { paise: null, error: `${label}: enter an amount (0 for free, or ₹1 to ₹50,000).` };
+  }
+  const num = Number(trimmed);
+  if (!Number.isFinite(num) || num < 0) {
+    return { paise: null, error: `${label}: price cannot be negative or invalid.` };
+  }
+  const scaled = num * 100;
+  const paise = Math.round(scaled);
+  if (Math.abs(scaled - paise) > 1e-4) {
+    return { paise: null, error: `${label}: use at most two decimal places.` };
+  }
+  if (paise !== 0 && (paise < MIN_PRICE_PAISE || paise > MAX_PRICE_PAISE)) {
+    return { paise: null, error: `${label}: price must be 0 (free) or between ₹1 and ₹50,000.` };
+  }
+  return { paise, error: null };
+}
+
+function formatRupeeSummary(raw: string): string {
+  const num = Number(raw.trim());
+  if (!raw.trim() || !Number.isFinite(num) || num < 0) return '—';
+  if (num === 0) return 'Free';
+  return `₹${num.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+}
 
 export default function CreateChannelPage() {
   const router = useRouter();
   const supabase = createClient();
 
-  // Wizard Step (1 - 5) + Review Modal / State (Step 6)
+  // Wizard Step (1 - 6) + Review State
   const [currentStep, setCurrentStep] = useState(1);
   const [isReviewing, setIsReviewing] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [pricingWarning, setPricingWarning] = useState<string | null>(null);
   const [createdChannelId, setCreatedChannelId] = useState<string | null>(null);
   const [teacherId, setTeacherId] = useState<string | null>(null);
 
@@ -63,6 +114,10 @@ export default function CreateChannelPage() {
   const [selectedSpecializations, setSelectedSpecializations] = useState<string[]>([]);
   const [selectedLanguages, setSelectedLanguages] = useState<string[]>(['English', 'Tamil']);
   const [selectedBoardIds, setSelectedBoardIds] = useState<string[]>([]);
+
+  // Pricing State (Step 6 — saved to teacher_content_pricing via /api/monetization/pricing)
+  const [channelPricing, setChannelPricing] = useState<TierDraft>({ ...EMPTY_TIER_DRAFT });
+  const [subjectPricing, setSubjectPricing] = useState<Record<string, TierDraft>>({});
 
   // Search filter states
   const [specializationSearch, setSpecializationSearch] = useState('');
@@ -144,6 +199,52 @@ export default function CreateChannelPage() {
     );
   };
 
+  const updateSubjectPricing = (subjectName: string, patch: Partial<TierDraft>) => {
+    setSubjectPricing(prev => {
+      const current = prev[subjectName] || { ...EMPTY_TIER_DRAFT };
+      return {
+        ...prev,
+        [subjectName]: { ...current, ...patch },
+      };
+    });
+  };
+
+  const validatePricingConfiguration = (): {
+    valid: boolean;
+    error: string | null;
+    channelPaise: { monthly: number; sixMonth: number; yearly: number };
+    subjectPaise: Record<string, { monthly: number; sixMonth: number; yearly: number }>;
+  } => {
+    const channelPaise = { monthly: 0, sixMonth: 0, yearly: 0 };
+    const subjectPaise: Record<string, { monthly: number; sixMonth: number; yearly: number }> = {};
+
+    if (channelPricing.enabled) {
+      const m = parseRupeesToPaise(channelPricing.monthly, 'Entire channel (1 month)');
+      if (m.error || m.paise === null) return { valid: false, error: m.error, channelPaise, subjectPaise };
+      const s = parseRupeesToPaise(channelPricing.sixMonth, 'Entire channel (6 months)');
+      if (s.error || s.paise === null) return { valid: false, error: s.error, channelPaise, subjectPaise };
+      const y = parseRupeesToPaise(channelPricing.yearly, 'Entire channel (1 year)');
+      if (y.error || y.paise === null) return { valid: false, error: y.error, channelPaise, subjectPaise };
+      channelPaise.monthly = m.paise;
+      channelPaise.sixMonth = s.paise;
+      channelPaise.yearly = y.paise;
+    }
+
+    for (const subj of selectedSpecializations) {
+      const draft = subjectPricing[subj];
+      if (!draft?.enabled) continue;
+      const m = parseRupeesToPaise(draft.monthly, `${subj} (1 month)`);
+      if (m.error || m.paise === null) return { valid: false, error: m.error, channelPaise, subjectPaise };
+      const s = parseRupeesToPaise(draft.sixMonth, `${subj} (6 months)`);
+      if (s.error || s.paise === null) return { valid: false, error: s.error, channelPaise, subjectPaise };
+      const y = parseRupeesToPaise(draft.yearly, `${subj} (1 year)`);
+      if (y.error || y.paise === null) return { valid: false, error: y.error, channelPaise, subjectPaise };
+      subjectPaise[subj] = { monthly: m.paise, sixMonth: s.paise, yearly: y.paise };
+    }
+
+    return { valid: true, error: null, channelPaise, subjectPaise };
+  };
+
   // Step Validation (ONE CHANNEL = EXACTLY ONE CLASS)
   const canProceedFromStep = (step: number): boolean => {
     switch (step) {
@@ -157,6 +258,8 @@ export default function CreateChannelPage() {
         return selectedLanguages.length > 0;
       case 5:
         return selectedBoardIds.length > 0;
+      case 6:
+        return validatePricingConfiguration().valid;
       default:
         return true;
     }
@@ -175,6 +278,9 @@ export default function CreateChannelPage() {
         setErrorMsg('Please select at least one teaching language.');
       } else if (currentStep === 5) {
         setErrorMsg('Please select at least one education board.');
+      } else if (currentStep === 6) {
+        const check = validatePricingConfiguration();
+        setErrorMsg(check.error || 'Check your pricing amounts and try again.');
       }
       return;
     }
@@ -222,8 +328,15 @@ export default function CreateChannelPage() {
       return;
     }
 
+    const pricingValidation = validatePricingConfiguration();
+    if (!pricingValidation.valid) {
+      setErrorMsg(pricingValidation.error || 'Check your pricing amounts and try again.');
+      return;
+    }
+
     setSubmitting(true);
     setErrorMsg(null);
+    setPricingWarning(null);
 
     try {
       const channel = await TeacherService.createChannel({
@@ -237,6 +350,74 @@ export default function CreateChannelPage() {
         specializations: selectedSpecializations,
         languages: selectedLanguages,
       });
+
+      // Persist pricing using existing teacher_content_pricing API
+      const anyPricingEnabled =
+        channelPricing.enabled ||
+        selectedSpecializations.some(s => Boolean(subjectPricing[s]?.enabled));
+
+      if (anyPricingEnabled) {
+        const payloads: Array<Record<string, unknown>> = [
+          {
+            channel_id: channel.id,
+            scope: 'channel',
+            is_paid: channelPricing.enabled,
+            monthly_paise: pricingValidation.channelPaise.monthly,
+            six_month_paise: pricingValidation.channelPaise.sixMonth,
+            yearly_paise: pricingValidation.channelPaise.yearly,
+            reason: 'Initial channel pricing configured during channel creation',
+          },
+          ...selectedSpecializations.map(subj => {
+            const enabled = Boolean(subjectPricing[subj]?.enabled);
+            const paise = pricingValidation.subjectPaise[subj] || {
+              monthly: 0,
+              sixMonth: 0,
+              yearly: 0,
+            };
+            return {
+              channel_id: channel.id,
+              scope: 'subject',
+              subject_name: subj,
+              is_paid: enabled,
+              monthly_paise: paise.monthly,
+              six_month_paise: paise.sixMonth,
+              yearly_paise: paise.yearly,
+              reason: 'Initial subject pricing configured during channel creation',
+            };
+          }),
+        ];
+
+        const failedScopes: string[] = [];
+        for (const payload of payloads) {
+          try {
+            const res = await fetch('/api/monetization/pricing', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data?.success) {
+              failedScopes.push(
+                payload.scope === 'channel'
+                  ? 'Entire channel'
+                  : String(payload.subject_name || 'Subject')
+              );
+            }
+          } catch {
+            failedScopes.push(
+              payload.scope === 'channel'
+                ? 'Entire channel'
+                : String(payload.subject_name || 'Subject')
+            );
+          }
+        }
+
+        if (failedScopes.length > 0) {
+          setPricingWarning(
+            `Channel was created, but pricing could not be saved for: ${failedScopes.join(', ')}. Open Manage Pricing to save it.`
+          );
+        }
+      }
 
       setCreatedChannelId(channel.id);
     } catch (err: unknown) {
@@ -271,30 +452,47 @@ export default function CreateChannelPage() {
               <CheckCircle2 className="w-10 h-10" />
             </div>
             <h1 className="text-3xl font-black font-display tracking-tight text-[#111111] dark:text-white mb-2">
-              Channel Created Successfully!
+              Channel Submitted
             </h1>
             <p className="text-neutral-700 dark:text-neutral-400 text-sm mb-6 leading-relaxed">
-              Your channel <span className="font-bold text-emerald-700 dark:text-emerald-400 font-display">{channelName}</span> is now ready. You can start creating and structuring your curriculum with Videos, Quizzes, and Homework.
+              Your channel <span className="font-bold text-emerald-700 dark:text-emerald-400 font-display">{channelName}</span> is saved. You can start adding videos, quizzes, and homework, and edit pricing anytime.
             </p>
 
+            {pricingWarning && (
+              <div className="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-left text-xs text-amber-900 flex items-start gap-2.5">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
+                <span>{pricingWarning}</span>
+              </div>
+            )}
+
             <div className="p-4 bg-white dark:bg-neutral-800/60 rounded-xl border-2 border-[#111111] dark:border-neutral-700 text-left mb-6 text-xs space-y-2">
-              <div className="flex justify-between">
-                <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Class:</span>
+              <div className="flex justify-between gap-4">
+                <span className="text-neutral-600 dark:text-neutral-400 font-medium">Class</span>
                 <span className="font-bold text-[#111111] dark:text-neutral-100">
                   {availableClasses.find(c => c.id === selectedClassId)?.name || 'Class Assigned'}
                 </span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Boards:</span>
+              <div className="flex justify-between gap-4">
+                <span className="text-neutral-600 dark:text-neutral-400 font-medium">Boards</span>
                 <span className="font-bold text-[#111111] dark:text-neutral-100">
-                  {selectedBoardIds.length} boards selected
+                  {selectedBoardIds.length} selected
                 </span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Specialization:</span>
-                <span className="font-bold text-[#111111] dark:text-neutral-100">
+              <div className="flex justify-between gap-4">
+                <span className="text-neutral-600 dark:text-neutral-400 font-medium">Subjects</span>
+                <span className="font-bold text-[#111111] dark:text-neutral-100 text-right">
                   {selectedSpecializations.slice(0, 3).join(', ')}
                   {selectedSpecializations.length > 3 && ` +${selectedSpecializations.length - 3}`}
+                </span>
+              </div>
+              <div className="flex justify-between gap-4 pt-2 border-t border-neutral-200 dark:border-neutral-700">
+                <span className="text-neutral-600 dark:text-neutral-400 font-medium">Pricing</span>
+                <span className="font-bold text-[#111111] dark:text-neutral-100 tabular-nums text-right">
+                  {channelPricing.enabled
+                    ? `Channel ${formatRupeeSummary(channelPricing.monthly)}/mo`
+                    : selectedSpecializations.some(s => subjectPricing[s]?.enabled)
+                    ? `${selectedSpecializations.filter(s => subjectPricing[s]?.enabled).length} subject plan(s)`
+                    : 'Not configured yet'}
                 </span>
               </div>
             </div>
@@ -314,7 +512,9 @@ export default function CreateChannelPage() {
                 variant="outline"
                 className="py-6"
               >
-                <Link href="/teacher">Teacher Dashboard</Link>
+                <Link href={`/teacher/monetization?channelId=${createdChannelId}`}>
+                  Manage Pricing
+                </Link>
               </Button>
             </div>
           </Card>
@@ -354,7 +554,7 @@ export default function CreateChannelPage() {
               }}
             />
 
-            {[1, 2, 3, 4, 5].map(stepNum => {
+            {[1, 2, 3, 4, 5, 6].map(stepNum => {
               const isCompleted = stepNum < currentStep || isReviewing;
               const isCurrent = stepNum === currentStep && !isReviewing;
 
@@ -375,12 +575,21 @@ export default function CreateChannelPage() {
             })}
           </div>
 
-          <div className="flex justify-between text-[11px] font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 mt-2 px-1">
-            <span>Details</span>
-            <span>Class</span>
-            <span>Subject</span>
-            <span>Language</span>
-            <span>Boards</span>
+          <div className="grid grid-cols-6 text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 mt-2">
+            {STEP_LABELS.map((label, idx) => (
+              <span
+                key={label}
+                className={
+                  idx === 0
+                    ? 'text-left'
+                    : idx === STEP_LABELS.length - 1
+                    ? 'text-right'
+                    : 'text-center'
+                }
+              >
+                {label}
+              </span>
+            ))}
           </div>
         </div>
 
@@ -729,6 +938,179 @@ export default function CreateChannelPage() {
               </div>
             )}
 
+            {/* STEP 6: PRICING CONFIGURATION */}
+            {currentStep === 6 && !isReviewing && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-2xl font-black font-display tracking-tight text-[#111111] dark:text-white flex items-center gap-2">
+                    <IndianRupee className="w-6 h-6 text-[#9677D9]" />
+                    Configure channel pricing
+                  </h2>
+                  <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+                    Set pricing for the entire channel, individual subjects, or both. You can edit these prices anytime after approval.
+                  </p>
+                </div>
+
+                {/* Entire Channel Pricing */}
+                <div className="p-5 rounded-xl border-2 border-[#111111] bg-white dark:bg-neutral-900 space-y-4">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="text-base font-bold text-[#111111] dark:text-white">
+                        Entire channel pricing
+                      </h3>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
+                        One subscription unlocks all subjects and lessons in this channel.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={channelPricing.enabled}
+                      onClick={() =>
+                        setChannelPricing(prev => ({ ...prev, enabled: !prev.enabled }))
+                      }
+                      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-[#111111] transition-colors ${
+                        channelPricing.enabled ? 'bg-[#6244A6]' : 'bg-neutral-200 dark:bg-neutral-700'
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-4 w-4 rounded-full bg-white transition-transform mt-0.5 ${
+                          channelPricing.enabled ? 'translate-x-5' : 'translate-x-0.5'
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  {channelPricing.enabled && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+                      {([
+                        { key: 'monthly', label: '1 month (₹)', placeholder: 'e.g. 499' },
+                        { key: 'sixMonth', label: '6 months (₹)', placeholder: 'e.g. 2499' },
+                        { key: 'yearly', label: '1 year (₹)', placeholder: 'e.g. 3999' },
+                      ] as const).map(tier => (
+                        <div key={tier.key} className="space-y-1">
+                          <Label htmlFor={`channel-${tier.key}`} className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                            {tier.label}
+                          </Label>
+                          <div className="relative">
+                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-neutral-500">
+                              ₹
+                            </span>
+                            <Input
+                              id={`channel-${tier.key}`}
+                              type="number"
+                              min="0"
+                              max="50000"
+                              step="0.01"
+                              inputMode="decimal"
+                              placeholder={tier.placeholder}
+                              value={channelPricing[tier.key]}
+                              onChange={e =>
+                                setChannelPricing(prev => ({
+                                  ...prev,
+                                  [tier.key]: e.target.value,
+                                }))
+                              }
+                              className="pl-7 h-10 text-sm tabular-nums"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Individual Subject Pricing */}
+                <div className="p-5 rounded-xl border-2 border-[#111111] bg-white dark:bg-neutral-900 space-y-4">
+                  <div>
+                    <h3 className="text-base font-bold text-[#111111] dark:text-white">
+                      Individual subject pricing
+                    </h3>
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
+                      Each subscription unlocks only the selected subject, not the rest of the channel.
+                    </p>
+                  </div>
+
+                  <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                    {selectedSpecializations.map(subj => {
+                      const draft = subjectPricing[subj] || EMPTY_TIER_DRAFT;
+                      const safeId = subj.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+                      return (
+                        <div key={subj} className="py-3.5 first:pt-1 last:pb-1 space-y-3">
+                          <div className="flex items-center justify-between gap-4">
+                            <span className="text-sm font-bold text-[#111111] dark:text-white">
+                              {subj}
+                            </span>
+                            <button
+                              type="button"
+                              role="switch"
+                              aria-checked={draft.enabled}
+                              aria-label={`Enable pricing for ${subj}`}
+                              onClick={() =>
+                                updateSubjectPricing(subj, { enabled: !draft.enabled })
+                              }
+                              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-[#111111] transition-colors ${
+                                draft.enabled ? 'bg-[#6244A6]' : 'bg-neutral-200 dark:bg-neutral-700'
+                              }`}
+                            >
+                              <span
+                                className={`inline-block h-4 w-4 rounded-full bg-white transition-transform mt-0.5 ${
+                                  draft.enabled ? 'translate-x-5' : 'translate-x-0.5'
+                                }`}
+                              />
+                            </button>
+                          </div>
+
+                          {draft.enabled && (
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                              {([
+                                { key: 'monthly', label: '1 month (₹)', placeholder: 'e.g. 299' },
+                                { key: 'sixMonth', label: '6 months (₹)', placeholder: 'e.g. 1499' },
+                                { key: 'yearly', label: '1 year (₹)', placeholder: 'e.g. 2499' },
+                              ] as const).map(tier => (
+                                <div key={tier.key} className="space-y-1">
+                                  <Label
+                                    htmlFor={`subject-${safeId}-${tier.key}`}
+                                    className="text-xs font-semibold text-neutral-700 dark:text-neutral-300"
+                                  >
+                                    {tier.label}
+                                  </Label>
+                                  <div className="relative">
+                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-neutral-500">
+                                      ₹
+                                    </span>
+                                    <Input
+                                      id={`subject-${safeId}-${tier.key}`}
+                                      type="number"
+                                      min="0"
+                                      max="50000"
+                                      step="0.01"
+                                      inputMode="decimal"
+                                      placeholder={tier.placeholder}
+                                      value={draft[tier.key]}
+                                      onChange={e =>
+                                        updateSubjectPricing(subj, { [tier.key]: e.target.value })
+                                      }
+                                      className="pl-7 h-10 text-sm tabular-nums"
+                                    />
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  Enter 0 for free access, or between ₹1 and ₹50,000. Amounts shown here are your base teacher prices before the platform fee. Leave both options off if you prefer to configure pricing after review.
+                </p>
+              </div>
+            )}
+
             {/* FINAL REVIEW SCREEN */}
             {isReviewing && (
               <div className="space-y-6">
@@ -814,18 +1196,59 @@ export default function CreateChannelPage() {
 
                   {/* Boards */}
                   <div>
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-500 block mb-1.5">
+                    <span className="text-xs font-semibold text-neutral-500 block mb-1.5">
                       Boards
                     </span>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="text-sm font-semibold text-[#111111] dark:text-neutral-100">
                       {availableBoards
                         .filter(b => selectedBoardIds.includes(b.id))
-                        .map(b => (
-                          <Badge key={b.id} variant="secondary" className="text-xs">
-                            {b.name}
-                          </Badge>
-                        ))}
+                        .map(b => b.name)
+                        .join(', ')}
                     </div>
+                  </div>
+
+                  {/* Pricing Summary */}
+                  <div className="pt-4 border-t border-neutral-200 dark:border-neutral-700/60 space-y-2.5">
+                    <span className="text-xs font-semibold text-neutral-500 block">
+                      Pricing configuration
+                    </span>
+
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs">
+                      <span className="font-semibold text-[#111111] dark:text-neutral-200">
+                        Entire channel
+                      </span>
+                      <span className="text-neutral-700 dark:text-neutral-300 tabular-nums">
+                        {channelPricing.enabled
+                          ? `${formatRupeeSummary(channelPricing.monthly)} / 1 mo, ${formatRupeeSummary(channelPricing.sixMonth)} / 6 mo, ${formatRupeeSummary(channelPricing.yearly)} / 1 yr`
+                          : 'Not offered'}
+                      </span>
+                    </div>
+
+                    {selectedSpecializations.map(subj => {
+                      const draft = subjectPricing[subj];
+                      return (
+                        <div
+                          key={subj}
+                          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs"
+                        >
+                          <span className="font-medium text-[#111111] dark:text-neutral-200">
+                            {subj}
+                          </span>
+                          <span className="text-neutral-700 dark:text-neutral-300 tabular-nums">
+                            {draft?.enabled
+                              ? `${formatRupeeSummary(draft.monthly)} / 1 mo, ${formatRupeeSummary(draft.sixMonth)} / 6 mo, ${formatRupeeSummary(draft.yearly)} / 1 yr`
+                              : 'Not offered'}
+                          </span>
+                        </div>
+                      );
+                    })}
+
+                    {!channelPricing.enabled &&
+                      !selectedSpecializations.some(s => subjectPricing[s]?.enabled) && (
+                        <p className="text-xs text-neutral-500">
+                          No pricing enabled yet. You can set prices later under Manage Pricing.
+                        </p>
+                      )}
                   </div>
                 </div>
               </div>
@@ -867,7 +1290,7 @@ export default function CreateChannelPage() {
                     </>
                   ) : (
                     <>
-                      Create Channel
+                      Submit Channel
                       <Sparkles className="w-4 h-4 ml-2" />
                     </>
                   )}

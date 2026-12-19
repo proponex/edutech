@@ -263,21 +263,11 @@ export async function POST(request: NextRequest) {
     const isTeacher = channel && channel.teacher_id === user.id;
 
     if (!isTeacher) {
-      // Check if user is an active student subscriber or demo video
-      let hasAccess = video.is_demo;
-      if (!hasAccess) {
-        const { data: sub } = await serviceClient
-          .from('channel_subscriptions')
-          .select('status')
-          .eq('channel_id', video.channel_id)
-          .eq('student_id', user.id)
-          .eq('status', 'active')
-          .single();
+      // Reuse authoritative playback access control (checks role, admin, expiry, and exact scope)
+      const { MonetizationService } = await import('@/lib/monetization-service');
+      const accessCheck = await MonetizationService.checkVideoPlaybackAccess(user.id, video.id);
 
-        hasAccess = !!sub;
-      }
-
-      if (!hasAccess) {
+      if (!accessCheck.access) {
         return NextResponse.json({ error: 'Forbidden.' }, { status: 403 });
       }
     }
