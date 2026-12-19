@@ -57,10 +57,25 @@ export async function POST(request: Request) {
       });
     }
 
-    // 3. PURPOSE: SIGNUP (CREATE AUTHENTICATED USER & REDIRECT TO ONBOARDING)
+    // 3. PURPOSE: SIGNUP (CREATE AUTHENTICATED USER WITH EXPLICIT ROLE OR REDIRECT TO ONBOARDING)
     if (purpose === 'signup') {
       const password = (payload.password as string) || '';
       const name = (payload.name as string) || normalizedEmail.split('@')[0];
+      const explicitRole =
+        typeof payload.role === 'string' && ['student', 'teacher', 'parent'].includes(payload.role)
+          ? (payload.role as 'student' | 'teacher' | 'parent')
+          : null;
+      const phone = typeof payload.phone === 'string' && payload.phone.trim() ? payload.phone.trim() : null;
+      const parentPhone =
+        typeof payload.parentPhone === 'string' && payload.parentPhone.trim()
+          ? payload.parentPhone.trim()
+          : null;
+      const classId = typeof payload.classId === 'string' && payload.classId.trim() ? payload.classId.trim() : null;
+      const boardId = typeof payload.boardId === 'string' && payload.boardId.trim() ? payload.boardId.trim() : null;
+      const preferredLanguage =
+        typeof payload.preferredLanguage === 'string' && payload.preferredLanguage.trim()
+          ? payload.preferredLanguage.trim()
+          : null;
 
       if (!password) {
         return NextResponse.json(
@@ -70,14 +85,13 @@ export async function POST(request: Request) {
       }
 
       // Check if user already exists in auth.users
-      let userId: string;
       const { data: authData, error: createAuthError } = await serviceClient.auth.admin.createUser({
         email: normalizedEmail,
         password,
         email_confirm: true,
-        user_metadata: {
-          name,
-        },
+        user_metadata: explicitRole
+          ? { name, role: explicitRole }
+          : { name },
       });
 
       if (createAuthError) {
@@ -94,24 +108,34 @@ export async function POST(request: Request) {
         );
       }
 
-      userId = authData.user.id;
+      const userId = authData.user.id;
       const nowIso = new Date().toISOString();
 
-      // Upsert initial profile marked as onboarding_completed: false
-      // Remove any premature student record created by database triggers
+      // Determine whether this role-specific registration has everything needed to enter portal directly
+      const isRoleOnboardingComplete =
+        explicitRole === 'parent' ||
+        explicitRole === 'teacher' ||
+        (explicitRole === 'student' && Boolean(classId && boardId));
+
+      // Remove any premature student record created by database triggers before setting role record
       try {
         await serviceClient.from('students').delete().eq('id', userId);
       } catch {
         // Non-blocking
       }
 
-      await serviceClient.from('profiles').upsert(
+      const { error: profileError } = await serviceClient.from('profiles').upsert(
         {
           id: userId,
           name,
           email: normalizedEmail,
-          role: 'student', // placeholder to satisfy DB NOT NULL constraint; onboarding_completed: false enforces role selection
-          onboarding_completed: false,
+          role: explicitRole || 'student', // placeholder to satisfy DB NOT NULL when general signup sends no role; onboarding_completed: false enforces role selection
+          phone,
+          parent_phone: parentPhone,
+          class_id: explicitRole === 'student' ? classId : null,
+          board_id: explicitRole === 'student' ? boardId : null,
+          preferred_language: explicitRole === 'student' ? preferredLanguage || 'English' : null,
+          onboarding_completed: isRoleOnboardingComplete,
           auth_provider: 'email',
           status: 'active',
           updated_at: nowIso,
@@ -120,6 +144,73 @@ export async function POST(request: Request) {
         { onConflict: 'id' }
       );
 
+      if (profileError) {
+        console.error('[API Verify OTP] Failed to save profile:', profileError);
+        return NextResponse.json(
+          { error: 'Account verified, but profile initialization failed. Please try signing in.' },
+          { status: 500 }
+        );
+      }
+
+      if (isRoleOnboardingComplete && explicitRole) {
+        let roleInsertError: { message: string } | null = null;
+        if (explicitRole === 'student') {
+          const { error } = await serviceClient.from('students').upsert(
+            {
+              id: userId,
+              name,
+              email: normalizedEmail,
+              phone,
+              parent_phone: parentPhone,
+              class_id: classId,
+              board_id: boardId,
+              preferred_language: preferredLanguage || 'English',
+              status: 'active',
+              updated_at: nowIso,
+              created_at: nowIso,
+            },
+            { onConflict: 'id' }
+          );
+          roleInsertError = error;
+        } else if (explicitRole === 'teacher') {
+          const { error } = await serviceClient.from('teachers').upsert(
+            {
+              id: userId,
+              name,
+              email: normalizedEmail,
+              phone,
+              status: 'active',
+              updated_at: nowIso,
+              created_at: nowIso,
+            },
+            { onConflict: 'id' }
+          );
+          roleInsertError = error;
+        } else if (explicitRole === 'parent') {
+          const { error } = await serviceClient.from('parents').upsert(
+            {
+              id: userId,
+              name,
+              email: normalizedEmail,
+              phone,
+              status: 'active',
+              updated_at: nowIso,
+              created_at: nowIso,
+            },
+            { onConflict: 'id' }
+          );
+          roleInsertError = error;
+        }
+
+        if (roleInsertError) {
+          console.error('[API Verify OTP] Failed to save role record:', roleInsertError);
+          await serviceClient
+            .from('profiles')
+            .update({ onboarding_completed: false })
+            .eq('id', userId);
+        }
+      }
+
       // Sign the user in so session cookies are established
       const userClient = await createClient();
       await userClient.auth.signInWithPassword({
@@ -127,10 +218,23 @@ export async function POST(request: Request) {
         password,
       });
 
+      const redirectUrl = isRoleOnboardingComplete
+        ? explicitRole === 'teacher'
+          ? '/teacher'
+          : explicitRole === 'parent'
+          ? '/parent'
+          : '/student'
+        : explicitRole
+        ? `/onboarding?role=${explicitRole}`
+        : '/onboarding';
+
       return NextResponse.json({
         success: true,
-        redirectUrl: '/onboarding',
-        message: 'Account verified! Redirecting to complete your profile…',
+        role: explicitRole,
+        redirectUrl,
+        message: isRoleOnboardingComplete
+          ? `Account verified! Redirecting to your ${explicitRole} portal…`
+          : 'Account verified! Redirecting to complete your profile…',
       });
     }
 

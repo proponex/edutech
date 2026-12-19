@@ -6,6 +6,7 @@ import { Footer } from '@/components/layout/footer';
 import { HeroSplitSection } from '@/components/home/hero-split-section';
 import { HowItWorksSection } from '@/components/home/how-it-works-section';
 import { FeaturesSection } from '@/components/home/features-section';
+import { JoinCommunitySection } from '@/components/home/JoinCommunitySection';
 
 export default function HomePage() {
   return (
@@ -20,9 +21,12 @@ export default function HomePage() {
 
         {/* 3. FEATURES (SUPPORTED PLATFORM CAPABILITIES IN EDITORIAL BENTO GRID) */}
         <FeaturesSection />
+
+        {/* 4. JOIN OUR COMMUNITY (ROLE ENROLLMENT PORTALS) */}
+        <JoinCommunitySection />
       </main>
 
-      {/* 4. FOOTER */}
+      {/* 5. FOOTER */}
       <Footer tone="dashboard" />
     </div>
   );

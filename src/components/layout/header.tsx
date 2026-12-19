@@ -753,20 +753,7 @@ export function Header() {
               </div>
             )
           ) : (isLandingRoute || (!loading && !isStudentRoute && !isTeacherRoute && !isParentRoute)) ? (
-            <div className="flex items-center gap-1.5 p-1 rounded-full nav-glass-container">
-              <Link
-                href="/#hero-login"
-                className="inline-flex items-center justify-center rounded-full px-3.5 py-1 text-xs sm:text-[13px] nav-ui-action nav-glass-pill-idle transition-all cursor-pointer"
-              >
-                Sign In
-              </Link>
-              <Link
-                href="/signup"
-                className="inline-flex items-center justify-center rounded-full border border-white bg-white hover:bg-[#E5E5E5] px-3.5 py-1 text-xs sm:text-[13px] nav-ui-action text-[#171717] shadow-xs transition-all cursor-pointer"
-              >
-                Create Account
-              </Link>
-            </div>
+            <div className="hidden md:block w-36 shrink-0" aria-hidden="true" />
           ) : (
             <div className="w-9 h-9 bg-white/20 animate-pulse rounded-full border border-white/25" />
           )}
@@ -803,117 +790,102 @@ export function Header() {
             mobile
             onNavigate={() => setMobileMenuOpen(false)}
           />
-          <div className="pt-3 border-t border-white/15 flex flex-col gap-2">
-            {profile ? (
-              <>
-                <div className="flex items-center justify-between px-2 py-1">
-                  <span className="text-sm font-medium text-[#D4D4D4]">
-                    Logged in as <strong className="text-white">{profile.name}</strong>
-                  </span>
-                  {!isParent && (
-                    <Badge variant="neutral" className="capitalize bg-white/15 text-white border-white/25">
-                      {profile.role}
-                    </Badge>
-                  )}
-                </div>
-                {isStudent ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      handleStudentProfileClick();
-                    }}
-                    className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold transition-all cursor-pointer"
-                  >
-                    View Student Profile
-                  </button>
-                ) : isTeacher ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      setTeacherProfileOpen(true);
-                    }}
-                    className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold transition-all cursor-pointer"
-                  >
-                    Profile
-                  </button>
-                ) : isParent ? (
-                  <div className="flex flex-col gap-2">
+          {(profile || isStudent) && (
+            <div className="pt-3 border-t border-white/15 flex flex-col gap-2">
+              {profile ? (
+                <>
+                  <div className="flex items-center justify-between px-2 py-1">
+                    <span className="text-sm font-medium text-[#D4D4D4]">
+                      Logged in as <strong className="text-white">{profile.name}</strong>
+                    </span>
+                    {!isParent && (
+                      <Badge variant="neutral" className="capitalize bg-white/15 text-white border-white/25">
+                        {profile.role}
+                      </Badge>
+                    )}
+                  </div>
+                  {isStudent ? (
                     <button
                       type="button"
                       onClick={() => {
                         setMobileMenuOpen(false);
-                        setParentProfileOpen(true);
+                        handleStudentProfileClick();
                       }}
-                      className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold cursor-pointer flex items-center justify-center gap-2 transition-all"
+                      className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold transition-all cursor-pointer"
                     >
-                      <User className="w-4 h-4" />
+                      View Student Profile
+                    </button>
+                  ) : isTeacher ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setTeacherProfileOpen(true);
+                      }}
+                      className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold transition-all cursor-pointer"
+                    >
                       Profile
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        setParentSupportOpen(true);
-                      }}
-                      className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold cursor-pointer flex items-center justify-center gap-2 transition-all"
+                  ) : isParent ? (
+                    <div className="flex flex-col gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          setParentProfileOpen(true);
+                        }}
+                        className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold cursor-pointer flex items-center justify-center gap-2 transition-all"
+                      >
+                        <User className="w-4 h-4" />
+                        Profile
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          setParentSupportOpen(true);
+                        }}
+                        className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold cursor-pointer flex items-center justify-center gap-2 transition-all"
+                      >
+                        <HelpCircle className="w-4 h-4" />
+                        Support
+                      </button>
+                    </div>
+                  ) : (
+                    <Link
+                      href={getDashboardUrl()}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="w-full inline-flex items-center justify-center rounded-xl border border-white bg-white hover:bg-[#E5E5E5] py-2.5 px-4 text-sm font-bold text-[#171717] transition-all"
                     >
-                      <HelpCircle className="w-4 h-4" />
-                      Support
-                    </button>
-                  </div>
-                ) : (
-                  <Link
-                    href={getDashboardUrl()}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="w-full inline-flex items-center justify-center rounded-xl border border-white bg-white hover:bg-[#E5E5E5] py-2.5 px-4 text-sm font-bold text-[#171717] transition-all"
+                      Go to Dashboard
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleLogout();
+                      setMobileMenuOpen(false);
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-white/25 bg-white/12 text-white hover:bg-white hover:text-red-600 text-sm font-bold transition-all cursor-pointer"
                   >
-                    Go to Dashboard
-                  </Link>
-                )}
+                    <LogOut className="w-4 h-4" />
+                    Logout
+                  </button>
+                </>
+              ) : (
                 <button
                   type="button"
                   onClick={() => {
-                    handleLogout();
                     setMobileMenuOpen(false);
+                    handleStudentProfileClick();
                   }}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-white/25 bg-white/12 text-white hover:bg-white hover:text-red-600 text-sm font-bold transition-all cursor-pointer"
+                  className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold cursor-pointer transition-all"
                 >
-                  <LogOut className="w-4 h-4" />
-                  Logout
+                  View Student Profile
                 </button>
-              </>
-            ) : isStudent ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  handleStudentProfileClick();
-                }}
-                className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold cursor-pointer transition-all"
-              >
-                View Student Profile
-              </button>
-            ) : (isLandingRoute || (!loading && !isTeacherRoute && !isParentRoute)) ? (
-              <div className="flex gap-2 p-1 rounded-2xl nav-glass-container">
-                <Link
-                  href="/#hero-login"
-                  className="flex-1 inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm nav-ui-action nav-glass-pill-idle transition-all"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Sign In
-                </Link>
-                <Link
-                  href="/signup"
-                  className="flex-1 inline-flex items-center justify-center rounded-xl border border-white bg-white hover:bg-[#E5E5E5] px-4 py-2.5 text-sm nav-ui-action text-[#171717] shadow-xs transition-all"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Create Account
-                </Link>
-              </div>
-            ) : null}
-          </div>
+              )}
+            </div>
+          )}
         </div>
         )}
       </div>

@@ -128,6 +128,14 @@ export default function OnboardingPage() {
           if (profile.photo_url) setAvatarUrl(profile.photo_url);
         }
 
+        // Pre-select role only when explicitly passed via /register/[role] OAuth flow
+        if (typeof window !== 'undefined') {
+          const urlRole = new URLSearchParams(window.location.search).get('role');
+          if (urlRole === 'student' || urlRole === 'teacher' || urlRole === 'parent') {
+            setRole(urlRole);
+          }
+        }
+
         // Preload classes & boards for students
         const [cls, bds] = await Promise.all([
           TeacherService.getClasses(),

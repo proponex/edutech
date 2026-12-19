@@ -7,11 +7,26 @@ export async function GET(request: NextRequest) {
   const error = requestUrl.searchParams.get('error');
   const errorDescription = requestUrl.searchParams.get('error_description');
 
+  const queryRole = requestUrl.searchParams.get('role');
+  const cookieRole = request.cookies.get('prepnx_reg_role')?.value;
+  const candidateRole = queryRole || cookieRole || null;
+  const requestedRole =
+    candidateRole && ['parent', 'teacher', 'student'].includes(candidateRole)
+      ? candidateRole
+      : null;
+
+  const clearRoleCookie = (res: NextResponse) => {
+    if (cookieRole) {
+      res.cookies.set('prepnx_reg_role', '', { path: '/', maxAge: 0 });
+    }
+    return res;
+  };
+
   if (error) {
     console.error('[OAuth Callback Error]:', error, errorDescription);
     const redirectUrl = new URL('/', request.url);
     redirectUrl.searchParams.set('auth_error', errorDescription || error);
-    return NextResponse.redirect(redirectUrl);
+    return clearRoleCookie(NextResponse.redirect(redirectUrl));
   }
 
   if (code) {
@@ -22,7 +37,7 @@ export async function GET(request: NextRequest) {
       console.error('[OAuth Session Exchange Error]:', exchangeError);
       const redirectUrl = new URL('/', request.url);
       redirectUrl.searchParams.set('auth_error', 'Failed to authenticate with Google. Please try again.');
-      return NextResponse.redirect(redirectUrl);
+      return clearRoleCookie(NextResponse.redirect(redirectUrl));
     }
 
     const user = data.user;
@@ -72,7 +87,7 @@ export async function GET(request: NextRequest) {
           id: user.id,
           name: metaName,
           email: user.email,
-          role: profile?.role || 'student',
+          role: profile?.role || requestedRole || 'student',
           onboarding_completed: false,
           auth_provider: 'google',
           photo_url: avatarUrl,
@@ -83,8 +98,12 @@ export async function GET(request: NextRequest) {
         { onConflict: 'id' }
       );
 
-      // Redirect new Google user to onboarding to select their role
-      return NextResponse.redirect(new URL('/onboarding', request.url));
+      // Redirect new Google user to onboarding (pre-selecting requested role when coming from /register/[role])
+      const onboardingUrl = new URL('/onboarding', request.url);
+      if (requestedRole) {
+        onboardingUrl.searchParams.set('role', requestedRole);
+      }
+      return clearRoleCookie(NextResponse.redirect(onboardingUrl));
     }
 
     // Existing completed user: redirect directly to their respective portal dashboard
@@ -98,8 +117,8 @@ export async function GET(request: NextRequest) {
         ? '/parent'
         : '/student';
 
-    return NextResponse.redirect(new URL(targetDashboard, request.url));
+    return clearRoleCookie(NextResponse.redirect(new URL(targetDashboard, request.url)));
   }
 
-  return NextResponse.redirect(new URL('/', request.url));
+  return clearRoleCookie(NextResponse.redirect(new URL('/', request.url)));
 }

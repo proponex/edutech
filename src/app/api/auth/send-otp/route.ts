@@ -67,12 +67,17 @@ export async function POST(request: Request) {
     }
 
     // 3. GENERATE AND DISPATCH OTP
+    const explicitRole =
+      typeof role === 'string' && ['student', 'teacher', 'parent'].includes(role)
+        ? role
+        : undefined;
+
     const otpResult = await createAndSendOtp({
       email: normalizedEmail,
       purpose,
       payload: {
         name: name || undefined,
-        role: role || 'student',
+        role: explicitRole,
         password: password || undefined,
         phone: phone || undefined,
         parentPhone: parentPhone || undefined,

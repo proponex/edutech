@@ -7,6 +7,7 @@ interface GoogleButtonProps {
   text?: string;
   className?: string;
   redirectTo?: string;
+  role?: 'parent' | 'teacher' | 'student';
   onError?: (error: string) => void;
 }
 
@@ -14,6 +15,7 @@ export function GoogleButton({
   text = 'Continue with Google',
   className = '',
   redirectTo,
+  role,
   onError,
 }: GoogleButtonProps) {
   const [loading, setLoading] = useState(false);
@@ -23,7 +25,16 @@ export function GoogleButton({
     try {
       setLoading(true);
       const origin = typeof window !== 'undefined' ? window.location.origin : '';
-      const callbackUrl = `${origin}/auth/callback${redirectTo ? `?next=${encodeURIComponent(redirectTo)}` : ''}`;
+      const params = new URLSearchParams();
+      if (redirectTo) params.set('next', redirectTo);
+      if (role) {
+        params.set('role', role);
+        if (typeof document !== 'undefined') {
+          document.cookie = `prepnx_reg_role=${encodeURIComponent(role)}; path=/; max-age=600; SameSite=Lax`;
+        }
+      }
+      const query = params.toString();
+      const callbackUrl = `${origin}/auth/callback${query ? `?${query}` : ''}`;
 
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
