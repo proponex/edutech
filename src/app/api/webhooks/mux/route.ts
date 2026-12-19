@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
 
   let event: MuxWebhookPayload;
 
-  // 2. Verify webhook signature if MUX_WEBHOOK_SECRET is set
+  // 2. Verify webhook signature — fail closed when secret is missing outside explicit local dev
   const webhookSecret = process.env.MUX_WEBHOOK_SECRET;
   if (webhookSecret) {
     try {
@@ -116,8 +116,15 @@ export async function POST(request: NextRequest) {
       );
     }
   } else {
-    // Development fallback if secret is omitted
-    console.warn('[MUX Webhook] WARNING: MUX_WEBHOOK_SECRET is not configured. Skipping signature verification.');
+    if (process.env.NODE_ENV !== 'development') {
+      console.error('[MUX Webhook] MUX_WEBHOOK_SECRET is not configured. Rejecting unverified webhook.');
+      return NextResponse.json(
+        { error: 'Webhook verification secret is not configured.' },
+        { status: 503 }
+      );
+    }
+    // Explicit local development fallback only
+    console.warn('[MUX Webhook] WARNING: MUX_WEBHOOK_SECRET is not configured in development. Skipping signature verification.');
     try {
       event = JSON.parse(rawBody) as MuxWebhookPayload;
     } catch {

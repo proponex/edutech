@@ -649,6 +649,16 @@ export interface AdminCourseDetail {
   }>;
   subscribers_count: number;
   pricing?: PricingPlanItem | null;
+  contentPricing?: Array<{
+    id: string;
+    scope: string;
+    subject_name: string | null;
+    unit_id: string | null;
+    duration: string;
+    amount_paise: number;
+    currency: string;
+    is_active: boolean;
+  }>;
 }
 
 export interface AdminExamDetail {

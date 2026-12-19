@@ -1,9 +1,12 @@
 import { createClient } from '@supabase/supabase-js';
 
-// Dedicated server-side admin client using service role key
+// Dedicated server-side admin client using service role key (never fall back to anon key)
 function getAdminSupabase() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) {
+    throw new Error('SUPABASE_SERVICE_ROLE_KEY is required for server-side Student ID operations.');
+  }
   return createClient(url, key, {
     auth: {
       persistSession: false,
@@ -286,31 +289,6 @@ export class StudentIdService {
       }
     } catch {
       // Column might not exist yet
-    }
-
-    // 2. Fallback: check all students by computed or backfilled ID
-    const { data: allStudents } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('role', 'student')
-      .order('created_at', { ascending: true });
-
-    if (allStudents) {
-      for (const s of allStudents) {
-        if (!s.student_id_code) {
-          const assigned = await this.getOrAssignStudentId(s.id);
-          if (assigned === normalized) {
-            return {
-              id: s.id,
-              name: s.name,
-              student_id_code: assigned,
-              photo_url: s.photo_url || null,
-              class_id: s.class_id || null,
-              board_id: s.board_id || null,
-            };
-          }
-        }
-      }
     }
 
     return null;

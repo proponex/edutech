@@ -1,4 +1,9 @@
 import { calculatePricingFromTeacherBase, decomposeStudentPayment } from './pricing-calculator';
+import {
+  calculateCalendarExpiryUtc,
+  canonicalizeDuration,
+  validateSubscriptionDuration,
+} from './duration-utils';
 import { createClient } from '@supabase/supabase-js';
 import {
   MonetizationScope,
@@ -51,38 +56,10 @@ export const DEFAULT_PRICING: Record<MonetizationScope, Record<SubscriptionDurat
 
 /**
  * Robust calendar-based expiry calculation.
- * Accurately handles leap years, variable month lengths (28, 29, 30, 31),
- * month-end clamping (e.g. Jan 31 + 1 month => Feb 28 or 29), and timezone consistency.
+ * Delegates to the single shared UTC duration utility; rejects invalid/missing durations.
  */
 export function calculateCalendarExpiry(baseDate: Date, duration: SubscriptionDuration | string): Date {
-  // Handle custom days (e.g. '28_days', '90_days', '30_days')
-  if (typeof duration === 'string' && /^\d+_days$/.test(duration)) {
-    const days = parseInt(duration, 10);
-    return new Date(baseDate.getTime() + days * 86400000);
-  }
-
-  // Handle month-based calendar calculations (1_month, 6_months, 12_months, 1_year)
-  let monthsToAdd = 1;
-  if (duration === '6_months') monthsToAdd = 6;
-  else if (duration === '12_months' || duration === '1_year') monthsToAdd = 12;
-  else if (typeof duration === 'string' && /^\d+_months$/.test(duration)) {
-    monthsToAdd = parseInt(duration, 10);
-  }
-
-  const year = baseDate.getUTCFullYear();
-  const month = baseDate.getUTCMonth();
-  const day = baseDate.getUTCDate();
-  const hours = baseDate.getUTCHours();
-  const minutes = baseDate.getUTCMinutes();
-  const seconds = baseDate.getUTCSeconds();
-  const ms = baseDate.getUTCMilliseconds();
-
-  const targetMonth = month + monthsToAdd;
-  // Day 0 of next month returns the exact last calendar day of targetMonth
-  const daysInTargetMonth = new Date(Date.UTC(year, targetMonth + 1, 0)).getUTCDate();
-  const clampedDay = Math.min(day, daysInTargetMonth);
-
-  return new Date(Date.UTC(year, targetMonth, clampedDay, hours, minutes, seconds, ms));
+  return calculateCalendarExpiryUtc(baseDate, duration);
 }
 
 /**
@@ -171,16 +148,18 @@ export const MonetizationService = {
       throw new Error(`Channel ${channelId} not found.`);
     }
 
-    // 2. Fetch distinct subjects from units or channel_specializations
-    const { data: units } = await supabase
-      .from('units')
-      .select('id, title, subject_name, unit_number')
-      .eq('channel_id', channelId)
-      .order('unit_number', { ascending: true });
-
-    const subjectNames = Array.from(
-      new Set((units || []).map((u) => u.subject_name).filter(Boolean))
-    );
+    // 2. Fetch distinct subjects from units, channel_specializations, and saved pricing
+    const [{ data: units }, { data: specializations }] = await Promise.all([
+      supabase
+        .from('units')
+        .select('id, title, subject_name, unit_number')
+        .eq('channel_id', channelId)
+        .order('unit_number', { ascending: true }),
+      supabase
+        .from('channel_specializations')
+        .select('subject_name')
+        .eq('channel_id', channelId),
+    ]);
 
     // 3. Query teacher_content_pricing table (with graceful fallback if table not migrated yet)
     let dbPricing: TeacherContentPricing[] = [];
@@ -193,6 +172,14 @@ export const MonetizationService = {
     } catch {
       // Table may not exist yet, will use defaults
     }
+
+    const subjectNames = Array.from(
+      new Set([
+        ...(units || []).map((u) => u.subject_name),
+        ...(specializations || []).map((s) => s.subject_name),
+        ...dbPricing.filter((p) => p.scope === 'subject').map((p) => p.subject_name),
+      ].filter((name): name is string => Boolean(name && name.trim())))
+    );
 
     // Helper to find price for scope + duration
     const findPrice = (
@@ -330,7 +317,29 @@ export const MonetizationService = {
       throw new Error('Unauthorized: You can only modify pricing for channels you own.');
     }
 
-    // 2. Validate price numbers
+    // 1b. Validate scope & cross-channel unit/subject integrity
+    if (!['channel', 'subject', 'chapter'].includes(params.scope)) {
+      throw new Error(`Invalid pricing scope: "${params.scope}".`);
+    }
+    if (params.scope === 'subject' && (!params.subjectName || !params.subjectName.trim())) {
+      throw new Error('subjectName is required for subject-scoped pricing.');
+    }
+    if (params.scope === 'chapter') {
+      if (!params.unitId) {
+        throw new Error('unitId is required for chapter-scoped pricing.');
+      }
+      const { data: unit } = await supabase
+        .from('units')
+        .select('id, channel_id')
+        .eq('id', params.unitId)
+        .maybeSingle();
+
+      if (!unit || unit.channel_id !== params.channelId) {
+        throw new Error('Forbidden: Unit does not belong to the specified channel.');
+      }
+    }
+
+    // 2. Validate price numbers (allow 0 when explicitly configured as free with isPaid=true; reject negative/invalid)
     if (params.isPaid) {
       const prices = [
         { name: 'Monthly', val: params.monthlyPaise },
@@ -339,9 +348,12 @@ export const MonetizationService = {
       ];
 
       for (const p of prices) {
-        if (!Number.isInteger(p.val) || p.val < MIN_PRICE_PAISE || p.val > MAX_PRICE_PAISE) {
+        if (
+          !Number.isInteger(p.val) ||
+          (p.val !== 0 && (p.val < MIN_PRICE_PAISE || p.val > MAX_PRICE_PAISE))
+        ) {
           throw new Error(
-            `${p.name} price must be an integer between ₹${MIN_PRICE_PAISE / 100} and ₹${MAX_PRICE_PAISE / 100}.`
+            `${p.name} price must be 0 (free) or an integer between ₹${MIN_PRICE_PAISE / 100} and ₹${MAX_PRICE_PAISE / 100}.`
           );
         }
       }
@@ -353,92 +365,97 @@ export const MonetizationService = {
       { duration: '12_months', amount: params.isPaid ? params.yearlyPaise : 0 },
     ];
 
-    // 3. Upsert into teacher_content_pricing
-    try {
-      for (const tier of durationTiers) {
-        // Look for existing row
-        let query = supabase
-          .from('teacher_content_pricing')
-          .select('id, amount_paise, is_active')
-          .eq('channel_id', params.channelId)
-          .eq('scope', params.scope)
-          .eq('duration', tier.duration);
+    // 3. Upsert into teacher_content_pricing (do NOT swallow database errors)
+    for (const tier of durationTiers) {
+      let query = supabase
+        .from('teacher_content_pricing')
+        .select('id, amount_paise, is_active')
+        .eq('channel_id', params.channelId)
+        .eq('scope', params.scope)
+        .eq('duration', tier.duration);
 
-        if (params.scope === 'subject') {
-          query = query.eq('subject_name', params.subjectName || '');
-        } else if (params.scope === 'chapter') {
-          query = query.eq('unit_id', params.unitId || '');
+      if (params.scope === 'subject') {
+        query = query.eq('subject_name', params.subjectName || '');
+      } else if (params.scope === 'chapter') {
+        query = query.eq('unit_id', params.unitId || '');
+      }
+
+      const { data: existing, error: fetchErr } = await query.maybeSingle();
+      if (fetchErr) {
+        throw new Error(`Failed to check existing pricing: ${fetchErr.message}`);
+      }
+
+      if (existing) {
+        const { error: updateErr } = await supabase
+          .from('teacher_content_pricing')
+          .update({
+            amount_paise: tier.amount,
+            is_active: params.isPaid,
+            updated_by: params.changedBy,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', existing.id);
+
+        if (updateErr) {
+          throw new Error(`Failed to update pricing tier (${tier.duration}): ${updateErr.message}`);
         }
 
-        const { data: existing } = await query.maybeSingle();
-
-        if (existing) {
-          await supabase
-            .from('teacher_content_pricing')
-            .update({
-              amount_paise: tier.amount,
-              is_active: params.isPaid,
-              updated_by: params.changedBy,
-              updated_at: new Date().toISOString(),
-            })
-            .eq('id', existing.id);
-
-          // Record audit log
-          await supabase.from('teacher_pricing_audit').insert({
+        await supabase.from('teacher_pricing_audit').insert({
+          teacher_id: channel.teacher_id,
+          pricing_id: existing.id,
+          channel_id: params.channelId,
+          scope: params.scope,
+          subject_name: params.subjectName || null,
+          unit_id: params.unitId || null,
+          duration: tier.duration,
+          previous_amount_paise: existing.amount_paise,
+          new_amount_paise: tier.amount,
+          previous_is_active: existing.is_active,
+          new_is_active: params.isPaid,
+          changed_by: params.changedBy,
+          reason: params.reason || 'Teacher updated pricing tier',
+        });
+      } else {
+        const { data: inserted, error: insertErr } = await supabase
+          .from('teacher_content_pricing')
+          .insert({
             teacher_id: channel.teacher_id,
-            pricing_id: existing.id,
             channel_id: params.channelId,
             scope: params.scope,
             subject_name: params.subjectName || null,
             unit_id: params.unitId || null,
             duration: tier.duration,
-            previous_amount_paise: existing.amount_paise,
+            amount_paise: tier.amount,
+            currency: 'INR',
+            is_active: params.isPaid,
+            created_by: params.changedBy,
+            updated_by: params.changedBy,
+          })
+          .select()
+          .single();
+
+        if (insertErr) {
+          throw new Error(`Failed to create pricing tier (${tier.duration}): ${insertErr.message}`);
+        }
+
+        if (inserted) {
+          await supabase.from('teacher_pricing_audit').insert({
+            teacher_id: channel.teacher_id,
+            pricing_id: inserted.id,
+            channel_id: params.channelId,
+            scope: params.scope,
+            subject_name: params.subjectName || null,
+            unit_id: params.unitId || null,
+            duration: tier.duration,
+            previous_amount_paise: 0,
             new_amount_paise: tier.amount,
-            previous_is_active: existing.is_active,
+            previous_is_active: false,
             new_is_active: params.isPaid,
             changed_by: params.changedBy,
-            reason: params.reason || 'Teacher updated pricing tier',
+            reason: params.reason || 'Teacher created new pricing tier',
           });
-        } else {
-          const { data: inserted } = await supabase
-            .from('teacher_content_pricing')
-            .insert({
-              teacher_id: channel.teacher_id,
-              channel_id: params.channelId,
-              scope: params.scope,
-              subject_name: params.subjectName || null,
-              unit_id: params.unitId || null,
-              duration: tier.duration,
-              amount_paise: tier.amount,
-              currency: 'INR',
-              is_active: params.isPaid,
-              created_by: params.changedBy,
-              updated_by: params.changedBy,
-            })
-            .select()
-            .single();
-
-          if (inserted) {
-            await supabase.from('teacher_pricing_audit').insert({
-              teacher_id: channel.teacher_id,
-              pricing_id: inserted.id,
-              channel_id: params.channelId,
-              scope: params.scope,
-              subject_name: params.subjectName || null,
-              unit_id: params.unitId || null,
-              duration: tier.duration,
-              previous_amount_paise: 0,
-              new_amount_paise: tier.amount,
-              previous_is_active: false,
-              new_is_active: params.isPaid,
-              changed_by: params.changedBy,
-              reason: params.reason || 'Teacher created new pricing tier',
-            });
-          }
         }
       }
-    } catch (e: any) {
-      console.warn('[MonetizationService] Table teacher_content_pricing not yet ready:', e.message);
     }
 
     return {
@@ -476,66 +493,87 @@ export const MonetizationService = {
 
     if (!channel) throw new Error('Channel not found.');
 
+    const canonicalDuration = canonicalizeDuration(params.duration);
+
     let title = channel.name;
     if (params.scope === 'subject') {
+      if (!params.subjectName || !params.subjectName.trim()) {
+        throw new Error('Subject name is required for subject-scoped pricing.');
+      }
       title = `${channel.name} — ${params.subjectName}`;
-    } else if (params.scope === 'chapter' && params.unitId) {
+    } else if (params.scope === 'chapter') {
+      if (!params.unitId) {
+        throw new Error('Unit ID is required for chapter-scoped pricing.');
+      }
       const { data: unit } = await supabase
         .from('units')
-        .select('title')
+        .select('title, channel_id')
         .eq('id', params.unitId)
         .maybeSingle();
-      title = `${channel.name} — ${unit?.title || 'Chapter'}`;
+      if (!unit || unit.channel_id !== params.channelId) {
+        throw new Error('Invalid chapter: unit does not belong to this channel.');
+      }
+      title = `${channel.name} — ${unit.title || 'Chapter'}`;
     }
 
-    // Query DB pricing
-    try {
-      let query = supabase
-        .from('teacher_content_pricing')
-        .select('amount_paise, is_active, currency')
-        .eq('channel_id', params.channelId)
-        .eq('scope', params.scope)
-        .eq('duration', params.duration);
+    // Query authoritative DB pricing
+    let query = supabase
+      .from('teacher_content_pricing')
+      .select('amount_paise, is_active, currency')
+      .eq('channel_id', params.channelId)
+      .eq('scope', params.scope)
+      .eq('duration', canonicalDuration);
 
-      if (params.scope === 'subject') {
-        query = query.eq('subject_name', params.subjectName || '');
-      } else if (params.scope === 'chapter') {
-        query = query.eq('unit_id', params.unitId || '');
+    if (params.scope === 'subject') {
+      query = query.eq('subject_name', params.subjectName || '');
+    } else if (params.scope === 'chapter') {
+      query = query.eq('unit_id', params.unitId || '');
+    }
+
+    const { data: match, error: matchErr } = await query.maybeSingle();
+    if (matchErr && matchErr.code !== 'PGRST205') {
+      throw new Error(`Failed to fetch authoritative pricing: ${matchErr.message}`);
+    }
+
+    if (match) {
+      // Explicit rule: disabled pricing (is_active === false) is UNAVAILABLE FOR PURCHASE, never FREE.
+      if (!match.is_active) {
+        throw new Error('This subscription plan is currently unavailable for purchase.');
       }
-
-      const { data: match } = await query.maybeSingle();
-
-      if (match) {
-        if (!match.is_active || Number(match.amount_paise) === 0) {
-          return {
-            amountPaise: 0,
-            teacherBasePaise: 0,
-            platformFeePaise: 0,
-            currency: 'INR',
-            isFree: true,
-            title,
-            teacherId: channel.teacher_id,
-            channelName: channel.name,
-          };
-        }
-        const base = Number(match.amount_paise);
-        const { platformFeePaise, studentTotalPaise } = calculateStudentPriceFromBase(base);
+      // Explicitly configured free plan (is_active === true && amount_paise === 0) remains valid.
+      if (Number(match.amount_paise) === 0) {
         return {
-          amountPaise: studentTotalPaise,
-          teacherBasePaise: base,
-          platformFeePaise,
+          amountPaise: 0,
+          teacherBasePaise: 0,
+          platformFeePaise: 0,
           currency: match.currency || 'INR',
-          isFree: false,
+          isFree: true,
           title,
           teacherId: channel.teacher_id,
           channelName: channel.name,
         };
       }
-    } catch {
-      // Fallback to defaults
+      const base = Number(match.amount_paise);
+      const { platformFeePaise, studentTotalPaise } = calculateStudentPriceFromBase(base);
+      return {
+        amountPaise: studentTotalPaise,
+        teacherBasePaise: base,
+        platformFeePaise,
+        currency: match.currency || 'INR',
+        isFree: false,
+        title,
+        teacherId: channel.teacher_id,
+        channelName: channel.name,
+      };
     }
 
-    const defaultBase = DEFAULT_PRICING[params.scope][params.duration];
+    const scopeDefaults = DEFAULT_PRICING[params.scope];
+    const defaultBase = scopeDefaults?.[canonicalDuration as SubscriptionDuration];
+    if (defaultBase === undefined) {
+      throw new Error(
+        `No teacher pricing configured for duration "${canonicalDuration}" on this ${params.scope}.`
+      );
+    }
     const { platformFeePaise, studentTotalPaise } = calculateStudentPriceFromBase(defaultBase);
     return {
       amountPaise: studentTotalPaise,
@@ -581,8 +619,8 @@ export const MonetizationService = {
     const teacherName = (channel?.profiles as any)?.name || 'Educator';
     const channelName = channel?.name || 'Channel';
 
-    // 2. Demo videos are free for everyone
-    if (video.is_demo) {
+    // 2. Demo videos are free for everyone (only when published, unless owner/admin checks below)
+    if (video.is_demo && video.is_published !== false) {
       return {
         access: true,
         locked: false,
@@ -619,6 +657,11 @@ export const MonetizationService = {
           subjectName: video.subject_name,
         };
       }
+    }
+
+    // Block unpublished / draft videos for non-owners
+    if (video.is_published === false) {
+      return { access: false, locked: false, reason: 'not_found' };
     }
 
     // 4. For students or guests, check if content has monetization enabled
@@ -701,12 +744,13 @@ export const MonetizationService = {
         if (subjectEnt) hasAccess = true;
       }
 
-      // Check for Chapter access
+      // Check for Chapter access (scoped to both channel_id and unit_id)
       if (!hasAccess && video.unit_id) {
         const { data: chapterEnt } = await supabase
           .from('content_entitlements')
           .select('id, expires_at')
           .eq('student_id', userId)
+          .eq('channel_id', video.channel_id)
           .eq('scope', 'chapter')
           .eq('unit_id', video.unit_id)
           .eq('status', 'active')
@@ -719,42 +763,48 @@ export const MonetizationService = {
       // Fallback to channel_subscriptions
     }
 
-    // 7. Fallback check: channel_subscriptions
+    // 7. Fallback check: channel_subscriptions (supports multiple scoped active rows; default deny!)
     if (!hasAccess) {
-      const { data: sub } = await supabase
+      const { data: subs } = await supabase
         .from('channel_subscriptions')
         .select('*')
         .eq('student_id', userId)
         .eq('channel_id', video.channel_id)
-        .eq('status', 'active')
-        .maybeSingle();
+        .eq('status', 'active');
 
-      if (sub) {
-        const nowMs = Date.now();
-        const expiryMs = sub.expires_at
-          ? new Date(sub.expires_at).getTime()
-          : new Date(sub.starts_at || sub.created_at || nowMs).getTime() + DURATION_28_DAYS_MS;
-
-        if (expiryMs > nowMs) {
-          // If package is entire channel, grant access
-          if (sub.package_type === 'entire_channel' || !sub.subject_name) {
-            hasAccess = true;
-          } else if (sub.package_type === 'class_subject') {
-            // Must match subject
-            if (!sub.subject_name || sub.subject_name === video.subject_name) {
-              hasAccess = true;
-            }
-          } else {
-            hasAccess = true;
+      const nowMs = Date.now();
+      for (const sub of subs || []) {
+        // Strict expiry check — never invent a fallback 28-day window for missing expires_at
+        const expiryMs = sub.expires_at ? new Date(sub.expires_at).getTime() : NaN;
+        if (!Number.isFinite(expiryMs) || expiryMs <= nowMs) {
+          if (Number.isFinite(expiryMs) && expiryMs <= nowMs) {
+            try {
+              await supabase
+                .from('channel_subscriptions')
+                .update({ status: 'expired', updated_at: new Date().toISOString() })
+                .eq('id', sub.id);
+            } catch {}
           }
-        } else {
-          // Explicitly expired
-          try {
-            await supabase
-              .from('channel_subscriptions')
-              .update({ status: 'expired', updated_at: new Date().toISOString() })
-              .eq('id', sub.id);
-          } catch {}
+          continue;
+        }
+
+        if (sub.package_type === 'entire_channel') {
+          hasAccess = true;
+          break;
+        }
+        if (sub.unit_id && video.unit_id && sub.unit_id === video.unit_id) {
+          hasAccess = true;
+          break;
+        }
+        if (
+          sub.package_type === 'class_subject' &&
+          !sub.unit_id &&
+          sub.subject_name &&
+          video.subject_name &&
+          sub.subject_name === video.subject_name
+        ) {
+          hasAccess = true;
+          break;
         }
       }
     }
@@ -808,8 +858,14 @@ export const MonetizationService = {
     unitId?: string | null;
     orderId?: string | null;
     transactionId?: string | null;
+    verifiedAt?: Date;
   }): Promise<ContentEntitlement> {
     const supabase = getAdminClient();
+
+    if (!['channel', 'subject', 'chapter'].includes(params.scope)) {
+      throw new Error(`Invalid entitlement scope: "${params.scope}".`);
+    }
+    const effectiveDuration = canonicalizeDuration(params.duration) as SubscriptionDuration;
 
     const { data: channel } = await supabase
       .from('channels')
@@ -819,15 +875,24 @@ export const MonetizationService = {
 
     if (!channel) throw new Error('Channel not found.');
 
-    const now = new Date();
+    const now = params.verifiedAt instanceof Date && !Number.isNaN(params.verifiedAt.getTime())
+      ? params.verifiedAt
+      : new Date();
 
-    // Dynamic teacher-controlled duration: mandatory, never invent a fallback
-    if (!params.duration) {
-      throw new Error('Subscription duration is required to grant an entitlement.');
+    // 0. Order-level idempotency check: never double-extend for the same verified order_id
+    if (params.orderId) {
+      const { data: alreadyGranted } = await supabase
+        .from('content_entitlements')
+        .select('*')
+        .eq('order_id', params.orderId)
+        .maybeSingle();
+
+      if (alreadyGranted) {
+        return alreadyGranted as ContentEntitlement;
+      }
     }
-    const effectiveDuration: SubscriptionDuration = params.duration;
 
-    // 1. Check for existing entitlement to extend (Subscription Renewal)
+    // 1. Check for existing active entitlement matching the EXACT scope to extend (Subscription Renewal)
     let existingQuery = supabase
       .from('content_entitlements')
       .select('*')
@@ -855,173 +920,163 @@ export const MonetizationService = {
       startsAt = new Date(existing.starts_at);
     }
 
-    // Dynamic calendar-based expiry calculation (1 month = +1 calendar month, 12 months = +1 calendar year, etc.)
+    // Dynamic calendar-based expiry calculation (UTC, month-end clamped, leap-year aware)
     const newExpiresAt = calculateCalendarExpiry(baseExpiryDate, effectiveDuration);
 
     let savedEntitlement: any;
+    const isActiveRenewal = Boolean(existing && existing.status === 'active' && new Date(existing.expires_at) > now);
 
-    try {
-      if (existing && existing.status === 'active' && new Date(existing.expires_at) > now) {
-        // Extend existing entitlement
-        const { data: updated, error: updateErr } = await supabase
-          .from('content_entitlements')
-          .update({
-            expires_at: newExpiresAt.toISOString(),
-            duration: effectiveDuration,
-            order_id: params.orderId || existing.order_id,
-            transaction_id: params.transactionId || existing.transaction_id,
-            updated_at: new Date().toISOString(),
-          })
-          .eq('id', existing.id)
-          .select()
-          .single();
+    if (isActiveRenewal) {
+      const { data: updated, error: updateErr } = await supabase
+        .from('content_entitlements')
+        .update({
+          expires_at: newExpiresAt.toISOString(),
+          duration: effectiveDuration,
+          order_id: params.orderId || existing.order_id,
+          transaction_id: params.transactionId || existing.transaction_id,
+          updated_at: now.toISOString(),
+        })
+        .eq('id', existing.id)
+        .select()
+        .single();
 
-        if (updateErr) {
-          console.error('[MonetizationService] Failed to extend content_entitlement:', updateErr.message);
-        }
-        savedEntitlement = updated;
-      } else {
-        // Insert new entitlement
-        const { data: inserted, error: insertErr } = await supabase
-          .from('content_entitlements')
-          .insert({
-            student_id: params.studentId,
-            channel_id: params.channelId,
-            teacher_id: channel.teacher_id,
-            scope: params.scope,
-            subject_name: params.subjectName || null,
-            unit_id: params.unitId || null,
-            duration: effectiveDuration,
-            order_id: params.orderId || null,
-            transaction_id: params.transactionId || null,
-            starts_at: startsAt.toISOString(),
-            expires_at: newExpiresAt.toISOString(),
-            status: 'active',
-          })
-          .select()
-          .single();
-
-        if (insertErr) {
-          console.error('[MonetizationService] Failed to insert content_entitlement:', insertErr.message);
-        }
-        savedEntitlement = inserted;
+      if (updateErr || !updated) {
+        console.error('[MonetizationService] Failed to extend content_entitlement:', updateErr?.message);
+        throw new Error(`Failed to extend subscription entitlement: ${updateErr?.message || 'Unknown error'}`);
       }
-    } catch (e: any) {
-      console.error('[MonetizationService] content_entitlements critical error:', e.message);
-    }
-
-    // 2. Sync channel_subscriptions for backwards compatibility and primary access control
-    try {
-      const packageType: SubscriptionPackageType =
-        params.scope === 'channel'
-          ? 'entire_channel'
-          : params.scope === 'subject'
-          ? 'class_subject'
-          : 'class_subject';
-
-      // Find existing subscription matching the same channel+student+scope combination
-      let subQuery = supabase
-        .from('channel_subscriptions')
-        .select('*')
-        .eq('student_id', params.studentId)
-        .eq('channel_id', params.channelId);
-
-      // For subject scope, also match by subject_name
-      if (params.scope === 'subject' && params.subjectName) {
-        subQuery = subQuery.eq('subject_name', params.subjectName);
-      }
-
-      const { data: existingSub } = await subQuery.order('created_at', { ascending: false }).limit(1).maybeSingle();
-
-      let subStartsAt = startsAt;
-      let subBaseExpiry = now;
-
-      if (existingSub && existingSub.status === 'active' && existingSub.expires_at && new Date(existingSub.expires_at) > now) {
-        // Active channel subscription renewal: extend from existing expiry!
-        subBaseExpiry = new Date(existingSub.expires_at);
-        subStartsAt = existingSub.starts_at ? new Date(existingSub.starts_at) : startsAt;
-      }
-
-      const subExpiresAt = calculateCalendarExpiry(subBaseExpiry, effectiveDuration);
-
-      if (existingSub) {
-        const { error: subUpdateErr } = await supabase
-          .from('channel_subscriptions')
-          .update({
-            status: 'active',
-            package_type: packageType,
-            subject_name: params.subjectName || null,
-            starts_at: subStartsAt.toISOString(),
-            expires_at: subExpiresAt.toISOString(),
-            duration: effectiveDuration,
-            unit_id: params.unitId || null,
-            order_id: params.orderId || existingSub.order_id,
-            payment_id: params.transactionId || existingSub.payment_id,
-            updated_at: new Date().toISOString(),
-          })
-          .eq('id', existingSub.id);
-
-        if (subUpdateErr) {
-          console.error('[MonetizationService] channel_subscriptions update error:', subUpdateErr.message);
-        }
-      } else {
-        const { error: subInsertErr } = await supabase.from('channel_subscriptions').insert({
+      savedEntitlement = updated;
+    } else {
+      const { data: inserted, error: insertErr } = await supabase
+        .from('content_entitlements')
+        .insert({
           student_id: params.studentId,
           channel_id: params.channelId,
+          teacher_id: channel.teacher_id,
+          scope: params.scope,
+          subject_name: params.subjectName || null,
+          unit_id: params.unitId || null,
+          duration: effectiveDuration,
+          order_id: params.orderId || null,
+          transaction_id: params.transactionId || null,
+          starts_at: startsAt.toISOString(),
+          expires_at: newExpiresAt.toISOString(),
+          status: 'active',
+        })
+        .select()
+        .single();
+
+      if (insertErr || !inserted) {
+        if (insertErr?.code === '23505' && params.orderId) {
+          const { data: raceEnt } = await supabase
+            .from('content_entitlements')
+            .select('*')
+            .eq('order_id', params.orderId)
+            .maybeSingle();
+          if (raceEnt) {
+            savedEntitlement = raceEnt;
+          } else {
+            throw new Error(`Failed to insert subscription entitlement: ${insertErr.message}`);
+          }
+        } else {
+          console.error('[MonetizationService] Failed to insert content_entitlement:', insertErr?.message);
+          throw new Error(`Failed to activate subscription entitlement: ${insertErr?.message || 'Unknown error'}`);
+        }
+      } else {
+        savedEntitlement = inserted;
+      }
+    }
+
+    // 2. Sync channel_subscriptions matching EXACT scope (never overwrite a different scope!)
+    const packageType: SubscriptionPackageType =
+      params.scope === 'channel' ? 'entire_channel' : 'class_subject';
+
+    if (params.orderId) {
+      const { data: existingOrderSub } = await supabase
+        .from('channel_subscriptions')
+        .select('id')
+        .eq('order_id', params.orderId)
+        .maybeSingle();
+
+      if (existingOrderSub) {
+        return savedEntitlement as ContentEntitlement;
+      }
+    }
+
+    let subQuery = supabase
+      .from('channel_subscriptions')
+      .select('*')
+      .eq('student_id', params.studentId)
+      .eq('channel_id', params.channelId)
+      .eq('package_type', packageType);
+
+    if (params.scope === 'subject') {
+      subQuery = subQuery.eq('subject_name', params.subjectName || '').is('unit_id', null);
+    } else if (params.scope === 'chapter') {
+      subQuery = subQuery.eq('unit_id', params.unitId || '');
+    } else {
+      subQuery = subQuery.is('unit_id', null);
+    }
+
+    const { data: existingSub } = await subQuery
+      .order('expires_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    let subStartsAt = startsAt;
+    let subBaseExpiry = now;
+
+    if (existingSub && existingSub.status === 'active' && existingSub.expires_at && new Date(existingSub.expires_at) > now) {
+      subBaseExpiry = new Date(existingSub.expires_at);
+      subStartsAt = existingSub.starts_at ? new Date(existingSub.starts_at) : startsAt;
+    }
+
+    const subExpiresAt = calculateCalendarExpiry(subBaseExpiry, effectiveDuration);
+
+    if (existingSub && existingSub.status === 'active' && existingSub.expires_at && new Date(existingSub.expires_at) > now) {
+      const { error: subUpdateErr } = await supabase
+        .from('channel_subscriptions')
+        .update({
+          status: 'active',
           package_type: packageType,
           subject_name: params.subjectName || null,
-          status: 'active',
           starts_at: subStartsAt.toISOString(),
           expires_at: subExpiresAt.toISOString(),
           duration: effectiveDuration,
           unit_id: params.unitId || null,
-          order_id: params.orderId || null,
-          payment_id: params.transactionId || null,
-          created_at: now.toISOString(),
+          order_id: params.orderId || existingSub.order_id,
+          payment_id: params.transactionId || existingSub.payment_id,
           updated_at: now.toISOString(),
-        });
+        })
+        .eq('id', existingSub.id);
 
-        if (subInsertErr) {
-          console.error('[MonetizationService] channel_subscriptions insert error:', subInsertErr.message);
-        }
+      if (subUpdateErr) {
+        console.error('[MonetizationService] channel_subscriptions update error:', subUpdateErr.message);
+        throw new Error(`Failed to extend channel subscription: ${subUpdateErr.message}`);
       }
-
-      // Record in payments table if migrated
-      if (params.transactionId || params.orderId) {
-        try {
-          await supabase.from('payments').insert({
-            student_id: params.studentId,
-            channel_id: params.channelId,
-            razorpay_order_id: params.orderId || 'manual_order',
-            razorpay_payment_id: params.transactionId || null,
-            amount: 0,
-            currency: 'INR',
-            status: 'captured',
-            created_at: now.toISOString(),
-          });
-        } catch {
-          // payments table optional if not yet migrated
-        }
-      }
-    } catch (e: any) {
-      console.warn('[MonetizationService] channel_subscriptions sync notice:', e.message);
-    }
-
-    return (
-      savedEntitlement || {
-        id: 'ent_' + Date.now(),
+    } else {
+      const { error: subInsertErr } = await supabase.from('channel_subscriptions').insert({
         student_id: params.studentId,
         channel_id: params.channelId,
-        teacher_id: channel.teacher_id,
-        scope: params.scope,
-        duration: params.duration,
-        starts_at: startsAt.toISOString(),
-        expires_at: newExpiresAt.toISOString(),
+        package_type: packageType,
+        subject_name: params.subjectName || null,
         status: 'active',
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
+        starts_at: subStartsAt.toISOString(),
+        expires_at: subExpiresAt.toISOString(),
+        duration: effectiveDuration,
+        unit_id: params.unitId || null,
+        order_id: params.orderId || null,
+        payment_id: params.transactionId || null,
+        created_at: now.toISOString(),
+        updated_at: now.toISOString(),
+      });
+
+      if (subInsertErr && subInsertErr.code !== '23505') {
+        console.error('[MonetizationService] channel_subscriptions insert error:', subInsertErr.message);
+        throw new Error(`Failed to activate channel subscription: ${subInsertErr.message}`);
       }
-    );
+    }
+
+    return savedEntitlement as ContentEntitlement;
   },
 
   /**

@@ -72,10 +72,14 @@ export const WithdrawalService = {
 
     (earnings || []).forEach((e) => {
       const share = Number(e.teacher_share_paise) || 0;
+      if (e.status === 'refunded') {
+        // Refunded earnings are excluded from earned/withdrawable balances
+        return;
+      }
       totalEarnedPaise += share;
       if (e.status === 'paid_out') {
         paidOutPaise += share;
-      } else {
+      } else if (e.status === 'cleared') {
         unpaidPaise += share;
       }
     });
@@ -212,16 +216,7 @@ export const WithdrawalService = {
 
       throw new Error(error?.message || 'Failed to submit withdrawal request.');
     } catch (err: any) {
-      if (err.message && err.message.includes('exceeds')) throw err;
-      // Fallback
-      const fallbackItem: TeacherWithdrawalRequest = {
-        ...(newRecord as any),
-        id: 'wr_' + Math.random().toString(36).substring(2, 11) + '_' + Date.now().toString(36),
-      };
-      const all = readFallbackStore();
-      all.unshift(fallbackItem);
-      writeFallbackStore(all);
-      return fallbackItem;
+      throw err instanceof Error ? err : new Error('Failed to submit withdrawal request.');
     }
   },
 

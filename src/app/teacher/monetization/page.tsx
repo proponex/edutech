@@ -1,18 +1,20 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { Suspense, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { createClient } from '@/lib/supabase/client';
 import { TeacherPricingManager } from '@/components/teacher/TeacherPricingManager';
-import { ChannelItem, Profile } from '@/types';
+import { ChannelItem } from '@/types';
 import { TeacherService } from '@/lib/teacher-service';
 import { Loader2, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
-export default function TeacherMonetizationPage() {
+function TeacherMonetizationContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const requestedChannelId = searchParams.get('channelId') || undefined;
   const supabase = createClient();
   const [loading, setLoading] = useState(true);
   const [channels, setChannels] = useState<ChannelItem[]>([]);
@@ -62,9 +64,26 @@ export default function TeacherMonetizationPage() {
           <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
           <span>Back to Teacher Dashboard</span>
         </Link>
-        <TeacherPricingManager channels={channels} />
+        <TeacherPricingManager channels={channels} selectedChannelId={requestedChannelId} />
       </main>
       <Footer />
     </div>
+  );
+}
+
+export default function TeacherMonetizationPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen dashboard-background flex flex-col">
+          <Header />
+          <div className="flex-1 flex items-center justify-center">
+            <Loader2 className="w-8 h-8 text-[#9677D9] animate-spin" />
+          </div>
+        </div>
+      }
+    >
+      <TeacherMonetizationContent />
+    </Suspense>
   );
 }

@@ -20,7 +20,7 @@ import {
   Lock,
   PlayCircle,
   Clock,
-  Sparkles,
+  IndianRupee,
 } from 'lucide-react';
 import { AdminCourseDetail } from '@/types';
 
@@ -266,6 +266,115 @@ export default function CourseDetailPage({
                   </span>
                 </div>
               </div>
+            </CardContent>
+          </Card>
+
+          {/* Configured Pricing (Review before approval) */}
+          <Card>
+            <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10">
+              <CardTitle className="text-sm uppercase tracking-wide flex items-center gap-2">
+                <IndianRupee className="w-4 h-4 text-[#6244A6]" />
+                Configured Pricing
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-4 text-xs">
+              {(() => {
+                const rows = (course.contentPricing || []).filter(
+                  (r) => r.scope === 'channel' || r.scope === 'subject'
+                );
+                if (rows.length === 0) {
+                  return (
+                    <p className="page-body text-xs dark:text-neutral-400 leading-relaxed">
+                      No pricing configured for this channel yet.
+                    </p>
+                  );
+                }
+
+                const grouped = new Map<
+                  string,
+                  {
+                    label: string;
+                    scope: string;
+                    isActive: boolean;
+                    monthly?: number;
+                    sixMonth?: number;
+                    yearly?: number;
+                  }
+                >();
+
+                for (const r of rows) {
+                  const key =
+                    r.scope === 'channel' ? '__channel__' : `subject:${r.subject_name || 'General'}`;
+                  const existing = grouped.get(key) || {
+                    label: r.scope === 'channel' ? 'Entire channel' : r.subject_name || 'Subject',
+                    scope: r.scope,
+                    isActive: false,
+                  };
+                  if (r.is_active) existing.isActive = true;
+                  if (r.duration === '1_month' || r.duration === '28_days') {
+                    existing.monthly = Number(r.amount_paise);
+                  } else if (r.duration === '6_months') {
+                    existing.sixMonth = Number(r.amount_paise);
+                  } else if (r.duration === '12_months' || r.duration === '1_year') {
+                    existing.yearly = Number(r.amount_paise);
+                  }
+                  grouped.set(key, existing);
+                }
+
+                const formatTier = (paise?: number): string => {
+                  if (paise === undefined) return '—';
+                  if (paise === 0) return 'Free';
+                  return `₹${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+                };
+
+                const entries = Array.from(grouped.values()).sort((a, b) => {
+                  if (a.scope === 'channel' && b.scope !== 'channel') return -1;
+                  if (b.scope === 'channel' && a.scope !== 'channel') return 1;
+                  return a.label.localeCompare(b.label);
+                });
+
+                return (
+                  <div className="divide-y divide-[#EDE8F6] dark:divide-white/10">
+                    {entries.map((item) => (
+                      <div key={`${item.scope}-${item.label}`} className="py-2.5 first:pt-0 last:pb-0 space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-[#111111] dark:text-white">
+                            {item.label}
+                          </span>
+                          <span
+                            className={`font-semibold ${
+                              item.isActive
+                                ? 'text-emerald-700 dark:text-emerald-400'
+                                : 'text-neutral-500'
+                            }`}
+                          >
+                            {item.isActive ? 'Enabled' : 'Not offered'}
+                          </span>
+                        </div>
+                        {item.isActive && (
+                          <div className="grid grid-cols-3 gap-2 text-[11px] text-neutral-700 dark:text-neutral-300 tabular-nums">
+                            <div>
+                              <span className="text-neutral-500 block">1 mo</span>
+                              <span className="font-semibold">{formatTier(item.monthly)}</span>
+                            </div>
+                            <div>
+                              <span className="text-neutral-500 block">6 mo</span>
+                              <span className="font-semibold">{formatTier(item.sixMonth)}</span>
+                            </div>
+                            <div>
+                              <span className="text-neutral-500 block">1 yr</span>
+                              <span className="font-semibold">{formatTier(item.yearly)}</span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                    <p className="pt-2.5 text-[11px] text-neutral-500">
+                      Base teacher prices before platform fee.
+                    </p>
+                  </div>
+                );
+              })()}
             </CardContent>
           </Card>
 
