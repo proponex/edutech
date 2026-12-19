@@ -597,9 +597,9 @@ export function TeacherAnalysisView({
       {/* ========================================================================= */}
       {/* TOP HEADER */}
       {/* ========================================================================= */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#EDE8F6] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E5E7EB] dark:border-white/10">
         <div>
-          <h1 className="page-title-lilita text-3xl sm:text-4xl text-[#111111] dark:text-white">
+          <h1 className="page-title-lilita text-3xl sm:text-4xl text-[#1F2937] dark:text-white">
             Teacher Channel &amp; Revenue Analytics
           </h1>
           <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569] dark:text-neutral-400 mt-1">
@@ -624,16 +624,16 @@ export function TeacherAnalysisView({
       {/* ========================================================================= */}
       <div className="p-5 neo-container space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <div className="flex items-center gap-2 text-xs ui-eyebrow uppercase tracking-wider text-[#111111] dark:text-neutral-300">
-            <Filter className="w-4 h-4 text-[#6B45B8]" />
+          <div className="flex items-center gap-2 text-xs ui-eyebrow uppercase tracking-wider text-[#1F2937] dark:text-neutral-300">
+            <Filter className="w-4 h-4 text-[#EA580C]" />
             <span>Master Analytics Filters</span>
           </div>
-          <span className="text-[11px] font-semibold text-[#434343]">All filters apply concurrently</span>
+          <span className="text-[11px] font-semibold text-[#6B7280]">All filters apply concurrently</span>
         </div>
 
         {/* Date Presets Row */}
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-extrabold text-[#111111] mr-1">Date Range:</span>
+          <span className="text-xs font-extrabold text-[#1F2937] mr-1">Date Range:</span>
           {(
             [
               ['today', 'Today'],
@@ -648,10 +648,10 @@ export function TeacherAnalysisView({
               key={preset}
               type="button"
               onClick={() => setDatePreset(preset)}
-              className={`px-3 py-1.5 rounded-xl border border-[#EAE5F3] text-xs font-extrabold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-xl border text-xs font-extrabold transition-all cursor-pointer ${
                 datePreset === preset
-                  ? 'bg-[#111111] text-white shadow-xs'
-                  : 'bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-300 hover:bg-[#FAF8FF]'
+                  ? 'bg-[#F97316] border-[#EA580C] text-white shadow-xs'
+                  : 'bg-white border-[#E5E7EB] dark:bg-neutral-800 text-[#1F2937] dark:text-neutral-300 hover:bg-[#FFF7ED] hover:border-[#FED7AA]'
               }`}
             >
               {label}
@@ -663,7 +663,7 @@ export function TeacherAnalysisView({
         {datePreset === 'custom' && (
           <div className="flex items-center gap-3 pt-1">
             <div>
-              <label className="text-[10px] text-[#434343] uppercase font-extrabold block mb-1">
+              <label className="text-[10px] text-[#6B7280] uppercase font-extrabold block mb-1">
                 Start Date
               </label>
               <Input
@@ -674,7 +674,7 @@ export function TeacherAnalysisView({
               />
             </div>
             <div>
-              <label className="text-[10px] text-[#434343] uppercase font-extrabold block mb-1">
+              <label className="text-[10px] text-[#6B7280] uppercase font-extrabold block mb-1">
                 End Date
               </label>
               <Input
@@ -688,10 +688,10 @@ export function TeacherAnalysisView({
         )}
 
         {/* Channel & Subject Selectors ONLY (Grade/Class Filter Removed) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#EDE8F6] dark:border-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#E5E7EB] dark:border-white/10">
           {/* Channel Filter */}
           <div>
-            <label className="text-[11px] ui-eyebrow text-[#111111] uppercase tracking-wider block mb-1">
+            <label className="text-[11px] ui-eyebrow text-[#1F2937] uppercase tracking-wider block mb-1">
               Channel:
             </label>
             <select
@@ -713,7 +713,7 @@ export function TeacherAnalysisView({
 
           {/* Subject Filter */}
           <div>
-            <label className="text-[11px] ui-eyebrow text-[#111111] uppercase tracking-wider block mb-1">
+            <label className="text-[11px] ui-eyebrow text-[#1F2937] uppercase tracking-wider block mb-1">
               Subject / Specialization:
             </label>
             <select
@@ -737,8 +737,8 @@ export function TeacherAnalysisView({
       {/* ========================================================================= */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="section-heading-fredoka text-base uppercase tracking-wider text-[#111111] dark:text-white flex items-center gap-1.5">
-            <Users className="w-4 h-4 text-[#6B45B8]" />
+          <h2 className="section-heading-fredoka text-base uppercase tracking-wider text-[#1F2937] dark:text-white flex items-center gap-1.5">
+            <Users className="w-4 h-4 text-[#EA580C]" />
             <span>1. Student Enrollment <span className="funky">Analytics</span></span>
           </h2>
           <Badge variant="outline" className="text-[10px]">
@@ -750,46 +750,46 @@ export function TeacherAnalysisView({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {/* Card: Total Active Students */}
           <Card variant="secondary" className="p-5">
-            <span className="text-xs ui-eyebrow uppercase text-[#434343] block">
+            <span className="text-xs ui-eyebrow uppercase text-[#6B7280] block">
               Total Active Students
             </span>
-            <span className="kpi-number text-3xl text-[#111111] dark:text-white mt-2 block">
+            <span className="kpi-number text-3xl text-[#1F2937] dark:text-white mt-2 block">
               {filteredData.totalActiveStudents}
             </span>
-            <p className="text-[11px] text-[#434343] mt-1 font-medium">
+            <p className="text-[11px] text-[#6B7280] mt-1 font-medium">
               Currently holding active access
             </p>
           </Card>
 
           {/* Card: New Enrollments */}
-          <Card variant="secondary" className="p-5">
-            <span className="text-xs ui-eyebrow uppercase text-[#434343] block">
+          <Card variant="secondary" className="p-5 border-[#FED7AA]">
+            <span className="text-xs ui-eyebrow uppercase text-[#6B7280] block">
               New Enrollments
             </span>
-            <span className="kpi-number text-3xl text-[#6B45B8] dark:text-primary-400 mt-2 block">
+            <span className="kpi-number text-3xl text-[#EA580C] dark:text-primary-400 mt-2 block">
               +{filteredData.newEnrollments}
             </span>
-            <p className="text-[11px] text-[#434343] mt-1 font-medium">
+            <p className="text-[11px] text-[#6B7280] mt-1 font-medium">
               Joined in selected time window
             </p>
           </Card>
 
           {/* Card: Active vs Expired */}
           <Card variant="secondary" className="p-5">
-            <span className="text-xs ui-eyebrow uppercase text-[#434343] block">
+            <span className="text-xs ui-eyebrow uppercase text-[#6B7280] block">
               Active vs Expired
             </span>
             <div className="flex items-baseline gap-2 mt-2">
               <span className="kpi-number text-2xl text-emerald-700">
                 {filteredData.activeSubsCount}
               </span>
-              <span className="text-xs font-semibold text-[#434343]">active /</span>
-              <span className="kpi-number text-2xl text-[#434343]">
+              <span className="text-xs font-semibold text-[#6B7280]">active /</span>
+              <span className="kpi-number text-2xl text-[#6B7280]">
                 {filteredData.expiredSubsCount}
               </span>
-              <span className="text-xs font-semibold text-[#434343]">expired</span>
+              <span className="text-xs font-semibold text-[#6B7280]">expired</span>
             </div>
-            <p className="text-[11px] text-[#434343] mt-1 font-medium">
+            <p className="text-[11px] text-[#6B7280] mt-1 font-medium">
               Overall subscription retention
             </p>
           </Card>
@@ -799,13 +799,13 @@ export function TeacherAnalysisView({
         <Card className="neo-container p-5 sm:p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="card-title-fredoka text-lg text-[#111111] dark:text-white flex items-center gap-2">
+              <h3 className="card-title-fredoka text-lg text-[#1F2937] dark:text-white flex items-center gap-2">
                 <span>New Student Enrollments Over Time</span>
-                <span className="text-xs font-extrabold text-[#111111] bg-[#EEE8FF] dark:bg-primary-950/80 px-2 py-0.5 border border-[#EAE5F3]">
+                <span className="text-xs font-extrabold text-[#C2410C] bg-[#FFEDD5] dark:bg-primary-950/80 px-2 py-0.5 rounded-lg border border-[#FED7AA]">
                   Trendline
                 </span>
               </h3>
-              <p className="text-xs font-medium text-[#434343] mt-0.5">
+              <p className="text-xs font-medium text-[#6B7280] mt-0.5">
                 Timeline distribution of active memberships joining your channel
               </p>
             </div>
@@ -833,8 +833,8 @@ export function TeacherAnalysisView({
               >
                 <defs>
                   <linearGradient id="enrollmentGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#10b981" stopOpacity="0.32" />
-                    <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
+                    <stop offset="0%" stopColor="#F97316" stopOpacity="0.32" />
+                    <stop offset="100%" stopColor="#F97316" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
 
@@ -877,7 +877,7 @@ export function TeacherAnalysisView({
                 <path
                   d={enrollmentChartData.linePath}
                   fill="none"
-                  stroke="#10b981"
+                  stroke="#F97316"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -891,7 +891,7 @@ export function TeacherAnalysisView({
                       y1={enrollmentChartData.pad.top}
                       x2={enrollmentChartData.points[hoveredEnrollmentIdx].x}
                       y2={enrollmentChartData.pad.top + enrollmentChartData.plotH}
-                      stroke="#059669"
+                      stroke="#EA580C"
                       strokeWidth="1.5"
                       strokeDasharray="3 3"
                     />
@@ -917,7 +917,7 @@ export function TeacherAnalysisView({
                         cx={pt.x}
                         cy={pt.y}
                         r={isHovered ? 5.5 : pt.value > 0 ? 3.5 : 2}
-                        fill={isHovered ? '#059669' : '#10b981'}
+                        fill={isHovered ? '#EA580C' : '#F97316'}
                         stroke="#ffffff"
                         strokeWidth={isHovered ? 2 : 1}
                         className="transition-all"
@@ -956,8 +956,8 @@ export function TeacherAnalysisView({
       {/* ========================================================================= */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="section-heading-fredoka text-base uppercase tracking-wider text-[#111111] dark:text-white flex items-center gap-1.5">
-            <CreditCard className="w-4 h-4 text-[#6B45B8]" />
+          <h2 className="section-heading-fredoka text-base uppercase tracking-wider text-[#1F2937] dark:text-white flex items-center gap-1.5">
+            <CreditCard className="w-4 h-4 text-[#EA580C]" />
             <span>2. Financial &amp; Earnings <span className="funky">Analytics</span></span>
           </h2>
           <Badge variant="outline" className="text-[10px]">
@@ -968,19 +968,19 @@ export function TeacherAnalysisView({
         {/* 3 Main Teacher Earnings Metrics Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {/* Card: Teacher Earnings */}
-          <Card variant="secondary" className="bg-white dark:bg-primary-950/25 p-5">
+          <Card variant="secondary" className="bg-white dark:bg-primary-950/25 p-5 border-[#FED7AA]">
             <div className="flex justify-between items-center flex-wrap gap-2">
-              <span className="text-xs ui-eyebrow uppercase text-[#111111] dark:text-primary-300">
+              <span className="text-xs ui-eyebrow uppercase text-[#1F2937] dark:text-primary-300">
                 Total Earnings
               </span>
               <Badge variant="primary" className="text-[10px]">
                 Credited
               </Badge>
             </div>
-            <span className="kpi-number text-2xl sm:text-3xl text-[#6B45B8] dark:text-primary-300 mt-2 block">
+            <span className="kpi-number text-2xl sm:text-3xl text-[#EA580C] dark:text-primary-300 mt-2 block">
               {formatRupees(filteredData.totalTeacherEarningsPaise)}
             </span>
-            <p className="text-[11px] text-[#434343] mt-1 font-medium">
+            <p className="text-[11px] text-[#6B7280] mt-1 font-medium">
               Your earnings credited across selected filters
             </p>
           </Card>
@@ -988,17 +988,17 @@ export function TeacherAnalysisView({
           {/* Card: Paid Enrollments */}
           <Card variant="secondary" className="p-5">
             <div className="flex justify-between items-center">
-              <span className="text-xs ui-eyebrow uppercase text-[#434343]">
+              <span className="text-xs ui-eyebrow uppercase text-[#6B7280]">
                 Paid Enrollments
               </span>
               <Badge variant="outline" className="text-[10px]">
                 Orders
               </Badge>
             </div>
-            <span className="kpi-number text-2xl sm:text-3xl text-[#111111] dark:text-white mt-2 block">
+            <span className="kpi-number text-2xl sm:text-3xl text-[#1F2937] dark:text-white mt-2 block">
               {filteredData.windowEarnings.length}
             </span>
-            <p className="text-[11px] text-[#434343] mt-1 font-medium">
+            <p className="text-[11px] text-[#6B7280] mt-1 font-medium">
               Verified student purchases for your channels
             </p>
           </Card>
@@ -1006,14 +1006,14 @@ export function TeacherAnalysisView({
           {/* Card: Average Earning Per Enrollment */}
           <Card variant="secondary" className="p-5">
             <div className="flex justify-between items-center">
-              <span className="text-xs ui-eyebrow uppercase text-[#434343]">
+              <span className="text-xs ui-eyebrow uppercase text-[#6B7280]">
                 Avg. Earning / Sale
               </span>
               <Badge variant="secondary" className="text-[10px]">
                 Per Student
               </Badge>
             </div>
-            <span className="kpi-number text-2xl sm:text-3xl text-[#111111] dark:text-neutral-300 mt-2 block">
+            <span className="kpi-number text-2xl sm:text-3xl text-[#1F2937] dark:text-neutral-300 mt-2 block">
               {formatRupees(
                 filteredData.windowEarnings.length > 0
                   ? Math.round(
@@ -1023,7 +1023,7 @@ export function TeacherAnalysisView({
                   : 0
               )}
             </span>
-            <p className="text-[11px] text-[#434343] mt-1 font-medium">
+            <p className="text-[11px] text-[#6B7280] mt-1 font-medium">
               Average credited earning per enrollment
             </p>
           </Card>
@@ -1036,13 +1036,13 @@ export function TeacherAnalysisView({
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="card-title-fredoka text-lg text-[#111111] dark:text-white flex items-center gap-2">
+                  <h3 className="card-title-fredoka text-lg text-[#1F2937] dark:text-white flex items-center gap-2">
                     <span>Earnings Over Time</span>
-                    <span className="text-xs font-extrabold text-[#111111] bg-[#EEE8FF] dark:bg-primary-950/80 px-2 py-0.5 border border-[#EAE5F3]">
+                    <span className="text-xs font-extrabold text-[#C2410C] bg-[#FFEDD5] dark:bg-primary-950/80 px-2 py-0.5 rounded-lg border border-[#FED7AA]">
                       Daily
                     </span>
                   </h3>
-                  <p className="text-xs font-medium text-[#434343] mt-0.5">
+                  <p className="text-xs font-medium text-[#6B7280] mt-0.5">
                     Your credited earnings across selected date window
                   </p>
                 </div>
@@ -1069,8 +1069,8 @@ export function TeacherAnalysisView({
                   >
                     <defs>
                       <linearGradient id="revenueGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#10b981" stopOpacity="0.28" />
-                        <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
+                        <stop offset="0%" stopColor="#F97316" stopOpacity="0.28" />
+                        <stop offset="100%" stopColor="#F97316" stopOpacity="0.0" />
                       </linearGradient>
                     </defs>
 
@@ -1113,7 +1113,7 @@ export function TeacherAnalysisView({
                     <path
                       d={revenueChartData.linePathEarned}
                       fill="none"
-                      stroke="#059669"
+                      stroke="#EA580C"
                       strokeWidth="2.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -1127,7 +1127,7 @@ export function TeacherAnalysisView({
                           y1={revenueChartData.pad.top}
                           x2={revenueChartData.pointsEarned[hoveredRevenueIdx].x}
                           y2={revenueChartData.pad.top + revenueChartData.plotH}
-                          stroke="#059669"
+                          stroke="#C2410C"
                           strokeWidth="1.5"
                           strokeDasharray="3 3"
                         />
@@ -1152,7 +1152,7 @@ export function TeacherAnalysisView({
                             cx={pt.x}
                             cy={pt.y}
                             r={isHovered ? 5.5 : pt.value > 0 ? 3.5 : 2}
-                            fill={isHovered ? '#059669' : '#10b981'}
+                            fill={isHovered ? '#EA580C' : '#F97316'}
                             stroke="#ffffff"
                             strokeWidth={isHovered ? 2 : 1}
                             className="transition-all"
@@ -1197,10 +1197,10 @@ export function TeacherAnalysisView({
             <div className="space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
-                  <h3 className="card-title-fredoka text-lg text-[#111111] dark:text-white">
+                  <h3 className="card-title-fredoka text-lg text-[#1F2937] dark:text-white">
                     Earnings by Channel
                   </h3>
-                  <p className="text-xs font-medium text-[#434343] mt-0.5">
+                  <p className="text-xs font-medium text-[#6B7280] mt-0.5">
                     Your credited earnings distribution across channels
                   </p>
                 </div>
@@ -1211,7 +1211,7 @@ export function TeacherAnalysisView({
               </div>
 
               {filteredData.channelEarningsBreakdown.length === 0 ? (
-                <div className="py-10 text-center text-xs font-semibold text-[#434343] rounded-xl border border-dashed border-[#D6CEE8]">
+                <div className="py-10 text-center text-xs font-semibold text-[#6B7280] rounded-xl border border-dashed border-[#FED7AA] bg-[#FFF7ED]/50">
                   No channels match your current filter.
                 </div>
               ) : (
@@ -1224,17 +1224,17 @@ export function TeacherAnalysisView({
                     return (
                       <div key={item.channelId} className="space-y-1.5">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-extrabold text-[#111111] truncate max-w-[220px]">
+                          <span className="font-extrabold text-[#1F2937] truncate max-w-[220px]">
                             {item.channelName}
                           </span>
-                          <span className="font-mono font-black text-emerald-700">
+                          <span className="font-mono font-black text-[#EA580C]">
                             {formatRupees(item.earnedPaise)}{' '}
-                            <span className="text-[10px] font-bold text-[#434343]">({pct}%)</span>
+                            <span className="text-[10px] font-bold text-[#6B7280]">({pct}%)</span>
                           </span>
                         </div>
-                        <div className="w-full h-3 bg-white rounded-full border border-[#EAE5F3] overflow-hidden p-0.5">
+                        <div className="w-full h-3 bg-[#FFF7ED] rounded-full border border-[#FED7AA] overflow-hidden p-0.5">
                           <div
-                            className="h-full rounded-full bg-emerald-500 transition-all duration-500"
+                            className="h-full rounded-full bg-[#F97316] transition-all duration-500"
                             style={{ width: `${Math.max(item.earnedPaise > 0 ? 6 : 0, pct)}%` }}
                           />
                         </div>
@@ -1245,9 +1245,9 @@ export function TeacherAnalysisView({
               )}
             </div>
 
-            <div className="pt-3 border-t border-neutral-100 dark:border-white/10 flex items-center justify-between text-xs text-neutral-500">
+            <div className="pt-3 border-t border-[#E5E7EB] dark:border-white/10 flex items-center justify-between text-xs text-neutral-500">
               <span>Total Window Earnings:</span>
-              <span className="font-extrabold text-[#111111] dark:text-white">
+              <span className="font-extrabold text-[#1F2937] dark:text-white">
                 {formatRupees(filteredData.totalTeacherEarningsPaise)}
               </span>
             </div>
@@ -1258,30 +1258,30 @@ export function TeacherAnalysisView({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Card variant="secondary" className="p-4 sm:p-5 flex items-center justify-between">
             <div>
-              <span className="text-xs ui-eyebrow uppercase text-[#434343] block">
+              <span className="text-xs ui-eyebrow uppercase text-[#6B7280] block">
                 Pending Withdrawals
               </span>
               <span className="kpi-number text-xl sm:text-2xl text-amber-700 dark:text-amber-400 mt-1 block">
                 {formatRupees(filteredData.pendingWithdrawalsPaise)}
               </span>
-              <span className="text-[10px] font-semibold text-[#434343]">In-flight payout requests</span>
+              <span className="text-[10px] font-semibold text-[#6B7280]">In-flight payout requests</span>
             </div>
-            <div className="w-10 h-10 bg-amber-100 rounded-xl border border-[#EAE5F3] dark:bg-amber-950/80 text-amber-800 flex items-center justify-center">
+            <div className="w-10 h-10 bg-amber-100 rounded-xl border border-amber-200 dark:bg-amber-950/80 text-amber-800 flex items-center justify-center">
               <Clock className="w-5 h-5" />
             </div>
           </Card>
 
           <Card variant="secondary" className="p-4 sm:p-5 flex items-center justify-between">
             <div>
-              <span className="text-xs ui-eyebrow uppercase text-[#434343] block">
+              <span className="text-xs ui-eyebrow uppercase text-[#6B7280] block">
                 Completed Withdrawals
               </span>
               <span className="kpi-number text-xl sm:text-2xl text-emerald-700 dark:text-emerald-400 mt-1 block">
                 {formatRupees(filteredData.completedWithdrawalsPaise)}
               </span>
-              <span className="text-[10px] font-semibold text-[#434343]">Disbursed to your bank / UPI</span>
+              <span className="text-[10px] font-semibold text-[#6B7280]">Disbursed to your bank / UPI</span>
             </div>
-            <div className="w-10 h-10 bg-emerald-100 rounded-xl border border-[#EAE5F3] dark:bg-emerald-950/80 text-emerald-800 flex items-center justify-center">
+            <div className="w-10 h-10 bg-emerald-100 rounded-xl border border-emerald-200 dark:bg-emerald-950/80 text-emerald-800 flex items-center justify-center">
               <CheckCircle2 className="w-5 h-5" />
             </div>
           </Card>
@@ -1293,8 +1293,8 @@ export function TeacherAnalysisView({
       {/* ========================================================================= */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="section-heading-fredoka text-base uppercase tracking-wider text-[#111111] dark:text-white flex items-center gap-1.5">
-            <BookOpen className="w-4 h-4 text-[#6B45B8]" />
+          <h2 className="section-heading-fredoka text-base uppercase tracking-wider text-[#1F2937] dark:text-white flex items-center gap-1.5">
+            <BookOpen className="w-4 h-4 text-[#EA580C]" />
             <span>3. Curriculum &amp; Learning <span className="funky">Analytics</span></span>
           </h2>
           <Badge variant="outline" className="text-[10px]">
@@ -1305,37 +1305,37 @@ export function TeacherAnalysisView({
         {/* Learning Metrics Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Card variant="secondary" className="p-5">
-            <span className="text-xs ui-eyebrow uppercase text-[#434343] block">
+            <span className="text-xs ui-eyebrow uppercase text-[#6B7280] block">
               Overall Content Completion
             </span>
-            <span className="kpi-number text-3xl text-[#111111] dark:text-white mt-2 block">
+            <span className="kpi-number text-3xl text-[#1F2937] dark:text-white mt-2 block">
               {filteredData.pctCompleted}%
             </span>
-            <p className="text-[11px] text-[#434343] mt-1 font-medium">
+            <p className="text-[11px] text-[#6B7280] mt-1 font-medium">
               Aggregated across enrolled active students
             </p>
           </Card>
 
           <Card variant="secondary" className="p-5">
-            <span className="text-xs ui-eyebrow uppercase text-[#434343] block">
+            <span className="text-xs ui-eyebrow uppercase text-[#6B7280] block">
               Lessons Completed
             </span>
-            <span className="kpi-number text-3xl text-[#111111] dark:text-white mt-2 block">
+            <span className="kpi-number text-3xl text-[#1F2937] dark:text-white mt-2 block">
               {filteredData.completedCount}
             </span>
-            <p className="text-[11px] text-[#434343] mt-1 font-medium">
+            <p className="text-[11px] text-[#6B7280] mt-1 font-medium">
               out of {filteredData.totalContentItems} uploaded curriculum items
             </p>
           </Card>
 
           <Card variant="secondary" className="p-5">
-            <span className="text-xs ui-eyebrow uppercase text-[#434343] block">
+            <span className="text-xs ui-eyebrow uppercase text-[#6B7280] block">
               Avg Assessment Score
             </span>
-            <span className="kpi-number text-3xl text-[#111111] dark:text-white mt-2 block">
+            <span className="kpi-number text-3xl text-[#1F2937] dark:text-white mt-2 block">
               {filteredData.avgQuizScore !== null ? `${filteredData.avgQuizScore}%` : 'N/A'}
             </span>
-            <p className="text-[11px] text-[#434343] mt-1 font-medium">
+            <p className="text-[11px] text-[#6B7280] mt-1 font-medium">
               {filteredData.avgQuizScore !== null
                 ? 'Recorded across evaluated quizzes'
                 : 'No quiz attempts recorded yet'}
@@ -1347,13 +1347,13 @@ export function TeacherAnalysisView({
         {filteredData.totalContentItems === 0 ? (
           <Card className="neo-container p-10 text-center">
             <div className="max-w-md mx-auto space-y-3">
-              <div className="w-12 h-12 bg-[#EEE8FF] rounded-xl border border-[#EAE5F3] dark:bg-neutral-800 text-[#111111] flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 bg-[#FFEDD5] rounded-xl border border-[#FED7AA] dark:bg-neutral-800 text-[#EA580C] flex items-center justify-center mx-auto">
                 <BookOpen className="w-6 h-6" />
               </div>
-              <h3 className="card-title-fredoka text-xl text-[#111111] dark:text-white">
+              <h3 className="card-title-fredoka text-xl text-[#1F2937] dark:text-white">
                 No curriculum content uploaded yet
               </h3>
-              <p className="text-xs font-medium text-[#434343] leading-relaxed">
+              <p className="text-xs font-medium text-[#6B7280] leading-relaxed">
                 Upload video lessons, quizzes, and homework in your classroom channel to start tracking real-time student completion rates.
               </p>
             </div>
@@ -1365,10 +1365,10 @@ export function TeacherAnalysisView({
               <div>
                 <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                   <div>
-                    <h3 className="card-title-fredoka text-lg text-[#111111] dark:text-white">
+                    <h3 className="card-title-fredoka text-lg text-[#1F2937] dark:text-white">
                       Content Completion Distribution
                     </h3>
-                    <p className="text-xs font-medium text-[#434343] mt-0.5">
+                    <p className="text-xs font-medium text-[#6B7280] mt-0.5">
                       Learner progress ratio across syllabus materials
                     </p>
                   </div>
@@ -1440,10 +1440,10 @@ export function TeacherAnalysisView({
 
                     {/* Center Text */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="kpi-number text-xl text-[#111111] dark:text-white">
+                      <span className="kpi-number text-xl text-[#1F2937] dark:text-white">
                         {donutData.pComp}%
                       </span>
-                      <span className="text-[10px] uppercase font-bold text-[#434343]">
+                      <span className="text-[10px] uppercase font-bold text-[#6B7280]">
                         Covered
                       </span>
                     </div>
@@ -1451,10 +1451,10 @@ export function TeacherAnalysisView({
 
                   {/* Donut Legend */}
                   <div className="space-y-2.5 w-full max-w-xs">
-                    <div className="flex items-center justify-between p-2 bg-white dark:bg-emerald-950/40 rounded-xl border border-[#EAE5F3]">
+                    <div className="flex items-center justify-between p-2 bg-white dark:bg-emerald-950/40 rounded-xl border border-[#E5E7EB]">
                       <div className="flex items-center gap-2">
-                        <span className="w-3 h-3 bg-emerald-500 border border-[#EAE5F3] shrink-0" />
-                        <span className="text-xs font-extrabold text-[#111111] dark:text-neutral-200">
+                        <span className="w-3 h-3 rounded-sm bg-emerald-500 border border-emerald-600/20 shrink-0" />
+                        <span className="text-xs font-extrabold text-[#1F2937] dark:text-neutral-200">
                           Completed
                         </span>
                       </div>
@@ -1463,10 +1463,10 @@ export function TeacherAnalysisView({
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between p-2 bg-white dark:bg-amber-950/40 rounded-xl border border-[#EAE5F3]">
+                    <div className="flex items-center justify-between p-2 bg-white dark:bg-amber-950/40 rounded-xl border border-[#E5E7EB]">
                       <div className="flex items-center gap-2">
-                        <span className="w-3 h-3 bg-amber-500 border border-[#EAE5F3] shrink-0" />
-                        <span className="text-xs font-extrabold text-[#111111] dark:text-neutral-200">
+                        <span className="w-3 h-3 rounded-sm bg-amber-500 border border-amber-600/20 shrink-0" />
+                        <span className="text-xs font-extrabold text-[#1F2937] dark:text-neutral-200">
                           In Progress
                         </span>
                       </div>
@@ -1475,14 +1475,14 @@ export function TeacherAnalysisView({
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between p-2 bg-white dark:bg-neutral-800/60 rounded-xl border border-[#EAE5F3]">
+                    <div className="flex items-center justify-between p-2 bg-white dark:bg-neutral-800/60 rounded-xl border border-[#E5E7EB]">
                       <div className="flex items-center gap-2">
-                        <span className="w-3 h-3 bg-neutral-400 border border-[#EAE5F3] shrink-0" />
-                        <span className="text-xs font-extrabold text-[#111111] dark:text-neutral-200">
+                        <span className="w-3 h-3 rounded-sm bg-neutral-400 border border-neutral-500/20 shrink-0" />
+                        <span className="text-xs font-extrabold text-[#1F2937] dark:text-neutral-200">
                           Remaining
                         </span>
                       </div>
-                      <span className="text-xs font-black text-[#434343] dark:text-neutral-400">
+                      <span className="text-xs font-black text-[#6B7280] dark:text-neutral-400">
                         {filteredData.remainingCount} ({donutData.pRem}%)
                       </span>
                     </div>
@@ -1490,7 +1490,7 @@ export function TeacherAnalysisView({
                 </div>
               </div>
 
-              <p className="text-[11px] font-medium text-[#434343] pt-3 border-t border-[#EDE8F6] dark:border-white/10">
+              <p className="text-[11px] font-medium text-[#6B7280] pt-3 border-t border-[#E5E7EB] dark:border-white/10">
                 Calculated in real-time from active student lesson watch times and test submissions.
               </p>
             </Card>
@@ -1500,10 +1500,10 @@ export function TeacherAnalysisView({
               <div>
                 <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                   <div>
-                    <h3 className="card-title-fredoka text-lg text-[#111111] dark:text-white">
+                    <h3 className="card-title-fredoka text-lg text-[#1F2937] dark:text-white">
                       Subject-Wise Completion
                     </h3>
-                    <p className="text-xs font-medium text-[#434343] mt-0.5">
+                    <p className="text-xs font-medium text-[#6B7280] mt-0.5">
                       Student syllabus coverage categorized per subject
                     </p>
                   </div>
@@ -1513,7 +1513,7 @@ export function TeacherAnalysisView({
                 </div>
 
                 {Object.keys(filteredData.subjectWise).length === 0 ? (
-                  <div className="py-12 text-center font-bold text-[#434343] text-xs">
+                  <div className="py-12 text-center font-bold text-[#6B7280] text-xs">
                     No subject progress recorded for current filters.
                   </div>
                 ) : (
@@ -1521,14 +1521,14 @@ export function TeacherAnalysisView({
                     {Object.entries(filteredData.subjectWise).map(([subj, data]) => (
                       <div key={subj} className="space-y-1.5">
                         <div className="flex justify-between text-xs font-extrabold">
-                          <span className="card-title-fredoka text-[#111111] dark:text-white">{subj}</span>
-                          <span className="text-[#6B45B8] dark:text-primary-400 font-black">
+                          <span className="card-title-fredoka text-[#1F2937] dark:text-white">{subj}</span>
+                          <span className="text-[#EA580C] dark:text-primary-400 font-black">
                             {data.completedItems} / {data.totalItems} ({data.pct}%)
                           </span>
                         </div>
-                        <div className="w-full h-2.5 bg-[#FAF8FF] border border-[#EAE5F3] dark:bg-neutral-800 overflow-hidden">
+                        <div className="w-full h-2.5 bg-[#FFF7ED] border border-[#FED7AA] rounded-full dark:bg-neutral-800 overflow-hidden">
                           <div
-                            className="h-full bg-[#9677D9] transition-all duration-500"
+                            className="h-full bg-[#F97316] rounded-full transition-all duration-500"
                             style={{ width: `${Math.min(100, data.pct)}%` }}
                           />
                         </div>
@@ -1538,9 +1538,9 @@ export function TeacherAnalysisView({
                 )}
               </div>
 
-              <div className="pt-3 border-t border-[#EDE8F6] dark:border-white/10 flex items-center justify-between text-xs font-bold text-[#434343]">
+              <div className="pt-3 border-t border-[#E5E7EB] dark:border-white/10 flex items-center justify-between text-xs font-bold text-[#6B7280]">
                 <span>Active Subjects Monitored:</span>
-                <span className="kpi-number text-[#111111] dark:text-white">
+                <span className="kpi-number text-[#1F2937] dark:text-white">
                   {Object.keys(filteredData.subjectWise).length}
                 </span>
               </div>

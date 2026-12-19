@@ -5,14 +5,14 @@ import { Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export function FinalCTASection() {
   return (
-    <section className="py-20 bg-[#EDEEF0] dark:bg-neutral-950 border-t border-[#EDE8F6] dark:border-white/10 transition-colors">
+    <section className="py-20 bg-[#FFF7ED] dark:bg-neutral-950 border-t border-[#E5E7EB] dark:border-white/10 transition-colors">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
-        <div className="landing-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#EAE5F3] bg-[#EEE8FF] dark:bg-primary-950/80 dark:border-primary-700 text-[#111111] dark:text-primary-300 text-xs uppercase tracking-wider shadow-sm">
-          <Sparkles className="w-4 h-4 text-[#111111] dark:text-primary-400" />
+        <div className="landing-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#FED7AA] bg-white dark:bg-primary-950/80 dark:border-primary-700 text-[#EA580C] dark:text-primary-300 text-xs uppercase tracking-wider shadow-sm">
+          <Sparkles className="w-4 h-4 text-[#F97316] dark:text-primary-400" />
           <span>Transform Your Academic Performance</span>
         </div>
 
-        <h2 className="text-[#111111] dark:text-white max-w-2xl mx-auto">
+        <h2 className="text-[#1F2937] dark:text-white max-w-2xl mx-auto">
           Ready to get <span className="funky">started?</span>
         </h2>
 

@@ -66,11 +66,11 @@ export function LearningAnalysisCharts({
       {/* Chart 1: Donut Chart - Completed vs Pending */}
       <div className="neo-container p-6 flex flex-col justify-between space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="card-title-fredoka text-sm uppercase tracking-wider text-[#111111] flex items-center gap-2">
-            <PieChart className="w-4 h-4 text-[#9677D9]" />
+          <h3 className="card-title-fredoka text-sm uppercase tracking-wider text-[#1F2937] flex items-center gap-2">
+            <PieChart className="w-4 h-4 text-[#F97316]" />
             <span>Completion Ratio</span>
           </h3>
-          <span className="text-[11px] font-ui font-semibold px-2.5 py-0.5 rounded-full bg-[#F5F0FF] text-[#9677D9] border border-[#E3D8FF]">
+          <span className="text-[11px] font-ui font-semibold px-2.5 py-0.5 rounded-full bg-[#FFF7ED] text-[#EA580C] border border-[#FED7AA]">
             Donut Chart
           </span>
         </div>
@@ -83,7 +83,7 @@ export function LearningAnalysisCharts({
                 cx="55"
                 cy="55"
                 r={r}
-                className="stroke-[#F5F0FF]"
+                className="stroke-[#FFEDD5]"
                 strokeWidth="11"
                 fill="transparent"
               />
@@ -91,7 +91,7 @@ export function LearningAnalysisCharts({
                 cx="55"
                 cy="55"
                 r={r}
-                className="stroke-[#9677D9] transition-all duration-700 ease-out"
+                className="stroke-[#F97316] transition-all duration-700 ease-out"
                 strokeWidth="11"
                 strokeDasharray={circ}
                 strokeDashoffset={offset}
@@ -100,24 +100,24 @@ export function LearningAnalysisCharts({
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="kpi-number text-2xl text-[#241742] leading-none">
+              <span className="kpi-number text-2xl text-[#1F2937] leading-none">
                 {clampedPct}%
               </span>
-              <span className="text-[10px] text-[#564878] font-medium mt-1">Completed</span>
+              <span className="text-[10px] text-[#6B7280] font-medium mt-1">Completed</span>
             </div>
           </div>
         </div>
 
         <div className="flex items-center justify-around text-xs pt-2 border-t border-[#E5E7EB]">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#9677D9]" />
-            <span className="text-[#564878] font-medium">Done:</span>
-            <span className="font-bold text-[#241742]">{completedUnits}</span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F97316]" />
+            <span className="text-[#6B7280] font-medium">Done:</span>
+            <span className="font-bold text-[#1F2937]">{completedUnits}</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E3D8FF]" />
-            <span className="text-[#564878] font-medium">Pending:</span>
-            <span className="font-bold text-[#241742]">{pendingUnits}</span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FED7AA]" />
+            <span className="text-[#6B7280] font-medium">Pending:</span>
+            <span className="font-bold text-[#1F2937]">{pendingUnits}</span>
           </div>
         </div>
       </div>
@@ -125,11 +125,11 @@ export function LearningAnalysisCharts({
       {/* Chart 2: Subject / Course Mastery Horizontal Bar Chart */}
       <div className="neo-container p-6 flex flex-col justify-between space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="card-title-fredoka text-sm uppercase tracking-wider text-[#111111] flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-[#9677D9]" />
+          <h3 className="card-title-fredoka text-sm uppercase tracking-wider text-[#1F2937] flex items-center gap-2">
+            <BarChart3 className="w-4 h-4 text-[#F97316]" />
             <span>{barTitle}</span>
           </h3>
-          <span className="text-[11px] font-ui font-semibold px-2.5 py-0.5 rounded-full bg-[#F5F0FF] text-[#9677D9] border border-[#E3D8FF]">
+          <span className="text-[11px] font-ui font-semibold px-2.5 py-0.5 rounded-full bg-[#FFF7ED] text-[#EA580C] border border-[#FED7AA]">
             Bar Chart
           </span>
         </div>
@@ -139,7 +139,7 @@ export function LearningAnalysisCharts({
             barItems.slice(0, 4).map((item) => (
               <div key={item.key} className="space-y-1">
                 <div className="flex justify-between items-center text-xs font-semibold gap-2">
-                  <span className="text-[#241742] truncate max-w-[160px]">
+                  <span className="text-[#1F2937] truncate max-w-[160px]">
                     {item.label}
                     {item.tagText && (
                       <span className="ml-1.5 text-[10px] font-bold text-amber-700">
@@ -147,11 +147,11 @@ export function LearningAnalysisCharts({
                       </span>
                     )}
                   </span>
-                  <span className="text-[#9677D9] font-bold shrink-0">{item.percentage}%</span>
+                  <span className="text-[#EA580C] font-bold shrink-0">{item.percentage}%</span>
                 </div>
-                <div className="w-full h-2.5 bg-[#F5F0FF] rounded-full overflow-hidden border border-[#E3D8FF]">
+                <div className="w-full h-2.5 bg-[#FFF7ED] rounded-full overflow-hidden border border-[#FED7AA]">
                   <div
-                    className="h-full bg-gradient-to-r from-[#B08CFF] via-[#A281EA] to-[#9677D9] rounded-full transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] rounded-full transition-all duration-500"
                     style={{
                       width: `${Math.max(item.percentage, item.hasItems ? 4 : 0)}%`,
                     }}
@@ -161,13 +161,13 @@ export function LearningAnalysisCharts({
             ))
           ) : (
             <div className="py-6 text-center space-y-2">
-              <p className="text-xs text-[#564878] font-medium">{barEmptyText}</p>
+              <p className="text-xs text-[#6B7280] font-medium">{barEmptyText}</p>
               {barEmptyAction}
             </div>
           )}
         </div>
 
-        <p className="text-[11px] text-[#564878] pt-2 border-t border-[#E5E7EB] text-center">
+        <p className="text-[11px] text-[#6B7280] pt-2 border-t border-[#E5E7EB] text-center">
           {barFooterText}
         </p>
       </div>
@@ -175,8 +175,8 @@ export function LearningAnalysisCharts({
       {/* Chart 3: Weekly Progress Trend Line Graph */}
       <div className="neo-container p-6 flex flex-col justify-between space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="card-title-fredoka text-sm uppercase tracking-wider text-[#111111] flex items-center gap-2">
-            <Activity className="w-4 h-4 text-[#9677D9]" />
+          <h3 className="card-title-fredoka text-sm uppercase tracking-wider text-[#1F2937] flex items-center gap-2">
+            <Activity className="w-4 h-4 text-[#F97316]" />
             <span>Pace &amp; Consistency</span>
           </h3>
           <span className="text-[11px] font-ui font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -190,19 +190,19 @@ export function LearningAnalysisCharts({
             <>
               <svg className="w-full h-32 overflow-visible" viewBox="0 0 300 120">
                 <defs>
-                  <linearGradient id={`lavenderTrendGrad-${gradientId}`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#9677D9" stopOpacity="0.26" />
-                    <stop offset="100%" stopColor="#B08CFF" stopOpacity="0.0" />
+                  <linearGradient id={`orangeTrendGrad-${gradientId}`} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#F97316" stopOpacity="0.25" />
+                    <stop offset="100%" stopColor="#FB923C" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
                 <line x1="0" y1="30" x2="300" y2="30" stroke="#E5E7EB" strokeDasharray="3 3" />
                 <line x1="0" y1="70" x2="300" y2="70" stroke="#E5E7EB" strokeDasharray="3 3" />
                 <line x1="0" y1="110" x2="300" y2="110" stroke="#D1D5DB" />
-                <polygon points={areaStr} fill={`url(#lavenderTrendGrad-${gradientId})`} />
+                <polygon points={areaStr} fill={`url(#orangeTrendGrad-${gradientId})`} />
                 <polyline
                   points={polylineStr}
                   fill="none"
-                  stroke="#9677D9"
+                  stroke="#F97316"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -213,17 +213,17 @@ export function LearningAnalysisCharts({
                     cx={pt.x}
                     cy={pt.y}
                     r={idx === svgPoints.length - 1 ? 5 : 4}
-                    fill={idx === svgPoints.length - 1 ? '#B08CFF' : '#9677D9'}
+                    fill={idx === svgPoints.length - 1 ? '#FB923C' : '#F97316'}
                     stroke="#FFFFFF"
                     strokeWidth="2"
                   />
                 ))}
               </svg>
-              <div className="flex justify-between text-[10px] text-[#564878] font-medium pt-1">
+              <div className="flex justify-between text-[10px] text-[#6B7280] font-medium pt-1">
                 {svgPoints.map((pt, idx) => (
                   <span
                     key={pt.label}
-                    className={idx === svgPoints.length - 1 ? 'text-[#241742] font-bold' : ''}
+                    className={idx === svgPoints.length - 1 ? 'text-[#1F2937] font-bold' : ''}
                   >
                     {pt.label}
                   </span>
@@ -235,22 +235,22 @@ export function LearningAnalysisCharts({
               <svg className="w-full h-32 overflow-visible" viewBox="0 0 300 120">
                 <line x1="0" y1="30" x2="300" y2="30" stroke="#E5E7EB" strokeDasharray="3 3" />
                 <line x1="0" y1="70" x2="300" y2="70" stroke="#E5E7EB" strokeDasharray="3 3" />
-                <line x1="15" y1="110" x2="285" y2="110" stroke="#DCCFFF" strokeWidth="3" strokeLinecap="round" />
+                <line x1="15" y1="110" x2="285" y2="110" stroke="#FED7AA" strokeWidth="3" strokeLinecap="round" />
               </svg>
-              <div className="flex justify-between text-[10px] text-[#564878] font-medium pt-1">
+              <div className="flex justify-between text-[10px] text-[#6B7280] font-medium pt-1">
                 <span>Wk 1</span>
                 <span>Wk 2</span>
                 <span>Wk 3</span>
                 <span>Wk 4</span>
                 <span>Wk 5</span>
-                <span className="text-[#241742] font-bold">Current</span>
+                <span className="text-[#1F2937] font-bold">Current</span>
               </div>
             </>
           )}
         </div>
 
-        <p className="text-[11px] text-[#564878] font-medium pt-2 border-t border-[#E5E7EB] text-center flex items-center justify-center gap-1">
-          <TrendingUp className="w-3.5 h-3.5 text-[#9677D9]" />
+        <p className="text-[11px] text-[#6B7280] font-medium pt-2 border-t border-[#E5E7EB] text-center flex items-center justify-center gap-1">
+          <TrendingUp className="w-3.5 h-3.5 text-[#F97316]" />
           <span>{svgPoints.length > 0 ? trendFooterText : trendEmptyFooterText}</span>
         </p>
       </div>

@@ -115,14 +115,14 @@ export function HomeworkCreationModal({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl w-full p-0">
-        <DialogHeader className="p-6 pb-4 border-b border-[#EDE8F6] dark:border-white/10 bg-white dark:bg-neutral-900">
+        <DialogHeader className="p-6 pb-4 border-b border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-neutral-900">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 bg-amber-100 rounded-xl border border-[#EAE5F3] dark:bg-amber-950/60 text-[#111111] dark:text-amber-400 flex items-center justify-center">
+              <div className="w-10 h-10 bg-[#FFEDD5] rounded-xl border border-[#FED7AA] dark:bg-amber-950/60 text-[#EA580C] dark:text-amber-400 flex items-center justify-center">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <DialogTitle className="card-title-fredoka text-xl text-[#111111] dark:text-white">
+                <DialogTitle className="card-title-fredoka text-xl text-[#1F2937] dark:text-white">
                   Assign Unit Homework
                 </DialogTitle>
                 <p className="font-subheading text-xs font-medium text-[#475569]">
@@ -135,23 +135,23 @@ export function HomeworkCreationModal({
 
         <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
           {/* Inherited Academic Context Bar */}
-          <div className="flex flex-wrap items-center gap-2 p-3 bg-white dark:bg-emerald-950/30 rounded-xl border border-[#EAE5F3] dark:border-emerald-900/40 text-xs font-bold text-[#111111] dark:text-neutral-300">
+          <div className="flex flex-wrap items-center gap-2 p-3 bg-white dark:bg-emerald-950/30 rounded-xl border border-[#E5E7EB] dark:border-emerald-900/40 text-xs font-bold text-[#1F2937] dark:text-neutral-300">
             <GraduationCap className="w-4 h-4 text-emerald-700 shrink-0" />
             <Badge variant="secondary" className="text-xs font-bold">
               {className}
             </Badge>
-            <span className="text-[#434343]">•</span>
+            <span className="text-[#6B7280]">•</span>
             <Badge variant="success" className="text-xs font-bold">
               {subjectName}
             </Badge>
-            <span className="text-[#434343]">•</span>
-            <span className="card-title-fredoka text-[#111111] dark:text-white truncate max-w-xs">
+            <span className="text-[#6B7280]">•</span>
+            <span className="card-title-fredoka text-[#1F2937] dark:text-white truncate max-w-xs">
               {unitTitle}
             </span>
           </div>
 
           {errorMsg && (
-            <div className="p-3.5 bg-red-50 dark:bg-red-950/30 rounded-xl border border-[#EAE5F3] flex items-start gap-2.5 text-red-800 dark:text-red-400 text-xs font-bold">
+            <div className="p-3.5 bg-red-50 dark:bg-red-950/30 rounded-xl border border-red-200 flex items-start gap-2.5 text-red-800 dark:text-red-400 text-xs font-bold">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="flex-1">{errorMsg}</div>
             </div>
@@ -159,7 +159,7 @@ export function HomeworkCreationModal({
 
           {/* Title */}
           <div className="space-y-1.5">
-            <Label htmlFor="hwTitle" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
+            <Label htmlFor="hwTitle" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300">
               Homework Title <span className="text-red-600">*</span>
             </Label>
             <Input
@@ -173,7 +173,7 @@ export function HomeworkCreationModal({
 
           {/* Instructions */}
           <div className="space-y-1.5">
-            <Label htmlFor="hwInstructions" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
+            <Label htmlFor="hwInstructions" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300">
               Instructions <span className="text-red-600">*</span>
             </Label>
             <Textarea
@@ -188,7 +188,7 @@ export function HomeworkCreationModal({
 
           {/* Tasks & Questions */}
           <div className="space-y-1.5">
-            <Label htmlFor="hwTasks" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
+            <Label htmlFor="hwTasks" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300">
               Specific Tasks / Questions (Optional)
             </Label>
             <Textarea
@@ -204,8 +204,8 @@ export function HomeworkCreationModal({
           {/* Marks & Due Date */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label htmlFor="hwMarks" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#111111] dark:text-neutral-300 flex items-center gap-1.5">
-                <Award className="w-3.5 h-3.5 text-[#111111]" />
+              <Label htmlFor="hwMarks" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300 flex items-center gap-1.5">
+                <Award className="w-3.5 h-3.5 text-[#F97316]" />
                 Total Marks
               </Label>
               <Input
@@ -219,8 +219,8 @@ export function HomeworkCreationModal({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="hwDueDate" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#111111] dark:text-neutral-300 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#111111]" />
+              <Label htmlFor="hwDueDate" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300 flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#F97316]" />
                 Due Date
               </Label>
               <Input
@@ -235,8 +235,8 @@ export function HomeworkCreationModal({
 
           {/* Optional Attachment */}
           <div className="space-y-1.5">
-            <Label htmlFor="hwAttachment" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#111111] dark:text-neutral-300 flex items-center gap-1.5">
-              <Paperclip className="w-3.5 h-3.5 text-[#111111]" />
+            <Label htmlFor="hwAttachment" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300 flex items-center gap-1.5">
+              <Paperclip className="w-3.5 h-3.5 text-[#F97316]" />
               Attachment URL or Worksheet Link (Optional)
             </Label>
             <Input
@@ -249,7 +249,7 @@ export function HomeworkCreationModal({
           </div>
         </div>
 
-        <DialogFooter className="p-6 pt-4 border-t border-[#EDE8F6] dark:border-white/10 flex items-center justify-between sm:justify-between bg-white dark:bg-neutral-900">
+        <DialogFooter className="p-6 pt-4 border-t border-[#E5E7EB] dark:border-white/10 flex items-center justify-between sm:justify-between bg-white dark:bg-neutral-900">
           <Button
             type="button"
             variant="ghost"

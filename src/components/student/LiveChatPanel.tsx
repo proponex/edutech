@@ -166,9 +166,9 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
   if (session.status === 'ended' || session.status === 'errored') {
     return (
       <div className="flex flex-col h-full bg-white dark:bg-neutral-900">
-        <div className="px-4 py-3 border-b border-[#EDE8F6] dark:border-white/25 bg-white dark:bg-neutral-900 flex items-center gap-2">
-          <MessageSquare className="w-4 h-4 text-[#111111] dark:text-neutral-300" />
-          <span className="ui-eyebrow text-sm uppercase tracking-wider text-[#111111] dark:text-white">Live Chat</span>
+        <div className="px-4 py-3 border-b border-[#E5E7EB] dark:border-white/25 bg-white dark:bg-neutral-900 flex items-center gap-2">
+          <MessageSquare className="w-4 h-4 text-[#F97316] dark:text-primary-400" />
+          <span className="ui-eyebrow text-sm uppercase tracking-wider text-[#1F2937] dark:text-white">Live Chat</span>
         </div>
         <div className="flex-1 overflow-y-auto px-3 py-2 space-y-2">
           {messages.map((msg) => (
@@ -176,7 +176,7 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
           ))}
           <div ref={messagesEndRef} />
         </div>
-        <div className="p-3 border-t border-[#EDE8F6] dark:border-white/25 text-center text-xs font-medium text-[#434343] dark:text-neutral-400 bg-white dark:bg-neutral-900/50">
+        <div className="p-3 border-t border-[#E5E7EB] dark:border-white/25 text-center text-xs font-medium text-[#6B7280] dark:text-neutral-400 bg-white dark:bg-neutral-900/50">
           Session has ended. Chat is now read-only.
         </div>
       </div>
@@ -186,14 +186,14 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
   return (
     <div className="flex flex-col h-full bg-white dark:bg-neutral-900">
       {/* Header */}
-      <div className="px-4 py-3 border-b border-[#EDE8F6] dark:border-white/25 bg-white dark:bg-neutral-900 flex items-center justify-between">
+      <div className="px-4 py-3 border-b border-[#E5E7EB] dark:border-white/25 bg-white dark:bg-neutral-900 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <MessageSquare className="w-4 h-4 text-[#111111] dark:text-neutral-300" />
-          <span className="ui-eyebrow text-sm uppercase tracking-wider text-[#111111] dark:text-white">Live Chat</span>
-          <span className="text-xs text-[#434343] dark:text-neutral-400 font-bold">({messages.length})</span>
+          <MessageSquare className="w-4 h-4 text-[#F97316] dark:text-primary-400" />
+          <span className="ui-eyebrow text-sm uppercase tracking-wider text-[#1F2937] dark:text-white">Live Chat</span>
+          <span className="text-xs text-[#6B7280] dark:text-neutral-400 font-bold">({messages.length})</span>
         </div>
         {!chatEnabled && (
-          <span className="text-xs text-[#434343] dark:text-neutral-400 font-bold uppercase tracking-wider">Disabled</span>
+          <span className="text-xs text-[#6B7280] dark:text-neutral-400 font-bold uppercase tracking-wider">Disabled</span>
         )}
       </div>
 
@@ -232,7 +232,7 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
       )}
 
       {/* Input */}
-      <form onSubmit={handleSend} className="p-3 border-t border-[#EDE8F6] dark:border-white/25 flex gap-2 bg-white dark:bg-neutral-900">
+      <form onSubmit={handleSend} className="p-3 border-t border-[#E5E7EB] dark:border-white/25 flex gap-2 bg-white dark:bg-neutral-900">
         <Input
           ref={inputRef}
           value={messageText}
@@ -286,12 +286,12 @@ function MessageBubble({
     <div className={`flex gap-2 ${isOwn ? 'flex-row-reverse' : ''}`}>
       {/* Avatar */}
       <div
-        className={`w-7 h-7 rounded-lg flex items-center justify-center text-[11px] ui-eyebrow border border-[#EAE5F3] shrink-0 ${
+        className={`w-7 h-7 rounded-lg flex items-center justify-center text-[11px] ui-eyebrow border shrink-0 ${
           isTeacher
-            ? 'bg-[#9677D9] text-white'
+            ? 'bg-[#F97316] border-[#EA580C] text-white'
             : isOwn
-            ? 'bg-[#111111] text-white'
-            : 'bg-[#FAF8FF] dark:bg-neutral-700 text-[#111111] dark:text-neutral-200'
+            ? 'bg-[#1F2937] border-[#1F2937] text-white'
+            : 'bg-[#FFF7ED] border-[#E5E7EB] dark:bg-neutral-700 text-[#1F2937] dark:text-neutral-200'
         }`}
       >
         {initials}
@@ -302,20 +302,20 @@ function MessageBubble({
         {!isOwn && (
           <span
             className={`text-[10px] font-bold mb-0.5 ${
-              isTeacher ? 'text-[#6B45B8] dark:text-primary-400' : 'text-[#434343] dark:text-neutral-400'
+              isTeacher ? 'text-[#EA580C] dark:text-primary-400' : 'text-[#6B7280] dark:text-neutral-400'
             }`}
           >
             {senderName}
-            {isTeacher && <span className="ml-1 px-1 py-0 rounded bg-[#EEE8FF] border border-[#EAE5F3] text-[#111111] text-[9px] font-black uppercase">Teacher</span>}
+            {isTeacher && <span className="ml-1 px-1 py-0 rounded bg-[#FFEDD5] border border-[#FED7AA] text-[#9A3412] text-[9px] font-black uppercase">Teacher</span>}
           </span>
         )}
         <div
-          className={`px-3 py-1.5 rounded-xl text-sm leading-relaxed break-words border border-[#EAE5F3] ${
+          className={`px-3 py-1.5 rounded-xl text-sm leading-relaxed break-words border ${
             isOwn
-              ? 'bg-[#111111] text-white shadow-xs'
+              ? 'bg-[#1F2937] border-[#1F2937] text-white shadow-xs'
               : isTeacher
-              ? 'bg-[#EEE8FF] dark:bg-primary-950/40 text-[#111111] dark:text-primary-100 shadow-xs'
-              : 'bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-200'
+              ? 'bg-[#FFF7ED] border-[#FED7AA] dark:bg-primary-950/40 text-[#1F2937] dark:text-primary-100 shadow-xs'
+              : 'bg-white border-[#E5E7EB] dark:bg-neutral-800 text-[#1F2937] dark:text-neutral-200'
           }`}
         >
           {msg.message}

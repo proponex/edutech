@@ -47,19 +47,19 @@ function TeacherMonetizationContent() {
       <div className="min-h-screen dashboard-background flex flex-col">
         <Header />
         <div className="flex-1 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 text-[#9677D9] animate-spin" />
+          <Loader2 className="w-8 h-8 text-[#F97316] animate-spin" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen dashboard-background flex flex-col text-[#111111] dark:text-neutral-100">
+    <div className="min-h-screen dashboard-background flex flex-col text-[#1F2937] dark:text-neutral-100">
       <Header />
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <Link
           href="/teacher"
-          className="inline-flex items-center gap-1.5 text-xs ui-eyebrow uppercase tracking-wider text-[#434343] hover:text-[#111111] dark:hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs ui-eyebrow uppercase tracking-wider text-[#6B7280] hover:text-[#EA580C] dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
           <span>Back to Teacher Dashboard</span>
@@ -78,7 +78,7 @@ export default function TeacherMonetizationPage() {
         <div className="min-h-screen dashboard-background flex flex-col">
           <Header />
           <div className="flex-1 flex items-center justify-center">
-            <Loader2 className="w-8 h-8 text-[#9677D9] animate-spin" />
+            <Loader2 className="w-8 h-8 text-[#F97316] animate-spin" />
           </div>
         </div>
       }

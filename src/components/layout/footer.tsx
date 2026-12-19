@@ -73,25 +73,25 @@ const FOOTER_CONFIG = {
 } as const;
 
 /**
- * Multi-layered vector wave backdrop giving each dashboard and landing footer
- * a bespoke architectural silhouette without external textures or blur blobs.
+ * Multi-layered vector wave backdrop in layered neutral shades of grey
+ * giving each dashboard and landing footer a cohesive architectural silhouette.
  */
-function FooterWaveBackdrop({ isDashboardPurple }: { isDashboardPurple: boolean }) {
-  if (isDashboardPurple) {
+function FooterWaveBackdrop({ isDashboardSurface }: { isDashboardSurface: boolean }) {
+  if (isDashboardSurface) {
     return (
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden rounded-none select-none"
         style={{
           background:
-            'linear-gradient(125deg, #270A63 0%, #3E1594 34%, #5723C5 66%, #1E074D 100%)',
+            'linear-gradient(125deg, #2A2A2A 0%, #303030 40%, #363636 74%, #242424 100%)',
         }}
       >
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 46% 85% at 14% 6%, rgba(145, 92, 255, 0.48) 0%, rgba(145, 92, 255, 0) 70%), radial-gradient(ellipse 44% 85% at 86% 6%, rgba(138, 80, 255, 0.42) 0%, rgba(138, 80, 255, 0) 72%)',
+              'radial-gradient(ellipse 46% 85% at 14% 6%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 70%), radial-gradient(ellipse 44% 85% at 86% 6%, rgba(212, 212, 212, 0.05) 0%, rgba(212, 212, 212, 0) 72%)',
           }}
         />
         <svg
@@ -102,23 +102,22 @@ function FooterWaveBackdrop({ isDashboardPurple }: { isDashboardPurple: boolean 
         >
           <defs>
             <linearGradient id="ftrSilkWave1" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#8A50FF" stopOpacity="0.4" />
-              <stop offset="50%" stopColor="#5D26CE" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#854AF9" stopOpacity="0.38" />
+              <stop offset="0%" stopColor="#4A4A4A" stopOpacity="0.22" />
+              <stop offset="50%" stopColor="#5C5C5C" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#4A4A4A" stopOpacity="0.22" />
             </linearGradient>
             <linearGradient id="ftrSilkWave2" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#260A5E" stopOpacity="0.72" />
-              <stop offset="55%" stopColor="#3B138B" stopOpacity="0.62" />
-              <stop offset="100%" stopColor="#1B0648" stopOpacity="0.78" />
+              <stop offset="0%" stopColor="#333333" stopOpacity="0.58" />
+              <stop offset="55%" stopColor="#3D3D3D" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#333333" stopOpacity="0.58" />
             </linearGradient>
             <linearGradient id="ftrSilkWave3" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#17053D" stopOpacity="0.86" />
-              <stop offset="50%" stopColor="#280B62" stopOpacity="0.74" />
-              <stop offset="100%" stopColor="#130334" stopOpacity="0.9" />
+              <stop offset="0%" stopColor="#222222" stopOpacity="0.58" />
+              <stop offset="50%" stopColor="#1A1A1A" stopOpacity="0.42" />
+              <stop offset="100%" stopColor="#222222" stopOpacity="0.58" />
             </linearGradient>
           </defs>
 
-          {/* Static silky violet highlight fold */}
           <path
             d="M0,126 C270,58 580,192 920,108 C1155,50 1310,98 1440,54 L1440,340 L0,340 Z"
             fill="url(#ftrSilkWave1)"
@@ -126,12 +125,11 @@ function FooterWaveBackdrop({ isDashboardPurple }: { isDashboardPurple: boolean 
           <path
             d="M0,126 C270,58 580,192 920,108 C1155,50 1310,98 1440,54"
             fill="none"
-            stroke="#AC7DFF"
-            strokeOpacity="0.4"
-            strokeWidth="1.6"
+            stroke="#D4D4D4"
+            strokeOpacity="0.22"
+            strokeWidth="1.4"
           />
 
-          {/* Static mid royal-indigo ribbon */}
           <path
             d="M0,214 C310,148 640,262 995,182 C1215,132 1350,174 1440,136 L1440,340 L0,340 Z"
             fill="url(#ftrSilkWave2)"
@@ -139,12 +137,11 @@ function FooterWaveBackdrop({ isDashboardPurple }: { isDashboardPurple: boolean 
           <path
             d="M0,214 C310,148 640,262 995,182 C1215,132 1350,174 1440,136"
             fill="none"
-            stroke="#935CFF"
-            strokeOpacity="0.34"
-            strokeWidth="1.4"
+            stroke="#A3A3A3"
+            strokeOpacity="0.28"
+            strokeWidth="1.2"
           />
 
-          {/* Static deep midnight foreground crest */}
           <path
             d="M0,278 C365,244 740,316 1110,264 C1275,240 1370,268 1440,256 L1440,340 L0,340 Z"
             fill="url(#ftrSilkWave3)"
@@ -152,8 +149,8 @@ function FooterWaveBackdrop({ isDashboardPurple }: { isDashboardPurple: boolean 
           <path
             d="M0,278 C365,244 740,316 1110,264 C1275,240 1370,268 1440,256"
             fill="none"
-            stroke="#A474FF"
-            strokeOpacity="0.28"
+            stroke="#737373"
+            strokeOpacity="0.3"
             strokeWidth="1.2"
           />
         </svg>
@@ -165,6 +162,10 @@ function FooterWaveBackdrop({ isDashboardPurple }: { isDashboardPurple: boolean 
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden rounded-none select-none"
+      style={{
+        background:
+          'linear-gradient(135deg, #2A2A2A 0%, #333333 50%, #242424 100%)',
+      }}
     >
       <svg
         viewBox="0 0 1440 340"
@@ -174,23 +175,23 @@ function FooterWaveBackdrop({ isDashboardPurple }: { isDashboardPurple: boolean 
       >
         <path
           d="M0,0 L1440,0 L1440,86 C1220,138 960,42 640,98 C390,142 190,62 0,112 Z"
-          fill="#F8F5FF"
-          opacity="0.85"
+          fill="#3B3B3B"
+          opacity="0.3"
         />
         <path
           d="M0,196 C260,142 520,238 830,152 C1105,76 1285,126 1440,68 L1440,340 L0,340 Z"
-          fill="#F3EDFF"
-          opacity="0.72"
+          fill="#333333"
+          opacity="0.6"
         />
         <path
           d="M0,234 C330,170 610,282 975,198 C1205,146 1350,190 1440,148 L1440,340 L0,340 Z"
-          fill="#ECE3FF"
-          opacity="0.75"
+          fill="#2A2A2A"
+          opacity="0.78"
         />
         <path
           d="M0,298 C385,258 735,326 1095,278 C1265,256 1365,286 1440,276 L1440,340 L0,340 Z"
-          fill="#DCCFFF"
-          opacity="0.62"
+          fill="#222222"
+          opacity="0.88"
         />
       </svg>
     </div>
@@ -201,80 +202,48 @@ export function Footer({ variant = 'default', tone = 'auto' }: FooterProps) {
   const pathname = usePathname();
   const [reportModalOpen, setReportModalOpen] = useState(false);
   const cfg = FOOTER_CONFIG[variant];
-  const useDashboardPurple =
+  const useDashboardSurface =
     tone === 'dashboard' ||
     (tone === 'auto' && (variant === 'student' || isDashboardPath(pathname)));
 
   return (
     <footer
-      className={
-        useDashboardPurple
-          ? 'relative overflow-hidden mt-auto w-full bg-[#270A63] border-t border-[#1E074D]/25 rounded-none text-white'
-          : 'relative overflow-hidden mt-auto w-full bg-white dark:bg-neutral-950 border-t border-[#525866] dark:border-neutral-800 rounded-none text-[#111111] dark:text-neutral-100'
-      }
+      className="relative overflow-hidden mt-auto w-full bg-[#2A2A2A] border-t border-[#3D3D3D] rounded-none text-[#F5F5F5]"
     >
-      <FooterWaveBackdrop isDashboardPurple={useDashboardPurple} />
+      <FooterWaveBackdrop isDashboardSurface={useDashboardSurface} />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Col 1: Brand & Summary */}
           <div className="lg:col-span-2 space-y-4">
             <Link href={cfg.brandHref} className="inline-flex items-center gap-3 group">
-              <div className="w-11 h-11 rounded-xl bg-[#7C42F5] border border-white/25 shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform text-white">
+              <div className="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-md border border-white/25 shadow-sm flex items-center justify-center group-hover:scale-105 group-hover:bg-white/16 group-hover:border-[#6B6B6B] transition-all text-white">
                 <GraduationCap className="w-6 h-6 text-white" />
               </div>
               <div className="flex flex-col">
-                <span
-                  className={
-                    useDashboardPurple
-                      ? 'brand-wordmark text-2xl tracking-tight text-white'
-                      : 'brand-wordmark text-2xl tracking-tight text-[#111111] dark:text-white'
-                  }
-                >
+                <span className="brand-wordmark text-2xl tracking-tight text-white">
                   {cfg.brandName}
                 </span>
-                <span
-                  className={
-                    useDashboardPurple
-                      ? 'brand-tagline text-[10px] text-[#DCCFFF] uppercase'
-                      : 'brand-tagline text-[10px] text-[#6244A6] dark:text-primary-400 uppercase'
-                  }
-                >
+                <span className="brand-tagline text-[10px] text-[#F97316] uppercase">
                   {cfg.brandTagline}
                 </span>
               </div>
             </Link>
-            <p
-              className={
-                useDashboardPurple
-                  ? 'footer-description text-sm text-white/85 max-w-sm leading-relaxed'
-                  : 'footer-description text-sm text-[#334155] dark:text-neutral-400 max-w-sm leading-relaxed'
-              }
-            >
+            <p className="footer-description text-sm text-[#D4D4D4] max-w-sm leading-relaxed">
               {cfg.description}
             </p>
           </div>
 
           {/* Col 2 */}
           <div>
-            <h4
-              className={
-                useDashboardPurple
-                  ? 'font-section-heading font-bold text-xs uppercase tracking-widest text-white mb-4'
-                  : 'font-section-heading font-bold text-xs uppercase tracking-widest text-[#111111] dark:text-white mb-4'
-              }
-            >
+            <h4 className="font-section-heading font-bold text-xs uppercase tracking-widest text-white mb-4">
               {cfg.col2Title}
             </h4>
             <ul className="space-y-2.5 text-sm font-semibold">
               {cfg.col2Links.map((link) => (
                 <li key={link.label}>
                   <Link
-                    className={
-                      useDashboardPurple
-                        ? 'nav-ui-action text-[#EAE2F8] hover:text-white transition-colors'
-                        : 'nav-ui-action text-[#434343] dark:text-neutral-300 hover:text-[#6244A6] dark:hover:text-primary-400 transition-colors'
-                    }
+                    className="nav-ui-action text-[#D4D4D4] hover:text-white transition-colors"
                     href={link.href}
                   >
                     {link.label}
@@ -286,24 +255,14 @@ export function Footer({ variant = 'default', tone = 'auto' }: FooterProps) {
 
           {/* Col 3 */}
           <div>
-            <h4
-              className={
-                useDashboardPurple
-                  ? 'font-section-heading font-bold text-xs uppercase tracking-widest text-white mb-4'
-                  : 'font-section-heading font-bold text-xs uppercase tracking-widest text-[#111111] dark:text-white mb-4'
-              }
-            >
+            <h4 className="font-section-heading font-bold text-xs uppercase tracking-widest text-white mb-4">
               {cfg.col3Title}
             </h4>
             <ul className="space-y-2.5 text-sm font-semibold">
               {cfg.col3Links.map((link) => (
                 <li key={link.label}>
                   <Link
-                    className={
-                      useDashboardPurple
-                        ? 'nav-ui-action text-[#EAE2F8] hover:text-white transition-colors'
-                        : 'nav-ui-action text-[#434343] dark:text-neutral-300 hover:text-[#6244A6] dark:hover:text-primary-400 transition-colors'
-                    }
+                    className="nav-ui-action text-[#D4D4D4] hover:text-white transition-colors"
                     href={link.href}
                   >
                     {link.label}
@@ -315,32 +274,16 @@ export function Footer({ variant = 'default', tone = 'auto' }: FooterProps) {
 
           {/* Col 4: Support & Trust */}
           <div>
-            <h4
-              className={
-                useDashboardPurple
-                  ? 'font-section-heading font-bold text-xs uppercase tracking-widest text-white mb-4'
-                  : 'font-section-heading font-bold text-xs uppercase tracking-widest text-[#111111] dark:text-white mb-4'
-              }
-            >
+            <h4 className="font-section-heading font-bold text-xs uppercase tracking-widest text-white mb-4">
               Support &amp; Trust
             </h4>
             <ul className="space-y-2.5 text-sm font-semibold">
               <li>
-                <span
-                  className={
-                    useDashboardPurple
-                      ? 'text-xs text-[#DCCFFF] block font-medium'
-                      : 'text-xs text-[#68647D] dark:text-neutral-400 block font-medium'
-                  }
-                >
+                <span className="text-xs text-[#A3A3A3] block font-medium">
                   Need assistance?
                 </span>
                 <a
-                  className={
-                    useDashboardPurple
-                      ? 'text-white hover:text-[#DCCFFF] font-bold text-xs transition-colors'
-                      : 'text-[#111111] dark:text-white hover:text-[#6244A6] dark:hover:text-primary-400 font-bold text-xs transition-colors'
-                  }
+                  className="text-[#F5F5F5] hover:text-white font-bold text-xs transition-colors"
                   href="mailto:support@edutech.internal"
                 >
                   support@edutech.internal
@@ -350,11 +293,7 @@ export function Footer({ variant = 'default', tone = 'auto' }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => setReportModalOpen(true)}
-                  className={
-                    useDashboardPurple
-                      ? 'nav-ui-action inline-flex items-center gap-1.5 text-[#EAE2F8] hover:text-white underline-offset-4 hover:underline transition-colors text-xs cursor-pointer'
-                      : 'nav-ui-action inline-flex items-center gap-1.5 text-[#6244A6] dark:text-primary-400 hover:text-[#111111] dark:hover:text-white underline-offset-4 hover:underline transition-colors text-xs cursor-pointer'
-                  }
+                  className="nav-ui-action inline-flex items-center gap-1.5 text-[#E5E5E5] hover:text-white underline-offset-4 hover:underline transition-colors text-xs cursor-pointer"
                 >
                   <Flag className="w-3.5 h-3.5 shrink-0" />
                   <span>Report an Issue</span>
@@ -362,11 +301,7 @@ export function Footer({ variant = 'default', tone = 'auto' }: FooterProps) {
               </li>
               <li>
                 <Link
-                  className={
-                    useDashboardPurple
-                      ? 'text-[#EAE2F8] hover:text-white transition-colors text-xs'
-                      : 'text-[#434343] dark:text-neutral-300 hover:text-[#6244A6] transition-colors text-xs'
-                  }
+                  className="text-[#D4D4D4] hover:text-white transition-colors text-xs"
                   href="/privacy"
                 >
                   Privacy Policy
@@ -374,19 +309,15 @@ export function Footer({ variant = 'default', tone = 'auto' }: FooterProps) {
               </li>
               <li>
                 <Link
-                  className={
-                    useDashboardPurple
-                      ? 'text-[#EAE2F8] hover:text-white transition-colors text-xs'
-                      : 'text-[#434343] dark:text-neutral-300 hover:text-[#6244A6] transition-colors text-xs'
-                  }
+                  className="text-[#D4D4D4] hover:text-white transition-colors text-xs"
                   href="/terms"
                 >
                   Terms of Service
                 </Link>
               </li>
               <li className="pt-1">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#525866] shadow-xs text-[11px] font-extrabold text-[#111111]">
-                  <Shield className="w-3.5 h-3.5 text-[#5E28CF] shrink-0" />
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 shadow-xs text-[11px] font-extrabold text-[#F5F5F5]">
+                  <Shield className="w-3.5 h-3.5 text-[#D4D4D4] shrink-0" />
                   <span>Verified &amp; Encrypted Platform</span>
                 </span>
               </li>
@@ -394,21 +325,9 @@ export function Footer({ variant = 'default', tone = 'auto' }: FooterProps) {
           </div>
         </div>
 
-        <div
-          className={
-            useDashboardPurple
-              ? 'mt-10 pt-6 border-t-2 border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#EAE2F8] font-medium'
-              : 'mt-10 pt-6 border-t border-[#E2E5EB] dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#434343] dark:text-neutral-400 font-medium'
-          }
-        >
+        <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A3A3A3] font-medium">
           <p>&copy; 2026 {cfg.copyrightName}. All rights reserved. Empowering learners everywhere.</p>
-          <p
-            className={
-              useDashboardPurple
-                ? 'font-bold text-white'
-                : 'font-bold text-[#111111] dark:text-neutral-200'
-            }
-          >
+          <p className="font-bold text-[#E5E5E5]">
             Designed for K–12 Academic Excellence
           </p>
         </div>

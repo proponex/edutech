@@ -204,22 +204,22 @@ export function ReportIssueModal({ isOpen, onClose }: ReportIssueModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="report-issue-modal-title"
-        className="neo-container w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-100"
+        className="neo-container w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden bg-white dark:bg-neutral-900 text-[#1F2937] dark:text-neutral-100"
       >
         {/* Modal Header */}
-        <div className="shrink-0 px-6 py-4 border-b border-[#EDE8F6] dark:border-white/10 bg-white dark:bg-neutral-900 flex items-center justify-between gap-3">
+        <div className="shrink-0 px-6 py-4 border-b border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-neutral-900 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#EEE8FF] dark:bg-neutral-800 border border-[#EAE5F3] flex items-center justify-center text-[#6244A6] shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#FFF7ED] dark:bg-neutral-800 border border-[#FED7AA] flex items-center justify-center text-[#F97316] shrink-0">
               <Flag className="w-5 h-5 stroke-[2.25]" />
             </div>
             <div className="min-w-0">
               <h2
                 id="report-issue-modal-title"
-                className="section-heading-fredoka text-lg sm:text-xl tracking-tight text-[#111111] dark:text-white truncate"
+                className="section-heading-fredoka text-lg sm:text-xl tracking-tight text-[#1F2937] dark:text-white truncate"
               >
                 Report an Issue
               </h2>
-              <p className="font-subheading text-xs font-medium text-[#475569] dark:text-neutral-400 truncate">
+              <p className="font-subheading text-xs font-medium text-[#6B7280] dark:text-neutral-400 truncate">
                 Share bug details or feedback directly with the admin team
               </p>
             </div>
@@ -230,7 +230,7 @@ export function ReportIssueModal({ isOpen, onClose }: ReportIssueModalProps) {
             onClick={handleClose}
             disabled={submitting}
             aria-label="Close report issue modal"
-            className="w-9 h-9 shrink-0 rounded-xl border border-[#EAE5F3] bg-white dark:bg-neutral-800 text-[#111111] dark:text-white hover:bg-[#EEE8FF] flex items-center justify-center cursor-pointer transition-colors"
+            className="w-9 h-9 shrink-0 rounded-xl border border-[#E5E7EB] bg-white dark:bg-neutral-800 text-[#1F2937] dark:text-white hover:bg-[#FFF7ED] hover:border-[#FDBA74] flex items-center justify-center cursor-pointer transition-colors"
           >
             <X className="w-4 h-4 stroke-[2.5]" />
           </button>
@@ -239,18 +239,18 @@ export function ReportIssueModal({ isOpen, onClose }: ReportIssueModalProps) {
         {/* Body */}
         {submittedIssueId ? (
           <div className="p-6 sm:p-8 space-y-5 overflow-y-auto text-center">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 border border-[#EAE5F3] flex items-center justify-center text-emerald-700 dark:text-emerald-300 shadow-sm">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 flex items-center justify-center text-emerald-700 dark:text-emerald-300 shadow-sm">
               <CheckCircle2 className="w-7 h-7" />
             </div>
             <div className="space-y-2">
-              <h3 className="card-title-fredoka text-lg text-[#111111] dark:text-white">
+              <h3 className="card-title-fredoka text-lg text-[#1F2937] dark:text-white">
                 Issue Reported Successfully
               </h3>
               <p className="page-body text-xs sm:text-sm dark:text-neutral-300 max-w-sm mx-auto">
                 Thank you for letting us know. Your issue has been logged in the Admin dashboard for review.
               </p>
               <div className="pt-1">
-                <span className="inline-flex items-center px-3 py-1 rounded-lg border border-[#EAE5F3] bg-[#FAF8FF] dark:bg-neutral-800 font-mono text-[11px] font-extrabold text-[#111111] dark:text-neutral-200">
+                <span className="inline-flex items-center px-3 py-1 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] dark:bg-neutral-800 font-mono text-[11px] font-extrabold text-[#1F2937] dark:text-neutral-200">
                   Ref ID: {submittedIssueId.slice(0, 12)}
                 </span>
               </div>
@@ -295,7 +295,7 @@ export function ReportIssueModal({ isOpen, onClose }: ReportIssueModalProps) {
             <div className="w-full flex flex-col gap-1.5">
               <label
                 htmlFor="issue-description-input"
-                className="text-sm font-ui font-semibold text-[#111111] dark:text-neutral-200"
+                className="text-sm font-ui font-semibold text-[#1F2937] dark:text-neutral-200"
               >
                 Issue Description *
               </label>
@@ -307,17 +307,17 @@ export function ReportIssueModal({ isOpen, onClose }: ReportIssueModalProps) {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 disabled={submitting}
-                className="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DDD6EA] dark:border-neutral-400 bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-100 placeholder:text-neutral-500 dark:placeholder:text-neutral-400 focus:outline-none focus:border-[#8060CE] focus:shadow-[0_0_0_3px_rgba(163,148,197,0.25)] transition-all resize-y min-h-[100px]"
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#E5E7EB] dark:border-neutral-400 bg-white dark:bg-neutral-900 text-[#1F2937] dark:text-neutral-100 placeholder:text-neutral-500 dark:placeholder:text-neutral-400 focus:outline-none focus:border-[#F97316] focus:shadow-[0_0_0_3px_rgba(249,115,22,0.2)] transition-all resize-y min-h-[100px]"
               />
             </div>
 
             {/* Optional Photo Proof */}
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <label className="text-sm font-ui font-semibold text-[#111111] dark:text-neutral-200">
+                <label className="text-sm font-ui font-semibold text-[#1F2937] dark:text-neutral-200">
                   Photo Proof
                 </label>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg border border-[#EAE5F3] bg-[#EEE8FF] dark:bg-neutral-800 text-[#6244A6] dark:text-purple-300">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg border border-[#FED7AA] bg-[#FFF7ED] dark:bg-neutral-800 text-[#EA580C] dark:text-primary-300">
                   Optional
                 </span>
               </div>
@@ -333,8 +333,8 @@ export function ReportIssueModal({ isOpen, onClose }: ReportIssueModalProps) {
               />
 
               {photoPreview && photoFile ? (
-                <div className="p-3 rounded-xl border border-[#EAE5F3] bg-[#FAF8FF] dark:bg-neutral-800/60 space-y-2.5">
-                  <div className="rounded-lg border border-[#EAE5F3] overflow-hidden bg-white dark:bg-neutral-900 flex items-center justify-center max-h-44">
+                <div className="p-3 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] dark:bg-neutral-800/60 space-y-2.5">
+                  <div className="rounded-lg border border-[#E5E7EB] overflow-hidden bg-white dark:bg-neutral-900 flex items-center justify-center max-h-44">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={photoPreview}
@@ -343,14 +343,14 @@ export function ReportIssueModal({ isOpen, onClose }: ReportIssueModalProps) {
                     />
                   </div>
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-mono font-bold truncate text-[#111111] dark:text-neutral-200">
+                    <span className="font-mono font-bold truncate text-[#1F2937] dark:text-neutral-200">
                       {photoFile.name} ({Math.max(1, Math.round(photoFile.size / 1024))} KB)
                     </span>
                     <button
                       type="button"
                       onClick={handleRemovePhoto}
                       disabled={submitting}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#EAE5F3] bg-white hover:bg-rose-50 text-rose-700 font-extrabold text-[11px] cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#E5E7EB] bg-white hover:bg-rose-50 text-rose-700 font-extrabold text-[11px] cursor-pointer shrink-0"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Remove</span>
@@ -360,16 +360,16 @@ export function ReportIssueModal({ isOpen, onClose }: ReportIssueModalProps) {
               ) : (
                 <label
                   htmlFor="issue-photo-proof-upload"
-                  className="flex flex-col sm:flex-row items-center justify-center gap-3 p-4 rounded-xl border border-dashed border-[#D6CEE8] dark:border-neutral-600 bg-[#FAF8FF] dark:bg-neutral-800/40 hover:border-[#C5B7E6] hover:bg-[#EEE8FF]/60 transition-colors cursor-pointer text-center sm:text-left"
+                  className="flex flex-col sm:flex-row items-center justify-center gap-3 p-4 rounded-xl border border-dashed border-[#D1D5DB] dark:border-neutral-600 bg-[#F9FAFB] dark:bg-neutral-800/40 hover:border-[#FDBA74] hover:bg-[#FFF7ED] transition-colors cursor-pointer text-center sm:text-left"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-neutral-800 border border-[#EAE5F3] flex items-center justify-center text-[#6244A6] shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-neutral-800 border border-[#FED7AA] flex items-center justify-center text-[#F97316] shrink-0">
                     <ImagePlus className="w-5 h-5" />
                   </div>
                   <div className="space-y-0.5">
-                    <p className="text-xs font-extrabold text-[#111111] dark:text-white">
+                    <p className="text-xs font-extrabold text-[#1F2937] dark:text-white">
                       Click to attach screenshot or photo proof
                     </p>
-                    <p className="text-[11px] text-[#434343] dark:text-neutral-400">
+                    <p className="text-[11px] text-[#6B7280] dark:text-neutral-400">
                       PNG, JPEG, WEBP, or GIF up to 5 MB (optional)
                     </p>
                   </div>
@@ -378,7 +378,7 @@ export function ReportIssueModal({ isOpen, onClose }: ReportIssueModalProps) {
             </div>
 
             {/* Flush Sticky Footer */}
-            <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t border-[#EDE8F6] dark:border-white/10 flex items-center justify-end gap-2.5 z-20">
+            <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t border-[#E5E7EB] dark:border-white/10 flex items-center justify-end gap-2.5 z-20">
               <Button
                 type="button"
                 variant="outline"

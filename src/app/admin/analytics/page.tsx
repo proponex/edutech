@@ -116,15 +116,15 @@ export default function AdminPaymentAnalyticsPage() {
   return (
     <div className="space-y-8 font-sans">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#EDE8F6] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#E5E7EB] dark:border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] text-xs ui-eyebrow tracking-wider bg-[#EEE8FF] text-[#111111] dark:bg-neutral-800 dark:text-white">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#744AC8]" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#FED7AA] text-xs ui-eyebrow tracking-wider bg-[#FFEDD5] text-[#C2410C] dark:bg-neutral-800 dark:text-white">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#EA580C]" />
               Tab 2 &bull; Financial Intelligence
             </span>
           </div>
-          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
+          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#1F2937] dark:text-white">
             Payment Analytics & Intelligence
           </h1>
           <p className="page-subheading text-xs sm:text-sm dark:text-neutral-400 mt-1">
@@ -149,16 +149,16 @@ export default function AdminPaymentAnalyticsPage() {
       {/* MASTER FILTER BAR */}
       <Card>
         <CardContent className="p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#EDE8F6] dark:border-white/10 pb-3">
+          <div className="flex items-center justify-between border-b border-[#E5E7EB] dark:border-white/10 pb-3">
             <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-[#744AC8]" />
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-200">
+              <Filter className="w-4 h-4 text-[#F97316]" />
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#1F2937] dark:text-neutral-200">
                 Master Filter Console
               </span>
             </div>
             <button
               onClick={handleClearFilters}
-              className="text-xs font-extrabold text-[#744AC8] dark:text-[#C8B8F0] hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-extrabold text-[#EA580C] dark:text-primary-400 hover:underline flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Clear All Filters</span>
@@ -183,10 +183,10 @@ export default function AdminPaymentAnalyticsPage() {
                 <button
                   key={p.id}
                   onClick={() => setDateRange(p.id as any)}
-                  className={`px-3 py-1.5 rounded-xl border border-[#EAE5F3] text-xs font-extrabold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl border text-xs font-extrabold transition-all cursor-pointer ${
                     dateRange === p.id
-                      ? 'bg-[#111111] text-white shadow-xs'
-                      : 'bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF]'
+                      ? 'bg-[#F97316] border-[#EA580C] text-white shadow-xs'
+                      : 'bg-white border-[#E5E7EB] dark:bg-neutral-800 text-[#1F2937] dark:text-neutral-200 hover:bg-[#FFF7ED] hover:border-[#FED7AA]'
                   }`}
                 >
                   {p.label}
@@ -196,7 +196,7 @@ export default function AdminPaymentAnalyticsPage() {
 
             {/* Custom Range Inputs */}
             {dateRange === 'custom' && (
-              <div className="flex items-center gap-2 mt-3 pt-3 border-t border-[#EDE8F6] dark:border-white/10">
+              <div className="flex items-center gap-2 mt-3 pt-3 border-t border-[#E5E7EB] dark:border-white/10">
                 <div className="flex items-center gap-2 text-xs">
                   <span className="text-neutral-500 font-bold">From:</span>
                   <Input
@@ -229,7 +229,7 @@ export default function AdminPaymentAnalyticsPage() {
               <select
                 value={teacherId}
                 onChange={(e) => setTeacherId(e.target.value)}
-                className="neo-input w-full h-9 text-xs px-2.5 text-[#111111] dark:text-white"
+                className="neo-input w-full h-9 text-xs px-2.5 text-[#1F2937] dark:text-white"
               >
                 <option value="all">All Teachers</option>
                 {filterOptions.teachers.map((t) => (
@@ -248,7 +248,7 @@ export default function AdminPaymentAnalyticsPage() {
               <select
                 value={channelId}
                 onChange={(e) => setChannelId(e.target.value)}
-                className="neo-input w-full h-9 text-xs px-2.5 text-[#111111] dark:text-white"
+                className="neo-input w-full h-9 text-xs px-2.5 text-[#1F2937] dark:text-white"
               >
                 <option value="all">All Channels</option>
                 {filterOptions.channels.map((c) => (
@@ -267,7 +267,7 @@ export default function AdminPaymentAnalyticsPage() {
               <select
                 value={paymentStatus}
                 onChange={(e) => setPaymentStatus(e.target.value as any)}
-                className="neo-input w-full h-9 text-xs px-2.5 text-[#111111] dark:text-white"
+                className="neo-input w-full h-9 text-xs px-2.5 text-[#1F2937] dark:text-white"
               >
                 <option value="all">All Statuses</option>
                 <option value="captured">Captured (Success)</option>
@@ -283,7 +283,7 @@ export default function AdminPaymentAnalyticsPage() {
               <select
                 value={payoutStatus}
                 onChange={(e) => setPayoutStatus(e.target.value as any)}
-                className="neo-input w-full h-9 text-xs px-2.5 text-[#111111] dark:text-white"
+                className="neo-input w-full h-9 text-xs px-2.5 text-[#1F2937] dark:text-white"
               >
                 <option value="all">All Payouts</option>
                 <option value="pending">Pending</option>
@@ -299,7 +299,7 @@ export default function AdminPaymentAnalyticsPage() {
               <select
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value as any)}
-                className="neo-input w-full h-9 text-xs px-2.5 text-[#111111] dark:text-white"
+                className="neo-input w-full h-9 text-xs px-2.5 text-[#1F2937] dark:text-white"
               >
                 <option value="all">All Methods</option>
                 <option value="upi">UPI</option>
@@ -317,7 +317,7 @@ export default function AdminPaymentAnalyticsPage() {
         {/* Total Volume */}
         <Card variant="secondary" className="p-4">
           <span className="ui-eyebrow text-[10px] tracking-wider text-neutral-500 block">Total Volume</span>
-          <span className="kpi-number text-xl sm:text-2xl text-[#111111] dark:text-white mt-1 block">
+          <span className="kpi-number text-xl sm:text-2xl text-[#1F2937] dark:text-white mt-1 block">
             {loading ? '...' : formatRupees(summary?.totalRevenuePaise || 0)}
           </span>
           <span className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-0.5 block">
@@ -326,9 +326,9 @@ export default function AdminPaymentAnalyticsPage() {
         </Card>
 
         {/* Platform Fee */}
-        <Card variant="secondary" className="p-4">
-          <span className="ui-eyebrow text-[10px] tracking-wider text-[#744AC8] dark:text-[#C8B8F0] block">Platform Fee</span>
-          <span className="kpi-number text-xl sm:text-2xl text-[#744AC8] dark:text-[#C8B8F0] mt-1 block">
+        <Card variant="secondary" className="p-4 border-[#FED7AA]">
+          <span className="ui-eyebrow text-[10px] tracking-wider text-[#EA580C] dark:text-primary-400 block">Platform Fee</span>
+          <span className="kpi-number text-xl sm:text-2xl text-[#EA580C] dark:text-primary-400 mt-1 block">
             {loading ? '...' : formatRupees(summary?.platformIncomePaise || 0)}
           </span>
           <span className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-0.5 block">20% Platform surcharge</span>
@@ -337,7 +337,7 @@ export default function AdminPaymentAnalyticsPage() {
         {/* Teacher Earnings */}
         <Card variant="secondary" className="p-4">
           <span className="ui-eyebrow text-[10px] tracking-wider text-neutral-600 dark:text-neutral-400 block">Teacher Earnings</span>
-          <span className="kpi-number text-xl sm:text-2xl text-[#111111] dark:text-white mt-1 block">
+          <span className="kpi-number text-xl sm:text-2xl text-[#1F2937] dark:text-white mt-1 block">
             {loading ? '...' : formatRupees(summary?.teacherEarningsPaise || 0)}
           </span>
           <span className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-0.5 block">Educator net earnings</span>
@@ -346,7 +346,7 @@ export default function AdminPaymentAnalyticsPage() {
         {/* Success Rate */}
         <Card variant="secondary" className="p-4">
           <span className="ui-eyebrow text-[10px] tracking-wider text-neutral-600 dark:text-neutral-400 block">Success Rate</span>
-          <span className="kpi-number text-xl sm:text-2xl text-[#111111] dark:text-white mt-1 block">
+          <span className="kpi-number text-xl sm:text-2xl text-[#1F2937] dark:text-white mt-1 block">
             {loading ? '...' : `${summary?.successRatePercent || 100}%`}
           </span>
           <span className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-0.5 block">
@@ -359,10 +359,10 @@ export default function AdminPaymentAnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Chart 1: Revenue Over Time Timeline */}
         <Card className="lg:col-span-2">
-          <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10">
+          <CardHeader className="pb-3 border-b border-[#E5E7EB] dark:border-white/10">
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle className="text-base tracking-tight text-[#111111] dark:text-white">
+                <CardTitle className="text-base tracking-tight text-[#1F2937] dark:text-white">
                   Revenue Over Time
                 </CardTitle>
                 <p className="page-subheading text-xs dark:text-neutral-400">
@@ -370,11 +370,11 @@ export default function AdminPaymentAnalyticsPage() {
                 </p>
               </div>
               <div className="flex items-center gap-3 text-xs font-bold">
-                <span className="flex items-center gap-1.5 text-[#111111] dark:text-neutral-300">
-                  <span className="w-2.5 h-2.5 rounded-sm border border-[#EAE5F3] bg-[#9677D9]" /> Total Volume
+                <span className="flex items-center gap-1.5 text-[#1F2937] dark:text-neutral-300">
+                  <span className="w-2.5 h-2.5 rounded-sm border border-[#FED7AA] bg-[#F97316]" /> Total Volume
                 </span>
-                <span className="flex items-center gap-1.5 text-[#111111] dark:text-neutral-300">
-                  <span className="w-2.5 h-2.5 rounded-sm border border-[#EAE5F3] bg-[#111111]" /> Platform Fee
+                <span className="flex items-center gap-1.5 text-[#1F2937] dark:text-neutral-300">
+                  <span className="w-2.5 h-2.5 rounded-sm border border-[#EA580C] bg-[#C2410C]" /> Platform Fee
                 </span>
               </div>
             </div>
@@ -395,22 +395,22 @@ export default function AdminPaymentAnalyticsPage() {
                         className="flex-1 flex flex-col items-center gap-1 h-full justify-end group relative"
                       >
                         {/* Tooltip */}
-                        <div className="absolute -top-12 z-20 pointer-events-none hidden group-hover:flex flex-col items-center bg-[#111111] rounded-xl border-2 border-[#A394C5] text-white text-[10px] p-1.5 whitespace-nowrap shadow-sm">
+                        <div className="absolute -top-12 z-20 pointer-events-none hidden group-hover:flex flex-col items-center bg-[#1F2937] rounded-xl border border-[#FDBA74] text-white text-[10px] p-1.5 whitespace-nowrap shadow-sm">
                           <span>{pt.date}</span>
-                          <span className="font-bold text-[#C8B8F0]">{formatRupees(pt.revenuePaise)}</span>
+                          <span className="font-bold text-[#FB923C]">{formatRupees(pt.revenuePaise)}</span>
                         </div>
 
                         {/* Bar */}
                         <div
-                          className="w-full max-w-[40px] rounded-t-lg rounded-b-sm bg-neutral-100 dark:bg-neutral-800 border border-[#EAE5F3] overflow-hidden flex flex-col justify-end"
+                          className="w-full max-w-[40px] rounded-t-lg rounded-b-sm bg-neutral-100 dark:bg-neutral-800 border border-[#E5E7EB] overflow-hidden flex flex-col justify-end"
                           style={{ height: `${heightPercent}%` }}
                         >
                           <div
-                            className="w-full bg-[#9677D9] group-hover:bg-[#744AC8] transition-colors"
+                            className="w-full bg-[#F97316] group-hover:bg-[#EA580C] transition-colors"
                             style={{ height: '83%' }}
                           />
                           <div
-                            className="w-full bg-[#111111] group-hover:bg-neutral-800 transition-colors"
+                            className="w-full bg-[#C2410C] group-hover:bg-[#9A3412] transition-colors"
                             style={{ height: '17%' }}
                           />
                         </div>
@@ -432,8 +432,8 @@ export default function AdminPaymentAnalyticsPage() {
         <div className="space-y-6">
           {/* Chart 4: Pending vs Completed Payouts */}
           <Card>
-            <CardHeader className="pb-2 border-b border-[#EDE8F6] dark:border-white/10">
-              <CardTitle className="text-sm tracking-tight text-[#111111] dark:text-white">
+            <CardHeader className="pb-2 border-b border-[#E5E7EB] dark:border-white/10">
+              <CardTitle className="text-sm tracking-tight text-[#1F2937] dark:text-white">
                 Disbursement Clearance
               </CardTitle>
               <p className="page-subheading text-[11px] dark:text-neutral-400">
@@ -451,9 +451,9 @@ export default function AdminPaymentAnalyticsPage() {
                 return (
                   <div className="space-y-3">
                     {/* Progress Bar */}
-                    <div className="w-full h-3.5 rounded-full border border-[#EAE5F3] bg-[#EDEEF0] dark:bg-neutral-800 overflow-hidden flex">
+                    <div className="w-full h-3.5 rounded-full border border-[#E5E7EB] bg-[#F3F4F6] dark:bg-neutral-800 overflow-hidden flex">
                       <div
-                        className="bg-[#9677D9] h-full transition-all"
+                        className="bg-[#F97316] h-full transition-all"
                         style={{ width: `${completedPct}%` }}
                         title={`Completed: ${completedPct}%`}
                       />
@@ -467,17 +467,17 @@ export default function AdminPaymentAnalyticsPage() {
                     <div className="flex items-center justify-between text-xs pt-1">
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-sm border border-[#EAE5F3] bg-[#9677D9]" />
+                          <span className="w-2.5 h-2.5 rounded-sm border border-[#FED7AA] bg-[#F97316]" />
                           <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Completed Payouts</span>
                         </div>
-                        <span className="kpi-number text-[#111111] dark:text-white block mt-0.5">
+                        <span className="kpi-number text-[#1F2937] dark:text-white block mt-0.5">
                           {formatRupees(completed)} ({completedPct}%)
                         </span>
                       </div>
 
                       <div className="text-right">
                         <div className="flex items-center gap-1.5 justify-end">
-                          <span className="w-2.5 h-2.5 rounded-sm border border-[#EAE5F3] bg-amber-400" />
+                          <span className="w-2.5 h-2.5 rounded-sm border border-amber-200 bg-amber-400" />
                           <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Pending Money</span>
                         </div>
                         <span className="kpi-number text-amber-700 dark:text-amber-400 block mt-0.5">
@@ -493,8 +493,8 @@ export default function AdminPaymentAnalyticsPage() {
 
           {/* Chart 5: Success vs Failure */}
           <Card>
-            <CardHeader className="pb-2 border-b border-[#EDE8F6] dark:border-white/10">
-              <CardTitle className="text-sm tracking-tight text-[#111111] dark:text-white">
+            <CardHeader className="pb-2 border-b border-[#E5E7EB] dark:border-white/10">
+              <CardTitle className="text-sm tracking-tight text-[#1F2937] dark:text-white">
                 Payment Success vs Failure
               </CardTitle>
               <p className="page-subheading text-[11px] dark:text-neutral-400">
@@ -504,21 +504,21 @@ export default function AdminPaymentAnalyticsPage() {
             <CardContent className="p-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-300 flex items-center justify-center font-black text-sm rounded-xl border border-[#EAE5F3]">
+                  <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-300 flex items-center justify-center font-black text-sm rounded-xl border border-emerald-200">
                     {charts?.paymentStatusBreakdown.success || 0}
                   </div>
                   <div>
-                    <span className="text-xs font-extrabold text-[#111111] dark:text-white block">Captured</span>
+                    <span className="text-xs font-extrabold text-[#1F2937] dark:text-white block">Captured</span>
                     <span className="text-[10px] text-neutral-500">Successful checkouts</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-rose-100 dark:bg-rose-950/80 text-rose-900 dark:text-rose-300 flex items-center justify-center font-black text-sm rounded-xl border border-[#EAE5F3]">
+                  <div className="w-10 h-10 bg-rose-100 dark:bg-rose-950/80 text-rose-900 dark:text-rose-300 flex items-center justify-center font-black text-sm rounded-xl border border-rose-200">
                     {charts?.paymentStatusBreakdown.failed || 0}
                   </div>
                   <div>
-                    <span className="text-xs font-extrabold text-[#111111] dark:text-white block">Failed</span>
+                    <span className="text-xs font-extrabold text-[#1F2937] dark:text-white block">Failed</span>
                     <span className="text-[10px] text-neutral-500">Declined attempts</span>
                   </div>
                 </div>
@@ -532,10 +532,10 @@ export default function AdminPaymentAnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Chart 6: Top Teachers by Revenue */}
         <Card className="overflow-hidden">
-          <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10">
+          <CardHeader className="pb-3 border-b border-[#E5E7EB] dark:border-white/10">
             <div className="flex items-center gap-2">
-              <GraduationCap className="w-4 h-4 text-[#744AC8]" />
-              <CardTitle className="text-base tracking-tight text-[#111111] dark:text-white">
+              <GraduationCap className="w-4 h-4 text-[#F97316]" />
+              <CardTitle className="text-base tracking-tight text-[#1F2937] dark:text-white">
                 Top Teachers by Revenue
               </CardTitle>
             </div>
@@ -549,18 +549,18 @@ export default function AdminPaymentAnalyticsPage() {
                 No educator earnings recorded in selected range.
               </div>
             ) : (
-              <div className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800">
+              <div className="divide-y divide-[#E5E7EB] dark:divide-neutral-800">
                 {charts.topTeachers.map((t, idx) => (
                   <div
                     key={t.teacherId}
-                    className="p-4 flex items-center justify-between hover:bg-[#F3F4F6] dark:hover:bg-neutral-800/40 transition-colors"
+                    className="p-4 flex items-center justify-between hover:bg-[#FFF7ED]/60 dark:hover:bg-neutral-800/40 transition-colors"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="w-7 h-7 bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white rounded-lg border border-[#EAE5F3] flex items-center justify-center text-xs font-black">
+                      <span className="w-7 h-7 bg-[#FFEDD5] dark:bg-neutral-800 text-[#EA580C] dark:text-white rounded-lg border border-[#FED7AA] flex items-center justify-center text-xs font-black">
                         {idx + 1}
                       </span>
                       <div>
-                        <h4 className="text-xs font-bold text-[#111111] dark:text-white">
+                        <h4 className="text-xs font-bold text-[#1F2937] dark:text-white">
                           {t.teacherName}
                         </h4>
                         <span className="text-[10px] text-neutral-500">
@@ -570,10 +570,10 @@ export default function AdminPaymentAnalyticsPage() {
                     </div>
 
                     <div className="text-right">
-                      <span className="kpi-number text-sm text-[#111111] dark:text-white block">
+                      <span className="kpi-number text-sm text-[#1F2937] dark:text-white block">
                         {formatRupees(t.revenuePaise)}
                       </span>
-                      <span className="text-[10px] font-bold text-[#744AC8] dark:text-[#C8B8F0]">
+                      <span className="text-[10px] font-bold text-[#EA580C] dark:text-primary-400">
                         Teacher: {formatRupees(Math.round(t.revenuePaise / 1.20))}
                       </span>
                     </div>
@@ -586,10 +586,10 @@ export default function AdminPaymentAnalyticsPage() {
 
         {/* Chart 7: Top Channels by Revenue */}
         <Card className="overflow-hidden">
-          <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10">
+          <CardHeader className="pb-3 border-b border-[#E5E7EB] dark:border-white/10">
             <div className="flex items-center gap-2">
-              <Tv className="w-4 h-4 text-[#744AC8]" />
-              <CardTitle className="text-base tracking-tight text-[#111111] dark:text-white">
+              <Tv className="w-4 h-4 text-[#F97316]" />
+              <CardTitle className="text-base tracking-tight text-[#1F2937] dark:text-white">
                 Top Channels by Revenue
               </CardTitle>
             </div>
@@ -603,18 +603,18 @@ export default function AdminPaymentAnalyticsPage() {
                 No channel subscription revenue recorded in selected range.
               </div>
             ) : (
-              <div className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800">
+              <div className="divide-y divide-[#E5E7EB] dark:divide-neutral-800">
                 {charts.topChannels.map((c, idx) => (
                   <div
                     key={c.channelId}
-                    className="p-4 flex items-center justify-between hover:bg-[#F3F4F6] dark:hover:bg-neutral-800/40 transition-colors"
+                    className="p-4 flex items-center justify-between hover:bg-[#FFF7ED]/60 dark:hover:bg-neutral-800/40 transition-colors"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="w-7 h-7 bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white rounded-lg border border-[#EAE5F3] flex items-center justify-center text-xs font-black">
+                      <span className="w-7 h-7 bg-[#FFEDD5] dark:bg-neutral-800 text-[#EA580C] dark:text-white rounded-lg border border-[#FED7AA] flex items-center justify-center text-xs font-black">
                         {idx + 1}
                       </span>
                       <div>
-                        <h4 className="text-xs font-bold text-[#111111] dark:text-white">
+                        <h4 className="text-xs font-bold text-[#1F2937] dark:text-white">
                           {c.channelName}
                         </h4>
                         <span className="text-[10px] text-neutral-500">
@@ -624,10 +624,10 @@ export default function AdminPaymentAnalyticsPage() {
                     </div>
 
                     <div className="text-right">
-                      <span className="kpi-number text-sm text-[#111111] dark:text-white block">
+                      <span className="kpi-number text-sm text-[#1F2937] dark:text-white block">
                         {formatRupees(c.revenuePaise)}
                       </span>
-                      <span className="text-[10px] font-bold text-[#744AC8] dark:text-[#C8B8F0]">
+                      <span className="text-[10px] font-bold text-[#EA580C] dark:text-primary-400">
                         Platform Fee: {formatRupees(c.revenuePaise - Math.round(c.revenuePaise / 1.20))}
                       </span>
                     </div>

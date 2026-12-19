@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { GraduationCap, Menu, X, LogOut, LayoutDashboard, User, Bell, HelpCircle, ChevronDown } from 'lucide-react';
 import { Profile } from '@/types';
@@ -341,25 +340,25 @@ export function Header() {
   return (
     <>
     <header
-      className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-[#525866] bg-[#270A63] text-white transition-shadow duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+      className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-[#3D3D3D] bg-[#2A2A2A] text-white transition-shadow duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
         isScrolled
-          ? 'shadow-[0_12px_32px_-8px_rgba(17,24,39,0.24)]'
-          : 'shadow-[0_6px_20px_-6px_rgba(17,24,39,0.16)]'
+          ? 'shadow-[0_12px_32px_-8px_rgba(0,0,0,0.36)]'
+          : 'shadow-[0_6px_20px_-6px_rgba(0,0,0,0.24)]'
       }`}
     >
       <div className="relative w-full">
         <NavbarWaveBackdrop isRounded={false} />
-        <div className="h-20 flex items-center justify-between relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-7 md:px-9">
+        <div className="h-16 flex items-center justify-between relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8">
         {/* Brand Logo */}
-        <Link href={brandLink} className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl border border-white/25 shadow-sm flex items-center justify-center text-white bg-[#7C42F5]">
-            <GraduationCap className="w-5 h-5 text-white" />
+        <Link href={brandLink} className="flex items-center gap-2.5 group">
+          <div className="w-9 h-9 rounded-xl border border-white/25 shadow-sm flex items-center justify-center text-white bg-white/10 backdrop-blur-md group-hover:bg-white/16 group-hover:border-[#6B6B6B] transition-colors">
+            <GraduationCap className="w-4.5 h-4.5 text-white" />
           </div>
-          <div className="flex flex-col">
-            <span className="brand-wordmark text-xl tracking-tight text-white nav-brand-title-outline">
+          <div className="flex flex-col leading-tight">
+            <span className="brand-wordmark text-lg tracking-tight text-white">
               EDUTECH
             </span>
-            <span className="brand-tagline text-[10px] uppercase text-[#DCCFFF] nav-brand-subtitle-outline">
+            <span className="brand-tagline text-[9px] uppercase text-[#F97316]">
               {isStudent
                 ? 'Student Portal'
                 : isTeacher
@@ -388,8 +387,8 @@ export function Header() {
 
           {!loading && profile ? (
             isTeacher ? (
-              /* Teacher Header: Notifications Bell + Profile Avatar */
-              <div className="flex items-center gap-2.5">
+              /* Teacher Header: Notifications Bell + Profile Avatar inside Glassy Container */
+              <div className="flex items-center gap-1.5 p-1 rounded-full nav-glass-container">
                 <div className="relative" ref={notificationsRef}>
                   <button
                     type="button"
@@ -397,17 +396,17 @@ export function Header() {
                       setNotificationsOpen(!notificationsOpen);
                       setTeacherMenuOpen(false);
                     }}
-                    className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-150 cursor-pointer border border-[#D5D9E2] ${
+                    className={`relative w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-150 cursor-pointer ${
                       notificationsOpen
-                        ? 'bg-[#EEE8FF] text-[#111111]'
-                        : 'bg-white text-[#111111] hover:bg-[#F5F0FF]'
+                        ? 'bg-white text-[#171717] border-white shadow-xs'
+                        : 'text-[#F5F5F5] border-transparent hover:bg-white/10 hover:border-[#6B6B6B] hover:text-white'
                     }`}
                     title="Notifications"
                     aria-label="View teacher notifications"
                   >
-                    <Bell className="w-4.5 h-4.5 stroke-[2.25] text-[#111111]" />
+                    <Bell className="w-4 h-4 stroke-[2.25]" />
                     {notificationsUnreadCount > 0 && (
-                      <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full border border-[#111111] bg-[#7C42F5] text-white text-[10px] font-black flex items-center justify-center">
+                      <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full border border-white/80 bg-[#171717] text-white text-[10px] font-black flex items-center justify-center">
                         {notificationsUnreadCount > 9 ? '9+' : notificationsUnreadCount}
                       </span>
                     )}
@@ -427,7 +426,11 @@ export function Header() {
                       setTeacherMenuOpen(!teacherMenuOpen);
                       setNotificationsOpen(false);
                     }}
-                    className="relative w-10 h-10 rounded-xl overflow-hidden border border-[#D5D9E2] hover:bg-[#F5F0FF] focus:outline-none focus:ring-2 focus:ring-[#A394C5] transition-all shrink-0 flex items-center justify-center bg-white cursor-pointer"
+                    className={`relative w-8 h-8 rounded-full overflow-hidden border focus:outline-none focus:ring-2 focus:ring-white/40 transition-all shrink-0 flex items-center justify-center cursor-pointer ${
+                      teacherMenuOpen
+                        ? 'bg-white text-[#171717] border-white ring-2 ring-white'
+                        : 'text-[#F5F5F5] border-transparent hover:bg-white/10 hover:border-[#6B6B6B] hover:text-white'
+                    }`}
                     title="Teacher Profile & Account"
                     aria-label="Open teacher profile menu"
                   >
@@ -435,27 +438,27 @@ export function Header() {
                     <Image
                       src={profile.photo_url}
                       alt={profile.name || 'Teacher'}
-                      width={40}
-                      height={40}
+                      width={32}
+                      height={32}
                       className="w-full h-full object-cover"
                       unoptimized
                     />
                   ) : (
-                    <User className="w-5 h-5 text-[#111111]" />
+                    <User className="w-4 h-4" />
                   )}
                 </button>
 
                 {/* Dropdown Menu */}
                 {teacherMenuOpen && (
-                  <div className="absolute right-0 mt-3 w-64 rounded-2xl bg-white border border-[#525866] shadow-[0_12px_32px_-8px_rgba(17,24,39,0.14)] py-2 z-[100] animate-in fade-in zoom-in-95 text-[#111111]">
-                    <div className="px-4 py-2.5 border-b border-[#E2E5EB]">
-                      <p className="font-section-heading text-sm font-bold text-[#111111] truncate">
+                  <div className="absolute right-0 mt-3 w-64 rounded-2xl bg-white border border-[#E5E7EB] shadow-[0_12px_32px_-8px_rgba(17,24,39,0.12)] py-2 z-[100] animate-in fade-in zoom-in-95 text-[#1F2937]">
+                    <div className="px-4 py-2.5 border-b border-[#E5E7EB]">
+                      <p className="font-section-heading text-sm font-bold text-[#1F2937] truncate">
                         {profile.name || 'Educator'}
                       </p>
-                      <p className="text-xs text-[#434343] truncate font-mono">
+                      <p className="text-xs text-[#6B7280] truncate font-mono">
                         {profile.email}
                       </p>
-                      <span className="inline-block mt-1.5 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#EEE8FF] text-[#111111] border border-[#111111] uppercase tracking-wide">
+                      <span className="inline-block mt-1.5 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#FFEDD5] text-[#C2410C] border border-[#FDBA74] uppercase tracking-wide">
                         Teacher Portal
                       </span>
                     </div>
@@ -466,13 +469,13 @@ export function Header() {
                           setTeacherMenuOpen(false);
                           setTeacherProfileOpen(true);
                         }}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#F5F0FF] text-[#111111] transition-colors text-left cursor-pointer"
+                        className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#FFF7ED] text-[#1F2937] transition-colors text-left cursor-pointer"
                       >
-                        <User className="w-4 h-4 text-[#6244A6]" />
+                        <User className="w-4 h-4 text-[#F97316]" />
                         Profile
                       </button>
                     </div>
-                      <div className="pt-1 border-t border-[#E2E5EB]">
+                      <div className="pt-1 border-t border-[#E5E7EB]">
                         <button
                           type="button"
                           onClick={handleLogout}
@@ -487,8 +490,8 @@ export function Header() {
                 </div>
               </div>
             ) : isStudent ? (
-              /* Prepnx Student Header: Bell + Dropdown Avatar */
-              <div className="flex items-center gap-2.5">
+              /* Prepnx Student Header: Bell + Dropdown Avatar inside Glassy Container */
+              <div className="flex items-center gap-1.5 p-1 rounded-full nav-glass-container">
                 {/* Notifications Dropdown with Paginated View All Updates */}
                 <div className="relative" ref={notificationsRef}>
                   <button
@@ -497,17 +500,17 @@ export function Header() {
                       setNotificationsOpen(!notificationsOpen);
                       setStudentMenuOpen(false);
                     }}
-                    className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-150 cursor-pointer border border-[#D5D9E2] ${
+                    className={`relative w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-150 cursor-pointer ${
                       notificationsOpen
-                        ? 'bg-[#EEE8FF] text-[#111111]'
-                        : 'bg-white text-[#111111] hover:bg-[#F5F0FF]'
+                        ? 'bg-white text-[#171717] border-white shadow-xs'
+                        : 'text-[#F5F5F5] border-transparent hover:bg-white/10 hover:border-[#6B6B6B] hover:text-white'
                     }`}
                     title="Notifications"
                     aria-label="View notifications"
                   >
-                    <Bell className="w-4.5 h-4.5 text-[#111111]" />
+                    <Bell className="w-4 h-4" />
                     {notificationsUnreadCount > 0 && (
-                      <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full border border-[#111111] bg-[#7C42F5] text-white text-[10px] font-black flex items-center justify-center">
+                      <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full border border-white/80 bg-[#171717] text-white text-[10px] font-black flex items-center justify-center">
                         {notificationsUnreadCount > 9 ? '9+' : notificationsUnreadCount}
                       </span>
                     )}
@@ -528,15 +531,15 @@ export function Header() {
                       setStudentMenuOpen(!studentMenuOpen);
                       setNotificationsOpen(false);
                     }}
-                    className={`flex items-center gap-2 p-1 pr-2.5 rounded-xl transition-all duration-150 cursor-pointer group border border-[#D5D9E2] ${
+                    className={`flex items-center gap-1.5 p-0.5 pr-2 rounded-full border transition-all duration-150 cursor-pointer group ${
                       studentMenuOpen
-                        ? 'bg-[#EEE8FF] text-[#111111]'
-                        : 'bg-white text-[#111111] hover:bg-[#F5F0FF]'
+                        ? 'bg-white text-[#171717] border-white shadow-xs'
+                        : 'text-[#F5F5F5] border-transparent hover:bg-white/10 hover:border-[#6B6B6B] hover:text-white'
                     }`}
                     title="Student Profile & Menu"
                     aria-label="Open student menu"
                   >
-                    <div className="relative w-7 h-7 rounded-lg overflow-hidden border border-[#111111] flex items-center justify-center bg-[#F5F0FF] shrink-0">
+                    <div className="relative w-7 h-7 rounded-full overflow-hidden border border-white/25 group-hover:border-[#6B6B6B] flex items-center justify-center bg-[#404040] shrink-0">
                       {profile.photo_url ? (
                         <Image
                           src={profile.photo_url}
@@ -547,22 +550,22 @@ export function Header() {
                           unoptimized
                         />
                       ) : (
-                        <User className="w-4 h-4 text-[#111111]" />
+                        <User className="w-4 h-4" />
                       )}
                     </div>
-                    <ChevronDown className="w-3.5 h-3.5 text-[#111111] transition-colors" />
+                    <ChevronDown className="w-3.5 h-3.5 transition-colors" />
                   </button>
 
                   {studentMenuOpen && (
-                    <div className="absolute right-0 mt-3 w-64 rounded-2xl bg-white border border-[#525866] shadow-[0_12px_32px_-8px_rgba(17,24,39,0.14)] py-2 z-[100] animate-in fade-in zoom-in-95 text-[#111111]">
-                      <div className="px-4 py-2.5 border-b border-[#E2E5EB]">
-                        <p className="font-section-heading text-sm font-bold text-[#111111] truncate">
+                    <div className="absolute right-0 mt-3 w-64 rounded-2xl bg-white border border-[#E5E7EB] shadow-[0_12px_32px_-8px_rgba(17,24,39,0.12)] py-2 z-[100] animate-in fade-in zoom-in-95 text-[#1F2937]">
+                      <div className="px-4 py-2.5 border-b border-[#E5E7EB]">
+                        <p className="font-section-heading text-sm font-bold text-[#1F2937] truncate">
                           {profile.name || 'Prepnx Student'}
                         </p>
-                        <p className="text-xs text-[#434343] truncate font-mono">
+                        <p className="text-xs text-[#6B7280] truncate font-mono">
                           {profile.email}
                         </p>
-                        <span className="inline-block mt-1.5 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#EEE8FF] text-[#111111] border border-[#111111] uppercase tracking-wide">
+                        <span className="inline-block mt-1.5 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#FFEDD5] text-[#C2410C] border border-[#FDBA74] uppercase tracking-wide">
                           Student Portal
                         </span>
                       </div>
@@ -574,22 +577,22 @@ export function Header() {
                             setStudentMenuOpen(false);
                             handleStudentProfileClick();
                           }}
-                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#F5F0FF] text-[#111111] transition-colors text-left cursor-pointer"
+                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#FFF7ED] text-[#1F2937] transition-colors text-left cursor-pointer"
                         >
-                          <User className="w-4 h-4 text-[#6244A6]" />
+                          <User className="w-4 h-4 text-[#F97316]" />
                           My Profile
                         </button>
                         <Link
                           href="/#help-center"
                           onClick={() => setStudentMenuOpen(false)}
-                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#F5F0FF] text-[#111111] transition-colors text-left cursor-pointer"
+                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#FFF7ED] text-[#1F2937] transition-colors text-left cursor-pointer"
                         >
-                          <HelpCircle className="w-4 h-4 text-[#6244A6]" />
+                          <HelpCircle className="w-4 h-4 text-[#F97316]" />
                           Help &amp; Support
                         </Link>
                       </div>
 
-                      <div className="pt-1 border-t border-[#E2E5EB]">
+                      <div className="pt-1 border-t border-[#E5E7EB]">
                         <button
                           type="button"
                           onClick={() => {
@@ -607,8 +610,8 @@ export function Header() {
                 </div>
               </div>
             ) : isParent ? (
-              /* Parent Header: Notifications Bell + Profile Icon Dropdown (Profile, Support, Logout) */
-              <div className="flex items-center gap-2.5">
+              /* Parent Header: Notifications Bell + Profile Icon Dropdown inside Glassy Container */
+              <div className="flex items-center gap-1.5 p-1 rounded-full nav-glass-container">
                 <div className="relative" ref={notificationsRef}>
                   <button
                     type="button"
@@ -616,18 +619,18 @@ export function Header() {
                       setNotificationsOpen(!notificationsOpen);
                       setParentMenuOpen(false);
                     }}
-                    className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-150 cursor-pointer border border-[#D5D9E2] ${
+                    className={`relative w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-150 cursor-pointer ${
                       notificationsOpen
-                        ? 'bg-[#EEE8FF] text-[#111111]'
-                        : 'bg-white text-[#111111] hover:bg-[#F5F0FF]'
+                        ? 'bg-white text-[#171717] border-white shadow-xs'
+                        : 'text-[#F5F5F5] border-transparent hover:bg-white/10 hover:border-[#6B6B6B] hover:text-white'
                     }`}
                     title="Notifications"
                     aria-label="View parent notifications"
                     aria-expanded={notificationsOpen}
                   >
-                    <Bell className="w-4.5 h-4.5 stroke-[2.25] text-[#111111]" />
+                    <Bell className="w-4 h-4 stroke-[2.25]" />
                     {notificationsUnreadCount > 0 && (
-                      <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full border border-[#111111] bg-[#7C42F5] text-white text-[10px] font-black flex items-center justify-center">
+                      <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full border border-white/80 bg-[#171717] text-white text-[10px] font-black flex items-center justify-center">
                         {notificationsUnreadCount > 9 ? '9+' : notificationsUnreadCount}
                       </span>
                     )}
@@ -647,7 +650,11 @@ export function Header() {
                       setParentMenuOpen((prev) => !prev);
                       setNotificationsOpen(false);
                     }}
-                    className="relative w-10 h-10 rounded-xl overflow-hidden border border-[#D5D9E2] hover:bg-[#F5F0FF] focus:outline-none focus:ring-2 focus:ring-[#A394C5] transition-all shrink-0 flex items-center justify-center bg-white cursor-pointer"
+                    className={`relative w-8 h-8 rounded-full overflow-hidden border focus:outline-none focus:ring-2 focus:ring-white/40 transition-all shrink-0 flex items-center justify-center cursor-pointer ${
+                      parentMenuOpen
+                        ? 'bg-white text-[#171717] border-white ring-2 ring-white'
+                        : 'text-[#F5F5F5] border-transparent hover:bg-white/10 hover:border-[#6B6B6B] hover:text-white'
+                    }`}
                     title="Parent Profile & Support"
                     aria-label="Open parent profile menu"
                     aria-expanded={parentMenuOpen}
@@ -657,26 +664,26 @@ export function Header() {
                       <Image
                         src={profile.photo_url}
                         alt={profile.name || 'Parent'}
-                        width={40}
-                        height={40}
+                        width={32}
+                        height={32}
                         className="w-full h-full object-cover"
                         unoptimized
                       />
                     ) : (
-                      <User className="w-5 h-5 text-[#111111]" />
+                      <User className="w-4 h-4" />
                     )}
                   </button>
 
                   {parentMenuOpen && (
                     <div
                       role="menu"
-                      className="absolute right-0 mt-3 w-64 rounded-2xl bg-white border border-[#525866] shadow-[0_12px_32px_-8px_rgba(17,24,39,0.14)] py-2 z-[100] animate-in fade-in zoom-in-95 text-[#111111]"
+                      className="absolute right-0 mt-3 w-64 rounded-2xl bg-white border border-[#E5E7EB] shadow-[0_12px_32px_-8px_rgba(17,24,39,0.12)] py-2 z-[100] animate-in fade-in zoom-in-95 text-[#1F2937]"
                     >
-                      <div className="px-4 py-2.5 border-b border-[#E2E5EB]">
-                        <p className="font-section-heading text-sm font-bold text-[#111111] truncate">
+                      <div className="px-4 py-2.5 border-b border-[#E5E7EB]">
+                        <p className="font-section-heading text-sm font-bold text-[#1F2937] truncate">
                           {profile.name || 'Parent Account'}
                         </p>
-                        <p className="text-xs text-[#434343] truncate font-mono">
+                        <p className="text-xs text-[#6B7280] truncate font-mono">
                           {profile.email}
                         </p>
                       </div>
@@ -688,9 +695,9 @@ export function Header() {
                             setParentMenuOpen(false);
                             setParentProfileOpen(true);
                           }}
-                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#F5F0FF] text-[#111111] transition-colors text-left cursor-pointer"
+                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#FFF7ED] text-[#1F2937] transition-colors text-left cursor-pointer"
                         >
-                          <User className="w-4 h-4 text-[#6244A6]" />
+                          <User className="w-4 h-4 text-[#F97316]" />
                           Profile
                         </button>
                         <button
@@ -700,13 +707,13 @@ export function Header() {
                             setParentMenuOpen(false);
                             setParentSupportOpen(true);
                           }}
-                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#F5F0FF] text-[#111111] transition-colors text-left cursor-pointer"
+                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-[#FFF7ED] text-[#1F2937] transition-colors text-left cursor-pointer"
                         >
-                          <HelpCircle className="w-4 h-4 text-[#6244A6]" />
+                          <HelpCircle className="w-4 h-4 text-[#F97316]" />
                           Support
                         </button>
                       </div>
-                      <div className="pt-1 border-t border-[#E2E5EB]">
+                      <div className="pt-1 border-t border-[#E5E7EB]">
                         <button
                           type="button"
                           role="menuitem"
@@ -722,23 +729,23 @@ export function Header() {
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-2.5">
-                <span className="px-3 py-1 rounded-xl text-xs font-extrabold bg-[#35186A] text-white border-2 border-[#111111] capitalize">
+              <div className="flex items-center gap-1.5 p-1 rounded-full nav-glass-container">
+                <span className="px-2.5 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white border border-white/25 capitalize">
                   {profile.role}
                 </span>
                 <Link href={getDashboardUrl()}>
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-[#111111] hover:bg-[#F5F0FF] border-2 border-[#111111] transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold nav-glass-pill-idle transition-all cursor-pointer"
                   >
-                    <LayoutDashboard className="w-3.5 h-3.5 text-[#6244A6]" />
+                    <LayoutDashboard className="w-3.5 h-3.5" />
                     Dashboard
                   </button>
                 </Link>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="nav-ui-action inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border-2 border-[#111111] bg-white text-xs text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
+                  className="nav-ui-action inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs nav-glass-pill-idle transition-all cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   Logout
@@ -746,22 +753,22 @@ export function Header() {
               </div>
             )
           ) : (isLandingRoute || (!loading && !isStudentRoute && !isTeacherRoute && !isParentRoute)) ? (
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-1.5 p-1 rounded-full nav-glass-container">
               <Link
                 href="/#hero-login"
-                className="inline-flex items-center justify-center rounded-xl border border-[#D5D9E2] bg-white hover:bg-[#F5F0FF] px-4 py-2 text-xs sm:text-sm nav-ui-action text-[#111111] shadow-xs transition-all cursor-pointer"
+                className="inline-flex items-center justify-center rounded-full px-3.5 py-1 text-xs sm:text-[13px] nav-ui-action nav-glass-pill-idle transition-all cursor-pointer"
               >
                 Sign In
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex items-center justify-center rounded-xl border border-white/25 bg-[#7C42F5] hover:bg-[#6A32E0] px-4 py-2 text-xs sm:text-sm nav-ui-action text-white shadow-xs transition-all cursor-pointer"
+                className="inline-flex items-center justify-center rounded-full border border-white bg-white hover:bg-[#E5E5E5] px-3.5 py-1 text-xs sm:text-[13px] nav-ui-action text-[#171717] shadow-xs transition-all cursor-pointer"
               >
                 Create Account
               </Link>
             </div>
           ) : (
-            <div className="w-10 h-10 bg-white/20 animate-pulse rounded-xl border border-white/25" />
+            <div className="w-9 h-9 bg-white/20 animate-pulse rounded-full border border-white/25" />
           )}
         </div>
 
@@ -770,13 +777,14 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="w-10 h-10 p-0 rounded-xl border border-[#D5D9E2] bg-white text-[#111111] hover:bg-[#EEE8FF] flex items-center justify-center focus:outline-none transition-colors cursor-pointer"
+            data-active={mobileMenuOpen ? 'true' : undefined}
+            className="w-9 h-9 p-0 rounded-full nav-glass-btn flex items-center justify-center transition-all cursor-pointer"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? (
-              <X className="w-5 h-5 stroke-[2.5] text-[#111111]" />
+              <X className="w-5 h-5 stroke-[2.5]" />
             ) : (
-              <Menu className="w-5 h-5 stroke-[2.5] text-[#111111]" />
+              <Menu className="w-5 h-5 stroke-[2.5]" />
             )}
           </button>
         </div>
@@ -784,7 +792,7 @@ export function Header() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden relative z-10 border-t border-white/15 px-5 py-4 space-y-3 bg-[#270A63] text-white">
+          <div className="md:hidden relative z-10 border-t border-white/15 px-5 py-4 space-y-3 bg-[#2A2A2A]/95 backdrop-blur-md text-white">
           <NavLinksWrapper
             navLinks={navLinks}
             isLanding={isLandingRoute}
@@ -795,15 +803,15 @@ export function Header() {
             mobile
             onNavigate={() => setMobileMenuOpen(false)}
           />
-          <div className="pt-3 border-t-2 border-white/20 flex flex-col gap-2">
+          <div className="pt-3 border-t border-white/15 flex flex-col gap-2">
             {profile ? (
               <>
                 <div className="flex items-center justify-between px-2 py-1">
-                  <span className="text-sm font-medium text-[#EAE2F8]">
+                  <span className="text-sm font-medium text-[#D4D4D4]">
                     Logged in as <strong className="text-white">{profile.name}</strong>
                   </span>
                   {!isParent && (
-                    <Badge variant="primary" className="capitalize text-[#111111]">
+                    <Badge variant="neutral" className="capitalize bg-white/15 text-white border-white/25">
                       {profile.role}
                     </Badge>
                   )}
@@ -815,7 +823,7 @@ export function Header() {
                       setMobileMenuOpen(false);
                       handleStudentProfileClick();
                     }}
-                    className="neo-button-lavender w-full py-2.5 px-4 text-sm"
+                    className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold transition-all cursor-pointer"
                   >
                     View Student Profile
                   </button>
@@ -826,7 +834,7 @@ export function Header() {
                       setMobileMenuOpen(false);
                       setTeacherProfileOpen(true);
                     }}
-                    className="neo-button-lavender w-full py-2.5 px-4 text-sm cursor-pointer"
+                    className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold transition-all cursor-pointer"
                   >
                     Profile
                   </button>
@@ -838,7 +846,7 @@ export function Header() {
                         setMobileMenuOpen(false);
                         setParentProfileOpen(true);
                       }}
-                      className="neo-button-lavender w-full py-2.5 px-4 text-sm cursor-pointer flex items-center justify-center gap-2"
+                      className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold cursor-pointer flex items-center justify-center gap-2 transition-all"
                     >
                       <User className="w-4 h-4" />
                       Profile
@@ -849,31 +857,32 @@ export function Header() {
                         setMobileMenuOpen(false);
                         setParentSupportOpen(true);
                       }}
-                      className="w-full py-2.5 px-4 rounded-xl border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#F5F0FF] text-sm font-extrabold cursor-pointer flex items-center justify-center gap-2 transition-colors"
+                      className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold cursor-pointer flex items-center justify-center gap-2 transition-all"
                     >
-                      <HelpCircle className="w-4 h-4 text-[#6244A6]" />
+                      <HelpCircle className="w-4 h-4" />
                       Support
                     </button>
                   </div>
                 ) : (
-                  <Link href={getDashboardUrl()} onClick={() => setMobileMenuOpen(false)}>
-                    <Button variant="primary" size="md" className="w-full">
-                      Go to Dashboard
-                    </Button>
+                  <Link
+                    href={getDashboardUrl()}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full inline-flex items-center justify-center rounded-xl border border-white bg-white hover:bg-[#E5E5E5] py-2.5 px-4 text-sm font-bold text-[#171717] transition-all"
+                  >
+                    Go to Dashboard
                   </Link>
                 )}
-                <Button
-                  variant="outline"
-                  size="md"
+                <button
+                  type="button"
                   onClick={() => {
                     handleLogout();
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full text-red-600"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-white/25 bg-white/12 text-white hover:bg-white hover:text-red-600 text-sm font-bold transition-all cursor-pointer"
                 >
-                  <LogOut className="w-4 h-4 mr-2" />
+                  <LogOut className="w-4 h-4" />
                   Logout
-                </Button>
+                </button>
               </>
             ) : isStudent ? (
               <button
@@ -882,22 +891,22 @@ export function Header() {
                   setMobileMenuOpen(false);
                   handleStudentProfileClick();
                 }}
-                className="neo-button-lavender w-full py-2.5 px-4 text-sm"
+                className="nav-glass-btn rounded-xl w-full py-2.5 px-4 text-sm font-bold cursor-pointer transition-all"
               >
                 View Student Profile
               </button>
             ) : (isLandingRoute || (!loading && !isTeacherRoute && !isParentRoute)) ? (
-              <div className="flex gap-2">
+              <div className="flex gap-2 p-1 rounded-2xl nav-glass-container">
                 <Link
                   href="/#hero-login"
-                  className="flex-1 inline-flex items-center justify-center rounded-xl border border-[#D5D9E2] bg-white px-4 py-2.5 text-sm nav-ui-action text-[#111111] shadow-xs"
+                  className="flex-1 inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm nav-ui-action nav-glass-pill-idle transition-all"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/signup"
-                  className="flex-1 inline-flex items-center justify-center rounded-xl border border-white/25 bg-[#7C42F5] px-4 py-2.5 text-sm nav-ui-action text-white shadow-xs"
+                  className="flex-1 inline-flex items-center justify-center rounded-xl border border-white bg-white hover:bg-[#E5E5E5] px-4 py-2.5 text-sm nav-ui-action text-[#171717] shadow-xs transition-all"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Create Account
@@ -909,7 +918,7 @@ export function Header() {
         )}
       </div>
     </header>
-    <div className="h-[81px] w-full shrink-0" aria-hidden="true" />
+    <div className="h-[65px] w-full shrink-0" aria-hidden="true" />
     {isTeacher && profile && teacherProfileOpen && (
       <TeacherProfileModal
         key={profile.id}
@@ -948,8 +957,8 @@ export function Header() {
 
 function getNavContainerClass(mobile: boolean): string {
   return mobile
-    ? 'flex flex-col gap-2 p-2 rounded-2xl bg-[#E5E7EB] border border-[#525866] shadow-xs'
-    : 'hidden md:flex items-center gap-2 p-1.5 rounded-full bg-[#E5E7EB] border border-[#525866] shadow-xs';
+    ? 'flex flex-col gap-1.5 p-2 rounded-2xl nav-glass-container'
+    : 'hidden md:flex items-center gap-1.5 p-1 rounded-full nav-glass-container';
 }
 
 function NavLinksWrapper({
@@ -986,8 +995,8 @@ function NavLinksWrapper({
               onClick={onNavigate}
               className={
                 mobile
-                  ? 'px-4 py-2.5 rounded-full text-sm nav-ui-action bg-white text-[#111111] border-2 border-[#111111]/20'
-                  : 'px-4 py-1.5 rounded-full text-sm nav-ui-action bg-white text-[#111111] border-2 border-[#111111]/20'
+                  ? 'px-4 py-2.5 rounded-full text-sm nav-ui-action nav-glass-pill-idle transition-all duration-150'
+                  : 'px-4 py-1.5 rounded-full text-sm nav-ui-action nav-glass-pill-idle transition-all duration-150'
               }
             >
               {link.name}
@@ -1074,7 +1083,7 @@ function NavLinksContent({
 
   const renderTabLink = (link: { name: string; href: string }, isMobileLayout: boolean) => {
     const isActive = checkIsActive(link);
-    const sizeClasses = isMobileLayout ? 'px-4 py-2.5 text-center' : 'px-5 py-1.5';
+    const sizeClasses = isMobileLayout ? 'px-4 py-2.5 text-center text-sm' : 'px-4 py-1 text-xs sm:text-[13px]';
 
     if (isActive) {
       return (
@@ -1085,7 +1094,7 @@ function NavLinksContent({
             if (isLanding && onLandingSelect) onLandingSelect(link.href);
             if (isMobileLayout && onNavigate) onNavigate();
           }}
-          className={`nav-tubelight-pill inline-flex items-center justify-center rounded-full ${sizeClasses} text-sm nav-ui-action text-white transition-all duration-150 cursor-pointer`}
+          className={`nav-tubelight-pill inline-flex items-center justify-center rounded-full ${sizeClasses} nav-ui-action transition-all duration-150 cursor-pointer`}
         >
           <span aria-hidden="true" className="nav-tubelight-bar" />
           <span aria-hidden="true" className="nav-tubelight-wash" />
@@ -1102,7 +1111,7 @@ function NavLinksContent({
           if (isLanding && onLandingSelect) onLandingSelect(link.href);
           if (isMobileLayout && onNavigate) onNavigate();
         }}
-        className={`inline-flex items-center justify-center rounded-full ${sizeClasses} text-sm nav-ui-action bg-white text-[#111111] border-2 border-[#111111]/20 hover:border-[#111111] hover:bg-[#FAF7FF] transition-all duration-150 cursor-pointer`}
+        className={`inline-flex items-center justify-center rounded-full ${sizeClasses} nav-ui-action nav-glass-pill-idle transition-all duration-150 cursor-pointer`}
       >
         {link.name}
       </Link>

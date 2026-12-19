@@ -40,14 +40,14 @@ const STEPS = [
 
 export function HowItWorksSection() {
   return (
-    <section id="how-it-works" className="py-16 sm:py-20 bg-white dark:bg-neutral-900 border-t border-[#EDE8F6] dark:border-white/10 transition-colors">
+    <section id="how-it-works" className="py-16 sm:py-20 bg-white dark:bg-neutral-900 border-t border-[#E5E7EB] dark:border-white/10 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Heading */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <Badge variant="secondary" className="mx-auto">
             Structured Learning Path
           </Badge>
-          <h2 className="text-[#111111] dark:text-white">
+          <h2 className="text-[#1F2937] dark:text-white">
             How It <span className="funky">Works</span>
           </h2>
           <p className="landing-subheading dark:text-neutral-300">
@@ -67,16 +67,16 @@ export function HowItWorksSection() {
                 <CardContent className="p-7 space-y-4">
                   {/* Step Number & Icon */}
                   <div className="flex items-center justify-between">
-                    <span className={`w-10 h-10 rounded-xl border border-[#EAE5F3] flex items-center justify-center font-step font-bold text-sm shadow-sm ${item.badgeColor}`}>
+                    <span className={`w-10 h-10 rounded-xl border border-[#FED7AA] flex items-center justify-center font-step font-bold text-sm shadow-sm ${item.badgeColor}`}>
                       {item.step}
                     </span>
-                    <div className="w-10 h-10 rounded-xl border border-[#EAE5F3] bg-[#EEE8FF] dark:bg-neutral-800 flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-[#111111] dark:text-neutral-300" />
+                    <div className="w-10 h-10 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] dark:bg-neutral-800 flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-[#F97316] dark:text-neutral-300" />
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="landing-card-title text-[#111111] dark:text-white">
+                    <h3 className="landing-card-title text-[#1F2937] dark:text-white">
                       {item.title}
                     </h3>
                     <h4 className="landing-eyebrow text-xs text-primary-700 dark:text-primary-400 mt-0.5 uppercase tracking-wider">

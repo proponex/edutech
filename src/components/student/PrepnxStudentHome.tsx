@@ -9,8 +9,6 @@ import {
   BookOpen,
   ArrowRight,
   ChevronRight,
-  Play,
-  Clock,
   Atom,
 } from 'lucide-react';
 import { Profile, ChannelItem, ClassItem, BannerItem, ChannelSubscription } from '@/types';
@@ -18,6 +16,10 @@ import { DEFAULT_CLASSES } from '@/lib/teacher-service';
 import { doesBannerMatchPlacement } from '@/lib/banner-placement';
 import { SemicircularBookshelf } from '@/components/student/SemicircularBookshelf';
 import { SelectedClassCourses } from '@/components/student/SelectedClassCourses';
+import {
+  ContinueWatchingSection,
+  WatchHistoryItem,
+} from '@/components/student/ContinueWatchingSection';
 import {
   ClassChannelWithMeta,
   doesChannelMatchClass,
@@ -35,20 +37,6 @@ interface PrepnxStudentHomeProps {
   }[];
   onOpenProfile: () => void;
   onLogout: () => void;
-}
-
-interface WatchHistoryItem {
-  id: string; // videoId
-  title: string;
-  subject_name: string;
-  duration_seconds: number | null;
-  channel_id: string;
-  channel_name: string;
-  class_name: string;
-  thumbnail_url: string | null;
-  progress_percent: number;
-  watched_seconds?: number;
-  updated_at?: string;
 }
 
 interface RawHomeChannelRow {
@@ -416,7 +404,7 @@ export function PrepnxStudentHome({
   );
 
   // 3. Watch History State
-  const [lastWatched, setLastWatched] = useState<WatchHistoryItem | null>(null);
+  const [watchHistory, setWatchHistory] = useState<WatchHistoryItem[]>([]);
 
   // Sync active banners from Supabase (prevents flashing stale/deleted default images)
   useEffect(() => {
@@ -471,53 +459,95 @@ export function PrepnxStudentHome({
 
     async function loadWatchHistory() {
       try {
-        // Check student_content_progress strictly for the current authenticated student UUID
+        // Fetch complete watch history strictly for the current authenticated student UUID
         const { data: progressData, error: pErr } = await supabase
           .from('student_content_progress')
-          .select('content_id, channel_id, progress_percent, watched_seconds, updated_at')
+          .select('content_id, channel_id, progress_percent, watched_seconds, status, updated_at')
           .eq('student_id', targetUserId)
           .eq('content_type', 'video')
-          .order('updated_at', { ascending: false })
-          .limit(1);
+          .order('updated_at', { ascending: false });
 
         if (!ignore && !pErr && progressData && progressData.length > 0) {
-          const rec = progressData[0];
-          const { data: vData, error: vErr } = await supabase
-            .from('videos')
-            .select('id, title, subject_name, duration_seconds, channel_id, thumbnail_url, channel:channels(id, name, photo_url, class_id, class:classes(id, name))')
-            .eq('id', rec.content_id)
-            .maybeSingle();
+          // Deduplicate by content_id keeping the most recently watched entry
+          const dedupedProgress: Array<{
+            content_id: string;
+            channel_id: string;
+            progress_percent: number | null;
+            watched_seconds: number | null;
+            status: string | null;
+            updated_at: string | null;
+          }> = [];
+          const seenVideoIds = new Set<string>();
+          for (const rec of progressData) {
+            if (!rec?.content_id || seenVideoIds.has(rec.content_id)) continue;
+            seenVideoIds.add(rec.content_id);
+            dedupedProgress.push(rec);
+          }
 
-          if (!ignore && !vErr && vData) {
-            const ch = vData.channel as unknown as {
+          const uniqueVideoIds = dedupedProgress.map((r) => r.content_id);
+          type VideoHistoryRow = {
+            id: string;
+            title: string;
+            subject_name: string | null;
+            duration_seconds: number | null;
+            channel_id: string;
+            thumbnail_url: string | null;
+            channel: {
+              id?: string;
               name?: string;
               photo_url?: string | null;
               class?: { name?: string } | null;
             } | null;
-            setLastWatched({
-              id: vData.id,
-              title: vData.title,
-              subject_name: vData.subject_name || 'General Subject',
-              duration_seconds: vData.duration_seconds,
-              channel_id: vData.channel_id,
-              channel_name: ch?.name || 'Academic Channel',
-              class_name: ch?.class?.name || 'Class 12',
-              thumbnail_url: vData.thumbnail_url || ch?.photo_url || null,
-              progress_percent: rec.progress_percent || 0,
-              watched_seconds: rec.watched_seconds,
-              updated_at: rec.updated_at,
-            });
+          };
+
+          const videoById = new Map<string, VideoHistoryRow>();
+          for (let i = 0; i < uniqueVideoIds.length; i += 100) {
+            const chunk = uniqueVideoIds.slice(i, i + 100);
+            const { data: vData, error: vErr } = await supabase
+              .from('videos')
+              .select('id, title, subject_name, duration_seconds, channel_id, thumbnail_url, channel:channels(id, name, photo_url, class_id, class:classes(id, name))')
+              .in('id', chunk);
+
+            if (!vErr && vData) {
+              for (const row of vData as unknown as VideoHistoryRow[]) {
+                videoById.set(row.id, row);
+              }
+            }
+          }
+
+          if (!ignore) {
+            const resolvedHistory: WatchHistoryItem[] = [];
+            for (const rec of dedupedProgress) {
+              const vData = videoById.get(rec.content_id);
+              if (!vData) continue;
+              const ch = vData.channel;
+              resolvedHistory.push({
+                id: vData.id,
+                title: vData.title,
+                subject_name: vData.subject_name || 'General Subject',
+                duration_seconds: vData.duration_seconds,
+                channel_id: vData.channel_id,
+                channel_name: ch?.name || 'Academic Channel',
+                class_name: ch?.class?.name || '',
+                thumbnail_url: vData.thumbnail_url || ch?.photo_url || null,
+                progress_percent: rec.progress_percent || 0,
+                watched_seconds: rec.watched_seconds ?? undefined,
+                status: rec.status ?? undefined,
+                updated_at: rec.updated_at ?? undefined,
+              });
+            }
+            setWatchHistory(resolvedHistory);
             return;
           }
         }
 
-        // STRICT ISOLATION: If student has not watched any videos, watch history is null.
+        // STRICT ISOLATION: If student has not watched any videos, watch history is empty.
         if (!ignore) {
-          setLastWatched(null);
+          setWatchHistory([]);
         }
       } catch (err) {
         console.error('Error loading watch history:', err);
-        if (!ignore) setLastWatched(null);
+        if (!ignore) setWatchHistory([]);
       }
     }
 
@@ -563,18 +593,8 @@ export function PrepnxStudentHome({
   const currentBanner = banners.length > 0 ? banners[safeSlideIdx] : null;
   const showBannerSection = bannersLoading || currentBanner !== null;
 
-  const firstClassName = availableClasses[0]?.name || 'Foundation';
-  const lastClassName = availableClasses[availableClasses.length - 1]?.name || 'Class 12';
-
-  const formatDuration = (seconds: number | null) => {
-    if (!seconds) return '0:43';
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-  };
-
   return (
-    <div className="w-[92%] sm:w-[92%] md:w-[90%] max-w-[1440px] mx-auto py-6 sm:py-8 space-y-10 sm:space-y-12 text-[#111111] font-sans">
+    <div className="w-[92%] sm:w-[92%] md:w-[90%] max-w-[1440px] mx-auto py-6 sm:py-8 space-y-10 sm:space-y-12 text-[#1F2937] font-sans">
       {/* ========================================================================= */}
       {/* SECTION 1 & 2: HERO BANNER + OVERLAYING POPULAR CLASSES                   */}
       {/* ========================================================================= */}
@@ -588,11 +608,11 @@ export function PrepnxStudentHome({
             className="neo-container transition-all duration-300"
           >
             {/* Full-width Responsive Banner Image or Loading Skeleton */}
-            <div className="relative w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[3.2/1] min-h-[180px] sm:min-h-[220px] md:min-h-[280px] lg:min-h-[320px] rounded-[14px] overflow-hidden bg-gradient-to-br from-[#F3ECFF] via-[#FAF7FF] to-[#E6DCFF]">
+            <div className="relative w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[3.2/1] min-h-[180px] sm:min-h-[220px] md:min-h-[280px] lg:min-h-[320px] rounded-[14px] overflow-hidden bg-gradient-to-br from-[#FFF7ED] via-[#FFFBF5] to-[#FFEDD5]">
               {!currentBanner ? (
                 <div
                   aria-label="Loading banner"
-                  className="w-full h-full animate-pulse bg-gradient-to-r from-[#EEE7FF] via-[#F7F3FF] to-[#E5D9FF]"
+                  className="w-full h-full animate-pulse bg-gradient-to-r from-[#FFF7ED] via-[#FFEDD5] to-[#FED7AA]"
                 />
               ) : currentBanner.button_link ? (
                 <Link
@@ -626,7 +646,7 @@ export function PrepnxStudentHome({
             {/* Carousel Indicator Dots Overlay on Poster Bottom Center - Circular Dots Container */}
             {banners.length >= 1 && (
               <div className="absolute bottom-16 sm:bottom-20 md:bottom-24 left-0 right-0 flex items-center justify-center z-20 pointer-events-none">
-                <div className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[#EAE5F3] shadow-sm transition-all">
+                <div className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[#E5E7EB] shadow-sm transition-all">
                   {banners.map((_, idx) => {
                     const isCurrent = safeSlideIdx === idx;
                     return (
@@ -641,8 +661,8 @@ export function PrepnxStudentHome({
                           banners.length <= 1 ? 'cursor-default' : 'cursor-pointer'
                         } ${
                           isCurrent
-                            ? 'bg-[#6244A6] scale-125'
-                            : 'bg-[#D6CCF2] hover:bg-[#9677D9]'
+                            ? 'bg-[#F97316] scale-125'
+                            : 'bg-[#FED7AA] hover:bg-[#FB923C]'
                         }`}
                       />
                     );
@@ -666,12 +686,12 @@ export function PrepnxStudentHome({
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               {/* Heading */}
               <div className="flex items-center justify-between lg:justify-start gap-3 shrink-0">
-                <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[#111111] tracking-tight flex items-center gap-2">
+                <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[#1F2937] tracking-tight flex items-center gap-2">
                   <span>Popular <span className="funky">Classes</span></span>
                 </h2>
                 <Link
                   href="/student?tab=channels"
-                  className="text-xs font-extrabold text-[#111111] hover:text-[#6244A6] underline flex items-center gap-1 group lg:hidden"
+                  className="text-xs font-extrabold text-[#EA580C] hover:text-[#C2410C] underline flex items-center gap-1 group lg:hidden"
                 >
                   <span>View all</span>
                   <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -691,25 +711,25 @@ export function PrepnxStudentHome({
                       onClick={() => handleSelectPopularClass(popCls)}
                       className={`group flex items-center justify-between px-4 py-3 sm:py-3.5 rounded-xl border transition-all duration-150 cursor-pointer text-left hover:-translate-y-0.5 ${
                         isActive
-                          ? 'bg-[#EEE8FF] border-[#7C5AC7] text-[#111111] shadow-[0_6px_18px_-4px_rgba(150,119,217,0.28)]'
-                          : 'bg-white border-[#525866] text-[#111111] shadow-xs hover:bg-[#FAF8FF] hover:shadow-md'
+                          ? 'bg-[#FFF7ED] border-[#F97316] text-[#1F2937] shadow-[0_6px_18px_-4px_rgba(249,115,22,0.22)]'
+                          : 'bg-white border-[#E5E7EB] text-[#1F2937] shadow-xs hover:bg-[#FFF7ED]/60 hover:border-[#FDBA74] hover:shadow-md'
                       }`}
                     >
                       <div className="flex items-center gap-3">
                         <div
-                          className={`w-9 h-9 rounded-lg border border-[#EAE5F3] flex items-center justify-center shrink-0 transition-colors ${
+                          className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
                             isActive
-                              ? 'bg-[#111111] text-white'
-                              : 'bg-[#EEE8FF] text-[#111111]'
+                              ? 'bg-[#F97316] text-white border-[#EA580C]'
+                              : 'bg-[#FFF7ED] text-[#F97316] border-[#FED7AA]'
                           }`}
                         >
                           <PopIcon className="w-4.5 h-4.5" />
                         </div>
-                        <span className="nav-ui-action text-sm sm:text-base text-[#111111]">
+                        <span className="nav-ui-action text-sm sm:text-base text-[#1F2937]">
                           {popCls.name}
                         </span>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-[#111111] stroke-[2.5] group-hover:translate-x-1 transition-transform" />
+                      <ChevronRight className="w-4 h-4 text-[#6B7280] group-hover:text-[#F97316] stroke-[2.5] group-hover:translate-x-1 transition-transform" />
                     </button>
                   );
                 })}
@@ -723,107 +743,7 @@ export function PrepnxStudentHome({
       {/* SECTION 3: WATCH HISTORY / CONTINUE WATCHING                              */}
       {/* (After Popular Classes & Before Explore Courses)                          */}
       {/* ========================================================================= */}
-      {profile?.id && lastWatched && (
-        <section aria-label="Watch History" className="space-y-4 pt-1 pb-2">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white border border-[#EAE5F3] text-[#111111] flex items-center justify-center shadow-sm">
-              <Clock className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[#111111] tracking-tight">
-                Continue <span className="funky">Watching</span>
-              </h2>
-              <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569]">
-                Pick up right where you left off in your learning journey
-              </p>
-            </div>
-          </div>
-
-          {/* Continue Watching Video Card */}
-          <div className="neo-container p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-6 group">
-            {/* Left: Thumbnail & Play Preview */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 w-full md:w-auto">
-              <div className="relative w-full sm:w-56 aspect-video rounded-xl overflow-hidden bg-[#F5F0FF] shrink-0 border border-[#EAE5F3] shadow-sm flex items-center justify-center transition-shadow">
-                {lastWatched.thumbnail_url ? (
-                  <Image
-                    src={lastWatched.thumbnail_url}
-                    alt={lastWatched.title}
-                    fill
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    unoptimized
-                  />
-                ) : (
-                  <div className="flex flex-col items-center justify-center text-center p-3 text-[#111111]">
-                    <GraduationCap className="w-8 h-8 text-[#111111] mb-1" />
-                    <span className="text-[11px] font-black tracking-wider uppercase text-[#111111]">
-                      {lastWatched.subject_name}
-                    </span>
-                  </div>
-                )}
-
-                {/* Play Button Overlay */}
-                <div className="absolute inset-0 bg-[#111111]/15 flex items-center justify-center">
-                  <div className="w-11 h-11 rounded-full border border-[#EAE5F3] bg-white text-[#111111] shadow-sm flex items-center justify-center group-hover:scale-105 transition-all pl-0.5">
-                    <Play className="w-5 h-5 fill-[#111111] text-[#111111]" />
-                  </div>
-                </div>
-
-                {/* Duration Badge */}
-                <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-white border border-[#EAE5F3] text-[#111111] text-[10px] font-extrabold font-mono tracking-wide">
-                  {formatDuration(lastWatched.duration_seconds)}
-                </div>
-
-                {/* Progress bar on bottom edge */}
-                {lastWatched.progress_percent > 0 && (
-                  <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-[#111111]">
-                    <div
-                      className="h-full bg-[#B08CFF]"
-                      style={{ width: `${Math.min(100, Math.max(5, lastWatched.progress_percent))}%` }}
-                    />
-                  </div>
-                )}
-              </div>
-
-              {/* Video Details */}
-              <div className="space-y-1.5 text-center sm:text-left w-full sm:w-auto">
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#EEE8FF] text-[#111111] border border-[#EAE5F3] uppercase tracking-wide">
-                    {lastWatched.subject_name}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-white text-[#111111] border border-[#EAE5F3]">
-                    {lastWatched.class_name}
-                  </span>
-                  {lastWatched.progress_percent > 0 && (
-                    <span className="text-[11px] font-extrabold text-[#6244A6]">
-                      {lastWatched.progress_percent}% completed
-                    </span>
-                  )}
-                </div>
-
-                <h3 className="card-title-fredoka text-lg sm:text-xl text-[#111111] group-hover:text-[#6244A6] transition-colors leading-snug">
-                  {lastWatched.title}
-                </h3>
-
-                <p className="text-xs text-[#434343] font-medium flex items-center justify-center sm:justify-start gap-1.5">
-                  <span>Channel:</span>
-                  <span className="font-extrabold text-[#111111]">{lastWatched.channel_name}</span>
-                </p>
-              </div>
-            </div>
-
-            {/* Right: Continue Button */}
-            <div className="shrink-0 w-full sm:w-auto flex justify-center sm:justify-end">
-              <Link
-                href={`/watch/video/${lastWatched.id}?channelId=${lastWatched.channel_id}`}
-                className="neo-button w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 text-sm cursor-pointer group/btn"
-              >
-                <Play className="w-4 h-4 fill-white text-white transition-colors" />
-                <span>Continue</span>
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
+      {profile?.id && <ContinueWatchingSection history={watchHistory} />}
 
       {/* ========================================================================= */}
       {/* SECTION 4: 3D SEMICIRCULAR BOOKSHELF + SELECTED CLASS COURSES BELOW       */}
@@ -835,10 +755,10 @@ export function PrepnxStudentHome({
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h2 className="section-heading-fredoka text-2xl sm:text-3xl lg:text-4xl text-[#111111] tracking-tight">
-              Explore <span className="funky">Courses</span> ({firstClassName} &ndash; {lastClassName})
+            <h2 className="section-heading-fredoka text-2xl sm:text-3xl lg:text-4xl text-[#1F2937] tracking-tight">
+              Explore <span className="funky">Courses</span>
             </h2>
-            <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569] mt-1">
+            <p className="font-subheading font-medium text-xs sm:text-sm text-[#6B7280] mt-1">
               Drag or scroll horizontally across the endless bookshelf, click any book to select its class, and explore courses below
             </p>
           </div>
@@ -884,15 +804,15 @@ export function PrepnxStudentHome({
       >
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex items-center gap-6">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#EEE8FF] border border-[#EAE5F3] text-[#111111] flex items-center justify-center shadow-md shrink-0">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#FFF7ED] border border-[#FED7AA] text-[#F97316] flex items-center justify-center shadow-md shrink-0">
               <GraduationCap className="w-9 h-9" />
             </div>
 
             <div className="space-y-1.5 text-center md:text-left">
-              <h2 className="section-heading-fredoka text-2xl sm:text-3xl lg:text-4xl text-[#111111] tracking-tight">
+              <h2 className="section-heading-fredoka text-2xl sm:text-3xl lg:text-4xl text-[#1F2937] tracking-tight">
                 Start Your Learning <span className="funky">Journey</span> with Prepnx
               </h2>
-              <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569]">
+              <p className="font-subheading font-medium text-xs sm:text-sm text-[#6B7280]">
                 Expert teachers &bull; Structured courses &bull; Better results
               </p>
             </div>

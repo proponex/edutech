@@ -42,13 +42,13 @@ export function StudentTestimonialsSection() {
   return (
     <section className="w-full space-y-6 pt-4">
       <div className="text-center max-w-2xl mx-auto space-y-2">
-        <Badge variant="secondary" className="mx-auto text-xs font-extrabold uppercase tracking-wider bg-[#EEE8FF] text-[#111111]">
+        <Badge variant="secondary" className="mx-auto text-xs font-extrabold uppercase tracking-wider bg-[#FFEDD5] text-[#C2410C] border-[#FED7AA]">
           Verified Student Stories
         </Badge>
-        <h2 className="section-heading-fredoka text-2xl sm:text-3xl tracking-tight text-[#111111]">
+        <h2 className="section-heading-fredoka text-2xl sm:text-3xl tracking-tight text-[#1F2937]">
           What Our Learners <span className="funky">Say</span>
         </h2>
-        <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569]">
+        <p className="font-subheading font-medium text-xs sm:text-sm text-[#6B7280]">
           Real feedback and score breakthroughs achieved with Edutech verified tutors.
         </p>
       </div>
@@ -78,16 +78,16 @@ export function StudentTestimonialsSection() {
               </p>
             </div>
 
-            <div className="pt-4 mt-4 border-t border-[#EDE8F6] flex items-center justify-between">
+            <div className="pt-4 mt-4 border-t border-[#E5E7EB] flex items-center justify-between">
               <div>
-                <span className="card-title-fredoka text-sm text-[#111111] block">
+                <span className="card-title-fredoka text-sm text-[#1F2937] block">
                   {t.studentName}
                 </span>
-                <span className="text-xs text-[#434343] block">
+                <span className="text-xs text-[#6B7280] block">
                   {t.grade} • {t.subject}
                 </span>
               </div>
-              <div className="w-8 h-8 rounded-lg border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg border border-[#FED7AA] bg-[#FFF7ED] text-[#F97316] flex items-center justify-center">
                 <MessageSquareQuote className="w-4 h-4" />
               </div>
             </div>

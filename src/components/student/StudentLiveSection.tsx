@@ -116,7 +116,7 @@ function SessionCard({ session }: { session: LiveSession }) {
             </span>
           </div>
 
-          <h3 className="card-title-fredoka text-base text-[#111111] dark:text-white leading-snug line-clamp-2">
+          <h3 className="card-title-fredoka text-base text-[#1F2937] dark:text-white leading-snug line-clamp-2">
             {session.title}
           </h3>
 
@@ -212,10 +212,10 @@ export function StudentLiveSection() {
   if (loading) {
     return (
       <div className="space-y-3">
-        <div className="h-5 w-32 rounded-lg bg-neutral-200 dark:bg-neutral-800 border border-[#EAE5F3] animate-pulse" />
+        <div className="h-5 w-32 rounded-lg bg-neutral-200 dark:bg-neutral-800 border border-[#E5E7EB] animate-pulse" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[1, 2].map((i) => (
-            <div key={i} className="h-52 rounded-2xl bg-white dark:bg-neutral-900 border border-[#EAE5F3] animate-pulse" />
+            <div key={i} className="h-52 rounded-2xl bg-white dark:bg-neutral-900 border border-[#E5E7EB] animate-pulse" />
           ))}
         </div>
       </div>
@@ -231,7 +231,7 @@ export function StudentLiveSection() {
       {/* Live Now */}
       {liveSessions.length > 0 && (
         <div className="space-y-3">
-          <h2 className="section-heading-fredoka text-base uppercase tracking-wide text-[#111111] dark:text-white flex items-center gap-2">
+          <h2 className="section-heading-fredoka text-base uppercase tracking-wide text-[#1F2937] dark:text-white flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
             Live Now
             <span className="text-xs font-normal text-neutral-500">({liveSessions.length})</span>
@@ -245,7 +245,7 @@ export function StudentLiveSection() {
       {/* Scheduled */}
       {scheduledSessions.length > 0 && (
         <div className="space-y-3">
-          <h2 className="section-heading-fredoka text-base uppercase tracking-wide text-[#111111] dark:text-white flex items-center gap-2">
+          <h2 className="section-heading-fredoka text-base uppercase tracking-wide text-[#1F2937] dark:text-white flex items-center gap-2">
             <Calendar className="w-4 h-4 text-blue-500" />
             Upcoming Sessions
           </h2>
@@ -258,7 +258,7 @@ export function StudentLiveSection() {
       {/* Past with Recordings */}
       {endedSessions.length > 0 && (
         <div className="space-y-3">
-          <h2 className="section-heading-fredoka text-base uppercase tracking-wide text-[#111111] dark:text-white flex items-center gap-2">
+          <h2 className="section-heading-fredoka text-base uppercase tracking-wide text-[#1F2937] dark:text-white flex items-center gap-2">
             <PlayCircle className="w-4 h-4 text-primary-500" />
             Recent Recordings
           </h2>

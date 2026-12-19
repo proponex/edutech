@@ -19,7 +19,7 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
   return (
     <section className="w-full">
       <Card className="neo-container">
-        <div className="px-6 py-3 bg-white dark:bg-primary-950/20 border-b border-[#EDE8F6] dark:border-white/25 flex items-center justify-between">
+        <div className="px-6 py-3 bg-white dark:bg-primary-950/20 border-b border-[#E5E7EB] dark:border-white/25 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -56,7 +56,7 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
 
                 {/* Channel Name */}
                 <Link href={`/channels/${learning.channelId}`}>
-                  <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[#111111] dark:text-white hover:text-[#6B45B8] dark:hover:text-primary-400 transition-colors">
+                  <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[#1F2937] dark:text-white hover:text-[#EA580C] dark:hover:text-primary-400 transition-colors">
                     {learning.channelName}
                   </h2>
                 </Link>
@@ -68,8 +68,8 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
               </div>
 
               {/* Teacher Details */}
-              <div className="flex items-center gap-3.5 p-3 rounded-xl bg-white dark:bg-neutral-900/80 border border-[#EAE5F3] dark:border-white/25 w-fit">
-                <div className="relative w-11 h-11 rounded-lg overflow-hidden bg-[#EEE8FF] dark:bg-primary-950/80 border border-[#EAE5F3] dark:border-white/25 flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3.5 p-3 rounded-xl bg-white dark:bg-neutral-900/80 border border-[#E5E7EB] dark:border-white/25 w-fit">
+                <div className="relative w-11 h-11 rounded-lg overflow-hidden bg-[#FFF7ED] dark:bg-primary-950/80 border border-[#FED7AA] dark:border-white/25 flex items-center justify-center shrink-0">
                   {learning.teacherPhotoUrl ? (
                     <Image
                       src={learning.teacherPhotoUrl}
@@ -101,7 +101,7 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
                   <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block">
                     Overall Learning
                   </span>
-                  <span className="kpi-number text-3xl sm:text-4xl text-[#111111] dark:text-white">
+                  <span className="kpi-number text-3xl sm:text-4xl text-[#1F2937] dark:text-white">
                     {learning.overallPercentage}%
                   </span>
                 </div>
@@ -113,9 +113,9 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
               </div>
 
               {/* Progress Bar (calculated strictly from real completed content) */}
-              <div className="w-full h-3.5 rounded-full bg-[#FAF8FF] dark:bg-neutral-800 overflow-hidden p-0.5 border border-[#EAE5F3] dark:border-white/25">
+              <div className="w-full h-3.5 rounded-full bg-[#FFF7ED] dark:bg-neutral-800 overflow-hidden p-0.5 border border-[#FED7AA] dark:border-white/25">
                 <div
-                  className="h-full rounded-full bg-[#9677D9] transition-all duration-700"
+                  className="h-full rounded-full bg-[#F97316] transition-all duration-700"
                   style={{ width: `${Math.max(learning.overallPercentage, 3)}%` }}
                 />
               </div>

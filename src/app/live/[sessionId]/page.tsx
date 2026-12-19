@@ -29,7 +29,7 @@ import { LiveSession } from '@/types';
 function LiveBadge({ status }: { status: string }) {
   if (status === 'live') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-red-600 text-white border border-[#EAE5F3] text-xs font-black uppercase tracking-wider px-2.5 py-1">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-red-600 text-white border border-[#E5E7EB] text-xs font-black uppercase tracking-wider px-2.5 py-1">
         <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
         LIVE
       </span>
@@ -37,7 +37,7 @@ function LiveBadge({ status }: { status: string }) {
   }
   if (status === 'idle') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-400 text-[#111111] border border-[#EAE5F3] text-xs font-black uppercase tracking-wider px-2.5 py-1">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-400 text-[#1F2937] border border-[#E5E7EB] text-xs font-black uppercase tracking-wider px-2.5 py-1">
         <WifiOff className="w-3 h-3" />
         Reconnecting…
       </span>
@@ -45,7 +45,7 @@ function LiveBadge({ status }: { status: string }) {
   }
   if (status === 'starting') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300 text-[#111111] border border-[#EAE5F3] text-xs font-black uppercase tracking-wider px-2.5 py-1">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300 text-[#1F2937] border border-[#E5E7EB] text-xs font-black uppercase tracking-wider px-2.5 py-1">
         <Loader2 className="w-3 h-3 animate-spin" />
         Starting…
       </span>
@@ -53,7 +53,7 @@ function LiveBadge({ status }: { status: string }) {
   }
   if (status === 'scheduled') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEE8FF] text-[#111111] border border-[#EAE5F3] text-xs font-black uppercase tracking-wider px-2.5 py-1">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFEDD5] text-[#EA580C] border border-[#FED7AA] text-xs font-black uppercase tracking-wider px-2.5 py-1">
         <Clock className="w-3 h-3" />
         Scheduled
       </span>
@@ -61,7 +61,7 @@ function LiveBadge({ status }: { status: string }) {
   }
   if (status === 'ended') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-200 text-[#111111] border border-[#EAE5F3] text-xs font-black uppercase tracking-wider px-2.5 py-1">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-200 text-[#1F2937] border border-[#E5E7EB] text-xs font-black uppercase tracking-wider px-2.5 py-1">
         <CheckCircle2 className="w-3 h-3" />
         Ended
       </span>
@@ -156,8 +156,8 @@ export default function LiveWatchPage() {
         <Header />
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center space-y-3 neo-card-secondary px-8 py-6">
-            <Loader2 className="w-10 h-10 animate-spin text-[#9677D9] mx-auto" />
-            <p className="ui-eyebrow text-sm uppercase tracking-wider text-[#111111] dark:text-white">Loading live session…</p>
+            <Loader2 className="w-10 h-10 animate-spin text-[#F97316] mx-auto" />
+            <p className="ui-eyebrow text-sm uppercase tracking-wider text-[#1F2937] dark:text-white">Loading live session…</p>
           </div>
         </div>
       </div>
@@ -170,10 +170,10 @@ export default function LiveWatchPage() {
         <Header />
         <div className="flex items-center justify-center min-h-[60vh] px-4">
           <div className="neo-container p-8 text-center space-y-4 max-w-sm">
-            <div className="w-16 h-16 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-[#EAE5F3] flex items-center justify-center mx-auto">
+            <div className="w-16 h-16 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 flex items-center justify-center mx-auto">
               <AlertCircle className="w-8 h-8 text-red-600" />
             </div>
-            <h2 className="section-heading-fredoka text-xl text-[#111111] dark:text-white">Session Unavailable</h2>
+            <h2 className="section-heading-fredoka text-xl text-[#1F2937] dark:text-white">Session Unavailable</h2>
             <p className="page-subheading text-sm dark:text-neutral-400">{error || 'This live session could not be found.'}</p>
             <Button onClick={() => router.push('/student')}>
               Back to Dashboard
@@ -197,13 +197,13 @@ export default function LiveWatchPage() {
         <div className="flex items-center gap-2 text-sm mb-4">
           <Link
             href="/student"
-            className="text-[#434343] hover:text-[#111111] font-bold dark:hover:text-primary-400 flex items-center gap-1 transition-colors"
+            className="text-[#6B7280] hover:text-[#EA580C] font-bold dark:hover:text-primary-400 flex items-center gap-1 transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
             Dashboard
           </Link>
-          <span className="text-[#111111]/40 dark:text-neutral-700 font-bold">/</span>
-          <span className="ui-eyebrow text-[#111111] dark:text-neutral-300 truncate">{session.title}</span>
+          <span className="text-[#6B7280]/40 dark:text-neutral-700 font-bold">/</span>
+          <span className="ui-eyebrow text-[#1F2937] dark:text-neutral-300 truncate">{session.title}</span>
         </div>
 
         {/* Layout: player + chat side-by-side on desktop */}
@@ -330,7 +330,7 @@ export default function LiveWatchPage() {
                         <Badge className="text-xs">{session.subject_name}</Badge>
                       )}
                     </div>
-                    <h1 className="page-title-lilita text-xl text-[#111111] dark:text-white mt-1">
+                    <h1 className="page-title-lilita text-xl text-[#1F2937] dark:text-white mt-1">
                       {session.title}
                     </h1>
                     {session.description && (
@@ -339,7 +339,7 @@ export default function LiveWatchPage() {
                   </div>
 
                   {/* Stats */}
-                  <div className="flex items-center gap-4 text-xs font-bold text-[#434343] shrink-0">
+                  <div className="flex items-center gap-4 text-xs font-bold text-[#6B7280] shrink-0">
                     <div className="flex items-center gap-1">
                       <Users className="w-3.5 h-3.5" />
                       <span>{session.viewer_count} watching</span>
@@ -354,23 +354,23 @@ export default function LiveWatchPage() {
                 </div>
 
                 {/* Teacher & Channel Info */}
-                <div className="flex items-center gap-3 mt-3 pt-3 border-t border-[#EDE8F6] dark:border-white/10">
+                <div className="flex items-center gap-3 mt-3 pt-3 border-t border-[#E5E7EB] dark:border-white/10">
                   {teacher?.photo_url ? (
                     <img
                       src={teacher.photo_url}
                       alt={teacher.name || 'Teacher'}
-                      className="w-9 h-9 rounded-lg object-cover border border-[#EAE5F3]"
+                      className="w-9 h-9 rounded-lg object-cover border border-[#E5E7EB]"
                     />
                   ) : (
-                    <div className="w-9 h-9 rounded-lg bg-[#EEE8FF] border border-[#EAE5F3] dark:bg-primary-900/30 flex items-center justify-center text-sm ui-eyebrow text-[#111111] dark:text-primary-400">
+                    <div className="w-9 h-9 rounded-lg bg-[#FFEDD5] border border-[#FED7AA] dark:bg-primary-900/30 flex items-center justify-center text-sm ui-eyebrow text-[#EA580C] dark:text-primary-400">
                       {teacher?.name?.charAt(0) || 'T'}
                     </div>
                   )}
                   <div>
-                    <p className="card-title-fredoka text-sm text-[#111111] dark:text-neutral-200">
+                    <p className="card-title-fredoka text-sm text-[#1F2937] dark:text-neutral-200">
                       {teacher?.name || 'Teacher'}
                     </p>
-                    <p className="text-xs font-medium text-[#434343]">{channel?.name || 'Channel'}</p>
+                    <p className="text-xs font-medium text-[#6B7280]">{channel?.name || 'Channel'}</p>
                   </div>
                 </div>
               </CardContent>
@@ -382,11 +382,11 @@ export default function LiveWatchPage() {
                 onClick={() => setChatOpen(!chatOpen)}
                 className="w-full flex items-center justify-between px-4 py-3 neo-card-secondary"
               >
-                <span className="ui-eyebrow text-sm uppercase tracking-wider text-[#111111] dark:text-white flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4" />
+                <span className="ui-eyebrow text-sm uppercase tracking-wider text-[#1F2937] dark:text-white flex items-center gap-2">
+                  <MessageSquare className="w-4 h-4 text-[#F97316]" />
                   Live Chat
                 </span>
-                <ChevronDown className={`w-4 h-4 text-[#111111] transition-transform ${chatOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-4 h-4 text-[#1F2937] transition-transform ${chatOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {chatOpen && (

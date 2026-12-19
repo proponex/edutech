@@ -111,7 +111,7 @@ export function HeroCarousel() {
       aria-label="Homepage Banners"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[18px] border border-[#525866] shadow-[0_10px_30px_-8px_rgba(17,24,39,0.12)] bg-neutral-950 min-h-[440px] sm:min-h-[500px] flex items-center transition-all">
+        <div className="relative overflow-hidden rounded-[18px] border border-[#E5E7EB] shadow-[0_10px_30px_-8px_rgba(17,24,39,0.12)] bg-neutral-950 min-h-[440px] sm:min-h-[500px] flex items-center transition-all">
           {/* Banner Images (stacked with smooth opacity transition) */}
           {banners.map((banner, index) => (
             <div
@@ -136,8 +136,8 @@ export function HeroCarousel() {
 
           {/* Banner Content */}
           <div className="relative z-10 max-w-2xl px-6 sm:px-12 py-12 space-y-6">
-            <div className="landing-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111111]/85 border border-[#A394C5]/50 text-[#EEE8FF] text-xs uppercase tracking-wider shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#A394C5]" />
+            <div className="landing-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F2937]/85 border border-[#FB923C]/50 text-[#FFEDD5] text-xs uppercase tracking-wider shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#FB923C]" />
               <span>Featured Program</span>
             </div>
 
@@ -162,7 +162,7 @@ export function HeroCarousel() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="bg-white text-[#111111] hover:bg-[#EEE8FF]"
+                  className="bg-white text-[#1F2937] hover:bg-[#FFF7ED]"
                 >
                   Explore Curriculum
                 </Button>
@@ -177,7 +177,7 @@ export function HeroCarousel() {
                 type="button"
                 onClick={prevSlide}
                 aria-label="Previous Slide"
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-white/95 hover:bg-[#EEE8FF] text-[#111111] border border-[#525866] shadow-md transition-all hidden sm:flex items-center justify-center cursor-pointer"
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-white/95 hover:bg-[#FFF7ED] text-[#1F2937] border border-[#E5E7EB] shadow-md transition-all hidden sm:flex items-center justify-center cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -185,7 +185,7 @@ export function HeroCarousel() {
                 type="button"
                 onClick={nextSlide}
                 aria-label="Next Slide"
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-white/95 hover:bg-[#EEE8FF] text-[#111111] border border-[#525866] shadow-md transition-all hidden sm:flex items-center justify-center cursor-pointer"
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-white/95 hover:bg-[#FFF7ED] text-[#1F2937] border border-[#E5E7EB] shadow-md transition-all hidden sm:flex items-center justify-center cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -194,7 +194,7 @@ export function HeroCarousel() {
 
           {/* Pagination Dots */}
           {banners.length >= 1 && (
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 rounded-full bg-white/95 px-4 py-2 border border-[#525866] shadow-md">
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 rounded-full bg-white/95 px-4 py-2 border border-[#E5E7EB] shadow-md">
               {banners.map((_, dotIdx) => (
                 <button
                   key={dotIdx}
@@ -206,8 +206,8 @@ export function HeroCarousel() {
                     banners.length <= 1 ? 'cursor-default' : 'cursor-pointer'
                   } ${
                     dotIdx === currentIndex
-                      ? 'bg-[#6244A6] scale-125'
-                      : 'bg-[#D6CCF2] hover:bg-[#9677D9]'
+                      ? 'bg-[#F97316] scale-125'
+                      : 'bg-[#FED7AA] hover:bg-[#FB923C]'
                   }`}
                 />
               ))}

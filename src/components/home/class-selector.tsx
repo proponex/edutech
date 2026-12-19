@@ -166,7 +166,7 @@ export function ClassSelectorSection() {
   return (
     <section
       id="programs"
-      className="py-16 bg-white dark:bg-neutral-900 border-t border-[#EDE8F6] dark:border-white/10 transition-colors"
+      className="py-16 bg-white dark:bg-neutral-900 border-t border-[#E5E7EB] dark:border-white/10 transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Heading */}
@@ -174,7 +174,7 @@ export function ClassSelectorSection() {
           <Badge variant="secondary" className="mx-auto">
             Academic Curriculum
           </Badge>
-          <h2 className="text-[#111111] dark:text-white">
+          <h2 className="text-[#1F2937] dark:text-white">
             Select Your Grade <span className="funky">Level</span>
           </h2>
           <p className="landing-subheading dark:text-neutral-300">
@@ -189,7 +189,7 @@ export function ClassSelectorSection() {
               Array.from({ length: 13 }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-11 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-[#EAE5F3] animate-pulse"
+                  className="h-11 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-[#E5E7EB] animate-pulse"
                 />
               ))
             ) : classes.length === 0 ? (
@@ -204,10 +204,10 @@ export function ClassSelectorSection() {
                     key={cls.id}
                     type="button"
                     onClick={() => handleClassClick(cls)}
-                    className={`py-2.5 px-1 sm:px-2 rounded-xl border border-[#EAE5F3] text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1 text-center truncate ${
+                    className={`py-2.5 px-1 sm:px-2 rounded-xl border text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1 text-center truncate ${
                       isSelected
-                        ? 'bg-[#A394C5] text-[#111111] shadow-sm'
-                        : 'bg-[#F3F4F6] dark:bg-neutral-950 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] dark:border-white/10'
+                        ? 'bg-[#F97316] text-white border-[#EA580C] shadow-sm'
+                        : 'bg-[#F9FAFB] border-[#E5E7EB] dark:bg-neutral-950 text-[#1F2937] dark:text-neutral-200 hover:bg-[#FFF7ED] hover:border-[#FDBA74] dark:border-white/10'
                     }`}
                     title={cls.name}
                   >
@@ -225,12 +225,12 @@ export function ClassSelectorSection() {
 
         {/* DYNAMIC PROGRAMS / SUBJECTS SECTION */}
         <div className="pt-4 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#EDE8F6] dark:border-white/10 pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5E7EB] dark:border-white/10 pb-6">
             <div>
               <span className="landing-eyebrow text-xs uppercase tracking-wider text-primary-700 dark:text-primary-400">
                 Grade Subjects & Catalog
               </span>
-              <h3 className="landing-card-title text-[#111111] dark:text-white mt-1">
+              <h3 className="landing-card-title text-[#1F2937] dark:text-white mt-1">
                 {selectedClass ? `${selectedClass.name} Programs` : 'Class Programs'}
               </h3>
               <p className="landing-body dark:text-neutral-300 mt-1">
@@ -256,17 +256,17 @@ export function ClassSelectorSection() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="h-56 rounded-2xl bg-white dark:bg-neutral-900 border border-[#EAE5F3] p-6 animate-pulse"
+                  className="h-56 rounded-2xl bg-white dark:bg-neutral-900 border border-[#E5E7EB] p-6 animate-pulse"
                 />
               ))}
             </div>
           ) : subjects.length === 0 ? (
             /* Empty State */
             <div className="neo-container text-center py-14 px-6 bg-white dark:bg-neutral-950/60 max-w-2xl mx-auto space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] dark:bg-neutral-800 border border-[#EAE5F3] shadow-sm flex items-center justify-center text-[#111111] dark:text-neutral-300 mx-auto">
+              <div className="w-12 h-12 rounded-xl bg-[#FFF7ED] dark:bg-neutral-800 border border-[#FED7AA] shadow-sm flex items-center justify-center text-[#F97316] dark:text-neutral-300 mx-auto">
                 <BookOpen className="w-6 h-6" />
               </div>
-              <h4 className="landing-card-title text-[#111111] dark:text-white">
+              <h4 className="landing-card-title text-[#1F2937] dark:text-white">
                 No subjects currently listed for {selectedClass?.name}
               </h4>
               <p className="landing-body dark:text-neutral-300 max-w-md mx-auto">
@@ -289,7 +289,7 @@ export function ClassSelectorSection() {
                   <CardContent className="p-6 sm:p-7 space-y-5">
                     {/* Header */}
                     <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-xl bg-[#EEE8FF] dark:bg-primary-950/80 border border-[#EAE5F3] dark:border-primary-700 shadow-sm flex items-center justify-center text-[#111111] dark:text-primary-300 group-hover:scale-105 transition-transform">
+                      <div className="w-10 h-10 rounded-xl bg-[#FFF7ED] dark:bg-primary-950/80 border border-[#FED7AA] dark:border-primary-700 shadow-sm flex items-center justify-center text-[#F97316] dark:text-primary-300 group-hover:scale-105 transition-transform">
                         <BookOpen className="w-5 h-5" />
                       </div>
                       <Badge variant="secondary" className="text-xs">
@@ -299,7 +299,7 @@ export function ClassSelectorSection() {
 
                     {/* Subject Title & Description */}
                     <div>
-                      <h4 className="landing-card-title text-[#111111] dark:text-white">
+                      <h4 className="landing-card-title text-[#1F2937] dark:text-white">
                         {subj.name}
                       </h4>
                       <p className="landing-body dark:text-neutral-300 mt-2 line-clamp-3">
@@ -309,9 +309,9 @@ export function ClassSelectorSection() {
                     </div>
 
                     {/* Units Badge & Preview */}
-                    <div className="pt-3 border-t border-[#EDE8F6] dark:border-white/10 space-y-2">
+                    <div className="pt-3 border-t border-[#E5E7EB] dark:border-white/10 space-y-2">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="flex items-center gap-1.5 font-bold text-[#111111] dark:text-neutral-200">
+                        <span className="flex items-center gap-1.5 font-bold text-[#1F2937] dark:text-neutral-200">
                           <Layers className="w-3.5 h-3.5 text-primary-600" />
                           {subj.units_count && subj.units_count > 0
                             ? `${subj.units_count} Syllabus Units`
@@ -330,7 +330,7 @@ export function ClassSelectorSection() {
                               key={u.id}
                               className="text-xs text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5 truncate font-medium"
                             >
-                              <span className="w-1.5 h-1.5 bg-[#111111] dark:bg-primary-400 shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] dark:bg-primary-400 shrink-0" />
                               <span className="truncate">{u.title}</span>
                             </li>
                           ))}

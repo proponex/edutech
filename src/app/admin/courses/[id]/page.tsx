@@ -87,8 +87,8 @@ export default function CourseDetailPage({
   if (loading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-9 w-56 bg-neutral-200 dark:bg-neutral-800 rounded-xl border border-[#EAE5F3]" />
-        <div className="h-64 bg-neutral-200 dark:bg-neutral-800 rounded-2xl border border-[#EAE5F3]" />
+        <div className="h-9 w-56 bg-neutral-200 dark:bg-neutral-800 rounded-xl border border-[#E5E7EB]" />
+        <div className="h-64 bg-neutral-200 dark:bg-neutral-800 rounded-2xl border border-[#E5E7EB]" />
       </div>
     );
   }
@@ -111,7 +111,7 @@ export default function CourseDetailPage({
   return (
     <div className="space-y-6">
       {/* Back button & Title Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#EDE8F6] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#E5E7EB] dark:border-white/10">
         <div className="flex items-center gap-3">
           <Link href="/admin/courses">
             <Button size="sm" variant="outline" className="h-9 px-2.5">
@@ -120,12 +120,12 @@ export default function CourseDetailPage({
           </Link>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="ui-eyebrow text-[11px] tracking-wider px-2 py-0.5 rounded-lg border border-[#EAE5F3] bg-emerald-100 text-emerald-950 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-700">
+              <span className="ui-eyebrow text-[11px] tracking-wider px-2 py-0.5 rounded-lg border border-emerald-200 bg-emerald-100 text-emerald-950 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-700">
                 Course Catalog Item
               </span>
               <StatusBadge status={isPublished ? 'published' : 'draft'} type="publication" />
             </div>
-            <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
+            <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#1F2937] dark:text-white">
               {course.name}
             </h1>
             <p className="text-xs text-neutral-600 dark:text-neutral-400 font-mono mt-0.5">ID: {course.id}</p>
@@ -139,7 +139,7 @@ export default function CourseDetailPage({
             onClick={() => setDialogOpen(true)}
             className={`flex items-center gap-1.5 ${
               isPublished
-                ? 'text-[#111111] dark:text-neutral-200'
+                ? 'text-[#1F2937] dark:text-neutral-200'
                 : 'text-emerald-700 bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/30'
             }`}
           >
@@ -162,12 +162,12 @@ export default function CourseDetailPage({
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <Card variant="secondary">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-100 dark:bg-blue-950/80 rounded-xl border border-[#EAE5F3] dark:border-blue-700 flex items-center justify-center text-blue-700 dark:text-blue-300">
+            <div className="w-10 h-10 bg-blue-100 dark:bg-blue-950/80 rounded-xl border border-blue-200 dark:border-blue-700 flex items-center justify-center text-blue-700 dark:text-blue-300">
               <Users className="w-5 h-5" />
             </div>
             <div>
               <p className="ui-eyebrow text-[11px] tracking-wider text-neutral-600 dark:text-neutral-400">Enrolled Learners</p>
-              <p className="kpi-number text-2xl text-[#111111] dark:text-white">
+              <p className="kpi-number text-2xl text-[#1F2937] dark:text-white">
                 {course.subscribers_count}
               </p>
             </div>
@@ -176,12 +176,12 @@ export default function CourseDetailPage({
 
         <Card variant="secondary">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#EEE8FF] dark:bg-primary-950/80 rounded-xl border border-[#EAE5F3] dark:border-primary-700 flex items-center justify-center text-[#111111] dark:text-primary-300">
+            <div className="w-10 h-10 bg-[#FFEDD5] dark:bg-primary-950/80 rounded-xl border border-[#FED7AA] dark:border-primary-700 flex items-center justify-center text-[#EA580C] dark:text-primary-300">
               <Layers className="w-5 h-5" />
             </div>
             <div>
               <p className="ui-eyebrow text-[11px] tracking-wider text-neutral-600 dark:text-neutral-400">Curriculum Units</p>
-              <p className="kpi-number text-2xl text-[#111111] dark:text-white">
+              <p className="kpi-number text-2xl text-[#1F2937] dark:text-white">
                 {course.units.length}
               </p>
             </div>
@@ -190,12 +190,12 @@ export default function CourseDetailPage({
 
         <Card variant="secondary">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/80 rounded-xl border border-[#EAE5F3] dark:border-emerald-700 flex items-center justify-center text-emerald-700 dark:text-emerald-300">
+            <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/80 rounded-xl border border-emerald-200 dark:border-emerald-700 flex items-center justify-center text-emerald-700 dark:text-emerald-300">
               <Video className="w-5 h-5" />
             </div>
             <div>
               <p className="ui-eyebrow text-[11px] tracking-wider text-neutral-600 dark:text-neutral-400">Lessons / Videos</p>
-              <p className="kpi-number text-2xl text-[#111111] dark:text-white">
+              <p className="kpi-number text-2xl text-[#1F2937] dark:text-white">
                 {course.videos.length}
               </p>
             </div>
@@ -204,12 +204,12 @@ export default function CourseDetailPage({
 
         <Card variant="secondary">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-purple-100 dark:bg-purple-950/80 rounded-xl border border-[#EAE5F3] dark:border-purple-700 flex items-center justify-center text-purple-700 dark:text-purple-300">
+            <div className="w-10 h-10 bg-[#FFEDD5] dark:bg-primary-950/80 rounded-xl border border-[#FED7AA] dark:border-primary-700 flex items-center justify-center text-[#EA580C] dark:text-primary-300">
               <FileQuestion className="w-5 h-5" />
             </div>
             <div>
               <p className="ui-eyebrow text-[11px] tracking-wider text-neutral-600 dark:text-neutral-400">Exams Attached</p>
-              <p className="kpi-number text-2xl text-[#111111] dark:text-white">
+              <p className="kpi-number text-2xl text-[#1F2937] dark:text-white">
                 {course.quizzes.length}
               </p>
             </div>
@@ -222,7 +222,7 @@ export default function CourseDetailPage({
         {/* Left: Metadata & Teacher Info */}
         <div className="space-y-6">
           <Card>
-            <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10">
+            <CardHeader className="pb-3 border-b border-[#E5E7EB] dark:border-white/10">
               <CardTitle className="text-sm uppercase tracking-wide flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-emerald-600" />
                 Course Metadata
@@ -240,7 +240,7 @@ export default function CourseDetailPage({
                 <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 block mb-0.5">Assigned Instructor</span>
                 <div className="flex items-center justify-between pt-1">
                   <div>
-                    <p className="font-bold text-[#111111] dark:text-white">
+                    <p className="font-bold text-[#1F2937] dark:text-white">
                       {course.teacher?.name || 'Educator'}
                     </p>
                     <p className="text-neutral-600 dark:text-neutral-400">{course.teacher?.email || 'N/A'}</p>
@@ -271,9 +271,9 @@ export default function CourseDetailPage({
 
           {/* Configured Pricing (Review before approval) */}
           <Card>
-            <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10">
+            <CardHeader className="pb-3 border-b border-[#E5E7EB] dark:border-white/10">
               <CardTitle className="text-sm uppercase tracking-wide flex items-center gap-2">
-                <IndianRupee className="w-4 h-4 text-[#6244A6]" />
+                <IndianRupee className="w-4 h-4 text-[#F97316]" />
                 Configured Pricing
               </CardTitle>
             </CardHeader>
@@ -334,11 +334,11 @@ export default function CourseDetailPage({
                 });
 
                 return (
-                  <div className="divide-y divide-[#EDE8F6] dark:divide-white/10">
+                  <div className="divide-y divide-[#E5E7EB] dark:divide-white/10">
                     {entries.map((item) => (
                       <div key={`${item.scope}-${item.label}`} className="py-2.5 first:pt-0 last:pb-0 space-y-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-[#111111] dark:text-white">
+                          <span className="font-bold text-[#1F2937] dark:text-white">
                             {item.label}
                           </span>
                           <span
@@ -380,7 +380,7 @@ export default function CourseDetailPage({
 
           {/* Units / Syllabus Preview */}
           <Card>
-            <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10">
+            <CardHeader className="pb-3 border-b border-[#E5E7EB] dark:border-white/10">
               <CardTitle className="text-sm uppercase tracking-wide flex items-center gap-2">
                 <Layers className="w-4 h-4 text-primary-600" />
                 Curriculum Structure ({course.units.length} Units)
@@ -396,7 +396,7 @@ export default function CourseDetailPage({
                       key={unit.id}
                       className="neo-card-secondary p-2.5 bg-white dark:bg-neutral-900/60 text-xs flex items-center justify-between"
                     >
-                      <span className="font-bold text-[#111111] dark:text-white">
+                      <span className="font-bold text-[#1F2937] dark:text-white">
                         {unit.unit_number ? `Unit ${unit.unit_number}: ` : ''}
                         {unit.title}
                       </span>
@@ -411,7 +411,7 @@ export default function CourseDetailPage({
         {/* Right Columns: Video Lessons & Mux Processing Status */}
         <div className="lg:col-span-2 space-y-6">
           <Card>
-            <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10 bg-white dark:bg-neutral-900">
+            <CardHeader className="pb-3 border-b border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-neutral-900">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <CardTitle className="text-sm uppercase tracking-wide flex items-center gap-2">
@@ -422,7 +422,7 @@ export default function CourseDetailPage({
                     Video streaming assets processed by Mux Node integration.
                   </CardDescription>
                 </div>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg border border-[#EAE5F3] bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 dark:border-white/10 shrink-0">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg border border-[#E5E7EB] bg-white dark:bg-neutral-800 text-[#1F2937] dark:text-neutral-200 dark:border-white/10 shrink-0">
                   {course.videos.length} Videos
                 </span>
               </div>
@@ -449,12 +449,12 @@ export default function CourseDetailPage({
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <p className="card-title-fredoka text-[#111111] dark:text-white text-sm truncate">
+                            <p className="card-title-fredoka text-[#1F2937] dark:text-white text-sm truncate">
                               {vid.title}
                             </p>
                             <StatusBadge status={vid.mux_status || 'ready'} type="video" />
                             {vid.is_demo && (
-                              <span className="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111] dark:bg-primary-950/80 dark:text-primary-300 dark:border-primary-700">
+                              <span className="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md border border-[#FED7AA] bg-[#FFEDD5] text-[#C2410C] dark:bg-primary-950/80 dark:text-primary-300 dark:border-primary-700">
                                 Demo Video
                               </span>
                             )}

@@ -56,14 +56,14 @@ export default function AdminEnrollmentsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#EDE8F6] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#E5E7EB] dark:border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] bg-blue-100 text-blue-900 dark:bg-blue-950/80 dark:text-blue-300">
+            <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-blue-200 bg-blue-100 text-blue-900 dark:bg-blue-950/80 dark:text-blue-300">
               Subscription Directory
             </span>
           </div>
-          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
+          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#1F2937] dark:text-white">
             Enrollment Management
           </h1>
           <p className="page-subheading text-xs sm:text-sm dark:text-neutral-400 mt-1">
@@ -89,15 +89,15 @@ export default function AdminEnrollmentsPage() {
       <Card variant="secondary">
         <CardContent className="p-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <Filter className="w-3.5 h-3.5 text-[#111111] dark:text-neutral-400" />
-            <span className="ui-eyebrow text-xs tracking-wider text-[#111111] dark:text-neutral-300">Filter Status:</span>
+            <Filter className="w-3.5 h-3.5 text-[#F97316] dark:text-neutral-400" />
+            <span className="ui-eyebrow text-xs tracking-wider text-[#1F2937] dark:text-neutral-300">Filter Status:</span>
             <select
               value={statusFilter}
               onChange={(e) => {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="neo-input text-xs px-2.5 py-1.5 text-[#111111] dark:text-white"
+              className="neo-input text-xs px-2.5 py-1.5 text-[#1F2937] dark:text-white"
             >
               <option value="all">All Enrollments</option>
               <option value="active">Active Subscriptions</option>
@@ -114,7 +114,7 @@ export default function AdminEnrollmentsPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-white dark:bg-neutral-900/80 border-b border-[#EDE8F6] text-[#111111] dark:text-neutral-200 font-ui font-semibold uppercase tracking-wider text-[11px]">
+              <tr className="bg-[#F9FAFB] dark:bg-neutral-900/80 border-b border-[#E5E7EB] text-[#1F2937] dark:text-neutral-200 font-ui font-semibold uppercase tracking-wider text-[11px]">
                 <th className="py-3.5 px-4">Student</th>
                 <th className="py-3.5 px-4">Course / Channel</th>
                 <th className="py-3.5 px-4">Package</th>
@@ -123,7 +123,7 @@ export default function AdminEnrollmentsPage() {
                 <th className="py-3.5 px-4 text-right">Inspect</th>
               </tr>
             </thead>
-            <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80 text-neutral-800 dark:text-neutral-300">
+            <tbody className="divide-y divide-[#E5E7EB] dark:divide-neutral-800/80 text-neutral-800 dark:text-neutral-300">
               {loading ? (
                 Array.from({ length: 4 }).map((_, i) => (
                   <tr key={i} className="animate-pulse">
@@ -136,7 +136,7 @@ export default function AdminEnrollmentsPage() {
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-neutral-500">
                     <UserCheck className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                    <p className="card-title-fredoka text-sm text-[#111111] dark:text-white">No enrollments match this criteria</p>
+                    <p className="card-title-fredoka text-sm text-[#1F2937] dark:text-white">No enrollments match this criteria</p>
                     <p className="page-body text-xs dark:text-neutral-400 mt-1">Enrollment records appear when students subscribe.</p>
                   </td>
                 </tr>
@@ -153,12 +153,12 @@ export default function AdminEnrollmentsPage() {
                   return (
                     <tr
                       key={en.id}
-                      className="hover:bg-[#F3F4F6] dark:hover:bg-neutral-900/40 transition-colors"
+                      className="hover:bg-[#FFF7ED]/60 dark:hover:bg-neutral-900/40 transition-colors"
                     >
                       <td className="py-3.5 px-4">
                         <Link
                           href={`/admin/students/${en.studentId}`}
-                          className="font-bold text-[#111111] dark:text-white hover:text-[#744AC8] dark:hover:text-[#C8B8F0]"
+                          className="font-bold text-[#1F2937] dark:text-white hover:text-[#EA580C] dark:hover:text-primary-400"
                         >
                           {en.studentName}
                         </Link>
@@ -168,7 +168,7 @@ export default function AdminEnrollmentsPage() {
                       <td className="py-3.5 px-4">
                         <Link
                           href={`/admin/courses/${en.channelId}`}
-                          className="font-bold text-[#111111] dark:text-neutral-200 hover:underline"
+                          className="font-bold text-[#1F2937] dark:text-neutral-200 hover:text-[#EA580C] hover:underline"
                         >
                           {en.courseTitle}
                         </Link>
@@ -176,7 +176,7 @@ export default function AdminEnrollmentsPage() {
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <span className="capitalize font-semibold text-[#111111] dark:text-neutral-300">
+                        <span className="capitalize font-semibold text-[#1F2937] dark:text-neutral-300">
                           {en.packageType.replace('_', ' ')}
                         </span>
                       </td>
@@ -205,7 +205,7 @@ export default function AdminEnrollmentsPage() {
         </div>
 
         {/* Pagination Footer */}
-        <div className="p-4 border-t border-[#EDE8F6] dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+        <div className="p-4 border-t border-[#E5E7EB] dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
           <div className="font-semibold">
             Showing {enrollments.length > 0 ? (page - 1) * limit + 1 : 0} to{' '}
             {Math.min(page * limit, total)} of {total} enrollments
@@ -221,7 +221,7 @@ export default function AdminEnrollmentsPage() {
             >
               <ChevronLeft className="w-4 h-4" />
             </Button>
-            <span className="px-3 font-extrabold text-[#111111] dark:text-neutral-200">
+            <span className="px-3 font-extrabold text-[#1F2937] dark:text-neutral-200">
               Page {page} of {totalPages}
             </span>
             <Button

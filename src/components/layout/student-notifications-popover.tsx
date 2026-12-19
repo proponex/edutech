@@ -135,29 +135,29 @@ export function StudentNotificationsPopover({
       aria-modal="true"
       aria-label="Student Notifications and Updates"
       onClick={(e) => e.stopPropagation()}
-      className="absolute right-0 mt-3 neo-container p-4 sm:p-5 z-[100] animate-in fade-in zoom-in-95 text-[#111111] flex flex-col w-[90vw] sm:w-[480px] max-w-[calc(100vw-6.5rem)] h-[min(520px,calc(100vh-6.75rem))] max-h-[calc(100dvh-6.75rem)]"
+      className="absolute right-0 mt-3 neo-container p-4 sm:p-5 z-[100] animate-in fade-in zoom-in-95 text-[#1F2937] flex flex-col w-[90vw] sm:w-[480px] max-w-[calc(100vw-6.5rem)] h-[min(520px,calc(100vh-6.75rem))] max-h-[calc(100dvh-6.75rem)]"
     >
       {/* Header Bar */}
-      <div className="shrink-0 flex items-center justify-between pb-3.5 border-b border-[#EDE8F6] gap-2">
+      <div className="shrink-0 flex items-center justify-between pb-3.5 border-b border-[#E5E7EB] gap-2">
         <div className="flex items-center gap-2 min-w-0">
           {viewMode === 'all' && (
             <button
               type="button"
               onClick={() => setViewMode('recent')}
-              className="p-1 rounded-lg border border-[#EAE5F3] bg-white hover:bg-[#EEE8FF] text-[#111111] transition-colors cursor-pointer"
+              className="p-1 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#FFF7ED] hover:border-[#FDBA74] text-[#1F2937] transition-colors cursor-pointer"
               title="Back to Recent"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
           )}
-          <div className="w-8 h-8 rounded-xl border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111] flex items-center justify-center shrink-0 font-bold">
+          <div className="w-8 h-8 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] text-[#F97316] flex items-center justify-center shrink-0 font-bold">
             <Bell className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h3 className="card-title-fredoka text-sm sm:text-base text-[#111111] truncate leading-tight">
+            <h3 className="card-title-fredoka text-sm sm:text-base text-[#1F2937] truncate leading-tight">
               {viewMode === 'all' ? 'All Updates' : 'Notifications'}
             </h3>
-            <span className="text-[10px] font-semibold text-[#434343]">
+            <span className="text-[10px] font-semibold text-[#6B7280]">
               {total > 0 ? `${total} updates available` : 'Stay informed on lessons & tests'}
             </span>
           </div>
@@ -168,7 +168,7 @@ export function StudentNotificationsPopover({
             <button
               type="button"
               onClick={handleMarkAllRead}
-              className="text-[11px] font-extrabold text-[#111111] px-2 py-1 rounded-lg border border-[#EAE5F3] bg-[#F8F6FF] hover:bg-[#EEE8FF] transition-colors flex items-center gap-1 cursor-pointer"
+              className="text-[11px] font-extrabold text-[#EA580C] px-2 py-1 rounded-lg border border-[#FED7AA] bg-[#FFF7ED] hover:bg-[#FFEDD5] transition-colors flex items-center gap-1 cursor-pointer"
               title="Mark all notifications as read"
             >
               <CheckCheck className="w-3.5 h-3.5" />
@@ -178,7 +178,7 @@ export function StudentNotificationsPopover({
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-lg border border-[#EAE5F3] bg-white hover:bg-[#EEE8FF] text-[#111111] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#FFF7ED] hover:border-[#FDBA74] text-[#1F2937] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close notifications"
           >
             <X className="w-4 h-4 stroke-[2.5]" />
@@ -188,14 +188,14 @@ export function StudentNotificationsPopover({
 
       {/* View Switcher Toggle Pills */}
       <div className="shrink-0 pt-2.5 pb-2 flex items-center justify-between gap-2">
-        <div className="inline-flex p-1 rounded-xl bg-[#FAF9FF] border border-[#EAE5F3] text-xs font-extrabold gap-1">
+        <div className="inline-flex p-1 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-xs font-extrabold gap-1">
           <button
             type="button"
             onClick={() => setViewMode('recent')}
             className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
               viewMode === 'recent'
-                ? 'bg-[#111111] text-white'
-                : 'text-[#434343] hover:text-[#111111]'
+                ? 'bg-[#F97316] text-white'
+                : 'text-[#6B7280] hover:text-[#1F2937]'
             }`}
           >
             Recent
@@ -208,14 +208,14 @@ export function StudentNotificationsPopover({
             }}
             className={`px-3 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
               viewMode === 'all'
-                ? 'bg-[#9677D9] text-white border border-[#EAE5F3]'
-                : 'text-[#434343] hover:text-[#111111]'
+                ? 'bg-[#F97316] text-white border border-[#EA580C]'
+                : 'text-[#6B7280] hover:text-[#1F2937]'
             }`}
           >
             <span>All Updates</span>
             <span
               className={`text-[9px] px-1.5 py-0.2 rounded-full font-black ${
-                viewMode === 'all' ? 'bg-white/20 text-white' : 'bg-[#EEE8FF] text-[#111111]'
+                viewMode === 'all' ? 'bg-white/20 text-white' : 'bg-[#FFEDD5] text-[#C2410C]'
               }`}
             >
               {total}
@@ -226,10 +226,10 @@ export function StudentNotificationsPopover({
         <button
           type="button"
           onClick={() => fetchNotifications(page)}
-          className="p-1.5 rounded-lg border border-[#EAE5F3] bg-white text-[#111111] hover:bg-[#EEE8FF] transition-colors cursor-pointer"
+          className="p-1.5 rounded-lg border border-[#E5E7EB] bg-white text-[#1F2937] hover:bg-[#FFF7ED] hover:border-[#FDBA74] transition-colors cursor-pointer"
           title="Refresh updates"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#6244A6]' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#F97316]' : ''}`} />
         </button>
       </div>
 
@@ -238,7 +238,7 @@ export function StudentNotificationsPopover({
         {loading && notifications.length === 0 ? (
           <div className="py-8 space-y-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-16 rounded-xl border border-[#EAE5F3] bg-white animate-pulse" />
+              <div key={i} className="h-16 rounded-xl border border-[#E5E7EB] bg-white animate-pulse" />
             ))}
           </div>
         ) : displayList.length > 0 ? (
@@ -247,36 +247,36 @@ export function StudentNotificationsPopover({
               key={item.id}
               href={item.link || '/student'}
               onClick={onClose}
-              className={`block p-3 sm:p-3.5 rounded-xl border border-[#EAE5F3] transition-all duration-150 group relative ${
+              className={`block p-3 sm:p-3.5 rounded-xl border border-[#E5E7EB] hover:border-[#FDBA74] transition-all duration-150 group relative ${
                 item.is_read
-                  ? 'bg-white hover:bg-[#FAF9FF]'
-                  : 'bg-white shadow-sm'
+                  ? 'bg-white hover:bg-[#FFF7ED]/50'
+                  : 'bg-white shadow-sm hover:bg-[#FFF7ED]/50'
               }`}
             >
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-white border border-[#EAE5F3] flex items-center justify-center text-lg shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] flex items-center justify-center text-lg shrink-0">
                   {item.icon}
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-[#EEE8FF] text-[#111111] border border-[#EAE5F3] truncate max-w-[150px]">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-[#FFEDD5] text-[#C2410C] border border-[#FED7AA] truncate max-w-[150px]">
                       {item.tag}
                     </span>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="text-[10px] font-semibold text-[#434343]">
+                      <span className="text-[10px] font-semibold text-[#6B7280]">
                         {formatRelativeTime(item.created_at)}
                       </span>
                       {!item.is_read && (
-                        <span className="w-2 h-2 rounded-full bg-[#9677D9] border border-[#EAE5F3]" />
+                        <span className="w-2 h-2 rounded-full bg-[#F97316] border border-[#FED7AA]" />
                       )}
                     </div>
                   </div>
 
-                  <h4 className="card-title-fredoka text-xs sm:text-sm text-[#111111] group-hover:text-[#6244A6] transition-colors line-clamp-1">
+                  <h4 className="card-title-fredoka text-xs sm:text-sm text-[#1F2937] group-hover:text-[#EA580C] transition-colors line-clamp-1">
                     {item.title}
                   </h4>
-                  <p className="text-[11px] sm:text-xs text-[#434343] mt-0.5 leading-relaxed line-clamp-2">
+                  <p className="text-[11px] sm:text-xs text-[#6B7280] mt-0.5 leading-relaxed line-clamp-2">
                     {item.message}
                   </p>
                 </div>
@@ -285,11 +285,11 @@ export function StudentNotificationsPopover({
           ))
         ) : (
           <div className="py-10 text-center space-y-2">
-            <div className="w-10 h-10 rounded-xl border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111] flex items-center justify-center mx-auto">
+            <div className="w-10 h-10 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] text-[#F97316] flex items-center justify-center mx-auto">
               <Sparkles className="w-5 h-5" />
             </div>
-            <p className="text-xs font-extrabold text-[#111111]">No notifications at this time</p>
-            <p className="text-[11px] text-[#434343]">
+            <p className="text-xs font-extrabold text-[#1F2937]">No notifications at this time</p>
+            <p className="text-[11px] text-[#6B7280]">
               You are all caught up with your academic classroom updates.
             </p>
           </div>
@@ -297,7 +297,7 @@ export function StudentNotificationsPopover({
       </div>
 
       {/* Footer / Pagination Section */}
-      <div className="shrink-0 pt-3 mt-2 border-t border-[#EDE8F6] min-h-[52px] flex flex-col justify-center">
+      <div className="shrink-0 pt-3 mt-2 border-t border-[#E5E7EB] min-h-[52px] flex flex-col justify-center">
         {viewMode === 'recent' ? (
           <button
             type="button"
@@ -313,7 +313,7 @@ export function StudentNotificationsPopover({
         ) : (
           /* Pagination Controls at Bottom of Popup (10 items per page, 1 2 3 ... 10) */
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5">
-            <span className="text-[11px] font-bold text-[#434343]">
+            <span className="text-[11px] font-bold text-[#6B7280]">
               Showing {Math.min((page - 1) * 10 + 1, total)}–{Math.min(page * 10, total)} of {total} updates
             </span>
 
@@ -323,7 +323,7 @@ export function StudentNotificationsPopover({
                 type="button"
                 onClick={(e) => handlePageChange(page - 1, e)}
                 disabled={page <= 1 || loading}
-                className="w-7 h-7 rounded-lg border border-[#EAE5F3] bg-white hover:bg-[#EEE8FF] disabled:opacity-35 disabled:cursor-not-allowed transition-all text-[#111111] flex items-center justify-center cursor-pointer"
+                className="w-7 h-7 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#FFF7ED] hover:border-[#FDBA74] disabled:opacity-35 disabled:cursor-not-allowed transition-all text-[#1F2937] flex items-center justify-center cursor-pointer"
                 title="Previous page"
                 aria-label="Previous page"
               >
@@ -337,10 +337,10 @@ export function StudentNotificationsPopover({
                   type="button"
                   onClick={(e) => handlePageChange(p, e)}
                   disabled={loading}
-                  className={`min-w-[28px] h-7 px-1.5 rounded-lg border border-[#EAE5F3] text-xs transition-all duration-150 cursor-pointer flex items-center justify-center ${
+                  className={`min-w-[28px] h-7 px-1.5 rounded-lg border text-xs transition-all duration-150 cursor-pointer flex items-center justify-center ${
                     page === p
-                      ? 'font-black bg-[#111111] text-white'
-                      : 'font-bold bg-white hover:bg-[#EEE8FF] text-[#111111]'
+                      ? 'font-black bg-[#F97316] text-white border-[#EA580C]'
+                      : 'font-bold bg-white hover:bg-[#FFF7ED] border-[#E5E7EB] text-[#1F2937]'
                   }`}
                   aria-label={`Go to page ${p}`}
                   aria-current={page === p ? 'page' : undefined}
@@ -354,7 +354,7 @@ export function StudentNotificationsPopover({
                 type="button"
                 onClick={(e) => handlePageChange(page + 1, e)}
                 disabled={page >= totalPages || loading}
-                className="w-7 h-7 rounded-lg border border-[#EAE5F3] bg-white hover:bg-[#EEE8FF] disabled:opacity-35 disabled:cursor-not-allowed transition-all text-[#111111] flex items-center justify-center cursor-pointer"
+                className="w-7 h-7 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#FFF7ED] hover:border-[#FDBA74] disabled:opacity-35 disabled:cursor-not-allowed transition-all text-[#1F2937] flex items-center justify-center cursor-pointer"
                 title="Next page"
                 aria-label="Next page"
               >

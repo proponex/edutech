@@ -228,22 +228,22 @@ export function AuthModal() {
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md animate-in fade-in duration-150">
         <div className="neo-container w-full max-w-md flex flex-col animate-in zoom-in-95 duration-150 relative">
           {/* Header */}
-          <div className="relative px-6 pt-6 pb-4 text-center border-b border-[#EDE8F6]">
+          <div className="relative px-6 pt-6 pb-4 text-center border-b border-[#E5E7EB]">
             <button
               onClick={handleClose}
-              className="absolute right-4 top-4 p-1.5 rounded-xl border border-[#EAE5F3] bg-white text-[#111111] hover:bg-[#F8F6FF] shadow-sm transition-all cursor-pointer"
+              className="absolute right-4 top-4 p-1.5 rounded-xl border border-[#E5E7EB] bg-white text-[#1F2937] hover:bg-[#FFF7ED] hover:border-[#FDBA74] shadow-sm transition-all cursor-pointer"
             >
               <X className="w-4 h-4 stroke-[2.5]" />
             </button>
 
-            <div className="w-12 h-12 rounded-xl bg-[#9677D9] border border-[#EAE5F3] flex items-center justify-center mx-auto shadow-sm mb-3">
+            <div className="w-12 h-12 rounded-xl bg-[#F97316] border border-[#EA580C] flex items-center justify-center mx-auto shadow-sm mb-3">
               <GraduationCap className="w-6 h-6 text-white" />
             </div>
 
-            <h3 className="card-title-fredoka text-2xl text-[#111111] tracking-tight">
+            <h3 className="card-title-fredoka text-2xl text-[#1F2937] tracking-tight">
               {mode === 'login' ? 'Sign In to Prepnx' : 'Create Free Account'}
             </h3>
-            <p className="font-subheading font-medium text-xs text-[#475569] max-w-xs mx-auto mt-1 leading-relaxed">
+            <p className="font-subheading font-medium text-xs text-[#6B7280] max-w-xs mx-auto mt-1 leading-relaxed">
               {customMessage}
             </p>
           </div>
@@ -272,15 +272,15 @@ export function AuthModal() {
                 {/* Divider */}
                 <div className="relative my-4 text-center">
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-[#EDE8F6]" />
+                    <div className="w-full border-t border-[#E5E7EB]" />
                   </div>
-                  <span className="relative bg-white px-3 text-[10px] font-extrabold uppercase tracking-wider text-[#434343]">
+                  <span className="relative bg-white px-3 text-[10px] font-extrabold uppercase tracking-wider text-[#6B7280]">
                     or continue with email
                   </span>
                 </div>
 
                 {/* Tab Switcher */}
-                <div className="grid grid-cols-2 p-1 rounded-xl bg-[#F8F6FF] border border-[#EAE5F3] mb-4 gap-1">
+                <div className="grid grid-cols-2 p-1 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] mb-4 gap-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -290,8 +290,8 @@ export function AuthModal() {
                     }}
                     className={`py-2 text-xs font-extrabold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                       mode === 'login'
-                        ? 'bg-[#111111] text-white'
-                        : 'text-[#434343] hover:text-[#111111]'
+                        ? 'bg-[#F97316] text-white'
+                        : 'text-[#6B7280] hover:text-[#1F2937]'
                     }`}
                   >
                     <LogIn className="w-3.5 h-3.5" />
@@ -306,8 +306,8 @@ export function AuthModal() {
                     }}
                     className={`py-2 text-xs font-extrabold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                       mode === 'signup'
-                        ? 'bg-[#111111] text-white'
-                        : 'text-[#434343] hover:text-[#111111]'
+                        ? 'bg-[#F97316] text-white'
+                        : 'text-[#6B7280] hover:text-[#1F2937]'
                     }`}
                   >
                     <UserPlus className="w-3.5 h-3.5" />
@@ -316,14 +316,14 @@ export function AuthModal() {
                 </div>
 
                 {error && (
-                  <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 shadow-xs text-[#111111] text-xs font-semibold flex items-center gap-2">
+                  <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 shadow-xs text-[#1F2937] text-xs font-semibold flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
                     <span>{error}</span>
                   </div>
                 )}
 
                 {success && (
-                  <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 shadow-xs text-[#111111] text-xs font-semibold flex items-center gap-2">
+                  <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 shadow-xs text-[#1F2937] text-xs font-semibold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>{success}</span>
                   </div>
@@ -334,7 +334,7 @@ export function AuthModal() {
                   {mode === 'signup' && (
                     <>
                       <div className="space-y-1">
-                        <label className="block font-ui text-xs font-semibold uppercase tracking-wider text-[#111111]">Full Name</label>
+                        <label className="block font-ui text-xs font-semibold uppercase tracking-wider text-[#1F2937]">Full Name</label>
                         <div className="relative">
                           <input
                             type="text"
@@ -344,12 +344,12 @@ export function AuthModal() {
                             placeholder="e.g. Arun Kumar"
                             className="neo-input w-full px-3.5 py-2.5 text-sm"
                           />
-                          <User className="absolute right-3.5 top-3 w-4 h-4 text-[#434343] pointer-events-none" />
+                          <User className="absolute right-3.5 top-3 w-4 h-4 text-[#6B7280] pointer-events-none" />
                         </div>
                       </div>
 
                       <div className="space-y-1">
-                        <label className="block font-ui text-xs font-semibold uppercase tracking-wider text-[#111111]">Account Type</label>
+                        <label className="block font-ui text-xs font-semibold uppercase tracking-wider text-[#1F2937]">Account Type</label>
                         <div className="grid grid-cols-3 gap-1.5">
                           {[
                             { id: 'student', label: 'Student' },
@@ -362,8 +362,8 @@ export function AuthModal() {
                               onClick={() => setRole(item.id as 'student' | 'parent' | 'teacher')}
                               className={`py-1.5 rounded-xl text-xs font-extrabold border-2 transition-all cursor-pointer ${
                                 role === item.id
-                                  ? 'bg-[#9677D9] text-white border-[#EAE5F3] shadow-xs'
-                                  : 'bg-white text-[#434343] border-[#EAE5F3] hover:bg-[#F8F6FF]'
+                                  ? 'bg-[#FFEDD5] text-[#C2410C] border-[#F97316] shadow-xs'
+                                  : 'bg-white text-[#6B7280] border-[#E5E7EB] hover:bg-[#FFF7ED]'
                               }`}
                             >
                               {item.label}
@@ -375,7 +375,7 @@ export function AuthModal() {
                   )}
 
                   <div className="space-y-1">
-                    <label className="block font-ui text-xs font-semibold uppercase tracking-wider text-[#111111]">Email Address</label>
+                    <label className="block font-ui text-xs font-semibold uppercase tracking-wider text-[#1F2937]">Email Address</label>
                     <div className="relative">
                       <input
                         type="email"
@@ -385,18 +385,18 @@ export function AuthModal() {
                         placeholder="name@example.com"
                         className="neo-input w-full px-3.5 py-2.5 text-sm"
                       />
-                      <Mail className="absolute right-3.5 top-3 w-4 h-4 text-[#434343] pointer-events-none" />
+                      <Mail className="absolute right-3.5 top-3 w-4 h-4 text-[#6B7280] pointer-events-none" />
                     </div>
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <label className="block font-ui text-xs font-semibold uppercase tracking-wider text-[#111111]">Password</label>
+                      <label className="block font-ui text-xs font-semibold uppercase tracking-wider text-[#1F2937]">Password</label>
                       {mode === 'login' && (
                         <button
                           type="button"
                           onClick={() => setIsForgotModalOpen(true)}
-                          className="text-xs font-extrabold text-[#111111] hover:text-[#6244A6] underline cursor-pointer"
+                          className="text-xs font-extrabold text-[#EA580C] hover:text-[#C2410C] underline cursor-pointer"
                         >
                           Forgot?
                         </button>
@@ -414,7 +414,7 @@ export function AuthModal() {
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-2.5 p-1 text-[#434343] hover:text-[#111111]"
+                        className="absolute right-3 top-2.5 p-1 text-[#6B7280] hover:text-[#1F2937]"
                       >
                         {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                       </button>

@@ -9,7 +9,7 @@ import { FeaturesSection } from '@/components/home/features-section';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col text-[#1E1035] selection:bg-[#EEE8FF] selection:text-[#3D1E6D] public-landing">
+    <div className="min-h-screen flex flex-col text-[#1F2937] selection:bg-[#FFEDD5] selection:text-[#C2410C] public-landing">
       <Header />
       <main className="flex-1">
         {/* 1. HERO: PROMOTIONAL BANNER (LEFT) + LOGIN PANEL (RIGHT) */}

@@ -28,7 +28,7 @@ type StatusFilter = 'all' | IssueStatus;
 function StatusPill({ status }: { status: IssueStatus }) {
   if (status === 'resolved') {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] text-[10px] font-extrabold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950/70 text-emerald-900 dark:text-emerald-300">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-emerald-200 text-[10px] font-extrabold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950/70 text-emerald-900 dark:text-emerald-300">
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
         Resolved
       </span>
@@ -36,14 +36,14 @@ function StatusPill({ status }: { status: IssueStatus }) {
   }
   if (status === 'in_progress') {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] text-[10px] font-extrabold uppercase tracking-wider bg-blue-100 dark:bg-blue-950/70 text-blue-900 dark:text-blue-300">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-blue-200 text-[10px] font-extrabold uppercase tracking-wider bg-blue-100 dark:bg-blue-950/70 text-blue-900 dark:text-blue-300">
         <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
         In Review
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300">
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-amber-200 text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300">
       <span className="w-1.5 h-1.5 rounded-full bg-amber-600" />
       Open
     </span>
@@ -207,13 +207,13 @@ export function IssueManager() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#EDE8F6] dark:border-white/10 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5E7EB] dark:border-white/10 pb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 border border-[#EAE5F3] text-[10px] ui-eyebrow tracking-wider shadow-xs mb-2">
-            <Flag className="w-3 h-3 text-[#744AC8]" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF7ED] dark:bg-neutral-900 text-[#EA580C] dark:text-neutral-200 border border-[#FED7AA] text-[10px] ui-eyebrow tracking-wider shadow-xs mb-2">
+            <Flag className="w-3 h-3 text-[#F97316]" />
             Tab 5 &bull; Support Triage
           </span>
-          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
+          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#1F2937] dark:text-white">
             Reported Issues
           </h1>
           <p className="page-subheading text-xs sm:text-sm dark:text-neutral-400 mt-1">
@@ -241,11 +241,11 @@ export function IssueManager() {
               <p className="ui-eyebrow text-[11px] tracking-wider text-neutral-500">
                 Total Reports
               </p>
-              <p className="kpi-number text-2xl text-[#111111] dark:text-white mt-1">
+              <p className="kpi-number text-2xl text-[#1F2937] dark:text-white mt-1">
                 {loading ? '...' : counts.total}
               </p>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#EEE8FF] dark:bg-neutral-800 border border-[#EAE5F3] text-[#6244A6]">
+            <div className="p-2.5 rounded-xl bg-[#FFEDD5] dark:bg-neutral-800 border border-[#FED7AA] text-[#EA580C]">
               <Flag className="w-5 h-5" />
             </div>
           </CardContent>
@@ -261,7 +261,7 @@ export function IssueManager() {
                 {loading ? '...' : counts.open}
               </p>
             </div>
-            <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/60 border border-[#EAE5F3] text-amber-800 dark:text-amber-300">
+            <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/60 border border-amber-200 text-amber-800 dark:text-amber-300">
               <AlertCircle className="w-5 h-5" />
             </div>
           </CardContent>
@@ -277,7 +277,7 @@ export function IssueManager() {
                 {loading ? '...' : counts.inProgress}
               </p>
             </div>
-            <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-950/60 border border-[#EAE5F3] text-blue-800 dark:text-blue-300">
+            <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-950/60 border border-blue-200 text-blue-800 dark:text-blue-300">
               <Clock className="w-5 h-5" />
             </div>
           </CardContent>
@@ -293,7 +293,7 @@ export function IssueManager() {
                 {loading ? '...' : counts.resolved}
               </p>
             </div>
-            <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 border border-[#EAE5F3] text-emerald-800 dark:text-emerald-300">
+            <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 text-emerald-800 dark:text-emerald-300">
               <CheckCircle2 className="w-5 h-5" />
             </div>
           </CardContent>
@@ -317,18 +317,18 @@ export function IssueManager() {
                 key={item.key}
                 type="button"
                 onClick={() => setStatusFilter(item.key)}
-                className={`px-4 py-2 rounded-xl border border-[#EAE5F3] text-xs nav-ui-action transition-all flex items-center gap-2 cursor-pointer ${
+                className={`px-4 py-2 rounded-xl border text-xs nav-ui-action transition-all flex items-center gap-2 cursor-pointer ${
                   active
-                    ? 'bg-[#111111] text-white shadow-xs'
-                    : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] shadow-xs'
+                    ? 'bg-[#F97316] border-[#EA580C] text-white shadow-xs'
+                    : 'bg-white border-[#E5E7EB] dark:bg-neutral-900 text-[#1F2937] dark:text-neutral-200 hover:bg-[#FFF7ED] hover:border-[#FED7AA] shadow-xs'
                 }`}
               >
                 <span>{item.label}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded-md border font-extrabold ${
                     active
-                      ? 'bg-[#9677D9] text-white border-white/20'
-                      : 'bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 border-[#EAE5F3]'
+                      ? 'bg-white/20 text-white border-white/25'
+                      : 'bg-[#FFEDD5] dark:bg-neutral-800 text-[#C2410C] dark:text-neutral-200 border-[#FED7AA]'
                   }`}
                 >
                   {item.count}
@@ -339,7 +339,7 @@ export function IssueManager() {
         </div>
 
         <div className="relative w-full lg:max-w-sm">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#111111] dark:text-neutral-400 z-10" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280] dark:text-neutral-400 z-10" />
           <Input
             placeholder="Search by reporter name, contact, description..."
             value={searchQuery}
@@ -360,7 +360,7 @@ export function IssueManager() {
       <div className="neo-container overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
-            <thead className="bg-white dark:bg-neutral-900/80 border-b border-[#EDE8F6] text-[#111111] dark:text-neutral-200 uppercase font-extrabold tracking-wider text-[10px]">
+            <thead className="bg-[#F9FAFB] dark:bg-neutral-900/80 border-b border-[#E5E7EB] text-[#1F2937] dark:text-neutral-200 uppercase font-extrabold tracking-wider text-[10px]">
               <tr>
                 <th className="py-3.5 px-4">Reporter &amp; Contact</th>
                 <th className="py-3.5 px-4">Issue Description</th>
@@ -370,7 +370,7 @@ export function IssueManager() {
                 <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80 text-neutral-800 dark:text-neutral-300">
+            <tbody className="divide-y divide-[#E5E7EB] dark:divide-neutral-800/80 text-neutral-800 dark:text-neutral-300">
               {loading ? (
                 Array.from({ length: 4 }).map((_, i) => (
                   <tr key={i} className="animate-pulse">
@@ -383,7 +383,7 @@ export function IssueManager() {
                 <tr>
                   <td colSpan={6} className="py-14 px-4 text-center text-neutral-500">
                     <Flag className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                    <p className="card-title-fredoka text-sm text-[#111111] dark:text-white">
+                    <p className="card-title-fredoka text-sm text-[#1F2937] dark:text-white">
                       {issues.length === 0 ? 'No user issues reported yet' : 'No issues match your filter'}
                     </p>
                     <p className="page-body text-xs dark:text-neutral-400 mt-1">
@@ -395,16 +395,16 @@ export function IssueManager() {
                 filteredIssues.map((issue) => (
                   <tr
                     key={issue.id}
-                    className="hover:bg-[#F3F4F6] dark:hover:bg-neutral-900/40 transition-colors"
+                    className="hover:bg-[#FFF7ED]/60 dark:hover:bg-neutral-900/40 transition-colors"
                   >
                     <td className="py-3.5 px-4 align-top">
                       <div className="space-y-1 min-w-[160px]">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-black text-[#111111] dark:text-white text-sm">
+                          <span className="font-black text-[#1F2937] dark:text-white text-sm">
                             {issue.reporter_name}
                           </span>
                           {issue.reporter_role && (
-                            <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded-md border border-[#EAE5F3] bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200">
+                            <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded-md border border-[#FED7AA] bg-[#FFEDD5] dark:bg-neutral-800 text-[#C2410C] dark:text-neutral-200">
                               {issue.reporter_role}
                             </span>
                           )}
@@ -414,7 +414,7 @@ export function IssueManager() {
                           <button
                             type="button"
                             onClick={() => handleCopyContact(issue.id, issue.reporter_contact)}
-                            className="p-1 rounded-md border border-[#EAE5F3] hover:bg-[#EEE8FF] text-[#111111] dark:text-neutral-300 cursor-pointer shrink-0"
+                            className="p-1 rounded-md border border-[#E5E7EB] hover:bg-[#FFF7ED] hover:border-[#FED7AA] text-[#1F2937] dark:text-neutral-300 cursor-pointer shrink-0"
                             title="Copy contact"
                           >
                             {copiedContactId === issue.id ? (
@@ -428,11 +428,11 @@ export function IssueManager() {
                     </td>
 
                     <td className="py-3.5 px-4 align-top max-w-md">
-                      <p className="text-xs font-medium text-[#111111] dark:text-neutral-200 line-clamp-2 leading-relaxed">
+                      <p className="text-xs font-medium text-[#1F2937] dark:text-neutral-200 line-clamp-2 leading-relaxed">
                         {issue.description}
                       </p>
                       {issue.page_path && (
-                        <span className="inline-flex items-center mt-1.5 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border border-[#EAE5F3] bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
+                        <span className="inline-flex items-center mt-1.5 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border border-[#E5E7EB] bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
                           Page: {issue.page_path}
                         </span>
                       )}
@@ -443,13 +443,13 @@ export function IssueManager() {
                         <button
                           type="button"
                           onClick={() => openInspectModal(issue)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#EAE5F3] bg-[#EEE8FF] hover:bg-[#E1D5FF] text-[#111111] text-[11px] font-extrabold cursor-pointer transition-colors"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#FED7AA] bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#C2410C] text-[11px] font-extrabold cursor-pointer transition-colors"
                         >
-                          <ImageIcon className="w-3.5 h-3.5 text-[#6244A6]" />
+                          <ImageIcon className="w-3.5 h-3.5 text-[#EA580C]" />
                           <span>View Proof</span>
                         </button>
                       ) : (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-lg border border-[#EAE5F3] bg-neutral-100 dark:bg-neutral-800 text-neutral-500 text-[10px] font-bold">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-lg border border-[#E5E7EB] bg-neutral-100 dark:bg-neutral-800 text-neutral-500 text-[10px] font-bold">
                           Optional &bull; None
                         </span>
                       )}
@@ -483,7 +483,7 @@ export function IssueManager() {
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(issue)}
-                          className="p-1.5 rounded-lg border border-[#EAE5F3] text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg border border-[#E5E7EB] text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                           title="Delete Issue"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -520,12 +520,12 @@ export function IssueManager() {
             )}
 
             {/* Reporter Metadata Card */}
-            <div className="neo-card-secondary p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#FAF8FF] dark:bg-neutral-800/50">
+            <div className="neo-card-secondary p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#F9FAFB] dark:bg-neutral-800/50">
               <div>
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-neutral-500 block">
                   Reporter Name
                 </span>
-                <p className="text-sm font-black text-[#111111] dark:text-white mt-0.5">
+                <p className="text-sm font-black text-[#1F2937] dark:text-white mt-0.5">
                   {selectedIssue.reporter_name}
                 </p>
               </div>
@@ -534,8 +534,8 @@ export function IssueManager() {
                   Email or Phone Number
                 </span>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <Mail className="w-3.5 h-3.5 text-[#6244A6] shrink-0" />
-                  <span className="font-mono font-bold text-[#111111] dark:text-white break-all">
+                  <Mail className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
+                  <span className="font-mono font-bold text-[#1F2937] dark:text-white break-all">
                     {selectedIssue.reporter_contact}
                   </span>
                 </div>
@@ -544,7 +544,7 @@ export function IssueManager() {
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-neutral-500 block">
                   Reported From Page
                 </span>
-                <span className="font-mono font-bold text-[#111111] dark:text-neutral-200 mt-0.5 inline-block">
+                <span className="font-mono font-bold text-[#1F2937] dark:text-neutral-200 mt-0.5 inline-block">
                   {selectedIssue.page_path || '/'}
                 </span>
               </div>
@@ -560,10 +560,10 @@ export function IssueManager() {
 
             {/* Description */}
             <div className="space-y-1.5">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 block">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300 block">
                 Issue Description
               </span>
-              <div className="p-4 rounded-xl border border-[#EAE5F3] bg-white dark:bg-neutral-900 text-sm text-[#111111] dark:text-neutral-100 whitespace-pre-wrap leading-relaxed">
+              <div className="p-4 rounded-xl border border-[#E5E7EB] bg-white dark:bg-neutral-900 text-sm text-[#1F2937] dark:text-neutral-100 whitespace-pre-wrap leading-relaxed">
                 {selectedIssue.description}
               </div>
             </div>
@@ -571,7 +571,7 @@ export function IssueManager() {
             {/* Optional Photo Proof Viewer */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300">
                   Photo Proof (Optional)
                 </span>
                 {selectedIssue.photo_url && (
@@ -579,7 +579,7 @@ export function IssueManager() {
                     href={selectedIssue.photo_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#6244A6] hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#EA580C] hover:underline"
                   >
                     <span>Open Full Image</span>
                     <ExternalLink className="w-3 h-3" />
@@ -588,7 +588,7 @@ export function IssueManager() {
               </div>
 
               {selectedIssue.photo_url ? (
-                <div className="rounded-xl border border-[#EAE5F3] overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+                <div className="rounded-xl border border-[#E5E7EB] overflow-hidden bg-neutral-100 dark:bg-neutral-900">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={selectedIssue.photo_url}
@@ -597,7 +597,7 @@ export function IssueManager() {
                   />
                 </div>
               ) : (
-                <div className="p-3.5 rounded-xl border border-dashed border-[#D6CEE8] text-center text-neutral-500 font-semibold">
+                <div className="p-3.5 rounded-xl border border-dashed border-[#E5E7EB] text-center text-neutral-500 font-semibold">
                   No photo proof was uploaded with this issue report.
                 </div>
               )}
@@ -606,14 +606,14 @@ export function IssueManager() {
             {/* Triage Update Form */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
+                <label className="text-xs font-extrabold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300">
                   Update Status
                 </label>
                 <select
                   value={editStatus}
                   onChange={(e) => setEditStatus(e.target.value as IssueStatus)}
                   disabled={savingUpdate}
-                  className="neo-input px-3 py-2 text-xs font-bold text-[#111111] dark:text-neutral-100 bg-white dark:bg-neutral-900"
+                  className="neo-input px-3 py-2 text-xs font-bold text-[#1F2937] dark:text-neutral-100 bg-white dark:bg-neutral-900"
                 >
                   <option value="open">Open</option>
                   <option value="in_progress">In Review</option>
@@ -622,7 +622,7 @@ export function IssueManager() {
               </div>
 
               <div className="sm:col-span-2 flex flex-col gap-1.5">
-                <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
+                <label className="text-xs font-extrabold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300">
                   Admin Resolution Notes
                 </label>
                 <textarea
@@ -631,13 +631,13 @@ export function IssueManager() {
                   value={editNotes}
                   onChange={(e) => setEditNotes(e.target.value)}
                   disabled={savingUpdate}
-                  className="neo-input w-full px-3 py-2 text-xs text-[#111111] dark:text-neutral-100"
+                  className="neo-input w-full px-3 py-2 text-xs text-[#1F2937] dark:text-neutral-100"
                 />
               </div>
             </div>
 
             {/* Flush Sticky Footer */}
-            <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t border-[#EDE8F6] dark:border-white/10 flex items-center justify-between gap-2.5 z-20">
+            <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t border-[#E5E7EB] dark:border-white/10 flex items-center justify-between gap-2.5 z-20">
               <Button
                 type="button"
                 variant="danger"

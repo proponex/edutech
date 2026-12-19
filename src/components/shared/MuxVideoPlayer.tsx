@@ -75,7 +75,7 @@ export function MuxVideoPlayer({
           }}
           streamType="on-demand"
           style={{ width: '100%', height: '100%' }}
-          accentColor="#10B981"
+          accentColor="#F97316"
           poster={posterUrl}
           startTime={startTime}
           onTimeUpdate={onTimeUpdate}

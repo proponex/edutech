@@ -156,11 +156,11 @@ export function ChannelDetailsOverlay({
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Slide-over Drawer Panel */}
-      <div className="relative w-full max-w-2xl h-full rounded-l-[18px] bg-white border-l border-[#525866] shadow-[-16px_0_40px_-10px_rgba(17,24,39,0.14)] flex flex-col z-10 font-sans overflow-hidden">
+      <div className="relative w-full max-w-2xl h-full rounded-l-[18px] bg-white border-l border-[#E5E7EB] shadow-[-16px_0_40px_-10px_rgba(17,24,39,0.14)] flex flex-col z-10 font-sans overflow-hidden">
         {/* Drawer Header */}
-        <div className="p-6 bg-white border-b border-[#E2E5EB] flex items-center justify-between shrink-0">
+        <div className="p-6 bg-white border-b border-[#E5E7EB] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#EEE8FF] border border-[#EAE5F3] flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#FFF7ED] border border-[#FED7AA] flex items-center justify-center shrink-0">
               {channel.photo_url ? (
                 <Image
                   src={channel.photo_url}
@@ -171,26 +171,26 @@ export function ChannelDetailsOverlay({
                   unoptimized
                 />
               ) : (
-                <Tv className="w-6 h-6 text-[#9333EA]" />
+                <Tv className="w-6 h-6 text-[#F97316]" />
               )}
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-[#EEE8FF] text-[#111111] border border-[#111111]">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-[#FFEDD5] text-[#C2410C] border border-[#FED7AA]">
                   Learning Breakdown
                 </span>
                 {subscription ? (
                   <LiveCountdownBadge expiresAt={subscription.expires_at} variant="pill" />
                 ) : (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-white text-[#434343] border border-[#111111]/40">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[#F9FAFB] text-[#6B7280] border border-[#E5E7EB]">
                     Available Channel
                   </span>
                 )}
               </div>
-              <h2 id="channel-details-title" className="section-heading-fredoka text-xl sm:text-2xl text-[#111111] truncate">
+              <h2 id="channel-details-title" className="section-heading-fredoka text-xl sm:text-2xl text-[#1F2937] truncate">
                 {channel.name}
               </h2>
-              <p className="font-subheading font-medium text-xs text-[#475569] truncate">
+              <p className="font-subheading font-medium text-xs text-[#6B7280] truncate">
                 Taught by {teacher?.name || 'Verified Educator'}
               </p>
             </div>
@@ -200,7 +200,7 @@ export function ChannelDetailsOverlay({
             type="button"
             onClick={onClose}
             aria-label="Close details"
-            className="w-9 h-9 rounded-xl bg-white border-2 border-[#111111] hover:bg-[#EEE8FF] text-[#111111] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-xl bg-white border border-[#E5E7EB] hover:bg-[#FFF7ED] hover:border-[#FDBA74] text-[#1F2937] flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -212,10 +212,10 @@ export function ChannelDetailsOverlay({
           {subscription && (
             <div className="p-4 neo-card-secondary flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-0.5 min-w-0">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#9333EA] block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#EA580C] block">
                   {isPastSubscription ? 'Past Enrollment Window' : '28-Day Access Window'}
                 </span>
-                <span className="text-xs text-[#68647D] block">
+                <span className="text-xs text-[#6B7280] block">
                   {isPastSubscription
                     ? 'Subscription expired — showing saved learning progress. Re-enroll anytime to resume lessons.'
                     : 'Live countdown until renewal:'}
@@ -227,23 +227,23 @@ export function ChannelDetailsOverlay({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
             <div className="neo-card-secondary p-4">
-              <span className="text-[11px] font-semibold text-[#68647D] block">Completion</span>
-              <span className="text-xl font-extrabold text-[#9333EA] mt-1 block">
+              <span className="text-[11px] font-semibold text-[#6B7280] block">Completion</span>
+              <span className="text-xl font-extrabold text-[#F97316] mt-1 block">
                 {completionPercentage}%
               </span>
               <span className="text-[10px] text-emerald-600 font-medium">Syllabus tracked</span>
             </div>
 
             <div className="neo-card-secondary p-4">
-              <span className="text-[11px] font-semibold text-[#68647D] block">Total Lessons</span>
-              <span className="text-xl font-extrabold text-[#17133A] mt-1 block">
+              <span className="text-[11px] font-semibold text-[#6B7280] block">Total Lessons</span>
+              <span className="text-xl font-extrabold text-[#1F2937] mt-1 block">
                 {total}
               </span>
-              <span className="text-[10px] text-[#68647D]">Curriculum units</span>
+              <span className="text-[10px] text-[#6B7280]">Curriculum units</span>
             </div>
 
             <div className="neo-card-secondary p-4">
-              <span className="text-[11px] font-semibold text-[#68647D] block">Completed</span>
+              <span className="text-[11px] font-semibold text-[#6B7280] block">Completed</span>
               <span className="text-xl font-extrabold text-emerald-600 mt-1 block">
                 {completed}
               </span>
@@ -251,7 +251,7 @@ export function ChannelDetailsOverlay({
             </div>
 
             <div className="neo-card-secondary p-4">
-              <span className="text-[11px] font-semibold text-[#68647D] block">Pending</span>
+              <span className="text-[11px] font-semibold text-[#6B7280] block">Pending</span>
               <span className="text-xl font-extrabold text-amber-600 mt-1 block">
                 {pending}
               </span>
@@ -269,7 +269,7 @@ export function ChannelDetailsOverlay({
                     cx="50"
                     cy="50"
                     r={radius}
-                    className="stroke-[#F3E8FF]"
+                    className="stroke-[#FFEDD5]"
                     strokeWidth="9"
                     fill="transparent"
                   />
@@ -277,7 +277,7 @@ export function ChannelDetailsOverlay({
                     cx="50"
                     cy="50"
                     r={radius}
-                    className="stroke-[#9333EA] transition-all duration-700 ease-out"
+                    className="stroke-[#F97316] transition-all duration-700 ease-out"
                     strokeWidth="9"
                     strokeDasharray={circumference}
                     strokeDashoffset={strokeDashoffset}
@@ -286,14 +286,14 @@ export function ChannelDetailsOverlay({
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-base font-extrabold text-[#17133A] leading-none">
+                  <span className="text-base font-extrabold text-[#1F2937] leading-none">
                     {completionPercentage}%
                   </span>
-                  <span className="text-[9px] text-[#68647D] font-medium mt-0.5">Done</span>
+                  <span className="text-[9px] text-[#6B7280] font-medium mt-0.5">Done</span>
                 </div>
               </div>
               <div className="space-y-1 min-w-0">
-                <h4 className="card-title-fredoka text-sm text-[#111111]">Mastery Level</h4>
+                <h4 className="card-title-fredoka text-sm text-[#1F2937]">Mastery Level</h4>
                 <p className="page-body text-xs">
                   {completionPercentage >= 80
                     ? 'Excellent progress! Ready for full-length mock tests.'
@@ -306,7 +306,7 @@ export function ChannelDetailsOverlay({
 
             {/* Donut Ratio Breakdown */}
             <div className="neo-card-secondary p-5 space-y-3">
-              <h4 className="ui-eyebrow text-xs uppercase tracking-wider text-[#111111]">
+              <h4 className="ui-eyebrow text-xs uppercase tracking-wider text-[#1F2937]">
                 Lesson Status Breakdown
               </h4>
               <div className="space-y-2">
@@ -316,9 +316,9 @@ export function ChannelDetailsOverlay({
                       <span className="w-2 h-2 rounded-full bg-emerald-500" />
                       Completed Lessons
                     </span>
-                    <span className="font-bold text-[#17133A]">{completed}</span>
+                    <span className="font-bold text-[#1F2937]">{completed}</span>
                   </div>
-                  <div className="w-full h-2.5 bg-[#FAF8FF] border border-[#111111] overflow-hidden">
+                  <div className="w-full h-2.5 bg-[#F3F4F6] border border-[#E5E7EB] rounded-full overflow-hidden">
                     <div
                       className="h-full bg-emerald-500"
                       style={{ width: `${completionPercentage}%` }}
@@ -332,9 +332,9 @@ export function ChannelDetailsOverlay({
                       <span className="w-2 h-2 rounded-full bg-amber-500" />
                       Pending Lessons
                     </span>
-                    <span className="font-bold text-[#17133A]">{pending}</span>
+                    <span className="font-bold text-[#1F2937]">{pending}</span>
                   </div>
-                  <div className="w-full h-2.5 bg-[#FAF8FF] border border-[#111111] overflow-hidden">
+                  <div className="w-full h-2.5 bg-[#F3F4F6] border border-[#E5E7EB] rounded-full overflow-hidden">
                     <div
                       className="h-full bg-amber-500"
                       style={{ width: `${100 - completionPercentage}%` }}
@@ -349,17 +349,17 @@ export function ChannelDetailsOverlay({
           {nextLesson && (
             <div className="neo-card-secondary bg-white p-5 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-white text-[#111111] border-2 border-[#111111] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#FFF7ED] text-[#F97316] border border-[#FED7AA] flex items-center justify-center shrink-0">
                   <PlayCircle className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[10px] font-bold text-[#9333EA] uppercase tracking-wider block">
+                  <span className="text-[10px] font-bold text-[#EA580C] uppercase tracking-wider block">
                     Next Recommended Activity
                   </span>
-                  <h4 className="card-title-fredoka text-sm text-[#111111] truncate mt-0.5">
+                  <h4 className="card-title-fredoka text-sm text-[#1F2937] truncate mt-0.5">
                     {nextLesson.title}
                   </h4>
-                  <span className="text-xs text-[#68647D] block">
+                  <span className="text-xs text-[#6B7280] block">
                     Duration: {nextLesson.duration}
                   </span>
                 </div>
@@ -375,38 +375,38 @@ export function ChannelDetailsOverlay({
 
           {/* Chapter / Lessons Breakdown List */}
           <div className="neo-container overflow-hidden">
-            <div className="px-5 py-3.5 bg-white border-b border-[#E2E5EB] rounded-t-[17px] flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-white border-b border-[#E5E7EB] rounded-t-[17px] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-[#6B45B8]" />
-                <h4 className="ui-eyebrow text-xs uppercase tracking-wider text-[#111111]">
+                <BookOpen className="w-4 h-4 text-[#F97316]" />
+                <h4 className="ui-eyebrow text-xs uppercase tracking-wider text-[#1F2937]">
                   Curriculum Lessons &amp; Chapters
                 </h4>
               </div>
-              <span className="text-xs font-medium text-[#68647D]">
+              <span className="text-xs font-medium text-[#6B7280]">
                 {lessons.length} {lessons.length === 1 ? 'lesson' : 'lessons'} listed
               </span>
             </div>
 
-            <div className="divide-y divide-[#E9DDF8]">
+            <div className="divide-y divide-[#E5E7EB]">
               {loadingContent ? (
-                <div className="p-8 text-center text-xs text-[#68647D] animate-pulse">
+                <div className="p-8 text-center text-xs text-[#6B7280] animate-pulse">
                   Loading channel lesson structure...
                 </div>
               ) : lessons.length > 0 ? (
                 lessons.map((lesson, idx) => (
                   <div
                     key={lesson.id}
-                    className="p-4 flex items-center justify-between gap-3 hover:bg-[#FAF9FF] transition-colors"
+                    className="p-4 flex items-center justify-between gap-3 hover:bg-[#FFF7ED]/50 transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-7 h-7 rounded-lg bg-[#FAF8FF] border-2 border-[#111111] flex items-center justify-center text-xs font-black text-[#111111] shrink-0">
+                      <div className="w-7 h-7 rounded-lg bg-[#FFF7ED] border border-[#FED7AA] flex items-center justify-center text-xs font-black text-[#EA580C] shrink-0">
                         {idx + 1}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs sm:text-sm font-bold text-[#17133A] truncate">
+                        <p className="text-xs sm:text-sm font-bold text-[#1F2937] truncate">
                           {lesson.title}
                         </p>
-                        <span className="text-[11px] text-[#68647D]">
+                        <span className="text-[11px] text-[#6B7280]">
                           {lesson.duration} &bull; Video Lecture
                         </span>
                       </div>
@@ -414,12 +414,12 @@ export function ChannelDetailsOverlay({
 
                     <div className="flex items-center gap-2 shrink-0">
                       {lesson.isCompleted ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-[#111111] rounded-lg px-2.5 py-0.5">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-0.5">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                           Done
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#434343] bg-white border border-[#111111]/40 rounded-lg px-2.5 py-0.5">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6B7280] bg-[#F9FAFB] border border-[#E5E7EB] rounded-lg px-2.5 py-0.5">
                           Pending
                         </span>
                       )}
@@ -427,7 +427,7 @@ export function ChannelDetailsOverlay({
                   </div>
                 ))
               ) : (
-                <div className="p-8 text-center text-xs text-[#68647D]">
+                <div className="p-8 text-center text-xs text-[#6B7280]">
                   No published lessons found for this channel yet.
                 </div>
               )}
@@ -436,7 +436,7 @@ export function ChannelDetailsOverlay({
         </div>
 
         {/* Drawer Footer Actions */}
-        <div className="p-5 bg-white border-t border-[#E2E5EB] flex items-center justify-end gap-3 shrink-0">
+        <div className="p-5 bg-white border-t border-[#E5E7EB] flex items-center justify-end gap-3 shrink-0">
           <Button
             variant="outline"
             size="sm"

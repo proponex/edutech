@@ -173,14 +173,14 @@ export function OtpInput({
     <div className="space-y-6">
       {/* Header */}
       <div className="text-center space-y-2">
-        <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] border border-[#EAE5F3] text-[#111111] flex items-center justify-center mx-auto shadow-xs">
-          <ShieldCheck className="w-6 h-6 text-[#111111]" />
+        <div className="w-12 h-12 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-[#F97316] flex items-center justify-center mx-auto shadow-xs">
+          <ShieldCheck className="w-6 h-6 text-[#F97316]" />
         </div>
-        <h3 className="card-title-fredoka text-xl sm:text-2xl text-[#111111] tracking-tight">{title}</h3>
-        <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569] max-w-sm mx-auto leading-relaxed">
+        <h3 className="card-title-fredoka text-xl sm:text-2xl text-[#1F2937] tracking-tight">{title}</h3>
+        <p className="font-subheading font-medium text-xs sm:text-sm text-[#6B7280] max-w-sm mx-auto leading-relaxed">
           {subtitle || (
             <>
-              We sent a 6-digit verification code to <span className="font-bold text-[#111111]">{email}</span>.
+              We sent a 6-digit verification code to <span className="font-bold text-[#1F2937]">{email}</span>.
               Enter the code below to continue.
             </>
           )}
@@ -189,14 +189,14 @@ export function OtpInput({
 
       {/* Feedback Messages */}
       {error && (
-        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 shadow-xs text-[#111111] text-xs font-semibold flex items-center gap-2">
+        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 shadow-xs text-[#1F2937] text-xs font-semibold flex items-center gap-2">
           <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 shadow-xs text-[#111111] text-xs font-semibold flex items-center gap-2">
+        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 shadow-xs text-[#1F2937] text-xs font-semibold flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{success}</span>
         </div>
@@ -220,10 +220,10 @@ export function OtpInput({
             onKeyDown={(e) => handleKeyDown(idx, e)}
             onPaste={handlePaste}
             disabled={loading}
-            className={`w-11 h-14 sm:w-13 sm:h-16 text-center text-xl sm:text-2xl font-black font-mono rounded-xl border transition-all focus:outline-none focus:border-[#8060CE] focus:shadow-[0_0_0_3px_rgba(163,148,197,0.25)] ${
+            className={`w-11 h-14 sm:w-13 sm:h-16 text-center text-xl sm:text-2xl font-black font-mono rounded-xl border transition-all focus:outline-none focus:border-[#F97316] focus:shadow-[0_0_0_3px_rgba(249,115,22,0.2)] ${
               digit
-                ? 'bg-white border-[#C7B5F5] text-[#111111] shadow-xs'
-                : 'bg-[#F8F6FF] border-[#D5D9E2] text-[#111111] focus:bg-white'
+                ? 'bg-white border-[#F97316] text-[#1F2937] shadow-xs'
+                : 'bg-[#FFF7ED]/50 border-[#E5E7EB] text-[#1F2937] focus:bg-white'
             }`}
           />
         ))}
@@ -249,15 +249,15 @@ export function OtpInput({
       {/* Resend & Cooldown Footer */}
       <div className="pt-2 flex flex-col items-center justify-center gap-2 text-xs">
         {cooldown > 0 ? (
-          <div className="text-[#434343]">
-            Resend available in <span className="font-mono font-bold text-[#111111]">{formatCooldown(cooldown)}</span>
+          <div className="text-[#6B7280]">
+            Resend available in <span className="font-mono font-bold text-[#1F2937]">{formatCooldown(cooldown)}</span>
           </div>
         ) : (
           <button
             type="button"
             onClick={handleResendClick}
             disabled={resending}
-            className="inline-flex items-center gap-1.5 font-extrabold text-[#111111] hover:text-[#6244A6] underline cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 font-extrabold text-[#EA580C] hover:text-[#C2410C] underline cursor-pointer transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${resending ? 'animate-spin' : ''}`} />
             <span>Didn&apos;t receive the code? Resend OTP</span>
@@ -268,7 +268,7 @@ export function OtpInput({
           <button
             type="button"
             onClick={onCancel}
-            className="text-[#434343] hover:text-[#111111] text-xs font-bold transition-colors mt-2 underline cursor-pointer"
+            className="text-[#6B7280] hover:text-[#1F2937] text-xs font-bold transition-colors mt-2 underline cursor-pointer"
           >
             Back to Sign In
           </button>

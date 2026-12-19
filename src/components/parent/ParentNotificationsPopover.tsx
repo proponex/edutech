@@ -38,14 +38,14 @@ function renderTypeBadge(type: ParentNotificationType) {
   switch (type) {
     case 'request_accepted':
       return (
-        <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-[#EAE5F3] text-emerald-700 flex items-center justify-center shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
           <UserCheck className="w-4.5 h-4.5 stroke-[2.25]" />
         </div>
       );
     case 'quiz_attempt':
     default:
       return (
-        <div className="w-9 h-9 rounded-xl bg-[#EEE8FF] border border-[#EAE5F3] text-[#6244A6] flex items-center justify-center shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-[#F97316] flex items-center justify-center shrink-0">
           <ClipboardCheck className="w-4.5 h-4.5 stroke-[2.25]" />
         </div>
       );
@@ -54,8 +54,8 @@ function renderTypeBadge(type: ParentNotificationType) {
 
 function getTagToneClass(type: ParentNotificationType): string {
   return type === 'request_accepted'
-    ? 'bg-emerald-50 text-emerald-900 border-[#EAE5F3]'
-    : 'bg-[#EEE8FF] text-[#111111] border-[#EAE5F3]';
+    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+    : 'bg-[#FFEDD5] text-[#C2410C] border-[#FED7AA]';
 }
 
 export function ParentNotificationsPopover({
@@ -223,30 +223,30 @@ export function ParentNotificationsPopover({
       aria-modal="true"
       aria-label="Parent Notifications"
       onClick={(e) => e.stopPropagation()}
-      className="fixed sm:absolute right-3 left-3 sm:left-auto sm:right-0 top-[4.85rem] sm:top-full sm:mt-3 neo-container p-4 sm:p-5 z-[100] animate-in fade-in zoom-in-95 text-[#111111] flex flex-col sm:w-[460px] max-w-[calc(100vw-1.5rem)] h-[min(540px,calc(100dvh-6.25rem))]"
+      className="fixed sm:absolute right-3 left-3 sm:left-auto sm:right-0 top-[4.85rem] sm:top-full sm:mt-3 neo-container p-4 sm:p-5 z-[100] animate-in fade-in zoom-in-95 text-[#1F2937] flex flex-col sm:w-[460px] max-w-[calc(100vw-1.5rem)] h-[min(540px,calc(100dvh-6.25rem))]"
     >
       {/* Header Bar */}
-      <div className="shrink-0 flex items-center justify-between pb-3 border-b border-[#EDE8F6] gap-2">
+      <div className="shrink-0 flex items-center justify-between pb-3 border-b border-[#E5E7EB] gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
           {viewMode === 'all' && (
             <button
               type="button"
               onClick={() => setViewMode('recent')}
-              className="w-8 h-8 rounded-xl border border-[#EAE5F3] bg-white hover:bg-[#EEE8FF] text-[#111111] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#FFF7ED] hover:border-[#FDBA74] text-[#1F2937] flex items-center justify-center transition-colors cursor-pointer shrink-0"
               title="Back to Recent"
               aria-label="Back to recent notifications"
             >
               <ChevronLeft className="w-4 h-4 stroke-[2.25]" />
             </button>
           )}
-          <div className="w-9 h-9 rounded-xl border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] text-[#F97316] flex items-center justify-center shrink-0">
             <Bell className="w-4.5 h-4.5 stroke-[2.25]" />
           </div>
           <div className="min-w-0">
-            <h3 className="card-title-fredoka text-sm sm:text-base text-[#111111] truncate leading-tight">
+            <h3 className="card-title-fredoka text-sm sm:text-base text-[#1F2937] truncate leading-tight">
               {viewMode === 'all' ? 'All Parent Updates' : 'Notifications'}
             </h3>
-            <span className="text-[11px] font-semibold text-[#434343] block truncate">
+            <span className="text-[11px] font-semibold text-[#6B7280] block truncate">
               {countsByType.all > 0
                 ? `${countsByType.all} ${countsByType.all === 1 ? 'update' : 'updates'} for your linked children`
                 : 'Test attempts & accepted requests'}
@@ -259,7 +259,7 @@ export function ParentNotificationsPopover({
             <button
               type="button"
               onClick={handleMarkAllRead}
-              className="text-[11px] font-extrabold text-[#111111] px-2.5 py-1.5 rounded-xl border border-[#EAE5F3] bg-[#F8F6FF] hover:bg-[#EEE8FF] transition-colors flex items-center gap-1 cursor-pointer"
+              className="text-[11px] font-extrabold text-[#EA580C] px-2.5 py-1.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] hover:bg-[#FFEDD5] transition-colors flex items-center gap-1 cursor-pointer"
               title="Mark all notifications as read"
             >
               <CheckCheck className="w-3.5 h-3.5 stroke-[2.25]" />
@@ -269,7 +269,7 @@ export function ParentNotificationsPopover({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-xl border border-[#EAE5F3] bg-white hover:bg-[#EEE8FF] text-[#111111] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#FFF7ED] hover:border-[#FDBA74] text-[#1F2937] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close notifications"
           >
             <X className="w-4 h-4 stroke-[2.5]" />
@@ -279,7 +279,7 @@ export function ParentNotificationsPopover({
 
       {/* Category Filter Strip + Refresh */}
       <div className="shrink-0 pt-2.5 pb-2 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar p-1 rounded-xl bg-[#FAF9FF] border border-[#EAE5F3]">
+        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar p-1 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB]">
           {FILTER_TABS.map((tab) => {
             const active = category === tab.key;
             const count = countsByType[tab.key];
@@ -290,14 +290,14 @@ export function ParentNotificationsPopover({
                 onClick={() => handleCategoryChange(tab.key)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer flex items-center gap-1 whitespace-nowrap ${
                   active
-                    ? 'bg-[#111111] text-white'
-                    : 'text-[#434343] hover:text-[#111111] hover:bg-[#EEE8FF]/60'
+                    ? 'bg-[#F97316] text-white'
+                    : 'text-[#6B7280] hover:text-[#1F2937] hover:bg-[#FFF7ED]'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`text-[9px] px-1.5 py-0.2 rounded-full font-black ${
-                    active ? 'bg-white/20 text-white' : 'bg-[#EEE8FF] text-[#111111]'
+                    active ? 'bg-white/20 text-white' : 'bg-[#FFEDD5] text-[#C2410C]'
                   }`}
                 >
                   {count}
@@ -310,12 +310,12 @@ export function ParentNotificationsPopover({
         <button
           type="button"
           onClick={() => loadNotificationsPage(page, category)}
-          className="w-8 h-8 rounded-xl border border-[#EAE5F3] bg-white text-[#111111] hover:bg-[#EEE8FF] transition-colors cursor-pointer flex items-center justify-center shrink-0"
+          className="w-8 h-8 rounded-xl border border-[#E5E7EB] bg-white text-[#1F2937] hover:bg-[#FFF7ED] hover:border-[#FDBA74] transition-colors cursor-pointer flex items-center justify-center shrink-0"
           title="Refresh notifications"
           aria-label="Refresh notifications"
         >
           <RefreshCw
-            className={`w-3.5 h-3.5 stroke-[2.25] ${loading ? 'animate-spin text-[#6244A6]' : ''}`}
+            className={`w-3.5 h-3.5 stroke-[2.25] ${loading ? 'animate-spin text-[#F97316]' : ''}`}
           />
         </button>
       </div>
@@ -327,7 +327,7 @@ export function ParentNotificationsPopover({
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-18 rounded-xl border border-[#EAE5F3] bg-[#FAF9FF] animate-pulse"
+                className="h-18 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] animate-pulse"
               />
             ))}
           </div>
@@ -337,10 +337,10 @@ export function ParentNotificationsPopover({
               key={item.id}
               href={item.link || '/parent'}
               onClick={() => handleItemClick(item)}
-              className={`block p-3 sm:p-3.5 rounded-xl border border-[#EAE5F3] transition-all duration-150 group relative ${
+              className={`block p-3 sm:p-3.5 rounded-xl border border-[#E5E7EB] hover:border-[#FDBA74] transition-all duration-150 group relative ${
                 item.is_read
-                  ? 'bg-white hover:bg-[#FAF9FF]'
-                  : 'bg-white shadow-sm hover:bg-[#FAF9FF]'
+                  ? 'bg-white hover:bg-[#FFF7ED]/50'
+                  : 'bg-white shadow-sm hover:bg-[#FFF7ED]/50'
               }`}
             >
               <div className="flex items-start gap-3">
@@ -356,22 +356,22 @@ export function ParentNotificationsPopover({
                       {item.tag}
                     </span>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="text-[10px] font-semibold text-[#434343]">
+                      <span className="text-[10px] font-semibold text-[#6B7280]">
                         {formatRelativeNotificationTime(item.created_at, referenceNowMs)}
                       </span>
                       {!item.is_read && (
                         <span
-                          className="w-2.5 h-2.5 rounded-full bg-[#7C42F5] border border-[#EAE5F3]"
+                          className="w-2.5 h-2.5 rounded-full bg-[#F97316] border border-[#FED7AA]"
                           aria-label="Unread notification"
                         />
                       )}
                     </div>
                   </div>
 
-                  <h4 className="card-title-fredoka text-xs sm:text-sm text-[#111111] group-hover:text-[#6244A6] transition-colors line-clamp-1">
+                  <h4 className="card-title-fredoka text-xs sm:text-sm text-[#1F2937] group-hover:text-[#EA580C] transition-colors line-clamp-1">
                     {item.title}
                   </h4>
-                  <p className="text-[11px] sm:text-xs text-[#434343] mt-0.5 leading-relaxed line-clamp-2">
+                  <p className="text-[11px] sm:text-xs text-[#6B7280] mt-0.5 leading-relaxed line-clamp-2">
                     {item.message}
                   </p>
                 </div>
@@ -379,14 +379,14 @@ export function ParentNotificationsPopover({
             </Link>
           ))
         ) : (
-          <div className="py-10 px-4 text-center space-y-2.5 rounded-2xl border border-dashed border-[#D6CEE8] bg-[#FAF9FF]">
-            <div className="w-10 h-10 rounded-xl border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111] flex items-center justify-center mx-auto">
+          <div className="py-10 px-4 text-center space-y-2.5 rounded-2xl border border-dashed border-[#E5E7EB] bg-[#F9FAFB]">
+            <div className="w-10 h-10 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] text-[#F97316] flex items-center justify-center mx-auto">
               <Sparkles className="w-5 h-5 stroke-[2.25]" />
             </div>
-            <p className="text-xs font-extrabold text-[#111111]">
+            <p className="text-xs font-extrabold text-[#1F2937]">
               No notifications yet
             </p>
-            <p className="text-[11px] text-[#434343] leading-relaxed">
+            <p className="text-[11px] text-[#6B7280] leading-relaxed">
               Updates appear here only when your child attends a test or accepts your connection request.
             </p>
           </div>
@@ -394,7 +394,7 @@ export function ParentNotificationsPopover({
       </div>
 
       {/* Footer / View All / Pagination */}
-      <div className="shrink-0 pt-3 mt-2 border-t border-[#EDE8F6] min-h-[52px] flex flex-col justify-center">
+      <div className="shrink-0 pt-3 mt-2 border-t border-[#E5E7EB] min-h-[52px] flex flex-col justify-center">
         {viewMode === 'recent' ? (
           <button
             type="button"
@@ -409,7 +409,7 @@ export function ParentNotificationsPopover({
           </button>
         ) : (
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5">
-            <span className="text-[11px] font-bold text-[#434343]">
+            <span className="text-[11px] font-bold text-[#6B7280]">
               Page {page} of {totalPages} ({total} total)
             </span>
 
@@ -418,8 +418,9 @@ export function ParentNotificationsPopover({
                 type="button"
                 disabled={page <= 1 || loading}
                 onClick={(e) => handlePageChange(page - 1, e)}
-                className="w-8 h-8 rounded-lg border border-[#EAE5F3] bg-white hover:bg-[#EEE8FF] text-[#111111] flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                aria-label="Previous Page"
+                className="w-8 h-8 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#FFF7ED] hover:border-[#FDBA74] text-[#1F2937] flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                title="Previous page"
+                aria-label="Previous page"
               >
                 <ChevronLeft className="w-4 h-4 stroke-[2.25]" />
               </button>
@@ -433,10 +434,10 @@ export function ParentNotificationsPopover({
                     key={pageNum}
                     type="button"
                     onClick={(e) => handlePageChange(pageNum, e)}
-                    className={`w-8 h-8 rounded-lg border border-[#EAE5F3] text-xs font-black transition-all cursor-pointer ${
+                    className={`w-8 h-8 rounded-lg border text-xs font-black transition-all cursor-pointer ${
                       pageNum === page
-                        ? 'bg-[#111111] text-white'
-                        : 'bg-white text-[#111111] hover:bg-[#EEE8FF]'
+                        ? 'bg-[#F97316] text-white border-[#EA580C]'
+                        : 'bg-white text-[#1F2937] border-[#E5E7EB] hover:bg-[#FFF7ED]'
                     }`}
                   >
                     {pageNum}
@@ -448,7 +449,7 @@ export function ParentNotificationsPopover({
                 type="button"
                 disabled={page >= totalPages || loading}
                 onClick={(e) => handlePageChange(page + 1, e)}
-                className="w-8 h-8 rounded-lg border border-[#EAE5F3] bg-white hover:bg-[#EEE8FF] text-[#111111] flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#FFF7ED] hover:border-[#FDBA74] text-[#1F2937] flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 aria-label="Next Page"
               >
                 <ChevronRight className="w-4 h-4 stroke-[2.25]" />

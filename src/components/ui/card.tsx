@@ -44,7 +44,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={`card-title-fredoka text-xl sm:text-2xl tracking-tight text-[#111111] dark:text-white ${className}`}
+      className={`card-title-fredoka text-xl sm:text-2xl tracking-tight text-[#1F2937] dark:text-white ${className}`}
       {...props}
     >
       {children}
@@ -86,7 +86,7 @@ export function CardFooter({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`p-6 pt-4 flex items-center justify-between gap-2 border-t border-[#E2E5EB] dark:border-neutral-700 mt-4 ${className}`}
+      className={`p-6 pt-4 flex items-center justify-between gap-2 border-t border-[#E5E7EB] dark:border-neutral-700 mt-4 ${className}`}
       {...props}
     >
       {children}

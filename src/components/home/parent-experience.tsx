@@ -16,17 +16,17 @@ import {
 
 export function ParentExperienceSection() {
   return (
-    <section id="for-parents" className="py-16 sm:py-20 bg-[#EDEEF0] dark:bg-neutral-950 border-t border-[#EDE8F6] dark:border-white/10 transition-colors">
+    <section id="for-parents" className="py-16 sm:py-20 bg-[#FFF7ED]/70 dark:bg-neutral-950 border-t border-[#E5E7EB] dark:border-white/10 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Text Column */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="landing-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EEE8FF] dark:bg-secondary-950/80 border border-[#EAE5F3] dark:border-secondary-700 text-[#111111] dark:text-secondary-300 text-xs uppercase tracking-wider shadow-sm">
-              <HeartHandshake className="w-3.5 h-3.5 text-[#111111] dark:text-secondary-400" />
+            <div className="landing-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEDD5] dark:bg-secondary-950/80 border border-[#FED7AA] dark:border-secondary-700 text-[#C2410C] dark:text-secondary-300 text-xs uppercase tracking-wider shadow-sm">
+              <HeartHandshake className="w-3.5 h-3.5 text-[#F97316] dark:text-secondary-400" />
               <span>Parent Transparency & Care</span>
             </div>
 
-            <h2 className="text-[#111111] dark:text-white">
+            <h2 className="text-[#1F2937] dark:text-white">
               Know how your child is <span className="funky">doing.</span>
             </h2>
 
@@ -44,8 +44,8 @@ export function ParentExperienceSection() {
                 'Identification of Weak Chapters for Targeted Remediation',
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-secondary-600 shrink-0 mt-0.5" />
-                  <span className="text-sm font-bold text-[#111111] dark:text-neutral-200">
+                  <CheckCircle2 className="w-5 h-5 text-[#F97316] shrink-0 mt-0.5" />
+                  <span className="text-sm font-bold text-[#1F2937] dark:text-neutral-200">
                     {item}
                   </span>
                 </div>
@@ -67,7 +67,7 @@ export function ParentExperienceSection() {
             <div className="relative">
               {/* Product Preview Badge */}
               <div className="absolute -top-3.5 right-4 z-20">
-                <Badge variant="neutral" className="shadow-xs bg-[#111111] text-white border border-[#EAE5F3] text-[11px] font-mono px-3 py-1">
+                <Badge variant="neutral" className="shadow-xs bg-[#1F2937] text-white border border-[#E5E7EB] text-[11px] font-mono px-3 py-1">
                   Product Preview &bull; Visual Demo
                 </Badge>
               </div>
@@ -75,14 +75,14 @@ export function ParentExperienceSection() {
               {/* Mock Parent Dashboard Card */}
               <Card className="overflow-hidden">
                 {/* Mock Card Top Header */}
-                <div className="p-6 rounded-t-[14px] border-b border-[#EDE8F6] dark:border-white/10 bg-white dark:bg-neutral-900 flex items-center justify-between gap-2">
+                <div className="p-6 rounded-t-[14px] border-b border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-neutral-900 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-secondary-950/80 border border-[#EAE5F3] dark:border-secondary-700 flex items-center justify-center font-black text-xs text-[#111111] dark:text-secondary-300">
+                    <div className="w-10 h-10 rounded-xl bg-[#FFF7ED] dark:bg-secondary-950/80 border border-[#FED7AA] dark:border-secondary-700 flex items-center justify-center font-black text-xs text-[#EA580C] dark:text-secondary-300">
                       PS
                     </div>
                     <div>
-                      <p className="text-[11px] uppercase tracking-wider text-neutral-700 dark:text-neutral-400 font-bold">Child Profile</p>
-                      <h4 className="text-sm text-[#111111] dark:text-white">
+                      <p className="text-[11px] uppercase tracking-wider text-[#6B7280] dark:text-neutral-400 font-bold">Child Profile</p>
+                      <h4 className="text-sm text-[#1F2937] dark:text-white">
                         Pooja Sharma &bull; Class 12 (CBSE)
                       </h4>
                     </div>
@@ -97,10 +97,10 @@ export function ParentExperienceSection() {
                   <div className="grid grid-cols-3 gap-3 text-center">
                     {/* Progress 78% */}
                     <div className="neo-card-secondary p-4 bg-white dark:bg-neutral-950/60 space-y-1">
-                      <div className="w-8 h-8 rounded-lg bg-[#EEE8FF] dark:bg-primary-950/80 border border-[#EAE5F3] flex items-center justify-center mx-auto text-[#111111] dark:text-primary-400 mb-1">
+                      <div className="w-8 h-8 rounded-lg bg-[#FFF7ED] dark:bg-primary-950/80 border border-[#FED7AA] flex items-center justify-center mx-auto text-[#F97316] dark:text-primary-400 mb-1">
                         <TrendingUp className="w-4 h-4" />
                       </div>
-                      <span className="text-2xl font-step font-bold text-[#111111] dark:text-white block">
+                      <span className="text-2xl font-step font-bold text-[#1F2937] dark:text-white block">
                         78%
                       </span>
                       <span className="text-[11px] font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block">
@@ -110,10 +110,10 @@ export function ParentExperienceSection() {
 
                     {/* Attendance 92% */}
                     <div className="neo-card-secondary p-4 bg-white dark:bg-neutral-950/60 space-y-1">
-                      <div className="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-secondary-950/80 border border-[#EAE5F3] flex items-center justify-center mx-auto text-emerald-700 dark:text-secondary-400 mb-1">
+                      <div className="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 flex items-center justify-center mx-auto text-emerald-700 dark:text-emerald-400 mb-1">
                         <Clock className="w-4 h-4" />
                       </div>
-                      <span className="text-2xl font-step font-bold text-[#111111] dark:text-white block">
+                      <span className="text-2xl font-step font-bold text-[#1F2937] dark:text-white block">
                         92%
                       </span>
                       <span className="text-[11px] font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block">
@@ -123,10 +123,10 @@ export function ParentExperienceSection() {
 
                     {/* Tests 81% */}
                     <div className="neo-card-secondary p-4 bg-white dark:bg-neutral-950/60 space-y-1">
-                      <div className="w-8 h-8 rounded-lg bg-amber-100 dark:bg-accent-950/80 border border-[#EAE5F3] flex items-center justify-center mx-auto text-amber-700 dark:text-accent-400 mb-1">
+                      <div className="w-8 h-8 rounded-lg bg-amber-100 dark:bg-accent-950/80 border border-amber-200 flex items-center justify-center mx-auto text-amber-700 dark:text-accent-400 mb-1">
                         <Award className="w-4 h-4" />
                       </div>
-                      <span className="text-2xl font-step font-bold text-[#111111] dark:text-white block">
+                      <span className="text-2xl font-step font-bold text-[#1F2937] dark:text-white block">
                         81%
                       </span>
                       <span className="text-[11px] font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block">
@@ -143,7 +143,7 @@ export function ParentExperienceSection() {
                     <div className="neo-card-secondary p-3 bg-white dark:bg-neutral-900/60 flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2.5">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span className="text-[#111111] dark:text-neutral-200 font-bold">
+                        <span className="text-[#1F2937] dark:text-neutral-200 font-bold">
                           Completed Physics Mock Exam #4 (Scored 88/100)
                         </span>
                       </div>
@@ -152,8 +152,8 @@ export function ParentExperienceSection() {
 
                     <div className="neo-card-secondary p-3 bg-white dark:bg-neutral-900/60 flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2.5">
-                        <Calendar className="w-4 h-4 text-primary-600 shrink-0" />
-                        <span className="text-[#111111] dark:text-neutral-200 font-bold">
+                        <Calendar className="w-4 h-4 text-[#F97316] shrink-0" />
+                        <span className="text-[#1F2937] dark:text-neutral-200 font-bold">
                           Attended Calculus Video Lesson (60 min)
                         </span>
                       </div>
@@ -163,7 +163,7 @@ export function ParentExperienceSection() {
                     <div className="neo-card-secondary p-3 bg-white dark:bg-neutral-900/60 flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2.5">
                         <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
-                        <span className="text-[#111111] dark:text-neutral-200 font-bold">
+                        <span className="text-[#1F2937] dark:text-neutral-200 font-bold">
                           Mentor note: Revision recommended for Wave Optics
                         </span>
                       </div>

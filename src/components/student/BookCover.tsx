@@ -64,7 +64,7 @@ function BookCoverIllustration({
           <circle cx="60" cy="55" r="26" fill={palette.spineBg} stroke={palette.trimColor} strokeWidth="1.4" />
           <polygon points="60,21 67,55 60,89 53,55" fill="#FAF6EC" stroke="#111111" strokeWidth="1.3" />
           <polygon points="26,55 60,48 94,55 60,62" fill={palette.trimColor} stroke="#111111" strokeWidth="1.3" />
-          <circle cx="60" cy="55" r="6" fill="#9677D9" stroke="#111111" strokeWidth="1.5" />
+          <circle cx="60" cy="55" r="6" fill="#F97316" stroke="#111111" strokeWidth="1.5" />
         </>
       )}
 
@@ -74,7 +74,7 @@ function BookCoverIllustration({
           <ellipse cx="60" cy="55" rx="44" ry="16" transform="rotate(24 60 55)" fill="none" stroke={palette.trimColor} strokeWidth="1.6" />
           <circle cx="60" cy="55" r="15" fill={palette.trimColor} stroke="#111111" strokeWidth="1.8" />
           <circle cx="93" cy="39" r="5" fill="#FAF6EC" stroke="#111111" strokeWidth="1.4" />
-          <circle cx="29" cy="70" r="4" fill="#9677D9" stroke="#111111" strokeWidth="1.4" />
+          <circle cx="29" cy="70" r="4" fill="#F97316" stroke="#111111" strokeWidth="1.4" />
         </>
       )}
 
@@ -83,7 +83,7 @@ function BookCoverIllustration({
           <line x1="6" y1="68" x2="48" y2="52" stroke="#FAF6EC" strokeWidth="2.5" />
           <line x1="72" y1="50" x2="114" y2="34" stroke={palette.trimColor} strokeWidth="2.5" />
           <line x1="72" y1="55" x2="114" y2="55" stroke="#FAF6EC" strokeWidth="2.5" />
-          <line x1="72" y1="60" x2="114" y2="76" stroke="#9677D9" strokeWidth="2.5" />
+          <line x1="72" y1="60" x2="114" y2="76" stroke="#F97316" strokeWidth="2.5" />
           <polygon points="60,20 92,84 28,84" fill={palette.coverBand} stroke="#FAF6EC" strokeWidth="2" />
           <polygon points="60,20 92,84 60,84" fill={palette.trimColor} opacity="0.45" />
         </>
@@ -147,9 +147,9 @@ export function BookCover({
         style={{
           transform: 'translateZ(0.5px)',
           backgroundColor: '#F5EFE2',
-          borderColor: isSelected ? '#6244A6' : '#111111',
+          borderColor: isSelected ? '#2A2A2A' : '#1F2937',
           boxShadow: isSelected
-            ? '0 0 0 2px #111111, 6px 8px 0 #111111'
+            ? '0 0 0 2px #374151, 6px 8px 0 #171717'
             : isCentered
             ? '5px 7px 0 #111111'
             : 'none',
@@ -188,7 +188,7 @@ export function BookCover({
         {/* Bottom Collector Edition Stamp */}
         <div className="relative z-10 pl-1.5 flex items-center justify-end gap-1 pt-0.5">
           {isSelected ? (
-            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 border border-[#111111] bg-[#9677D9] text-white text-[8px] font-black uppercase tracking-wider shrink-0">
+            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 border border-[#171717] bg-[#2A2A2A] text-white text-[8px] font-black uppercase tracking-wider shrink-0">
               <CheckCircle2 className="w-2.5 h-2.5" />
               Active
             </span>

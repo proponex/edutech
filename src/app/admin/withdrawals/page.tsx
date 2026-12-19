@@ -18,14 +18,14 @@ export default function AdminWithdrawalsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#EDE8F6] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#E5E7EB] dark:border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300">
+            <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-amber-200 bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300">
               Future Disbursement Workflow
             </span>
           </div>
-          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
+          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#1F2937] dark:text-white">
             Withdrawal Management
           </h1>
           <p className="page-subheading text-xs sm:text-sm dark:text-neutral-400 mt-1">
@@ -46,11 +46,11 @@ export default function AdminWithdrawalsPage() {
       {/* Notice Card */}
       <Card variant="secondary" className="bg-white dark:bg-amber-950/20">
         <CardContent className="p-6 flex items-start gap-4">
-          <div className="w-12 h-12 rounded-xl border border-[#EAE5F3] bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl border border-amber-200 bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 flex items-center justify-center shrink-0">
             <ArrowDownToLine className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <h2 className="section-heading-fredoka text-base tracking-tight text-[#111111] dark:text-white">
+            <h2 className="section-heading-fredoka text-base tracking-tight text-[#1F2937] dark:text-white">
               Payout Approval Workflow Prepared for Phase 2
             </h2>
             <p className="page-body text-xs dark:text-neutral-400 leading-relaxed">
@@ -64,10 +64,10 @@ export default function AdminWithdrawalsPage() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="p-4 neo-card-secondary space-y-2">
           <div className="flex items-center gap-2">
-            <span className="kpi-number w-6 h-6 rounded-lg border border-[#EAE5F3] bg-blue-100 text-blue-900 dark:bg-blue-950/80 dark:text-blue-300 flex items-center justify-center text-xs">
+            <span className="kpi-number w-6 h-6 rounded-lg border border-blue-200 bg-blue-100 text-blue-900 dark:bg-blue-950/80 dark:text-blue-300 flex items-center justify-center text-xs">
               1
             </span>
-            <span className="card-title-fredoka text-xs text-[#111111] dark:text-white">Request Filed</span>
+            <span className="card-title-fredoka text-xs text-[#1F2937] dark:text-white">Request Filed</span>
           </div>
           <p className="page-body text-[11px] dark:text-neutral-400 leading-relaxed">
             Teacher submits withdrawal request for eligible balance above the minimum threshold.
@@ -76,10 +76,10 @@ export default function AdminWithdrawalsPage() {
 
         <div className="p-4 neo-card-secondary space-y-2">
           <div className="flex items-center gap-2">
-            <span className="kpi-number w-6 h-6 rounded-lg border border-[#EAE5F3] bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 flex items-center justify-center text-xs">
+            <span className="kpi-number w-6 h-6 rounded-lg border border-amber-200 bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 flex items-center justify-center text-xs">
               2
             </span>
-            <span className="card-title-fredoka text-xs text-[#111111] dark:text-white">Admin Review</span>
+            <span className="card-title-fredoka text-xs text-[#1F2937] dark:text-white">Admin Review</span>
           </div>
           <p className="page-body text-[11px] dark:text-neutral-400 leading-relaxed">
             Super Admin verifies banking IFSC/UPI credentials and validates balance clearance.
@@ -88,10 +88,10 @@ export default function AdminWithdrawalsPage() {
 
         <div className="p-4 neo-card-secondary space-y-2">
           <div className="flex items-center gap-2">
-            <span className="kpi-number w-6 h-6 rounded-lg border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111] dark:bg-purple-950/80 dark:text-purple-300 flex items-center justify-center text-xs">
+            <span className="kpi-number w-6 h-6 rounded-lg border border-[#FED7AA] bg-[#FFEDD5] text-[#C2410C] dark:bg-primary-950/80 dark:text-primary-300 flex items-center justify-center text-xs">
               3
             </span>
-            <span className="card-title-fredoka text-xs text-[#111111] dark:text-white">Disbursement</span>
+            <span className="card-title-fredoka text-xs text-[#1F2937] dark:text-white">Disbursement</span>
           </div>
           <p className="page-body text-[11px] dark:text-neutral-400 leading-relaxed">
             RazorpayX automated transfer or manual NEFT/RTGS batch transfer initiated.
@@ -100,10 +100,10 @@ export default function AdminWithdrawalsPage() {
 
         <div className="p-4 neo-card-secondary space-y-2">
           <div className="flex items-center gap-2">
-            <span className="kpi-number w-6 h-6 rounded-lg border border-[#EAE5F3] bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300 flex items-center justify-center text-xs">
+            <span className="kpi-number w-6 h-6 rounded-lg border border-emerald-200 bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300 flex items-center justify-center text-xs">
               4
             </span>
-            <span className="card-title-fredoka text-xs text-[#111111] dark:text-white">Reconciliation</span>
+            <span className="card-title-fredoka text-xs text-[#1F2937] dark:text-white">Reconciliation</span>
           </div>
           <p className="page-body text-[11px] dark:text-neutral-400 leading-relaxed">
             Bank reference number stored in audit ledger and teacher balance marked settled.

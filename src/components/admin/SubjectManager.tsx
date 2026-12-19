@@ -411,9 +411,9 @@ export function SubjectManager() {
             <ChevronRight className="w-3.5 h-3.5" />
             <span>Academic Catalog</span>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#744AC8] dark:text-[#C8B8F0]">Subjects</span>
+            <span className="text-[#EA580C] dark:text-primary-400">Subjects</span>
           </div>
-          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
+          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#1F2937] dark:text-white">
             Subject Catalog
           </h1>
           <p className="page-subheading text-sm dark:text-neutral-400 mt-1">
@@ -469,14 +469,14 @@ export function SubjectManager() {
       <Card variant="secondary">
         <CardContent className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] flex items-center justify-center text-[#111111] dark:text-white">
+            <div className="w-9 h-9 bg-[#FFEDD5] dark:bg-neutral-800 rounded-xl border border-[#FED7AA] flex items-center justify-center text-[#EA580C] dark:text-white">
               <GraduationCap className="w-5 h-5" />
             </div>
             <div>
               <span className="ui-eyebrow text-xs text-neutral-500 tracking-wider">
                 Select Class / Grade
               </span>
-              <h2 className="section-heading-fredoka text-base tracking-tight text-[#111111] dark:text-white">
+              <h2 className="section-heading-fredoka text-base tracking-tight text-[#1F2937] dark:text-white">
                 {selectedClass ? selectedClass.name : 'Loading Classes...'}
               </h2>
             </div>
@@ -494,10 +494,10 @@ export function SubjectManager() {
                       key={cls.id}
                       type="button"
                       onClick={() => setSelectedClassId(cls.id)}
-                      className={`px-3 py-1.5 rounded-xl border border-[#EAE5F3] text-xs font-extrabold transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-xl border text-xs font-extrabold transition-all cursor-pointer ${
                         active
-                          ? 'bg-[#111111] text-white shadow-xs'
-                          : 'bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF]'
+                          ? 'bg-[#F97316] border-[#EA580C] text-white shadow-xs'
+                          : 'bg-white border-[#E5E7EB] dark:bg-neutral-800 text-[#1F2937] dark:text-neutral-200 hover:bg-[#FFF7ED] hover:border-[#FED7AA]'
                       }`}
                     >
                       {cls.name}
@@ -524,7 +524,7 @@ export function SubjectManager() {
         /* Empty State */
         <Card className="py-12 text-center">
           <CardContent className="flex flex-col items-center justify-center space-y-3">
-            <div className="w-12 h-12 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] flex items-center justify-center text-[#111111] dark:text-white">
+            <div className="w-12 h-12 bg-[#FFEDD5] dark:bg-neutral-800 rounded-xl border border-[#FED7AA] flex items-center justify-center text-[#EA580C] dark:text-white">
               <BookOpen className="w-6 h-6" />
             </div>
             <CardTitle className="text-lg tracking-tight">
@@ -553,11 +553,11 @@ export function SubjectManager() {
               <CardHeader className="pb-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] flex items-center justify-center text-[#111111] dark:text-white">
+                    <div className="w-9 h-9 bg-[#FFEDD5] dark:bg-neutral-800 rounded-xl border border-[#FED7AA] flex items-center justify-center text-[#EA580C] dark:text-white">
                       <BookOpen className="w-4 h-4" />
                     </div>
                     <div>
-                      <CardTitle className="text-base tracking-tight text-[#111111] dark:text-white">
+                      <CardTitle className="text-base tracking-tight text-[#1F2937] dark:text-white">
                         {subj.name}
                       </CardTitle>
                       <span className="text-[11px] font-mono text-neutral-500">
@@ -584,9 +584,9 @@ export function SubjectManager() {
 
               <CardContent className="pt-0 space-y-4">
                 {/* Metrics */}
-                <div className="flex items-center justify-between text-xs py-2 px-3 bg-white dark:bg-neutral-800/50 rounded-xl border border-[#EAE5F3]">
-                  <span className="flex items-center gap-1.5 text-[#111111] dark:text-neutral-200 font-bold">
-                    <Layers className="w-3.5 h-3.5 text-[#744AC8]" />
+                <div className="flex items-center justify-between text-xs py-2 px-3 bg-[#F9FAFB] dark:bg-neutral-800/50 rounded-xl border border-[#E5E7EB]">
+                  <span className="flex items-center gap-1.5 text-[#1F2937] dark:text-neutral-200 font-bold">
+                    <Layers className="w-3.5 h-3.5 text-[#F97316]" />
                     {subj.units_count ?? 0} Syllabus Units
                   </span>
                   <span className="text-neutral-600 font-mono text-[11px] font-bold">
@@ -597,21 +597,21 @@ export function SubjectManager() {
                 {/* Manage Syllabus Link */}
                 <Link
                   href={`/admin/subjects/${subj.id}`}
-                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#EAE5F3] bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white text-xs font-extrabold hover:bg-[#DDD0FF] shadow-sm transition-all group"
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] dark:bg-neutral-800 text-[#EA580C] dark:text-white text-xs font-extrabold hover:bg-[#FFEDD5] shadow-xs transition-all group"
                 >
                   <span>Manage Syllabus & Topics</span>
-                  <ChevronRight className="w-4 h-4 text-[#111111] dark:text-white group-hover:translate-x-0.5 transition-transform" />
+                  <ChevronRight className="w-4 h-4 text-[#EA580C] dark:text-white group-hover:translate-x-0.5 transition-transform" />
                 </Link>
 
                 {/* Card Actions Footer */}
-                <div className="pt-3 border-t border-[#EDE8F6] dark:border-white/10 flex items-center justify-between">
+                <div className="pt-3 border-t border-[#E5E7EB] dark:border-white/10 flex items-center justify-between">
                   {/* Reorder Buttons */}
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       disabled={index === 0}
                       onClick={() => handleMoveOrder(index, 'up')}
-                      className="p-1.5 rounded-lg border border-[#EAE5F3] text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                      className="p-1.5 rounded-lg border border-[#E5E7EB] text-[#1F2937] dark:text-neutral-300 hover:bg-[#FFF7ED] hover:border-[#FED7AA] disabled:opacity-30 disabled:pointer-events-none transition-colors"
                       title="Move Up"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
@@ -620,7 +620,7 @@ export function SubjectManager() {
                       type="button"
                       disabled={index === subjects.length - 1}
                       onClick={() => handleMoveOrder(index, 'down')}
-                      className="p-1.5 rounded-lg border border-[#EAE5F3] text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                      className="p-1.5 rounded-lg border border-[#E5E7EB] text-[#1F2937] dark:text-neutral-300 hover:bg-[#FFF7ED] hover:border-[#FED7AA] disabled:opacity-30 disabled:pointer-events-none transition-colors"
                       title="Move Down"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
@@ -628,7 +628,7 @@ export function SubjectManager() {
                     <button
                       type="button"
                       onClick={() => toggleActive(subj)}
-                      className="p-1.5 rounded-lg border border-[#EAE5F3] text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] transition-colors"
+                      className="p-1.5 rounded-lg border border-[#E5E7EB] text-[#1F2937] dark:text-neutral-300 hover:bg-[#FFF7ED] hover:border-[#FED7AA] transition-colors"
                       title={subj.is_active ? 'Deactivate' : 'Activate'}
                     >
                       {subj.is_active ? (
@@ -687,13 +687,13 @@ export function SubjectManager() {
           )}
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300">
               Assigned Grade / Class
             </label>
             <select
               value={formClassId}
               onChange={(e) => setFormClassId(e.target.value)}
-              className="neo-input w-full px-3.5 py-2.5 text-sm text-[#111111] dark:text-neutral-100"
+              className="neo-input w-full px-3.5 py-2.5 text-sm text-[#1F2937] dark:text-neutral-100"
             >
               {classes.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -720,7 +720,7 @@ export function SubjectManager() {
           />
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300">
               Description (Optional)
             </label>
             <textarea
@@ -728,7 +728,7 @@ export function SubjectManager() {
               value={formDescription}
               onChange={(e) => setFormDescription(e.target.value)}
               placeholder="Brief summary of syllabus scope..."
-              className="neo-input w-full px-3.5 py-2 text-sm text-[#111111] dark:text-neutral-100 placeholder:text-neutral-400"
+              className="neo-input w-full px-3.5 py-2 text-sm text-[#1F2937] dark:text-neutral-100 placeholder:text-neutral-400"
             />
           </div>
 
@@ -747,9 +747,9 @@ export function SubjectManager() {
                   type="checkbox"
                   checked={formIsActive}
                   onChange={(e) => setFormIsActive(e.target.checked)}
-                  className="w-4 h-4 accent-[#111111]"
+                  className="w-4 h-4 accent-[#F97316]"
                 />
-                <span className="text-sm font-bold text-[#111111] dark:text-neutral-300">
+                <span className="text-sm font-bold text-[#1F2937] dark:text-neutral-300">
                   Active (Visible publicly)
                 </span>
               </label>
@@ -757,7 +757,7 @@ export function SubjectManager() {
           </div>
 
           {/* Sticky Modal Action Footer */}
-          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t border-[#EDE8F6] dark:border-white/10 flex items-center justify-end gap-2.5 z-20">
+          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t border-[#E5E7EB] dark:border-white/10 flex items-center justify-end gap-2.5 z-20">
             <Button
               type="button"
               variant="outline"
@@ -804,14 +804,14 @@ export function SubjectManager() {
           />
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#1F2937] dark:text-neutral-300">
               Description
             </label>
             <textarea
               rows={2}
               value={formDescription}
               onChange={(e) => setFormDescription(e.target.value)}
-              className="neo-input w-full px-3.5 py-2 text-sm text-[#111111] dark:text-neutral-100"
+              className="neo-input w-full px-3.5 py-2 text-sm text-[#1F2937] dark:text-neutral-100"
             />
           </div>
 
@@ -830,9 +830,9 @@ export function SubjectManager() {
                   type="checkbox"
                   checked={formIsActive}
                   onChange={(e) => setFormIsActive(e.target.checked)}
-                  className="w-4 h-4 accent-[#111111]"
+                  className="w-4 h-4 accent-[#F97316]"
                 />
-                <span className="text-sm font-bold text-[#111111] dark:text-neutral-300">
+                <span className="text-sm font-bold text-[#1F2937] dark:text-neutral-300">
                   Active
                 </span>
               </label>
@@ -840,7 +840,7 @@ export function SubjectManager() {
           </div>
 
           {/* Sticky Modal Action Footer */}
-          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t border-[#EDE8F6] dark:border-white/10 flex items-center justify-end gap-2.5 z-20">
+          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t border-[#E5E7EB] dark:border-white/10 flex items-center justify-end gap-2.5 z-20">
             <Button
               type="button"
               variant="outline"

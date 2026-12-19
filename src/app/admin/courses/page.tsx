@@ -100,14 +100,14 @@ export default function AdminCoursesPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#EDE8F6] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#E5E7EB] dark:border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300">
+            <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-emerald-200 bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300">
               Curriculum Catalog
             </span>
           </div>
-          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
+          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#1F2937] dark:text-white">
             Course Management
           </h1>
           <p className="page-subheading text-xs sm:text-sm dark:text-neutral-400 mt-1">
@@ -137,19 +137,19 @@ export default function AdminCoursesPage() {
             className="flex flex-col sm:flex-row items-center justify-between gap-3"
           >
             <div className="relative w-full sm:w-80">
-              <Search className="w-4 h-4 text-[#111111] dark:text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 z-10" />
+              <Search className="w-4 h-4 text-[#6B7280] dark:text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 z-10" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by course title or description..."
-                className="neo-input w-full pl-9 pr-3 py-2 text-xs text-[#111111] dark:text-white"
+                className="neo-input w-full pl-9 pr-3 py-2 text-xs text-[#1F2937] dark:text-white"
               />
             </div>
 
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
-                <Filter className="w-3.5 h-3.5" />
+                <Filter className="w-3.5 h-3.5 text-[#F97316]" />
                 <span>Publication:</span>
               </div>
               <select
@@ -158,7 +158,7 @@ export default function AdminCoursesPage() {
                   setStatusFilter(e.target.value);
                   setPage(1);
                 }}
-                className="neo-input text-xs px-2.5 py-1.5 text-[#111111] dark:text-white"
+                className="neo-input text-xs px-2.5 py-1.5 text-[#1F2937] dark:text-white"
               >
                 <option value="all">All States</option>
                 <option value="published">Published Only</option>
@@ -178,7 +178,7 @@ export default function AdminCoursesPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-white dark:bg-neutral-900/80 border-b border-[#EDE8F6] text-[#111111] dark:text-neutral-200 font-extrabold uppercase tracking-wider text-[11px]">
+              <tr className="bg-[#F9FAFB] dark:bg-neutral-900/80 border-b border-[#E5E7EB] text-[#1F2937] dark:text-neutral-200 font-extrabold uppercase tracking-wider text-[11px]">
                 <th className="py-3.5 px-4">Course / Channel Title</th>
                 <th className="py-3.5 px-4">Instructor</th>
                 <th className="py-3.5 px-4">Publication State</th>
@@ -186,7 +186,7 @@ export default function AdminCoursesPage() {
                 <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80 text-neutral-800 dark:text-neutral-300">
+            <tbody className="divide-y divide-[#E5E7EB] dark:divide-neutral-800/80 text-neutral-800 dark:text-neutral-300">
               {loading ? (
                 Array.from({ length: 4 }).map((_, i) => (
                   <tr key={i} className="animate-pulse">
@@ -199,7 +199,7 @@ export default function AdminCoursesPage() {
                 <tr>
                   <td colSpan={5} className="py-12 text-center text-neutral-500">
                     <BookOpen className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                    <p className="card-title-fredoka text-sm text-[#111111] dark:text-white">No courses found</p>
+                    <p className="card-title-fredoka text-sm text-[#1F2937] dark:text-white">No courses found</p>
                     <p className="page-body text-xs dark:text-neutral-400 mt-1">Try resetting filters or search terms.</p>
                   </td>
                 </tr>
@@ -217,15 +217,15 @@ export default function AdminCoursesPage() {
                   return (
                     <tr
                       key={course.id}
-                      className="hover:bg-[#F3F4F6] dark:hover:bg-neutral-900/40 transition-colors"
+                      className="hover:bg-[#FFF7ED]/60 dark:hover:bg-neutral-900/40 transition-colors"
                     >
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-950/80 rounded-lg border border-[#EAE5F3] flex items-center justify-center text-emerald-800 dark:text-emerald-300 shrink-0">
+                          <div className="w-8 h-8 bg-[#FFEDD5] dark:bg-primary-950/80 rounded-lg border border-[#FED7AA] flex items-center justify-center text-[#EA580C] dark:text-primary-300 shrink-0">
                             <BookOpen className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
-                            <p className="font-bold text-[#111111] dark:text-white truncate">
+                            <p className="font-bold text-[#1F2937] dark:text-white truncate">
                               {course.name}
                             </p>
                             <p className="text-[11px] font-mono text-neutral-500 truncate">
@@ -236,7 +236,7 @@ export default function AdminCoursesPage() {
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <p className="font-bold text-[#111111] dark:text-neutral-100">
+                        <p className="font-bold text-[#1F2937] dark:text-neutral-100">
                           {course.teacher?.name || 'Educator'}
                         </p>
                         <p className="text-[11px] text-neutral-500">{course.teacher?.email || ''}</p>
@@ -271,7 +271,7 @@ export default function AdminCoursesPage() {
                             }}
                             className={`h-8 px-2.5 text-xs flex items-center gap-1 ${
                               isPublished
-                                ? 'text-neutral-700 hover:text-[#111111] dark:hover:text-white'
+                                ? 'text-neutral-700 hover:text-[#1F2937] dark:hover:text-white'
                                 : 'text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30'
                             }`}
                           >
@@ -298,7 +298,7 @@ export default function AdminCoursesPage() {
         </div>
 
         {/* Pagination Footer */}
-        <div className="p-4 border-t border-[#EDE8F6] dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+        <div className="p-4 border-t border-[#E5E7EB] dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
           <div className="font-semibold">
             Showing {courses.length > 0 ? (page - 1) * limit + 1 : 0} to{' '}
             {Math.min(page * limit, total)} of {total} courses
@@ -314,7 +314,7 @@ export default function AdminCoursesPage() {
             >
               <ChevronLeft className="w-4 h-4" />
             </Button>
-            <span className="px-3 font-extrabold text-[#111111] dark:text-neutral-200">
+            <span className="px-3 font-extrabold text-[#1F2937] dark:text-neutral-200">
               Page {page} of {totalPages}
             </span>
             <Button

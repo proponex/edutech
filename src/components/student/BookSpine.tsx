@@ -36,11 +36,11 @@ export function BookSpine({
         transform: 'rotateY(-90deg) translateZ(0.6px)',
         backgroundColor: palette.spineBg,
         border: isSelected
-          ? '2.5px solid #9677D9'
+          ? '2.5px solid #2A2A2A'
           : isCentered
-          ? '2px solid #111111'
-          : '1.5px solid #111111',
-        boxShadow: isSelected ? 'inset 0 0 0 1.5px #FAF6EC' : 'none',
+          ? '2px solid #1F2937'
+          : '1.5px solid #1F2937',
+        boxShadow: isSelected ? 'inset 0 0 0 1.5px #E5E7EB' : 'none',
         borderRadius: '3px 2px 2px 3px',
       }}
     >
@@ -90,8 +90,8 @@ export function BookSpine({
         <div
           className={`w-full py-1 px-0.5 text-center border ${
             isSelected
-              ? 'bg-[#9677D9] border-[#111111] text-white'
-              : 'bg-[#FAF6EC]/92 border-[#111111]/65 text-[#111111]'
+              ? 'bg-[#2A2A2A] border-[#171717] text-white'
+              : 'bg-[#FAF6EC]/92 border-[#1F2937]/65 text-[#1F2937]'
           }`}
         >
           <span className="block font-mono text-[8px] sm:text-[9px] font-black tracking-wider uppercase leading-none">

@@ -154,8 +154,8 @@ export function generatePurchaseInvoicePdf(data: PurchaseInvoiceData): Buffer {
   // Subtle cream/white background
   drawFilledRect(ops, 0, 0, PAGE_W, 842, [0.996, 0.994, 0.988]);
 
-  // Top Neo-Brutalist Purple Header Banner
-  drawFilledRect(ops, MARGIN, 706, CONTENT_W, 92, [0.42, 0.27, 0.72], [0.07, 0.07, 0.07], 2);
+  // Top Orange SaaS Header Banner
+  drawFilledRect(ops, MARGIN, 706, CONTENT_W, 92, [0.976, 0.451, 0.086], [0.918, 0.345, 0.047], 1.5);
   drawText(ops, {
     x: MARGIN + 20,
     y: 766,
@@ -170,7 +170,7 @@ export function generatePurchaseInvoicePdf(data: PurchaseInvoiceData): Buffer {
     text: 'CHANNEL ACCESS PURCHASE INVOICE & RECEIPT',
     size: 9.5,
     bold: true,
-    rgb: [0.93, 0.91, 1],
+    rgb: [1, 0.93, 0.84],
   });
   drawText(ops, {
     x: MARGIN + 20,
@@ -183,7 +183,7 @@ export function generatePurchaseInvoicePdf(data: PurchaseInvoiceData): Buffer {
 
   // PAID status pill inside header
   const statusUpper = toAsciiPdfSafe(data.status || 'PAID').toUpperCase();
-  drawFilledRect(ops, PAGE_W - MARGIN - 112, 742, 92, 26, [0.93, 0.98, 0.94], [0.07, 0.07, 0.07], 1.5);
+  drawFilledRect(ops, PAGE_W - MARGIN - 112, 742, 92, 26, [0.93, 0.98, 0.94], [0.82, 0.84, 0.87], 1.2);
   drawText(ops, {
     x: PAGE_W - MARGIN - 86,
     y: 751,
@@ -198,15 +198,15 @@ export function generatePurchaseInvoicePdf(data: PurchaseInvoiceData): Buffer {
   const boxGap = 14;
   const halfW = (CONTENT_W - boxGap) / 2;
 
-  drawFilledRect(ops, MARGIN, metaY, halfW, 102, [1, 1, 1], [0.07, 0.07, 0.07], 1.5);
-  drawText(ops, { x: MARGIN + 14, y: metaY + 80, text: 'BILLED TO STUDENT', size: 8.5, bold: true, rgb: [0.42, 0.27, 0.72] });
+  drawFilledRect(ops, MARGIN, metaY, halfW, 102, [1, 1, 1], [0.82, 0.84, 0.87], 1.2);
+  drawText(ops, { x: MARGIN + 14, y: metaY + 80, text: 'BILLED TO STUDENT', size: 8.5, bold: true, rgb: [0.918, 0.345, 0.047] });
   drawText(ops, { x: MARGIN + 14, y: metaY + 60, text: data.studentName || 'Student', size: 12, bold: true });
   drawText(ops, { x: MARGIN + 14, y: metaY + 42, text: data.studentEmail || 'Verified Account', size: 9.5, rgb: [0.26, 0.26, 0.26] });
   drawText(ops, { x: MARGIN + 14, y: metaY + 22, text: `Student ID: ${data.studentId.slice(0, 18)}`, size: 8.5, rgb: [0.4, 0.4, 0.4] });
 
   const rightBoxX = MARGIN + halfW + boxGap;
-  drawFilledRect(ops, rightBoxX, metaY, halfW, 102, [1, 1, 1], [0.07, 0.07, 0.07], 1.5);
-  drawText(ops, { x: rightBoxX + 14, y: metaY + 80, text: 'RECEIPT DETAILS', size: 8.5, bold: true, rgb: [0.42, 0.27, 0.72] });
+  drawFilledRect(ops, rightBoxX, metaY, halfW, 102, [1, 1, 1], [0.82, 0.84, 0.87], 1.2);
+  drawText(ops, { x: rightBoxX + 14, y: metaY + 80, text: 'RECEIPT DETAILS', size: 8.5, bold: true, rgb: [0.918, 0.345, 0.047] });
   drawText(ops, { x: rightBoxX + 14, y: metaY + 60, text: `Payment Date: ${formatDatePdf(data.paidAt)}`, size: 9.5, bold: true });
   drawText(ops, { x: rightBoxX + 14, y: metaY + 42, text: `Method: ${toAsciiPdfSafe(data.paymentMethod || 'Razorpay Online').toUpperCase()}`, size: 9.5, rgb: [0.26, 0.26, 0.26] });
   drawText(ops, { x: rightBoxX + 14, y: metaY + 22, text: `Payment ID: ${data.razorpayPaymentId || 'Verified'}`, size: 8.5, rgb: [0.26, 0.26, 0.26] });
@@ -214,7 +214,7 @@ export function generatePurchaseInvoicePdf(data: PurchaseInvoiceData): Buffer {
   // Itemized Channel Purchase Table
   const tableTop = 556;
   const headerH = 28;
-  drawFilledRect(ops, MARGIN, tableTop - headerH, CONTENT_W, headerH, [0.93, 0.91, 1.0], [0.07, 0.07, 0.07], 1.5);
+  drawFilledRect(ops, MARGIN, tableTop - headerH, CONTENT_W, headerH, [1.0, 0.93, 0.835], [0.82, 0.84, 0.87], 1.2);
   drawText(ops, { x: MARGIN + 14, y: tableTop - 18, text: 'CHANNEL ACCESS / ITEM DESCRIPTION', size: 8.5, bold: true });
   drawText(ops, { x: MARGIN + 275, y: tableTop - 18, text: 'PLAN & DURATION', size: 8.5, bold: true });
   drawText(ops, { x: PAGE_W - MARGIN - 16, y: tableTop - 18, text: 'AMOUNT', size: 8.5, bold: true, alignRight: true });
@@ -233,7 +233,7 @@ export function generatePurchaseInvoicePdf(data: PurchaseInvoiceData): Buffer {
 
   const rowH = Math.max(92, 34 + itemTitleLines.length * 16 + subDetails.length * 15);
   const rowBottom = tableTop - headerH - rowH;
-  drawFilledRect(ops, MARGIN, rowBottom, CONTENT_W, rowH, [1, 1, 1], [0.07, 0.07, 0.07], 1.5);
+  drawFilledRect(ops, MARGIN, rowBottom, CONTENT_W, rowH, [1, 1, 1], [0.82, 0.84, 0.87], 1.2);
 
   let cursorY = tableTop - headerH - 22;
   for (const line of itemTitleLines) {
@@ -241,14 +241,14 @@ export function generatePurchaseInvoicePdf(data: PurchaseInvoiceData): Buffer {
     cursorY -= 16;
   }
   for (const detail of subDetails) {
-    drawText(ops, { x: MARGIN + 14, y: cursorY, text: detail, size: 9, rgb: [0.33, 0.28, 0.47] });
+    drawText(ops, { x: MARGIN + 14, y: cursorY, text: detail, size: 9, rgb: [0.42, 0.45, 0.5] });
     cursorY -= 14;
   }
 
   // Middle column: Package & Duration
   const planY = tableTop - headerH - 22;
   drawText(ops, { x: MARGIN + 275, y: planY, text: data.packageLabel, size: 10, bold: true });
-  drawText(ops, { x: MARGIN + 275, y: planY - 16, text: data.durationLabel, size: 9.5, rgb: [0.42, 0.27, 0.72], bold: true });
+  drawText(ops, { x: MARGIN + 275, y: planY - 16, text: data.durationLabel, size: 9.5, rgb: [0.918, 0.345, 0.047], bold: true });
 
   // Right column: Amount
   const amountText = data.amountPaise > 0 ? formatAmountPdf(data.amountPaise, data.currency) : 'INR 0.00 (Free)';
@@ -265,7 +265,7 @@ export function generatePurchaseInvoicePdf(data: PurchaseInvoiceData): Buffer {
   const totalBoxTop = rowBottom - 16;
   const totalBoxH = 82;
   const totalBoxY = totalBoxTop - totalBoxH;
-  drawFilledRect(ops, MARGIN, totalBoxY, CONTENT_W, totalBoxH, [0.97, 0.96, 1.0], [0.07, 0.07, 0.07], 1.5);
+  drawFilledRect(ops, MARGIN, totalBoxY, CONTENT_W, totalBoxH, [1.0, 0.969, 0.929], [0.82, 0.84, 0.87], 1.2);
 
   drawText(ops, { x: MARGIN + 16, y: totalBoxY + 56, text: 'Order Reference:', size: 9, bold: true, rgb: [0.3, 0.3, 0.3] });
   drawText(ops, { x: MARGIN + 106, y: totalBoxY + 56, text: data.razorpayOrderId || data.orderId, size: 9 });
@@ -274,14 +274,14 @@ export function generatePurchaseInvoicePdf(data: PurchaseInvoiceData): Buffer {
   drawText(ops, { x: MARGIN + 16, y: totalBoxY + 20, text: 'Internal Ref:', size: 9, bold: true, rgb: [0.3, 0.3, 0.3] });
   drawText(ops, { x: MARGIN + 106, y: totalBoxY + 20, text: data.orderId.slice(0, 28), size: 8.5, rgb: [0.35, 0.35, 0.35] });
 
-  drawLine(ops, MARGIN + 332, totalBoxY + 36, PAGE_W - MARGIN - 16, totalBoxY + 36, 1, [0.75, 0.7, 0.88]);
+  drawLine(ops, MARGIN + 332, totalBoxY + 36, PAGE_W - MARGIN - 16, totalBoxY + 36, 1, [0.996, 0.843, 0.667]);
   drawText(ops, { x: MARGIN + 336, y: totalBoxY + 50, text: 'Subtotal', size: 9.5, rgb: [0.3, 0.3, 0.3] });
   drawText(ops, { x: PAGE_W - MARGIN - 16, y: totalBoxY + 50, text: amountText, size: 9.5, alignRight: true });
   drawText(ops, { x: MARGIN + 336, y: totalBoxY + 17, text: 'TOTAL PAID', size: 11.5, bold: true });
   drawText(ops, { x: PAGE_W - MARGIN - 16, y: totalBoxY + 17, text: amountText, size: 12.5, bold: true, rgb: [0.03, 0.45, 0.25], alignRight: true });
 
   // Verification & Footer Notes
-  drawLine(ops, MARGIN, 118, PAGE_W - MARGIN, 118, 1, [0.85, 0.83, 0.9]);
+  drawLine(ops, MARGIN, 118, PAGE_W - MARGIN, 118, 1, [0.898, 0.906, 0.922]);
   drawText(ops, {
     x: MARGIN,
     y: 98,

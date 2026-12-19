@@ -27,7 +27,7 @@ export function SimpleTrendChart({
 
   if (!data || data.length === 0) {
     return (
-      <div className="p-8 text-center text-xs font-bold text-neutral-600 dark:text-neutral-400 rounded-2xl border border-dashed border-[#D6CEE8]">
+      <div className="p-8 text-center text-xs font-bold text-neutral-600 dark:text-neutral-400 rounded-2xl border border-dashed border-[#FED7AA] bg-[#FFF7ED]/50">
         No trend records available for this date range.
       </div>
     );
@@ -47,23 +47,23 @@ export function SimpleTrendChart({
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h3 className="card-title-fredoka text-sm tracking-tight text-[#111111] dark:text-white">{title}</h3>
+          <h3 className="card-title-fredoka text-sm tracking-tight text-[#1F2937] dark:text-white">{title}</h3>
           {subtitle && <p className="page-subheading text-xs dark:text-neutral-400">{subtitle}</p>}
         </div>
 
         {mode === 'multi' && (
           <div className="flex items-center gap-3 text-[11px] font-bold">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm border border-[#EAE5F3] bg-primary-500" />
-              <span className="text-[#111111] dark:text-neutral-300">Students</span>
+              <span className="w-2.5 h-2.5 rounded-sm border border-[#E5E7EB] bg-[#F97316]" />
+              <span className="text-[#1F2937] dark:text-neutral-300">Students</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm border border-[#EAE5F3] bg-indigo-500" />
-              <span className="text-[#111111] dark:text-neutral-300">Teachers</span>
+              <span className="w-2.5 h-2.5 rounded-sm border border-[#E5E7EB] bg-[#C2410C]" />
+              <span className="text-[#1F2937] dark:text-neutral-300">Teachers</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm border border-[#EAE5F3] bg-amber-500" />
-              <span className="text-[#111111] dark:text-neutral-300">Parents</span>
+              <span className="w-2.5 h-2.5 rounded-sm border border-[#E5E7EB] bg-[#FDBA74]" />
+              <span className="text-[#1F2937] dark:text-neutral-300">Parents</span>
             </div>
           </div>
         )}
@@ -96,19 +96,19 @@ export function SimpleTrendChart({
             >
               {/* Tooltip */}
               {isHovered && (
-                <div className="absolute bottom-full mb-2 z-20 pointer-events-none bg-[#111111] text-white text-[11px] py-1.5 px-2.5 shadow-md whitespace-nowrap rounded-xl border border-[#A394C5]/40">
+                <div className="absolute bottom-full mb-2 z-20 pointer-events-none bg-[#1F2937] text-white text-[11px] py-1.5 px-2.5 shadow-md whitespace-nowrap rounded-xl border border-[#FDBA74]/40">
                   <p className="font-bold">{item.date}</p>
                   {mode === 'multi' ? (
                     <div className="space-y-0.5 mt-1 text-[10px]">
-                      <p className="text-primary-400">Students: {item.students || 0}</p>
-                      <p className="text-indigo-400">Teachers: {item.teachers || 0}</p>
-                      <p className="text-amber-400">Parents: {item.parents || 0}</p>
+                      <p className="text-[#FB923C]">Students: {item.students || 0}</p>
+                      <p className="text-orange-300">Teachers: {item.teachers || 0}</p>
+                      <p className="text-amber-200">Parents: {item.parents || 0}</p>
                       <p className="font-bold border-t border-neutral-700 pt-0.5 mt-0.5">
                         Total: {totalInDay}
                       </p>
                     </div>
                   ) : (
-                    <p className="text-primary-400 mt-0.5">Enrollments: {item.count || 0}</p>
+                    <p className="text-[#FB923C] mt-0.5">Enrollments: {item.count || 0}</p>
                   )}
                 </div>
               )}
@@ -116,8 +116,8 @@ export function SimpleTrendChart({
               {/* Bar */}
               <div
                 style={{ height: `${heightPercent}%` }}
-                className={`w-full max-w-[28px] rounded-t-lg rounded-b-sm border border-[#EAE5F3] overflow-hidden flex flex-col transition-all duration-150 ${
-                  isHovered ? 'ring-2 ring-[#9677D9] scale-y-105' : 'opacity-95'
+                className={`w-full max-w-[28px] rounded-t-lg rounded-b-sm border border-[#E5E7EB] overflow-hidden flex flex-col transition-all duration-150 ${
+                  isHovered ? 'ring-2 ring-[#F97316] scale-y-105' : 'opacity-95'
                 }`}
               >
                 {mode === 'multi' ? (
@@ -125,13 +125,13 @@ export function SimpleTrendChart({
                     {parentH > 0 && (
                       <div
                         style={{ height: `${parentH}%` }}
-                        className="bg-amber-500 w-full"
+                        className="bg-[#FDBA74] w-full"
                       />
                     )}
                     {teacherH > 0 && (
                       <div
                         style={{ height: `${teacherH}%` }}
-                        className="bg-indigo-500 w-full"
+                        className="bg-[#C2410C] w-full"
                       />
                     )}
                     <div
@@ -139,7 +139,7 @@ export function SimpleTrendChart({
                       className={
                         totalInDay === 0
                           ? 'bg-neutral-200 dark:bg-neutral-800 w-full'
-                          : 'bg-primary-500 w-full'
+                          : 'bg-[#F97316] w-full'
                       }
                     />
                   </>

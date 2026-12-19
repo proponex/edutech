@@ -39,13 +39,13 @@ export function AboutEdutechSection() {
   return (
     <section className="w-full space-y-6 pt-4 pb-8">
       <div className="text-center max-w-2xl mx-auto space-y-2">
-        <Badge variant="primary" className="mx-auto text-xs font-extrabold uppercase tracking-wider bg-[#EEE8FF] text-[#111111]">
+        <Badge variant="primary" className="mx-auto text-xs font-extrabold uppercase tracking-wider bg-[#FFEDD5] text-[#C2410C] border-[#FED7AA]">
           About Edutech
         </Badge>
-        <h2 className="section-heading-fredoka text-2xl sm:text-3xl tracking-tight text-[#111111]">
+        <h2 className="section-heading-fredoka text-2xl sm:text-3xl tracking-tight text-[#1F2937]">
           Redefining Daily Tuition for School <span className="funky">Excellence</span>
         </h2>
-        <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569] leading-relaxed">
+        <p className="font-subheading font-medium text-xs sm:text-sm text-[#6B7280] leading-relaxed">
           Edutech is India’s personalized learning companion connecting school students from Class 1 through Class 12 with dedicated, certified tutors for concept mastery and high-stakes exam preparation.
         </p>
       </div>
@@ -59,10 +59,10 @@ export function AboutEdutechSection() {
               variant="secondary"
               className="p-6 space-y-3 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
             >
-              <div className="w-12 h-12 rounded-xl border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111] flex items-center justify-center shadow-sm">
+              <div className="w-12 h-12 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] text-[#F97316] flex items-center justify-center shadow-sm">
                 <Icon className="w-6 h-6" />
               </div>
-              <h3 className="card-title-fredoka text-lg text-[#111111]">
+              <h3 className="card-title-fredoka text-lg text-[#1F2937]">
                 {f.title}
               </h3>
               <p className="page-body text-xs">

@@ -54,14 +54,14 @@ const STUDENT_TOOLS = [
 
 export function StudentExperienceSection() {
   return (
-    <section id="for-students" className="py-16 sm:py-20 bg-white dark:bg-neutral-900 border-t border-[#EDE8F6] dark:border-white/10 transition-colors">
+    <section id="for-students" className="py-16 sm:py-20 bg-white dark:bg-neutral-900 border-t border-[#E5E7EB] dark:border-white/10 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <Badge variant="primary" className="mx-auto">
             Student-Centric Learning
           </Badge>
-          <h2 className="text-[#111111] dark:text-white">
+          <h2 className="text-[#1F2937] dark:text-white">
             The Complete Student <span className="funky">Experience</span>
           </h2>
           <p className="landing-subheading dark:text-neutral-300">
@@ -80,8 +80,8 @@ export function StudentExperienceSection() {
               >
                 <CardContent className="p-7 space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] dark:bg-primary-950/80 border border-[#EAE5F3] dark:border-primary-700 shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform">
-                      <Icon className="w-6 h-6 text-[#111111] dark:text-primary-400" />
+                    <div className="w-12 h-12 rounded-xl bg-[#FFF7ED] dark:bg-primary-950/80 border border-[#FED7AA] dark:border-primary-700 shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <Icon className="w-6 h-6 text-[#F97316] dark:text-primary-400" />
                     </div>
                     <Badge variant="neutral" className="text-[11px]">
                       {tool.badge}
@@ -89,7 +89,7 @@ export function StudentExperienceSection() {
                   </div>
 
                   <div>
-                    <h3 className="landing-card-title text-[#111111] dark:text-white">
+                    <h3 className="landing-card-title text-[#1F2937] dark:text-white">
                       {tool.title}
                     </h3>
                     <p className="landing-body dark:text-neutral-300 mt-2">

@@ -130,14 +130,14 @@ export function SearchPreferenceSection() {
   };
 
   return (
-    <section id="courses" className="py-12 sm:py-16 bg-[#EDEEF0] dark:bg-neutral-950 border-t border-[#EDE8F6] dark:border-white/10 transition-colors">
+    <section id="courses" className="py-12 sm:py-16 bg-[#FFF7ED]/70 dark:bg-neutral-950 border-t border-[#E5E7EB] dark:border-white/10 transition-colors">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Heading */}
         <div className="text-center space-y-3 mb-8">
           <Badge variant="primary" className="mx-auto">
             Find Your Program
           </Badge>
-          <h2 className="text-[#111111] dark:text-white">
+          <h2 className="text-[#1F2937] dark:text-white">
             What do you want to <span className="funky">learn?</span>
           </h2>
           <p className="landing-subheading dark:text-neutral-300 max-w-xl mx-auto">
@@ -147,14 +147,14 @@ export function SearchPreferenceSection() {
 
         {/* Search Bar */}
         <form onSubmit={handleSearchSubmit} className="relative mb-4">
-          <div className="flex items-center rounded-2xl border border-[#EAE5F3] bg-white dark:bg-neutral-900 p-2 shadow-[0_8px_24px_-6px_rgba(24,16,52,0.1)] focus-within:border-[#8060CE] focus-within:ring-2 focus-within:ring-[#9677D9]/20 transition-all">
-            <Search className="w-5 h-5 text-[#111111] dark:text-neutral-300 ml-3 shrink-0" />
+          <div className="flex items-center rounded-2xl border border-[#E5E7EB] bg-white dark:bg-neutral-900 p-2 shadow-[0_8px_24px_-6px_rgba(17,24,39,0.08)] focus-within:border-[#F97316] focus-within:ring-2 focus-within:ring-[#F97316]/20 transition-all">
+            <Search className="w-5 h-5 text-[#6B7280] dark:text-neutral-300 ml-3 shrink-0" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search courses, subjects, teachers or programs"
-              className="w-full px-3 py-2 text-sm sm:text-base bg-transparent text-[#111111] dark:text-white placeholder:text-neutral-500 font-medium focus:outline-none"
+              className="w-full px-3 py-2 text-sm sm:text-base bg-transparent text-[#1F2937] dark:text-white placeholder:text-neutral-500 font-medium focus:outline-none"
             />
             <Button type="submit" variant="primary" size="md" className="shrink-0 px-5">
               Search
@@ -176,7 +176,7 @@ export function SearchPreferenceSection() {
                   setIsCompleted(false);
                   setCurrentStep(0);
                 }}
-                className="px-3 py-1 rounded-lg border border-[#EAE5F3] bg-white dark:bg-neutral-900 hover:bg-[#EEE8FF] text-[#111111] dark:text-neutral-200 font-bold shadow-xs transition-colors cursor-pointer"
+                className="px-3 py-1 rounded-lg border border-[#E5E7EB] bg-white dark:bg-neutral-900 hover:bg-[#FFF7ED] hover:border-[#FDBA74] text-[#1F2937] dark:text-neutral-200 font-bold shadow-xs transition-colors cursor-pointer"
               >
                 {query}
               </button>
@@ -188,15 +188,15 @@ export function SearchPreferenceSection() {
         {isQuestionnaireActive && !isCompleted && currentQuestion && (
           <Card className="mt-8 animate-in fade-in zoom-in-95 duration-200">
             {/* Step Progress Bar */}
-            <div className="bg-neutral-200 dark:bg-neutral-800 h-2 w-full border-b border-[#EDE8F6]">
+            <div className="bg-neutral-200 dark:bg-neutral-800 h-2 w-full border-b border-[#E5E7EB]">
               <div
-                className="bg-[#A394C5] h-full transition-all duration-300"
+                className="bg-[#F97316] h-full transition-all duration-300"
                 style={{ width: `${((currentStep + 1) / QUESTIONS.length) * 100}%` }}
               />
             </div>
 
             <CardContent className="p-6 sm:p-8 space-y-6">
-              <div className="flex items-center justify-between text-xs text-neutral-700 dark:text-neutral-300 border-b border-[#EDE8F6] dark:border-white/10 pb-3">
+              <div className="flex items-center justify-between text-xs text-neutral-700 dark:text-neutral-300 border-b border-[#E5E7EB] dark:border-white/10 pb-3">
                 <span className="font-extrabold text-primary-700 dark:text-primary-400 uppercase tracking-wider">
                   Question {currentStep + 1} of {QUESTIONS.length}
                 </span>
@@ -204,7 +204,7 @@ export function SearchPreferenceSection() {
               </div>
 
               <div>
-                <h3 className="landing-card-title text-[#111111] dark:text-white">
+                <h3 className="landing-card-title text-[#1F2937] dark:text-white">
                   {currentQuestion.title}
                 </h3>
                 <p className="landing-body dark:text-neutral-300 mt-1">
@@ -221,17 +221,17 @@ export function SearchPreferenceSection() {
                       key={option}
                       type="button"
                       onClick={() => handleSelectOption(option)}
-                      className={`p-4 rounded-xl border border-[#EAE5F3] text-left font-bold transition-all flex items-center justify-between cursor-pointer ${
+                      className={`p-4 rounded-xl border text-left font-bold transition-all flex items-center justify-between cursor-pointer ${
                         isSelected
-                          ? 'bg-[#EEE8FF] dark:bg-primary-950/60 text-[#111111] dark:text-primary-200 shadow-sm'
-                          : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#F3F4F6] shadow-xs'
+                          ? 'bg-[#FFF7ED] border-[#F97316] dark:bg-primary-950/60 text-[#1F2937] dark:text-primary-200 shadow-sm'
+                          : 'bg-white border-[#E5E7EB] dark:bg-neutral-900 text-[#1F2937] dark:text-neutral-200 hover:bg-[#FFF7ED]/50 hover:border-[#FDBA74] shadow-xs'
                       }`}
                     >
                       <span className="text-sm font-bold">{option}</span>
                       {isSelected ? (
-                        <CheckCircle2 className="w-5 h-5 text-primary-700 dark:text-primary-400" />
+                        <CheckCircle2 className="w-5 h-5 text-[#F97316] dark:text-primary-400" />
                       ) : (
-                        <div className="w-5 h-5 rounded-full border border-[#EAE5F3] dark:border-neutral-600" />
+                        <div className="w-5 h-5 rounded-full border border-[#E5E7EB] dark:border-neutral-600" />
                       )}
                     </button>
                   );
@@ -239,7 +239,7 @@ export function SearchPreferenceSection() {
               </div>
 
               {/* Navigation Footer */}
-              <div className="flex items-center justify-between pt-6 border-t border-[#EDE8F6] dark:border-white/10">
+              <div className="flex items-center justify-between pt-6 border-t border-[#E5E7EB] dark:border-white/10">
                 <Button
                   type="button"
                   variant="ghost"
@@ -271,16 +271,16 @@ export function SearchPreferenceSection() {
         {isCompleted && (
           <Card className="mt-8 animate-in fade-in duration-300">
             <CardContent className="p-6 sm:p-8 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EDE8F6] dark:border-white/10">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E7EB] dark:border-white/10">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-[#A394C5] border border-[#EAE5F3] shadow-sm flex items-center justify-center text-[#111111]">
+                  <div className="w-12 h-12 rounded-xl bg-[#FFEDD5] border border-[#FED7AA] shadow-sm flex items-center justify-center text-[#EA580C]">
                     <Sparkles className="w-6 h-6" />
                   </div>
                   <div>
                     <Badge variant="success" className="mb-1">
                       Curriculum Path Generated
                     </Badge>
-                    <h3 className="landing-card-title text-[#111111] dark:text-white">
+                    <h3 className="landing-card-title text-[#1F2937] dark:text-white">
                       Customized Track for &ldquo;{searchQuery}&rdquo;
                     </h3>
                   </div>
@@ -305,7 +305,7 @@ export function SearchPreferenceSection() {
                     <GraduationCap className="w-3.5 h-3.5 text-primary-600" />
                     <span>Board</span>
                   </div>
-                  <span className="text-xs font-black text-[#111111] dark:text-white block truncate">
+                  <span className="text-xs font-black text-[#1F2937] dark:text-white block truncate">
                     {preferences.board || 'CBSE'}
                   </span>
                 </div>
@@ -315,7 +315,7 @@ export function SearchPreferenceSection() {
                     <Globe2 className="w-3.5 h-3.5 text-secondary-600" />
                     <span>Language</span>
                   </div>
-                  <span className="text-xs font-black text-[#111111] dark:text-white block truncate">
+                  <span className="text-xs font-black text-[#1F2937] dark:text-white block truncate">
                     {preferences.language || 'English'}
                   </span>
                 </div>
@@ -325,7 +325,7 @@ export function SearchPreferenceSection() {
                     <BookOpen className="w-3.5 h-3.5 text-accent-600" />
                     <span>Learning</span>
                   </div>
-                  <span className="text-xs font-black text-[#111111] dark:text-white block truncate">
+                  <span className="text-xs font-black text-[#1F2937] dark:text-white block truncate">
                     {preferences.learningPreference || 'Recorded + Quizzes'}
                   </span>
                 </div>
@@ -335,7 +335,7 @@ export function SearchPreferenceSection() {
                     <CheckCircle2 className="w-3.5 h-3.5 text-primary-600" />
                     <span>Goal</span>
                   </div>
-                  <span className="text-xs font-black text-[#111111] dark:text-white block truncate">
+                  <span className="text-xs font-black text-[#1F2937] dark:text-white block truncate">
                     {preferences.preparingFor || 'Board exams'}
                   </span>
                 </div>
@@ -345,7 +345,7 @@ export function SearchPreferenceSection() {
                     <Clock className="w-3.5 h-3.5 text-secondary-600" />
                     <span>Daily Pace</span>
                   </div>
-                  <span className="text-xs font-black text-[#111111] dark:text-white block truncate">
+                  <span className="text-xs font-black text-[#1F2937] dark:text-white block truncate">
                     {preferences.timePerDay || '1–2 hours'}
                   </span>
                 </div>
@@ -353,10 +353,10 @@ export function SearchPreferenceSection() {
 
               {/* Recommended Track Description */}
               <div className="neo-card-secondary p-4 bg-white dark:bg-neutral-900/70 space-y-2">
-                <h4 className="landing-eyebrow uppercase tracking-wider text-xs text-[#111111] dark:text-white">
+                <h4 className="landing-eyebrow uppercase tracking-wider text-xs text-[#1F2937] dark:text-white">
                   Program Highlights:
                 </h4>
-                <ul className="text-xs text-[#111111] dark:text-neutral-200 space-y-1.5 list-disc list-inside font-medium">
+                <ul className="text-xs text-[#1F2937] dark:text-neutral-200 space-y-1.5 list-disc list-inside font-medium">
                   <li>Comprehensive syllabus coverage tailored for <strong>{preferences.board}</strong> examinations.</li>
                   <li>Video concept sessions conducted in <strong>{preferences.language}</strong> with structured quizzes.</li>
                   <li>Structured milestone evaluations designed for <strong>{preferences.preparingFor}</strong>.</li>
