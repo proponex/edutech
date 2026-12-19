@@ -177,19 +177,19 @@ export function AccountProfileModal({
         className="neo-container w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150"
       >
         {/* Modal Header */}
-        <div className="shrink-0 px-6 py-4 rounded-t-[14px] border-b border-[var(--border-soft)] bg-white flex items-center justify-between gap-3">
+        <div className="shrink-0 px-6 py-4 rounded-t-[14px] border-b border-[#EDE8F6] bg-white flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[var(--card-tint-1)] border border-[var(--border-soft)] flex items-center justify-center text-[var(--text-dark)] shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#EEE8FF] border border-[#EAE5F3] flex items-center justify-center text-[#111111] shrink-0">
               <User className="w-4 h-4" />
             </div>
             <div className="min-w-0">
               <h2
                 id={`${idPrefix}-profile-title`}
-                className="section-heading-fredoka text-xl text-[var(--text-dark)] truncate"
+                className="section-heading-fredoka text-xl text-[#111111] truncate"
               >
                 My Profile
               </h2>
-              <p className="font-subheading text-xs font-medium text-[var(--text-body)] truncate">{subtitle}</p>
+              <p className="font-subheading text-xs font-medium text-[#475569] truncate">{subtitle}</p>
             </div>
           </div>
           <button
@@ -197,7 +197,7 @@ export function AccountProfileModal({
             onClick={onClose}
             disabled={saving}
             aria-label="Close profile dialog"
-            className="w-9 h-9 shrink-0 rounded-xl border border-[var(--border-soft)] bg-white text-[var(--text-dark)] hover:bg-[var(--card-tint-1)] flex items-center justify-center cursor-pointer transition-colors"
+            className="w-9 h-9 shrink-0 rounded-xl border border-[#EAE5F3] bg-white text-[#111111] hover:bg-[#EEE8FF] flex items-center justify-center cursor-pointer transition-colors"
           >
             <X className="w-5 h-5 stroke-[2.5]" />
           </button>
@@ -207,7 +207,7 @@ export function AccountProfileModal({
         <div className="p-6 overflow-y-auto space-y-5 flex-1 min-h-0">
           {statusMessage && (
             <div
-              className={`p-3 rounded-xl text-xs font-bold flex items-center gap-2 border border-[var(--border-soft)] ${
+              className={`p-3 rounded-xl text-xs font-bold flex items-center gap-2 border border-[#EAE5F3] ${
                 statusMessage.type === 'success'
                   ? 'bg-emerald-50 text-emerald-950'
                   : 'bg-red-50 text-red-950'
@@ -219,8 +219,8 @@ export function AccountProfileModal({
           )}
 
           {/* Photo Picker */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl border border-[var(--border-soft)] bg-white">
-            <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-[var(--card-tint-1)] border border-[var(--border-soft)] flex items-center justify-center shrink-0">
+          <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl border border-[#EAE5F3] bg-white">
+            <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-[#EEE8FF] border border-[#EAE5F3] flex items-center justify-center shrink-0">
               {photoPreview ? (
                 <Image
                   src={photoPreview}
@@ -231,12 +231,12 @@ export function AccountProfileModal({
                   unoptimized
                 />
               ) : (
-                <User className="w-10 h-10 text-[var(--text-dark)]" />
+                <User className="w-10 h-10 text-[#111111]" />
               )}
             </div>
 
             <div className="space-y-2 text-center sm:text-left flex-1">
-              <div className="text-xs font-semibold uppercase tracking-wider font-ui text-[var(--text-dark)]">
+              <div className="text-xs font-semibold uppercase tracking-wider font-ui text-[#111111]">
                 Profile Photo
               </div>
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
@@ -256,7 +256,7 @@ export function AccountProfileModal({
                   onClick={() => fileInputRef.current?.click()}
                   className="text-xs flex items-center gap-1.5"
                 >
-                  <Camera className="w-4 h-4 text-[var(--text-dark)]" />
+                  <Camera className="w-4 h-4 text-[#111111]" />
                   <span>{photoPreview ? 'Replace Photo' : 'Upload Photo'}</span>
                 </Button>
                 {photoPreview && (
@@ -272,7 +272,7 @@ export function AccountProfileModal({
                   </Button>
                 )}
               </div>
-              <p className="text-[11px] font-medium text-[var(--text-body)]">{photoHint}</p>
+              <p className="text-[11px] font-medium text-[#434343]">{photoHint}</p>
             </div>
           </div>
 
@@ -300,10 +300,10 @@ export function AccountProfileModal({
               placeholder="+91 9876543210"
             />
 
-            <div className="p-4 rounded-xl border border-[var(--border-soft)] bg-white space-y-3">
+            <div className="p-4 rounded-xl border border-[#EAE5F3] bg-white space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider font-ui text-[var(--text-dark)]">
-                  <ShieldCheck className="w-4 h-4 text-[var(--primary)]" />
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider font-ui text-[#111111]">
+                  <ShieldCheck className="w-4 h-4 text-[#6B45B8]" />
                   <span>Account Credentials</span>
                 </div>
                 <Badge variant="outline" className="text-[10px] font-bold bg-white">
@@ -314,7 +314,7 @@ export function AccountProfileModal({
               <div className="space-y-1">
                 <label
                   htmlFor={`${idPrefix}-email`}
-                  className="text-xs font-semibold uppercase tracking-wider font-ui text-[var(--text-dark)]"
+                  className="text-xs font-semibold uppercase tracking-wider font-ui text-[#111111]"
                 >
                   Email Address
                 </label>
@@ -335,16 +335,16 @@ export function AccountProfileModal({
               </div>
 
               <div className="grid grid-cols-2 gap-3 pt-1">
-                <div className="p-2.5 rounded-xl bg-white border border-[var(--border-soft)] space-y-0.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-body)]">
+                <div className="p-2.5 rounded-xl bg-white border border-[#EAE5F3] space-y-0.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#434343]">
                     Account Role
                   </span>
-                  <p className="text-xs font-semibold text-[var(--text-dark)] font-ui capitalize">
+                  <p className="text-xs font-semibold text-[#111111] font-ui capitalize">
                     {profile.role || roleFallback}
                   </p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-[var(--border-soft)] space-y-0.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-body)]">
+                <div className="p-2.5 rounded-xl bg-white border border-[#EAE5F3] space-y-0.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#434343]">
                     Status
                   </span>
                   <p className="text-xs font-semibold text-emerald-700 font-ui flex items-center gap-1">
@@ -358,7 +358,7 @@ export function AccountProfileModal({
         </div>
 
         {/* Fixed Modal Footer */}
-        <div className="shrink-0 px-6 py-4 rounded-b-[14px] border-t border-[var(--border-soft)] bg-white flex items-center justify-between gap-3">
+        <div className="shrink-0 px-6 py-4 rounded-b-[14px] border-t border-[#EDE8F6] bg-white flex items-center justify-between gap-3">
           <Button
             type="button"
             variant="ghost"

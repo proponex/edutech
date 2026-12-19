@@ -86,8 +86,8 @@ export default function ExamDetailPage({
   if (loading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-9 w-56 bg-neutral-200 dark:bg-neutral-800 rounded-xl border border-[var(--border-soft)]" />
-        <div className="h-64 bg-neutral-200 dark:bg-neutral-800 rounded-2xl border border-[var(--border-soft)]" />
+        <div className="h-9 w-56 bg-neutral-200 dark:bg-neutral-800 rounded-xl border border-[#EAE5F3]" />
+        <div className="h-64 bg-neutral-200 dark:bg-neutral-800 rounded-2xl border border-[#EAE5F3]" />
       </div>
     );
   }
@@ -110,7 +110,7 @@ export default function ExamDetailPage({
   return (
     <div className="space-y-6">
       {/* Back button & Title Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[var(--border-soft)] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#EDE8F6] dark:border-white/10">
         <div className="flex items-center gap-3">
           <Link href="/admin/exams">
             <Button size="sm" variant="outline" className="h-9 px-2.5">
@@ -119,12 +119,12 @@ export default function ExamDetailPage({
           </Link>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="ui-eyebrow text-[11px] tracking-wider px-2 py-0.5 rounded-lg border border-[var(--border-soft)] badge-verified dark:border-white/20">
+              <span className="ui-eyebrow text-[11px] tracking-wider px-2 py-0.5 rounded-lg border border-[#EAE5F3] bg-purple-100 text-purple-950 dark:bg-purple-950/80 dark:text-purple-300 dark:border-purple-700">
                 Assessment Item
               </span>
               <StatusBadge status={isPublished ? 'published' : 'draft'} type="publication" />
             </div>
-            <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[var(--text-dark)] dark:text-white">
+            <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
               {exam.title}
             </h1>
             <p className="text-xs text-neutral-600 dark:text-neutral-400 font-mono mt-0.5">ID: {exam.id}</p>
@@ -138,8 +138,8 @@ export default function ExamDetailPage({
             onClick={() => setDialogOpen(true)}
             className={`flex items-center gap-1.5 ${
               isPublished
-                ? 'text-[var(--text-dark)] dark:text-neutral-200'
-                : 'text-[var(--primary)] bg-[var(--card-tint-1)] dark:text-[var(--primary-light)] dark:bg-[#3B1590]/40'
+                ? 'text-[#111111] dark:text-neutral-200'
+                : 'text-purple-700 bg-purple-50 dark:text-purple-300 dark:bg-purple-950/30'
             }`}
           >
             {isPublished ? (
@@ -161,12 +161,12 @@ export default function ExamDetailPage({
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <Card variant="secondary">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-[var(--card-tint-1)] dark:bg-[#2A1068] rounded-xl border border-[var(--border-soft)] flex items-center justify-center text-[var(--primary)] dark:text-[var(--primary-light)]">
+            <div className="w-10 h-10 bg-purple-100 dark:bg-purple-950/80 rounded-xl border border-[#EAE5F3] dark:border-purple-700 flex items-center justify-center text-purple-700 dark:text-purple-300">
               <Award className="w-5 h-5" />
             </div>
             <div>
               <p className="ui-eyebrow text-[11px] tracking-wider text-neutral-600 dark:text-neutral-400">Total Marks</p>
-              <p className="kpi-number text-2xl text-[var(--text-dark)] dark:text-white">
+              <p className="kpi-number text-2xl text-[#111111] dark:text-white">
                 {exam.total_marks}
               </p>
             </div>
@@ -175,12 +175,12 @@ export default function ExamDetailPage({
 
         <Card variant="secondary">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-100 dark:bg-blue-950/80 rounded-xl border border-[var(--border-soft)] dark:border-blue-700 flex items-center justify-center text-blue-700 dark:text-blue-300">
+            <div className="w-10 h-10 bg-blue-100 dark:bg-blue-950/80 rounded-xl border border-[#EAE5F3] dark:border-blue-700 flex items-center justify-center text-blue-700 dark:text-blue-300">
               <FileQuestion className="w-5 h-5" />
             </div>
             <div>
               <p className="ui-eyebrow text-[11px] tracking-wider text-neutral-600 dark:text-neutral-400">Questions Count</p>
-              <p className="kpi-number text-2xl text-[var(--text-dark)] dark:text-white">
+              <p className="kpi-number text-2xl text-[#111111] dark:text-white">
                 {exam.questionsCount}
               </p>
             </div>
@@ -189,12 +189,12 @@ export default function ExamDetailPage({
 
         <Card variant="secondary">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/80 rounded-xl border border-[var(--border-soft)] dark:border-emerald-700 flex items-center justify-center text-emerald-700 dark:text-emerald-300">
+            <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/80 rounded-xl border border-[#EAE5F3] dark:border-emerald-700 flex items-center justify-center text-emerald-700 dark:text-emerald-300">
               <Users className="w-5 h-5" />
             </div>
             <div>
               <p className="ui-eyebrow text-[11px] tracking-wider text-neutral-600 dark:text-neutral-400">Student Attempts</p>
-              <p className="kpi-number text-2xl text-[var(--text-dark)] dark:text-white">
+              <p className="kpi-number text-2xl text-[#111111] dark:text-white">
                 {exam.attemptsCount}
               </p>
             </div>
@@ -203,12 +203,12 @@ export default function ExamDetailPage({
 
         <Card variant="secondary">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-amber-100 dark:bg-amber-950/80 rounded-xl border border-[var(--border-soft)] dark:border-amber-700 flex items-center justify-center text-amber-700 dark:text-amber-300">
+            <div className="w-10 h-10 bg-amber-100 dark:bg-amber-950/80 rounded-xl border border-[#EAE5F3] dark:border-amber-700 flex items-center justify-center text-amber-700 dark:text-amber-300">
               <Clock className="w-5 h-5" />
             </div>
             <div>
               <p className="ui-eyebrow text-[11px] tracking-wider text-neutral-600 dark:text-neutral-400">Time Limit</p>
-              <p className="kpi-number text-2xl text-[var(--text-dark)] dark:text-white">
+              <p className="kpi-number text-2xl text-[#111111] dark:text-white">
                 {exam.time_limit_minutes ? `${exam.time_limit_minutes}m` : 'None'}
               </p>
             </div>
@@ -221,9 +221,9 @@ export default function ExamDetailPage({
         {/* Left Column: Metadata */}
         <div className="space-y-6">
           <Card>
-            <CardHeader className="pb-3 border-b border-[var(--border-soft)] dark:border-white/10">
+            <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10">
               <CardTitle className="text-sm uppercase tracking-wide flex items-center gap-2">
-                <FileQuestion className="w-4 h-4 text-[var(--primary)]" />
+                <FileQuestion className="w-4 h-4 text-purple-600" />
                 Assessment Information
               </CardTitle>
             </CardHeader>
@@ -237,14 +237,14 @@ export default function ExamDetailPage({
 
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 block mb-0.5">Subject</span>
-                <span className="font-bold text-[var(--text-dark)] dark:text-white">
+                <span className="font-bold text-[#111111] dark:text-white">
                   {exam.subject_name || 'General Subject'}
                 </span>
               </div>
 
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 block mb-0.5">Associated Course / Channel</span>
-                <span className="font-bold text-[var(--text-dark)] dark:text-neutral-200">
+                <span className="font-bold text-[#111111] dark:text-neutral-200">
                   {exam.channel?.name || 'Assigned Channel'}
                 </span>
                 <p className="text-[11px] font-medium text-neutral-600 dark:text-neutral-400">
@@ -273,13 +273,13 @@ export default function ExamDetailPage({
 
           {/* Future Pricing Foundation */}
           <Card variant="secondary" className="bg-white dark:bg-amber-950/20">
-            <CardHeader className="pb-2 border-b border-[var(--border-soft)] dark:border-white/10">
+            <CardHeader className="pb-2 border-b border-[#EDE8F6] dark:border-white/10">
               <div className="flex items-center justify-between gap-2">
                 <CardTitle className="text-sm uppercase tracking-wide flex items-center gap-2">
                   <Tag className="w-4 h-4 text-amber-600" />
                   Exam Access & Pricing
                 </CardTitle>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg border border-[var(--border-soft)] bg-emerald-100 text-emerald-950 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-700">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg border border-[#EAE5F3] bg-emerald-100 text-emerald-950 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-700">
                   Free Access
                 </span>
               </div>
@@ -288,7 +288,7 @@ export default function ExamDetailPage({
               <p>
                 Configuring paid exam admissions can be managed through the Pricing Management console. Paid enforcement activates with the payment gateway.
               </p>
-              <Link href="/admin/pricing" className="text-[var(--primary)] dark:text-[var(--primary-light)] hover:underline font-extrabold uppercase tracking-wider block pt-1">
+              <Link href="/admin/pricing" className="text-primary-700 dark:text-primary-400 hover:underline font-extrabold uppercase tracking-wider block pt-1">
                 Configure Pricing Plans &rarr;
               </Link>
             </CardContent>
@@ -298,18 +298,18 @@ export default function ExamDetailPage({
         {/* Right Columns: Question Structure Preview */}
         <div className="lg:col-span-2 space-y-6">
           <Card>
-            <CardHeader className="pb-3 border-b border-[var(--border-soft)] dark:border-white/10 bg-white dark:bg-neutral-900">
+            <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10 bg-white dark:bg-neutral-900">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <CardTitle className="text-sm uppercase tracking-wide flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-[var(--primary)]" />
+                    <Layers className="w-4 h-4 text-purple-600" />
                     Question Blueprint ({exam.questions.length} Items)
                   </CardTitle>
-                  <CardDescription className="text-xs font-medium text-[var(--text-body)] dark:text-neutral-400">
+                  <CardDescription className="text-xs font-medium text-[#475569] dark:text-neutral-400">
                     Assessment questions and answer choices structured for learners.
                   </CardDescription>
                 </div>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg border border-[var(--border-soft)] bg-white dark:bg-neutral-800 text-[var(--text-dark)] dark:text-neutral-200 dark:border-white/10 shrink-0">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg border border-[#EAE5F3] bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 dark:border-white/10 shrink-0">
                   {exam.total_marks} Total Marks
                 </span>
               </div>
@@ -328,10 +328,10 @@ export default function ExamDetailPage({
                       className="neo-card-secondary p-3.5 bg-white dark:bg-neutral-900/50 space-y-2.5 text-xs"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <span className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-white">
+                        <span className="card-title-fredoka text-sm text-[#111111] dark:text-white">
                           Q{qIdx + 1}. {q.question_text}
                         </span>
-                        <span className="font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md border border-[var(--border-soft)] badge-verified dark:border-white/20 text-[10px] shrink-0">
+                        <span className="font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md border border-[#EAE5F3] bg-[#EEE8FF] dark:bg-primary-950/80 text-[#111111] dark:text-primary-300 dark:border-primary-700 text-[10px] shrink-0">
                           {q.marks} Mark{q.marks > 1 ? 's' : ''}
                         </span>
                       </div>
@@ -342,7 +342,7 @@ export default function ExamDetailPage({
                             key={opt.id || optIdx}
                             className={`p-2 rounded-xl border-2 text-xs flex items-center justify-between ${
                               opt.is_correct
-                                ? 'bg-emerald-50 dark:bg-emerald-950/50 border-[var(--border-soft)] dark:border-emerald-700 text-emerald-950 dark:text-emerald-200 font-bold'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/50 border-[#EAE5F3] dark:border-emerald-700 text-emerald-950 dark:text-emerald-200 font-bold'
                                 : 'bg-white dark:bg-neutral-900 border-neutral-300 dark:border-white/10 text-neutral-700 dark:text-neutral-300 font-medium'
                             }`}
                           >

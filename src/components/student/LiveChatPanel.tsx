@@ -165,10 +165,10 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
 
   if (session.status === 'ended' || session.status === 'errored') {
     return (
-      <div className="flex flex-col h-full bg-[var(--card-bg)] dark:bg-[#2A1068]">
-        <div className="px-4 py-3 border-b border-[var(--border-soft)] bg-[var(--card-bg)] dark:bg-[#2A1068] flex items-center gap-2">
-          <MessageSquare className="w-4 h-4 text-[var(--primary)] dark:text-[var(--primary-light)]" />
-          <span className="ui-eyebrow text-sm uppercase tracking-wider text-[var(--text-dark)] dark:text-white">Live Chat</span>
+      <div className="flex flex-col h-full bg-white dark:bg-neutral-900">
+        <div className="px-4 py-3 border-b border-[#EDE8F6] dark:border-white/25 bg-white dark:bg-neutral-900 flex items-center gap-2">
+          <MessageSquare className="w-4 h-4 text-[#111111] dark:text-neutral-300" />
+          <span className="ui-eyebrow text-sm uppercase tracking-wider text-[#111111] dark:text-white">Live Chat</span>
         </div>
         <div className="flex-1 overflow-y-auto px-3 py-2 space-y-2">
           {messages.map((msg) => (
@@ -176,7 +176,7 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
           ))}
           <div ref={messagesEndRef} />
         </div>
-        <div className="p-3 border-t border-[var(--border-soft)] text-center text-xs font-medium text-[var(--text-body)] dark:text-white/75 bg-[var(--input-bg)] dark:bg-[#1B0A45]/60">
+        <div className="p-3 border-t border-[#EDE8F6] dark:border-white/25 text-center text-xs font-medium text-[#434343] dark:text-neutral-400 bg-white dark:bg-neutral-900/50">
           Session has ended. Chat is now read-only.
         </div>
       </div>
@@ -184,16 +184,16 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
   }
 
   return (
-    <div className="flex flex-col h-full bg-[var(--card-bg)] dark:bg-[#2A1068]">
+    <div className="flex flex-col h-full bg-white dark:bg-neutral-900">
       {/* Header */}
-      <div className="px-4 py-3 border-b border-[var(--border-soft)] bg-[var(--card-bg)] dark:bg-[#2A1068] flex items-center justify-between">
+      <div className="px-4 py-3 border-b border-[#EDE8F6] dark:border-white/25 bg-white dark:bg-neutral-900 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <MessageSquare className="w-4 h-4 text-[var(--primary)] dark:text-[var(--primary-light)]" />
-          <span className="ui-eyebrow text-sm uppercase tracking-wider text-[var(--text-dark)] dark:text-white">Live Chat</span>
-          <span className="text-xs text-[var(--text-body)] dark:text-white/75 font-bold">({messages.length})</span>
+          <MessageSquare className="w-4 h-4 text-[#111111] dark:text-neutral-300" />
+          <span className="ui-eyebrow text-sm uppercase tracking-wider text-[#111111] dark:text-white">Live Chat</span>
+          <span className="text-xs text-[#434343] dark:text-neutral-400 font-bold">({messages.length})</span>
         </div>
         {!chatEnabled && (
-          <span className="text-xs text-[var(--text-body)] dark:text-white/75 font-bold uppercase tracking-wider">Disabled</span>
+          <span className="text-xs text-[#434343] dark:text-neutral-400 font-bold uppercase tracking-wider">Disabled</span>
         )}
       </div>
 
@@ -201,12 +201,12 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
       <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1.5 min-h-0">
         {loading ? (
           <div className="flex items-center justify-center h-24">
-            <Loader2 className="w-5 h-5 animate-spin text-[var(--primary)]" />
+            <Loader2 className="w-5 h-5 animate-spin text-neutral-400" />
           </div>
         ) : messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-24 text-center">
-            <MessageSquare className="w-8 h-8 text-[var(--primary-light)]/45 mb-2" />
-            <p className="text-xs text-[var(--text-body)] dark:text-white/70">
+            <MessageSquare className="w-8 h-8 text-neutral-300 dark:text-neutral-700 mb-2" />
+            <p className="text-xs text-neutral-400">
               {chatEnabled ? 'Be the first to say something!' : 'Chat is waiting for the session to go live.'}
             </p>
           </div>
@@ -232,7 +232,7 @@ export function LiveChatPanel({ session, currentUserId, currentUserName }: LiveC
       )}
 
       {/* Input */}
-      <form onSubmit={handleSend} className="p-3 border-t border-[var(--border-soft)] flex gap-2 bg-[var(--card-bg)] dark:bg-[#2A1068]">
+      <form onSubmit={handleSend} className="p-3 border-t border-[#EDE8F6] dark:border-white/25 flex gap-2 bg-white dark:bg-neutral-900">
         <Input
           ref={inputRef}
           value={messageText}
@@ -286,12 +286,12 @@ function MessageBubble({
     <div className={`flex gap-2 ${isOwn ? 'flex-row-reverse' : ''}`}>
       {/* Avatar */}
       <div
-        className={`w-7 h-7 rounded-lg flex items-center justify-center text-[11px] ui-eyebrow border border-[var(--border-soft)] shrink-0 ${
+        className={`w-7 h-7 rounded-lg flex items-center justify-center text-[11px] ui-eyebrow border border-[#EAE5F3] shrink-0 ${
           isTeacher
-            ? 'bg-[image:var(--grad-pill)] text-white border-transparent'
+            ? 'bg-[#9677D9] text-white'
             : isOwn
-            ? 'bg-[var(--primary)] text-white border-transparent'
-            : 'bg-[var(--card-tint-1)] dark:bg-[#3B1590] text-[var(--text-dark)] dark:text-white'
+            ? 'bg-[#111111] text-white'
+            : 'bg-[#FAF8FF] dark:bg-neutral-700 text-[#111111] dark:text-neutral-200'
         }`}
       >
         {initials}
@@ -302,25 +302,25 @@ function MessageBubble({
         {!isOwn && (
           <span
             className={`text-[10px] font-bold mb-0.5 ${
-              isTeacher ? 'text-[var(--primary)] dark:text-[var(--primary-light)]' : 'text-[var(--text-body)] dark:text-white/75'
+              isTeacher ? 'text-[#6B45B8] dark:text-primary-400' : 'text-[#434343] dark:text-neutral-400'
             }`}
           >
             {senderName}
-            {isTeacher && <span className="ml-1 px-1 py-0 rounded badge-verified border border-[var(--border-soft)] text-[9px] font-black uppercase">Teacher</span>}
+            {isTeacher && <span className="ml-1 px-1 py-0 rounded bg-[#EEE8FF] border border-[#EAE5F3] text-[#111111] text-[9px] font-black uppercase">Teacher</span>}
           </span>
         )}
         <div
-          className={`px-3 py-1.5 rounded-xl text-sm leading-relaxed break-words border border-[var(--border-soft)] ${
+          className={`px-3 py-1.5 rounded-xl text-sm leading-relaxed break-words border border-[#EAE5F3] ${
             isOwn
-              ? 'bg-[image:var(--grad-button)] text-white border-transparent shadow-xs'
+              ? 'bg-[#111111] text-white shadow-xs'
               : isTeacher
-              ? 'bg-[var(--card-tint-1)] dark:bg-[#3B1590] text-[var(--text-dark)] dark:text-white shadow-xs'
-              : 'bg-[var(--card-bg)] dark:bg-[#2A1068] text-[var(--text-dark)] dark:text-white'
+              ? 'bg-[#EEE8FF] dark:bg-primary-950/40 text-[#111111] dark:text-primary-100 shadow-xs'
+              : 'bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-200'
           }`}
         >
           {msg.message}
         </div>
-        <span className="text-[10px] text-[var(--text-body)]/70 dark:text-white/60 mt-0.5 px-1">{formatTime(msg.created_at)}</span>
+        <span className="text-[10px] text-neutral-400 mt-0.5 px-1">{formatTime(msg.created_at)}</span>
       </div>
     </div>
   );

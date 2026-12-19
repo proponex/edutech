@@ -39,25 +39,25 @@ function renderTypeBadge(type: TeacherNotificationType) {
   switch (type) {
     case 'enrollment':
       return (
-        <div className="w-9 h-9 rounded-xl bg-[var(--card-tint-1)] border border-[var(--border-soft)] text-[var(--primary)] flex items-center justify-center shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-[#EEE8FF] border border-[#EAE5F3] text-[#6244A6] flex items-center justify-center shrink-0">
           <UserPlus className="w-4.5 h-4.5 stroke-[2.25]" />
         </div>
       );
     case 'withdrawal':
       return (
-        <div className="w-9 h-9 rounded-xl bg-[#DCFCE7] border border-[#22C55E]/35 text-[#15803D] flex items-center justify-center shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-[#EAE5F3] text-emerald-700 flex items-center justify-center shrink-0">
           <Wallet className="w-4.5 h-4.5 stroke-[2.25]" />
         </div>
       );
     case 'review':
       return (
-        <div className="w-9 h-9 rounded-xl bg-amber-50 border border-[var(--border-soft)] text-amber-600 flex items-center justify-center shrink-0">
-          <Star className="w-4.5 h-4.5 stroke-[2.25] fill-[var(--gold)]" />
+        <div className="w-9 h-9 rounded-xl bg-amber-50 border border-[#EAE5F3] text-amber-600 flex items-center justify-center shrink-0">
+          <Star className="w-4.5 h-4.5 stroke-[2.25] fill-amber-400" />
         </div>
       );
     default:
       return (
-        <div className="w-9 h-9 rounded-xl bg-[var(--input-bg)] border border-[var(--border-soft)] text-[var(--text-dark)] flex items-center justify-center shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-[#F8F6FF] border border-[#EAE5F3] text-[#111111] flex items-center justify-center shrink-0">
           <Bell className="w-4.5 h-4.5 stroke-[2.25]" />
         </div>
       );
@@ -67,12 +67,12 @@ function renderTypeBadge(type: TeacherNotificationType) {
 function getTagToneClass(type: TeacherNotificationType): string {
   switch (type) {
     case 'withdrawal':
-      return 'bg-[#DCFCE7] text-[#15803D] border-[#22C55E]/35';
+      return 'bg-emerald-50 text-emerald-900 border-[#EAE5F3]';
     case 'review':
-      return 'bg-amber-50 text-amber-900 border-[var(--border-soft)]';
+      return 'bg-amber-50 text-amber-900 border-[#EAE5F3]';
     case 'enrollment':
     default:
-      return 'badge-verified border';
+      return 'bg-[#EEE8FF] text-[#111111] border-[#EAE5F3]';
   }
 }
 
@@ -273,30 +273,30 @@ export function TeacherNotificationsPopover({
       aria-modal="true"
       aria-label="Teacher Notifications"
       onClick={(e) => e.stopPropagation()}
-      className="fixed sm:absolute right-3 left-3 sm:left-auto sm:right-0 top-[4.85rem] sm:top-full sm:mt-3 neo-container p-4 sm:p-5 z-[100] animate-in fade-in zoom-in-95 text-[var(--text-dark)] shadow-[0_16px_40px_var(--glow)] flex flex-col sm:w-[460px] max-w-[calc(100vw-1.5rem)] h-[min(540px,calc(100dvh-6.25rem))]"
+      className="fixed sm:absolute right-3 left-3 sm:left-auto sm:right-0 top-[4.85rem] sm:top-full sm:mt-3 neo-container p-4 sm:p-5 z-[100] animate-in fade-in zoom-in-95 text-[#111111] flex flex-col sm:w-[460px] max-w-[calc(100vw-1.5rem)] h-[min(540px,calc(100dvh-6.25rem))]"
     >
       {/* Header Bar */}
-      <div className="shrink-0 flex items-center justify-between pb-3 border-b border-[var(--border-soft)] gap-2">
+      <div className="shrink-0 flex items-center justify-between pb-3 border-b border-[#EDE8F6] gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
           {viewMode === 'all' && (
             <button
               type="button"
               onClick={() => setViewMode('recent')}
-              className="w-8 h-8 rounded-xl border border-[var(--border-soft)] bg-[var(--card-bg)] hover:bg-[var(--card-tint-1)] text-[var(--text-dark)] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-xl border border-[#EAE5F3] bg-white hover:bg-[#EEE8FF] text-[#111111] flex items-center justify-center transition-colors cursor-pointer shrink-0"
               title="Back to Recent"
               aria-label="Back to recent notifications"
             >
               <ChevronLeft className="w-4 h-4 stroke-[2.25]" />
             </button>
           )}
-          <div className="w-9 h-9 rounded-xl border border-[var(--border-soft)] bg-[var(--card-tint-1)] text-[var(--primary)] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-xl border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111] flex items-center justify-center shrink-0">
             <Bell className="w-4.5 h-4.5 stroke-[2.25]" />
           </div>
           <div className="min-w-0">
-            <h3 className="card-title-fredoka text-sm sm:text-base text-[var(--text-dark)] truncate leading-tight">
+            <h3 className="card-title-fredoka text-sm sm:text-base text-[#111111] truncate leading-tight">
               {viewMode === 'all' ? 'All Teacher Updates' : 'Notifications'}
             </h3>
-            <span className="text-[11px] font-semibold text-[var(--text-body)] block truncate">
+            <span className="text-[11px] font-semibold text-[#434343] block truncate">
               {countsByType.all > 0
                 ? `${countsByType.all} activity ${countsByType.all === 1 ? 'update' : 'updates'} for your channels`
                 : 'Enrollments, payouts & student reviews'}
@@ -309,17 +309,17 @@ export function TeacherNotificationsPopover({
             <button
               type="button"
               onClick={handleMarkAllRead}
-              className="text-[11px] font-extrabold text-[var(--text-dark)] px-2.5 py-1.5 rounded-xl border border-[var(--border-soft)] bg-[var(--input-bg)] hover:bg-[var(--card-tint-1)] transition-colors flex items-center gap-1 cursor-pointer"
+              className="text-[11px] font-extrabold text-[#111111] px-2.5 py-1.5 rounded-xl border border-[#EAE5F3] bg-[#F8F6FF] hover:bg-[#EEE8FF] transition-colors flex items-center gap-1 cursor-pointer"
               title="Mark all notifications as read"
             >
-              <CheckCheck className="w-3.5 h-3.5 stroke-[2.25] text-[var(--primary)]" />
+              <CheckCheck className="w-3.5 h-3.5 stroke-[2.25]" />
               <span className="hidden sm:inline">Mark all read</span>
             </button>
           )}
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-xl border border-[var(--border-soft)] bg-[var(--card-bg)] hover:bg-[var(--card-tint-1)] text-[var(--text-dark)] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-xl border border-[#EAE5F3] bg-white hover:bg-[#EEE8FF] text-[#111111] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close notifications"
           >
             <X className="w-4 h-4 stroke-[2.5]" />
@@ -329,7 +329,7 @@ export function TeacherNotificationsPopover({
 
       {/* Category Filter Strip + Refresh */}
       <div className="shrink-0 pt-2.5 pb-2 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar p-1 rounded-xl bg-[var(--input-bg)] border border-[var(--border-soft)]">
+        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar p-1 rounded-xl bg-[#FAF9FF] border border-[#EAE5F3]">
           {FILTER_TABS.map((tab) => {
             const active = category === tab.key;
             const count = countsByType[tab.key];
@@ -340,14 +340,14 @@ export function TeacherNotificationsPopover({
                 onClick={() => handleCategoryChange(tab.key)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer flex items-center gap-1 whitespace-nowrap ${
                   active
-                    ? 'bg-[image:var(--grad-button)] text-white shadow-xs'
-                    : 'text-[var(--text-body)] hover:text-[var(--text-dark)] hover:bg-[var(--card-tint-1)]'
+                    ? 'bg-[#111111] text-white'
+                    : 'text-[#434343] hover:text-[#111111] hover:bg-[#EEE8FF]/60'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`text-[9px] px-1.5 py-0.2 rounded-full font-black ${
-                    active ? 'bg-white/20 text-white' : 'bg-[var(--card-tint-1)] text-[var(--text-dark)]'
+                    active ? 'bg-white/20 text-white' : 'bg-[#EEE8FF] text-[#111111]'
                   }`}
                 >
                   {count}
@@ -360,11 +360,11 @@ export function TeacherNotificationsPopover({
         <button
           type="button"
           onClick={() => loadNotificationsPage(page, category)}
-          className="w-8 h-8 rounded-xl border border-[var(--border-soft)] bg-[var(--card-bg)] text-[var(--text-dark)] hover:bg-[var(--card-tint-1)] transition-colors cursor-pointer flex items-center justify-center shrink-0"
+          className="w-8 h-8 rounded-xl border border-[#EAE5F3] bg-white text-[#111111] hover:bg-[#EEE8FF] transition-colors cursor-pointer flex items-center justify-center shrink-0"
           title="Refresh notifications"
           aria-label="Refresh notifications"
         >
-          <RefreshCw className={`w-3.5 h-3.5 stroke-[2.25] ${loading ? 'animate-spin text-[var(--primary)]' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 stroke-[2.25] ${loading ? 'animate-spin text-[#6244A6]' : ''}`} />
         </button>
       </div>
 
@@ -375,7 +375,7 @@ export function TeacherNotificationsPopover({
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-18 rounded-xl border border-[var(--border-soft)] bg-[var(--input-bg)] animate-pulse"
+                className="h-18 rounded-xl border border-[#EAE5F3] bg-[#FAF9FF] animate-pulse"
               />
             ))}
           </div>
@@ -385,10 +385,10 @@ export function TeacherNotificationsPopover({
               key={item.id}
               href={item.link || '/teacher'}
               onClick={() => handleItemClick(item)}
-              className={`block p-3 sm:p-3.5 rounded-xl border border-[var(--border-soft)] transition-all duration-200 group relative ${
+              className={`block p-3 sm:p-3.5 rounded-xl border border-[#EAE5F3] transition-all duration-150 group relative ${
                 item.is_read
-                  ? 'bg-[var(--card-bg)] hover:bg-[var(--input-bg)] hover:border-[var(--primary-light)]'
-                  : 'bg-[var(--card-bg)] shadow-sm hover:border-[var(--primary-light)]'
+                  ? 'bg-white hover:bg-[#FAF9FF]'
+                  : 'bg-white shadow-sm hover:bg-[#FAF9FF]'
               }`}
             >
               <div className="flex items-start gap-3">
@@ -404,22 +404,22 @@ export function TeacherNotificationsPopover({
                       {item.tag}
                     </span>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="text-[10px] font-semibold text-[var(--text-body)]">
+                      <span className="text-[10px] font-semibold text-[#434343]">
                         {formatRelativeTime(item.created_at)}
                       </span>
                       {!item.is_read && (
                         <span
-                          className="w-2.5 h-2.5 rounded-full bg-[var(--pink)] border border-white"
+                          className="w-2.5 h-2.5 rounded-full bg-[#7C42F5] border border-[#EAE5F3]"
                           aria-label="Unread notification"
                         />
                       )}
                     </div>
                   </div>
 
-                  <h4 className="card-title-fredoka text-xs sm:text-sm text-[var(--text-dark)] group-hover:text-[var(--primary)] transition-colors line-clamp-1">
+                  <h4 className="card-title-fredoka text-xs sm:text-sm text-[#111111] group-hover:text-[#6244A6] transition-colors line-clamp-1">
                     {item.title}
                   </h4>
-                  <p className="text-[11px] sm:text-xs text-[var(--text-body)] mt-0.5 leading-relaxed line-clamp-2">
+                  <p className="text-[11px] sm:text-xs text-[#434343] mt-0.5 leading-relaxed line-clamp-2">
                     {item.message}
                   </p>
                 </div>
@@ -427,14 +427,14 @@ export function TeacherNotificationsPopover({
             </Link>
           ))
         ) : (
-          <div className="py-10 px-4 text-center space-y-2.5 rounded-2xl border border-dashed border-[var(--border-soft)] bg-[var(--input-bg)]">
-            <div className="w-10 h-10 rounded-xl border border-[var(--border-soft)] bg-[var(--card-tint-1)] text-[var(--primary)] flex items-center justify-center mx-auto">
+          <div className="py-10 px-4 text-center space-y-2.5 rounded-2xl border border-dashed border-[#D6CEE8] bg-[#FAF9FF]">
+            <div className="w-10 h-10 rounded-xl border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111] flex items-center justify-center mx-auto">
               <Sparkles className="w-5 h-5 stroke-[2.25]" />
             </div>
-            <p className="text-xs font-extrabold text-[var(--text-dark)]">
+            <p className="text-xs font-extrabold text-[#111111]">
               No notifications in this category yet
             </p>
-            <p className="text-[11px] text-[var(--text-body)] leading-relaxed">
+            <p className="text-[11px] text-[#434343] leading-relaxed">
               New student registrations, completed withdrawal payouts, and student reviews on your channels appear here.
             </p>
           </div>
@@ -442,7 +442,7 @@ export function TeacherNotificationsPopover({
       </div>
 
       {/* Footer / View All / Pagination */}
-      <div className="shrink-0 pt-3 mt-2 border-t border-[var(--border-soft)] min-h-[52px] flex flex-col justify-center">
+      <div className="shrink-0 pt-3 mt-2 border-t border-[#EDE8F6] min-h-[52px] flex flex-col justify-center">
         {viewMode === 'recent' ? (
           <button
             type="button"
@@ -457,7 +457,7 @@ export function TeacherNotificationsPopover({
           </button>
         ) : (
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5">
-            <span className="text-[11px] font-bold text-[var(--text-body)]">
+            <span className="text-[11px] font-bold text-[#434343]">
               {total > 0
                 ? `Showing ${Math.min((page - 1) * 10 + 1, total)}-${Math.min(page * 10, total)} of ${total}`
                 : 'Showing 0 updates'}
@@ -468,7 +468,7 @@ export function TeacherNotificationsPopover({
                 type="button"
                 onClick={(e) => handlePageChange(page - 1, e)}
                 disabled={page <= 1 || loading}
-                className="w-7 h-7 rounded-lg border border-[var(--border-soft)] bg-[var(--card-bg)] hover:bg-[var(--card-tint-1)] disabled:opacity-35 disabled:cursor-not-allowed transition-all text-[var(--text-dark)] flex items-center justify-center cursor-pointer"
+                className="w-7 h-7 rounded-lg border border-[#EAE5F3] bg-white hover:bg-[#EEE8FF] disabled:opacity-35 disabled:cursor-not-allowed transition-all text-[#111111] flex items-center justify-center cursor-pointer"
                 title="Previous page"
                 aria-label="Previous page"
               >
@@ -481,10 +481,10 @@ export function TeacherNotificationsPopover({
                   type="button"
                   onClick={(e) => handlePageChange(p, e)}
                   disabled={loading}
-                  className={`min-w-[28px] h-7 px-1.5 rounded-lg border border-[var(--border-soft)] text-xs transition-all duration-150 cursor-pointer flex items-center justify-center ${
+                  className={`min-w-[28px] h-7 px-1.5 rounded-lg border border-[#EAE5F3] text-xs transition-all duration-150 cursor-pointer flex items-center justify-center ${
                     page === p
-                      ? 'font-black bg-[image:var(--grad-button)] text-white border-transparent'
-                      : 'font-bold bg-[var(--card-bg)] hover:bg-[var(--card-tint-1)] text-[var(--text-dark)]'
+                      ? 'font-black bg-[#111111] text-white'
+                      : 'font-bold bg-white hover:bg-[#EEE8FF] text-[#111111]'
                   }`}
                   aria-label={`Go to page ${p}`}
                   aria-current={page === p ? 'page' : undefined}
@@ -497,7 +497,7 @@ export function TeacherNotificationsPopover({
                 type="button"
                 onClick={(e) => handlePageChange(page + 1, e)}
                 disabled={page >= totalPages || loading}
-                className="w-7 h-7 rounded-lg border border-[var(--border-soft)] bg-[var(--card-bg)] hover:bg-[var(--card-tint-1)] disabled:opacity-35 disabled:cursor-not-allowed transition-all text-[var(--text-dark)] flex items-center justify-center cursor-pointer"
+                className="w-7 h-7 rounded-lg border border-[#EAE5F3] bg-white hover:bg-[#EEE8FF] disabled:opacity-35 disabled:cursor-not-allowed transition-all text-[#111111] flex items-center justify-center cursor-pointer"
                 title="Next page"
                 aria-label="Next page"
               >

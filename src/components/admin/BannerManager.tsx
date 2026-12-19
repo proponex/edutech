@@ -363,8 +363,8 @@ export function BannerManager() {
       {/* Top Header & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[var(--text-dark)] dark:text-white flex items-center gap-2.5">
-            <ImageIcon className="w-6 h-6 text-[var(--primary)]" />
+          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white flex items-center gap-2.5">
+            <ImageIcon className="w-6 h-6 text-[#9677D9]" />
             Banner Management
           </h1>
           <p className="page-subheading text-sm dark:text-neutral-400 mt-1">
@@ -421,7 +421,7 @@ export function BannerManager() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
             <Card key={i} variant="secondary" className="animate-pulse">
-              <div className="h-44 bg-neutral-200 dark:bg-neutral-800 border-b border-[var(--border-soft)]" />
+              <div className="h-44 bg-neutral-200 dark:bg-neutral-800 border-b border-[#EDE8F6]" />
               <div className="p-5 space-y-3">
                 <div className="h-5 bg-neutral-200 dark:bg-neutral-800 w-3/4" />
                 <div className="h-4 bg-neutral-200 dark:bg-neutral-800 w-1/2" />
@@ -431,10 +431,10 @@ export function BannerManager() {
         </div>
       ) : banners.length === 0 ? (
         <Card className="text-center py-16 px-4">
-          <div className="w-16 h-16 bg-[var(--card-tint-1)] dark:bg-neutral-800 rounded-2xl border border-[var(--border-soft)] shadow-sm flex items-center justify-center mx-auto mb-4">
-            <ImageIcon className="w-8 h-8 text-[var(--text-dark)] dark:text-white" />
+          <div className="w-16 h-16 bg-[#EEE8FF] dark:bg-neutral-800 rounded-2xl border border-[#EAE5F3] shadow-sm flex items-center justify-center mx-auto mb-4">
+            <ImageIcon className="w-8 h-8 text-[#111111] dark:text-white" />
           </div>
-          <h3 className="card-title-fredoka text-lg tracking-tight text-[var(--text-dark)] dark:text-white">
+          <h3 className="card-title-fredoka text-lg tracking-tight text-[#111111] dark:text-white">
             No Banners Created Yet
           </h3>
           <p className="page-body text-sm dark:text-neutral-400 max-w-md mx-auto mt-1 mb-6">
@@ -454,7 +454,7 @@ export function BannerManager() {
               <Card key={banner.id} className="flex flex-col justify-between transition-all overflow-hidden">
                 <div>
                   {/* Banner Thumbnail */}
-                  <div className="relative h-44 w-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden border-b border-[var(--border-soft)] group">
+                  <div className="relative h-44 w-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden border-b border-[#EDE8F6] group">
                     <NextImage
                       src={banner.image_url}
                       alt={banner.title}
@@ -469,11 +469,11 @@ export function BannerManager() {
                       </Badge>
                     </div>
                     <div className="absolute top-3 right-3">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)] text-[11px] font-extrabold bg-white text-[var(--text-dark)] shadow-xs">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] text-[11px] font-extrabold bg-white text-[#111111] shadow-xs">
                         {placement === 'login' ? (
-                          <LogIn className="w-3 h-3 text-[var(--primary)]" />
+                          <LogIn className="w-3 h-3 text-[#6244A6]" />
                         ) : (
-                          <Home className="w-3 h-3 text-[var(--primary)]" />
+                          <Home className="w-3 h-3 text-[#6244A6]" />
                         )}
                         <span>{placement === 'login' ? 'Login Page' : 'Home Page'}</span>
                       </span>
@@ -482,24 +482,24 @@ export function BannerManager() {
 
                   {/* Banner Details (no description or order badges) */}
                   <div className="p-5 space-y-2">
-                    <h3 className="card-title-fredoka text-lg tracking-tight text-[var(--text-dark)] dark:text-white line-clamp-1">
+                    <h3 className="card-title-fredoka text-lg tracking-tight text-[#111111] dark:text-white line-clamp-1">
                       {banner.title}
                     </h3>
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--text-body)] bg-[var(--card-tint-1)]/50 px-2.5 py-1 rounded-lg border border-[var(--border-soft)]">
-                      <Maximize2 className="w-3 h-3 text-[var(--primary)]" />
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#434343] bg-[#FAF7FF] px-2.5 py-1 rounded-lg border border-[#EAE5F3]">
+                      <Maximize2 className="w-3 h-3 text-[#6244A6]" />
                       <span>
-                        Card Size: <strong className="text-[var(--text-dark)]">{spec.recommendedSize}</strong> ({spec.aspectRatioLabel})
+                        Card Size: <strong className="text-[#111111]">{spec.recommendedSize}</strong> ({spec.aspectRatioLabel})
                       </span>
                     </div>
                   </div>
                 </div>
 
                 {/* Actions Footer */}
-                <div className="p-5 pt-3 flex items-center justify-between border-t border-[var(--border-soft)] dark:border-white/10 mt-1">
+                <div className="p-5 pt-3 flex items-center justify-between border-t border-[#EDE8F6] dark:border-white/10 mt-1">
                   <button
                     type="button"
                     onClick={() => toggleActive(banner)}
-                    className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--text-dark)] dark:text-neutral-300 hover:text-[var(--primary)] cursor-pointer"
+                    className="flex items-center gap-1.5 text-xs font-extrabold text-[#111111] dark:text-neutral-300 hover:text-[#9677D9] cursor-pointer"
                   >
                     {banner.is_active ? (
                       <>
@@ -559,7 +559,7 @@ export function BannerManager() {
         <form onSubmit={handleSaveBanner} className="space-y-4">
           {/* Where Visible Selector + Target Card Size */}
           <div className="space-y-2">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300 block">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 block">
               Where to Visible (Required)
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Banner visibility location">
@@ -573,26 +573,26 @@ export function BannerManager() {
                     role="radio"
                     aria-checked={selected}
                     onClick={() => setFormPlacement(option.id)}
-                    className={`p-3.5 rounded-xl border border-[var(--border-soft)] text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
+                    className={`p-3.5 rounded-xl border border-[#EAE5F3] text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
                       selected
-                        ? 'bg-[image:var(--grad-card)] border-[var(--primary)] shadow-sm'
-                        : 'bg-[var(--card-bg)] hover:bg-[var(--card-tint-1)]/50'
+                        ? 'bg-[#EEE8FF] shadow-sm'
+                        : 'bg-white hover:bg-[#FAF7FF]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <span className="inline-flex items-center gap-1.5 nav-ui-action text-sm text-[var(--text-dark)] whitespace-nowrap">
-                        <Icon className="w-4 h-4 text-[var(--primary)] shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 nav-ui-action text-sm text-[#111111] whitespace-nowrap">
+                        <Icon className="w-4 h-4 text-[#6244A6] shrink-0" />
                         {option.label}
                       </span>
                       <span
-                        className={`text-[10px] font-black px-2.5 py-0.5 rounded-full border border-[var(--border-soft)] whitespace-nowrap shrink-0 ${
-                          selected ? 'bg-[image:var(--grad-button)] text-white border-transparent' : 'bg-[var(--card-bg)] text-[var(--text-body)]'
+                        className={`text-[10px] font-black px-2.5 py-0.5 rounded-full border border-[#EAE5F3] whitespace-nowrap shrink-0 ${
+                          selected ? 'bg-[#111111] text-white' : 'bg-white text-[#434343]'
                         }`}
                       >
                         {option.recommendedSize}
                       </span>
                     </div>
-                    <p className="text-[11px] font-semibold text-[var(--text-body)] leading-snug">
+                    <p className="text-[11px] font-semibold text-[#434343] leading-snug">
                       {option.locationLabel} · {option.aspectRatioLabel}
                     </p>
                   </button>
@@ -604,11 +604,11 @@ export function BannerManager() {
           {/* Required Card Size Callout + Image Picker */}
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
                 {modalMode === 'edit' ? 'Current / New Image' : 'Banner Image (Required)'}
               </label>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[var(--text-dark)] bg-[var(--card-tint-1)]/50 px-2.5 py-1 rounded-lg border border-[var(--border-soft)]">
-                <Maximize2 className="w-3.5 h-3.5 text-[var(--primary)]" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#111111] bg-[#FAF7FF] px-2.5 py-1 rounded-lg border border-[#EAE5F3]">
+                <Maximize2 className="w-3.5 h-3.5 text-[#6244A6]" />
                 <span>
                   Card Size: {activeSpec.recommendedSize} ({activeSpec.aspectRatioLabel})
                 </span>
@@ -617,14 +617,14 @@ export function BannerManager() {
 
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="rounded-xl border border-dashed border-[var(--border-soft)] hover:bg-[var(--card-tint-1)]/50 p-4 sm:p-5 text-center cursor-pointer transition-colors bg-white dark:bg-neutral-900/50"
+              className="rounded-xl border border-dashed border-[#D6CEE8] hover:bg-[#EEE8FF]/50 p-4 sm:p-5 text-center cursor-pointer transition-colors bg-white dark:bg-neutral-900/50"
             >
               {formPreview ? (
                 <div className="space-y-2.5 flex flex-col items-center">
                   <div
                     className={`relative w-full ${
                       formPlacement === 'login' ? 'max-w-[260px]' : 'max-w-full'
-                    } ${activeSpec.aspectClass} rounded-xl border border-[var(--border-soft)] overflow-hidden bg-neutral-950 flex items-center justify-center`}
+                    } ${activeSpec.aspectClass} rounded-xl border border-[#EAE5F3] overflow-hidden bg-neutral-950 flex items-center justify-center`}
                   >
                     <NextImage
                       src={formPreview}
@@ -638,19 +638,19 @@ export function BannerManager() {
                       {activeSpec.recommendedSize}
                     </span>
                   </div>
-                  <p className="text-xs text-[var(--primary)] dark:text-[var(--primary-light)] font-bold">
+                  <p className="text-xs text-[#744AC8] dark:text-[#C8B8F0] font-bold">
                     Click to {modalMode === 'edit' ? 'replace image file' : 'change image'}
                   </p>
                 </div>
               ) : (
                 <div className="flex flex-col items-center gap-1.5 py-2">
-                  <div className="w-10 h-10 bg-[var(--card-tint-1)] dark:bg-neutral-800 rounded-xl border border-[var(--border-soft)] flex items-center justify-center">
-                    <UploadCloud className="w-5 h-5 text-[var(--text-dark)] dark:text-white" />
+                  <div className="w-10 h-10 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] flex items-center justify-center">
+                    <UploadCloud className="w-5 h-5 text-[#111111] dark:text-white" />
                   </div>
-                  <span className="text-xs sm:text-sm font-bold text-[var(--text-dark)] dark:text-neutral-200">
+                  <span className="text-xs sm:text-sm font-bold text-[#111111] dark:text-neutral-200">
                     Choose a banner file or drag &amp; drop here
                   </span>
-                  <span className="text-[11px] font-semibold text-[var(--text-body)]">
+                  <span className="text-[11px] font-semibold text-[#434343]">
                     Target size for <strong>{activeSpec.label}</strong>: {activeSpec.recommendedSize} ({activeSpec.aspectRatioLabel})
                   </span>
                   <span className="text-[11px] text-neutral-500">
@@ -679,15 +679,15 @@ export function BannerManager() {
           {/* Call To Action Controls */}
           <div className="space-y-3 p-4 neo-card-secondary">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-200">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-200">
                 Call-To-Action (CTA) Button
               </label>
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[var(--primary)] dark:text-[var(--primary-light)]">
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#744AC8] dark:text-[#BBA5F0]">
                 <input
                   type="checkbox"
                   checked={formEnableCta}
                   onChange={(e) => setFormEnableCta(e.target.checked)}
-                  className="w-4 h-4 accent-[var(--primary)]"
+                  className="w-4 h-4 accent-[#111111]"
                 />
                 <span>Enable CTA Button</span>
               </label>
@@ -712,13 +712,13 @@ export function BannerManager() {
           </div>
 
           {/* Live Proportional Card Preview */}
-          <div className="p-4 bg-white dark:bg-neutral-900/80 rounded-xl border border-[var(--border-soft)] space-y-2.5">
+          <div className="p-4 bg-white dark:bg-neutral-900/80 rounded-xl border border-[#EAE5F3] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-dark)] dark:text-[var(--primary-light)] flex items-center gap-1.5">
-                <Eye className="w-3.5 h-3.5 text-[var(--primary)]" />
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#111111] dark:text-[#BBA5F0] flex items-center gap-1.5">
+                <Eye className="w-3.5 h-3.5 text-[#744AC8]" />
                 <span>Live {activeSpec.label} Card Preview</span>
               </span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[var(--card-tint-1)] text-[var(--text-dark)] border border-[var(--border-soft)]">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#EEE8FF] text-[#111111] border border-[#EAE5F3]">
                 {activeSpec.recommendedSize} · {activeSpec.aspectRatioLabel}
               </span>
             </div>
@@ -730,7 +730,7 @@ export function BannerManager() {
                 } neo-container overflow-hidden bg-white`}
               >
                 <div
-                  className={`relative w-full ${activeSpec.aspectClass} bg-gradient-to-br from-[#2E1070] via-[#7C3AED] to-[#C026D3] flex items-center justify-center`}
+                  className={`relative w-full ${activeSpec.aspectClass} bg-gradient-to-br from-[#F3ECFF] via-[#FAF7FF] to-[#E6DCFF] flex items-center justify-center`}
                 >
                   {formPreview ? (
                     <NextImage
@@ -742,18 +742,18 @@ export function BannerManager() {
                     />
                   ) : (
                     <div className="p-4 text-center space-y-1">
-                      <p className="card-title-fredoka text-xs sm:text-sm text-[var(--text-dark)] line-clamp-1">
+                      <p className="card-title-fredoka text-xs sm:text-sm text-[#111111] line-clamp-1">
                         {formTitle || 'Banner Image Frame'}
                       </p>
-                      <p className="text-[10px] font-mono font-bold text-[var(--primary)]">
+                      <p className="text-[10px] font-mono font-bold text-[#6244A6]">
                         {activeSpec.recommendedSize}
                       </p>
                     </div>
                   )}
                 </div>
                 {formEnableCta && (
-                  <div className="p-2.5 flex justify-end bg-white border-t border-[var(--border-soft)]">
-                    <span className="inline-block px-3 py-1 rounded-lg text-[11px] font-extrabold text-white bg-[image:var(--grad-button)] shadow-xs">
+                  <div className="p-2.5 flex justify-end bg-white border-t border-[#EDE8F6]">
+                    <span className="inline-block px-3 py-1 rounded-lg text-[11px] font-extrabold text-white bg-[#111111] shadow-xs">
                       {formButtonText || 'Explore Platform'} →
                     </span>
                   </div>
@@ -763,25 +763,25 @@ export function BannerManager() {
           </div>
 
           {/* Active Visibility Checkbox */}
-          <div className="flex items-center justify-between p-3.5 rounded-xl border border-[var(--border-soft)] bg-[var(--card-tint-1)]/50">
+          <div className="flex items-center justify-between p-3.5 rounded-xl border border-[#EAE5F3] bg-[#FAF7FF]">
             <label className="flex items-center gap-2.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={formIsActive}
                 onChange={(e) => setFormIsActive(e.target.checked)}
-                className="w-4 h-4 accent-[var(--primary)]"
+                className="w-4 h-4 accent-[#111111]"
               />
-              <span className="text-sm font-bold text-[var(--text-dark)] dark:text-neutral-300">
+              <span className="text-sm font-bold text-[#111111] dark:text-neutral-300">
                 Active (Visible on {activeSpec.label})
               </span>
             </label>
-            <span className="text-[11px] font-semibold text-[var(--text-body)]">
+            <span className="text-[11px] font-semibold text-[#434343]">
               {activeSpec.recommendedSize}
             </span>
           </div>
 
           {/* Sticky action buttons flush with dialog bottom edge */}
-          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t border-[var(--border-soft)] dark:border-white/10 flex items-center justify-end gap-2.5 z-20">
+          <div className="sticky -bottom-5 bg-white dark:bg-neutral-900 -mx-6 -mb-5 px-6 py-4 border-t border-[#EDE8F6] dark:border-white/10 flex items-center justify-end gap-2.5 z-20">
             <Button
               type="button"
               variant="outline"
@@ -807,7 +807,7 @@ export function BannerManager() {
         <div className="space-y-4">
           <p className="text-sm text-neutral-700 dark:text-neutral-300">
             Are you sure you want to delete banner &ldquo;
-            <strong className="text-[var(--text-dark)] dark:text-white">
+            <strong className="text-[#111111] dark:text-white">
               {selectedBanner?.title}
             </strong>
             &rdquo;? This will remove the image from Supabase Storage and remove the record permanently.

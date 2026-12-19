@@ -77,17 +77,17 @@ export function TeacherEarningsManager() {
   return (
     <div className="space-y-8">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[var(--border-soft)] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#EDE8F6] dark:border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 bg-emerald-100 text-emerald-950 dark:bg-emerald-950/80 dark:text-emerald-300 rounded-lg border border-[var(--border-soft)] dark:border-emerald-800">
+            <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 bg-emerald-100 text-emerald-950 dark:bg-emerald-950/80 dark:text-emerald-300 rounded-lg border border-[#EAE5F3] dark:border-emerald-800">
               Financial Ledger
             </span>
           </div>
-          <h2 className="section-heading-fredoka text-2xl sm:text-4xl tracking-tight text-[var(--text-dark)] dark:text-white">
+          <h2 className="section-heading-fredoka text-2xl sm:text-4xl tracking-tight text-[#111111] dark:text-white">
             Your <span className="funky">Earnings</span> &amp; Ledger
           </h2>
-          <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)] dark:text-neutral-400 mt-1">
+          <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569] dark:text-neutral-400 mt-1">
             Real-time statement of your course earnings, balance breakdown, and payout history.
           </p>
         </div>
@@ -109,10 +109,10 @@ export function TeacherEarningsManager() {
         {/* Available / Cleared Balance */}
         <Card variant="secondary" className="p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="ui-eyebrow text-xs uppercase tracking-wider text-[var(--text-body)]">
+            <span className="ui-eyebrow text-xs uppercase tracking-wider text-[#434343]">
               Your Cleared Earnings
             </span>
-            <div className="w-9 h-9 bg-emerald-100 rounded-xl border border-[var(--border-soft)] dark:bg-emerald-950/60 flex items-center justify-center text-emerald-800 dark:text-emerald-400">
+            <div className="w-9 h-9 bg-emerald-100 rounded-xl border border-[#EAE5F3] dark:bg-emerald-950/60 flex items-center justify-center text-emerald-800 dark:text-emerald-400">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
@@ -120,7 +120,7 @@ export function TeacherEarningsManager() {
             <div className="kpi-number text-2xl sm:text-3xl text-emerald-700 dark:text-emerald-400">
               ₹{netEarningsRupees}
             </div>
-            <p className="text-[11px] font-medium text-[var(--text-body)] mt-1">
+            <p className="text-[11px] font-medium text-[#434343] mt-1">
               Available balance credited to your account
             </p>
           </div>
@@ -129,18 +129,18 @@ export function TeacherEarningsManager() {
         {/* Paid Out Earnings */}
         <Card variant="secondary" className="p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="ui-eyebrow text-xs uppercase tracking-wider text-[var(--text-body)]">
+            <span className="ui-eyebrow text-xs uppercase tracking-wider text-[#434343]">
               Paid Out
             </span>
-            <div className="w-9 h-9 bg-[var(--input-bg)] rounded-xl border border-[var(--border-soft)] dark:bg-neutral-800 flex items-center justify-center text-[var(--text-dark)] dark:text-neutral-300">
+            <div className="w-9 h-9 bg-[#FAF8FF] rounded-xl border border-[#EAE5F3] dark:bg-neutral-800 flex items-center justify-center text-[#111111] dark:text-neutral-300">
               <Wallet className="w-4 h-4" />
             </div>
           </div>
           <div>
-            <div className="kpi-number text-2xl sm:text-3xl text-[var(--text-dark)] dark:text-white">
+            <div className="kpi-number text-2xl sm:text-3xl text-[#111111] dark:text-white">
               ₹{paidOutRupees}
             </div>
-            <p className="text-[11px] font-medium text-[var(--text-body)] mt-1">
+            <p className="text-[11px] font-medium text-[#434343] mt-1">
               Disbursed via completed payouts
             </p>
           </div>
@@ -149,18 +149,18 @@ export function TeacherEarningsManager() {
         {/* Pending Clearance */}
         <Card variant="secondary" className="p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="ui-eyebrow text-xs uppercase tracking-wider text-[var(--text-body)]">
+            <span className="ui-eyebrow text-xs uppercase tracking-wider text-[#434343]">
               Pending Earnings
             </span>
-            <div className="w-9 h-9 bg-amber-100 rounded-xl border border-[var(--border-soft)] dark:bg-amber-950/60 flex items-center justify-center text-amber-800 dark:text-amber-400">
+            <div className="w-9 h-9 bg-amber-100 rounded-xl border border-[#EAE5F3] dark:bg-amber-950/60 flex items-center justify-center text-amber-800 dark:text-amber-400">
               <Clock className="w-4 h-4" />
             </div>
           </div>
           <div>
-            <div className="kpi-number text-2xl sm:text-3xl text-[var(--primary)] dark:text-[var(--primary-light)]">
+            <div className="kpi-number text-2xl sm:text-3xl text-[#6B45B8] dark:text-primary-400">
               ₹{pendingRupees}
             </div>
-            <p className="text-[11px] font-medium text-[var(--text-body)] mt-1">
+            <p className="text-[11px] font-medium text-[#434343] mt-1">
               Enrollments awaiting clearance
             </p>
           </div>
@@ -169,18 +169,18 @@ export function TeacherEarningsManager() {
         {/* Active Subscriptions Count */}
         <Card variant="secondary" className="p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="ui-eyebrow text-xs uppercase tracking-wider text-[var(--text-body)]">
+            <span className="ui-eyebrow text-xs uppercase tracking-wider text-[#434343]">
               Active Entitlements
             </span>
-            <div className="w-9 h-9 bg-[var(--card-tint-1)] rounded-xl border border-[var(--border-soft)] dark:bg-[#2A1068] flex items-center justify-center text-[var(--primary)] dark:text-[var(--primary-light)]">
+            <div className="w-9 h-9 bg-[#EEE8FF] rounded-xl border border-[#EAE5F3] dark:bg-indigo-950/60 flex items-center justify-center text-[#111111] dark:text-indigo-400">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
           <div>
-            <div className="kpi-number text-2xl sm:text-3xl text-[var(--text-dark)] dark:text-[#60A5FA]">
+            <div className="kpi-number text-2xl sm:text-3xl text-[#111111] dark:text-indigo-400">
               {overview?.activeSubscriptions || 0}
             </div>
-            <p className="text-[11px] font-medium text-[var(--text-body)] mt-1">
+            <p className="text-[11px] font-medium text-[#434343] mt-1">
               Currently active student access passes
             </p>
           </div>
@@ -193,44 +193,44 @@ export function TeacherEarningsManager() {
           {/* Revenue by Scope */}
           <Card variant="secondary" className="p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-[var(--primary)]" />
-              <CardTitle className="card-title-fredoka text-lg text-[var(--text-dark)] dark:text-white">
+              <BookOpen className="w-5 h-5 text-[#6B45B8]" />
+              <CardTitle className="card-title-fredoka text-lg text-[#111111] dark:text-white">
                 Revenue by Monetization Level
               </CardTitle>
             </div>
             <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border border-[var(--border-soft)]">
+              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border border-[#EAE5F3]">
                 <div className="flex items-center gap-2">
-                  <Tv className="w-4 h-4 text-[var(--primary)]" />
-                  <span className="font-bold text-[var(--text-dark)] dark:text-neutral-300">
+                  <Tv className="w-4 h-4 text-[#6B45B8]" />
+                  <span className="font-bold text-[#111111] dark:text-neutral-300">
                     Channel Subscriptions
                   </span>
                 </div>
-                <strong className="text-[var(--text-dark)] dark:text-white font-mono">
+                <strong className="text-[#111111] dark:text-white font-mono">
                   ₹{(overview.revenueByScope.channelPaise / 100).toLocaleString('en-IN')}
                 </strong>
               </div>
 
-              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border border-[var(--border-soft)]">
+              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border border-[#EAE5F3]">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-[var(--primary)]" />
-                  <span className="font-bold text-[var(--text-dark)] dark:text-neutral-300">
+                  <BookOpen className="w-4 h-4 text-[#6B45B8]" />
+                  <span className="font-bold text-[#111111] dark:text-neutral-300">
                     Subject Subscriptions
                   </span>
                 </div>
-                <strong className="text-[var(--text-dark)] dark:text-white font-mono">
+                <strong className="text-[#111111] dark:text-white font-mono">
                   ₹{(overview.revenueByScope.subjectPaise / 100).toLocaleString('en-IN')}
                 </strong>
               </div>
 
-              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border border-[var(--border-soft)]">
+              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border border-[#EAE5F3]">
                 <div className="flex items-center gap-2">
                   <Layers className="w-4 h-4 text-emerald-700" />
-                  <span className="font-bold text-[var(--text-dark)] dark:text-neutral-300">
+                  <span className="font-bold text-[#111111] dark:text-neutral-300">
                     Chapter Subscriptions
                   </span>
                 </div>
-                <strong className="text-[var(--text-dark)] dark:text-white font-mono">
+                <strong className="text-[#111111] dark:text-white font-mono">
                   ₹{(overview.revenueByScope.chapterPaise / 100).toLocaleString('en-IN')}
                 </strong>
               </div>
@@ -240,35 +240,35 @@ export function TeacherEarningsManager() {
           {/* Revenue by Duration */}
           <Card variant="secondary" className="p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-[var(--primary)]" />
-              <CardTitle className="card-title-fredoka text-lg text-[var(--text-dark)] dark:text-white">
+              <Calendar className="w-5 h-5 text-[#6B45B8]" />
+              <CardTitle className="card-title-fredoka text-lg text-[#111111] dark:text-white">
                 Revenue by Subscription Duration
               </CardTitle>
             </div>
             <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border border-[var(--border-soft)]">
-                <span className="font-bold text-[var(--text-dark)] dark:text-neutral-300">
+              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border border-[#EAE5F3]">
+                <span className="font-bold text-[#111111] dark:text-neutral-300">
                   Monthly Subscriptions (1 Month)
                 </span>
-                <strong className="text-[var(--text-dark)] dark:text-white font-mono">
+                <strong className="text-[#111111] dark:text-white font-mono">
                   ₹{(overview.revenueByDuration.monthlyPaise / 100).toLocaleString('en-IN')}
                 </strong>
               </div>
 
-              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border border-[var(--border-soft)]">
-                <span className="font-bold text-[var(--text-dark)] dark:text-neutral-300">
+              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border border-[#EAE5F3]">
+                <span className="font-bold text-[#111111] dark:text-neutral-300">
                   Six-Month Subscriptions (6 Months)
                 </span>
-                <strong className="text-[var(--text-dark)] dark:text-white font-mono">
+                <strong className="text-[#111111] dark:text-white font-mono">
                   ₹{(overview.revenueByDuration.sixMonthPaise / 100).toLocaleString('en-IN')}
                 </strong>
               </div>
 
-              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border border-[var(--border-soft)]">
-                <span className="font-bold text-[var(--text-dark)] dark:text-neutral-300">
+              <div className="flex items-center justify-between p-3 bg-white dark:bg-neutral-950 rounded-xl border border-[#EAE5F3]">
+                <span className="font-bold text-[#111111] dark:text-neutral-300">
                   Yearly Subscriptions (12 Months)
                 </span>
-                <strong className="text-[var(--text-dark)] dark:text-white font-mono">
+                <strong className="text-[#111111] dark:text-white font-mono">
                   ₹{(overview.revenueByDuration.yearlyPaise / 100).toLocaleString('en-IN')}
                 </strong>
               </div>
@@ -279,13 +279,13 @@ export function TeacherEarningsManager() {
 
       {/* Filterable Transactions Ledger */}
       <Card className="neo-container overflow-hidden">
-        <CardHeader className="rounded-t-[14px] bg-white dark:bg-neutral-900/50 border-b border-[var(--border-soft)] dark:border-white/10 p-6 sm:p-8">
+        <CardHeader className="rounded-t-[14px] bg-white dark:bg-neutral-900/50 border-b border-[#EDE8F6] dark:border-white/10 p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <CardTitle className="card-title-fredoka text-xl text-[var(--text-dark)] dark:text-white">
+              <CardTitle className="card-title-fredoka text-xl text-[#111111] dark:text-white">
                 Recent Earnings Ledger
               </CardTitle>
-              <CardDescription className="text-xs sm:text-sm font-medium text-[var(--text-body)]">
+              <CardDescription className="text-xs sm:text-sm font-medium text-[#475569]">
                 Verified student enrollments and your credited earnings.
               </CardDescription>
             </div>
@@ -293,7 +293,7 @@ export function TeacherEarningsManager() {
             {/* Filter controls */}
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-body)]" />
+                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#434343]" />
                 <Input
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -329,13 +329,13 @@ export function TeacherEarningsManager() {
 
         <CardContent className="p-0">
           {transactions.length === 0 ? (
-            <div className="p-10 text-center text-xs font-bold text-[var(--text-body)]">
+            <div className="p-10 text-center text-xs font-bold text-[#434343]">
               No matching purchase transactions found for this educator account.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-white dark:bg-neutral-950 text-[var(--text-dark)] text-[11px] uppercase tracking-wider font-black border-b border-[var(--border-soft)] dark:border-white/10">
+                <thead className="bg-white dark:bg-neutral-950 text-[#111111] text-[11px] uppercase tracking-wider font-black border-b border-[#EDE8F6] dark:border-white/10">
                   <tr>
                     <th className="py-3 px-6">Date</th>
                     <th className="py-3 px-4">Student</th>

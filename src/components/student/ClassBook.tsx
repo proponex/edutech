@@ -107,7 +107,7 @@ function ClassBookComponent({
         {/* Solid Back Hardcover Board */}
         <div
           aria-hidden="true"
-          className="book-backface-hidden absolute inset-0 border-2 border-[#1E1B4B]"
+          className="book-backface-hidden absolute inset-0 border-2 border-[#111111]"
           style={{
             transform: `translateZ(${-halfThickness}px) rotateY(180deg)`,
             backgroundColor: palette.spineBg,
@@ -117,7 +117,7 @@ function ClassBookComponent({
         {/* Paper Block Right Fore-Edge */}
         <div
           aria-hidden="true"
-          className="book-page-foreedge book-backface-hidden absolute border-y border-r border-[#1E1B4B]/45"
+          className="book-page-foreedge book-backface-hidden absolute border-y border-r border-[#111111]/45"
           style={{
             width: `${thickness - 4}px`,
             height: `${height - 8}px`,
@@ -130,7 +130,7 @@ function ClassBookComponent({
         {/* Paper Block Top Headband Edge */}
         <div
           aria-hidden="true"
-          className="book-page-topedge book-backface-hidden absolute border-x border-t border-[#1E1B4B]/40"
+          className="book-page-topedge book-backface-hidden absolute border-x border-t border-[#111111]/40"
           style={{
             width: `${width - 6}px`,
             height: `${thickness - 4}px`,
@@ -143,7 +143,7 @@ function ClassBookComponent({
         {/* Paper Block Bottom Edge */}
         <div
           aria-hidden="true"
-          className="book-page-topedge book-backface-hidden absolute border-x border-b border-[#1E1B4B]/40"
+          className="book-page-topedge book-backface-hidden absolute border-x border-b border-[#111111]/40"
           style={{
             width: `${width - 6}px`,
             height: `${thickness - 4}px`,

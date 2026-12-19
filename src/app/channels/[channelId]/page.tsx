@@ -542,7 +542,7 @@ function ChannelDetailContent() {
           contact: currentUser.phone || '',
         },
         theme: {
-          color: '#7C3AED',
+          color: '#4f46e5',
         },
         modal: {
           ondismiss: function () {
@@ -575,13 +575,13 @@ function ChannelDetailContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col dashboard-background text-[var(--text-dark)] dark:text-neutral-100">
+      <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100">
         <Header />
         <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-10">
           <div className="animate-pulse space-y-6">
-            <div className="h-40 rounded-2xl bg-white dark:bg-neutral-800 border border-[var(--border-soft)]" />
-            <div className="h-80 rounded-2xl bg-white dark:bg-neutral-800 border border-[var(--border-soft)]" />
-            <div className="h-64 rounded-2xl bg-white dark:bg-neutral-800 border border-[var(--border-soft)]" />
+            <div className="h-40 rounded-2xl bg-white dark:bg-neutral-800 border border-[#525866]" />
+            <div className="h-80 rounded-2xl bg-white dark:bg-neutral-800 border border-[#525866]" />
+            <div className="h-64 rounded-2xl bg-white dark:bg-neutral-800 border border-[#525866]" />
           </div>
         </main>
       </div>
@@ -590,11 +590,11 @@ function ChannelDetailContent() {
 
   if (!channel) {
     return (
-      <div className="min-h-screen flex flex-col dashboard-background text-[var(--text-dark)] dark:text-neutral-100">
+      <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100">
         <Header />
         <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-16 text-center space-y-4">
           <div className="neo-container p-8 space-y-4">
-            <h1 className="page-title-lilita text-3xl text-[var(--text-dark)] dark:text-white">Channel Not Found</h1>
+            <h1 className="page-title-lilita text-3xl text-[#111111] dark:text-white">Channel Not Found</h1>
             <p className="page-subheading text-sm dark:text-neutral-400">
               The teacher channel you requested does not exist or is currently inactive.
             </p>
@@ -729,7 +729,7 @@ function ChannelDetailContent() {
       );
 
   return (
-    <div className="min-h-screen flex flex-col dashboard-background text-[var(--text-dark)] dark:text-neutral-100 transition-colors">
+    <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100 transition-colors">
       <Header />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -737,7 +737,7 @@ function ChannelDetailContent() {
         <div>
           <Link
             href="/student"
-            className="inline-flex items-center gap-1.5 text-xs ui-eyebrow uppercase tracking-wider text-[var(--text-body)] hover:text-[var(--text-dark)] dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs ui-eyebrow uppercase tracking-wider text-[#434343] hover:text-[#111111] dark:hover:text-white transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
             Back to Student Discovery
@@ -751,7 +751,7 @@ function ChannelDetailContent() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="flex items-center gap-5">
               {/* Teacher Image / Profile Photo */}
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border border-[var(--border-soft)] p-1 bg-[var(--card-tint-1)] dark:bg-[#2A1068] shrink-0 shadow-xs">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border border-[#525866] p-1 bg-[#EEE8FF] dark:bg-primary-950/40 shrink-0 shadow-xs">
                 {channel.photo_url || teacher?.photo_url ? (
                   <Image
                     src={channel.photo_url || teacher?.photo_url || ''}
@@ -762,8 +762,8 @@ function ChannelDetailContent() {
                     unoptimized
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-[var(--card-tint-1)] dark:bg-[#2A1068]">
-                    <User className="w-10 h-10 text-[var(--text-dark)] dark:text-[var(--primary-light)]" />
+                  <div className="w-full h-full flex items-center justify-center bg-[#EEE8FF] dark:bg-primary-950">
+                    <User className="w-10 h-10 text-[#111111] dark:text-primary-300" />
                   </div>
                 )}
               </div>
@@ -771,7 +771,7 @@ function ChannelDetailContent() {
               {/* Channel Meta & Specialist Tags */}
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="page-title-lilita text-2xl sm:text-4xl text-[var(--text-dark)] dark:text-white">
+                  <h1 className="page-title-lilita text-2xl sm:text-4xl text-[#111111] dark:text-white">
                     {channel.name}
                   </h1>
                 </div>
@@ -781,7 +781,7 @@ function ChannelDetailContent() {
                   {availableSubjects.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[var(--card-tint-1)] dark:bg-[#3B1590] text-[var(--text-dark)] dark:text-[var(--primary-light)] border border-[var(--border-soft)] dark:border-white/20"
+                      className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#EEE8FF] dark:bg-primary-950/60 text-[#111111] dark:text-primary-300 border border-[#DCD6EB] dark:border-primary-800"
                     >
                       {tag}
                     </span>
@@ -799,11 +799,11 @@ function ChannelDetailContent() {
                 </div>
 
                 {/* Subscribers & Rating Counter */}
-                <div className="flex items-center gap-4 text-xs font-semibold text-[var(--text-body)] dark:text-neutral-400 pt-1">
+                <div className="flex items-center gap-4 text-xs font-semibold text-[#434343] dark:text-neutral-400 pt-1">
                   <div className="flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5 text-[var(--text-dark)] dark:text-neutral-400" />
+                    <Users className="w-3.5 h-3.5 text-[#111111] dark:text-neutral-400" />
                     <span>
-                      <strong className="text-[var(--text-dark)] dark:text-neutral-200">{subscriberCount}</strong>{' '}
+                      <strong className="text-[#111111] dark:text-neutral-200">{subscriberCount}</strong>{' '}
                       {subscriberCount === 1 ? 'Subscriber' : 'Subscribers'}
                     </span>
                   </div>
@@ -812,10 +812,10 @@ function ChannelDetailContent() {
                     <div className="flex items-center gap-1 text-amber-600 font-extrabold">
                       <Star className="w-3.5 h-3.5 fill-current" />
                       <span>{rating.toFixed(1)} ★</span>
-                      <span className="text-[var(--text-body)] font-semibold">({reviews.length})</span>
+                      <span className="text-[#434343] font-semibold">({reviews.length})</span>
                     </div>
                   ) : (
-                    <div className="flex items-center gap-1 text-[var(--text-body)] text-xs font-semibold">
+                    <div className="flex items-center gap-1 text-[#434343] text-xs font-semibold">
                       <Star className="w-3.5 h-3.5" />
                       <span>5.0 ★</span>
                     </div>
@@ -892,29 +892,29 @@ function ChannelDetailContent() {
           <section className="p-6 neo-container space-y-5">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="section-heading-fredoka text-xl text-[var(--text-dark)] dark:text-white flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-[var(--primary)]" />
+                <h2 className="section-heading-fredoka text-xl text-[#111111] dark:text-white flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-[#6B45B8]" />
                   <span>Your Curriculum <span className="funky">Learning</span> Track</span>
                 </h2>
-                <p className="font-subheading text-xs font-medium text-[var(--text-body)] dark:text-neutral-400 mt-0.5">
+                <p className="font-subheading text-xs font-medium text-[#475569] dark:text-neutral-400 mt-0.5">
                   Syllabus milestone and completion progress.
                 </p>
               </div>
 
-              <span className="kpi-number text-sm text-[var(--text-dark)] bg-[var(--card-tint-1)] border border-[var(--border-soft)] rounded-lg px-3 py-1 dark:text-[var(--primary-light)]">
+              <span className="kpi-number text-sm text-[#111111] bg-[#EEE8FF] border border-[#DCD6EB] rounded-lg px-3 py-1 dark:text-primary-400">
                 {studentProgress.overall.percentage}% Completed
               </span>
             </div>
 
             {/* Overall Progress Bar */}
             <div className="space-y-1.5">
-              <div className="flex justify-between text-xs font-bold text-[var(--text-body)]">
+              <div className="flex justify-between text-xs font-bold text-[#434343]">
                 <span>Overall Syllabus Progress</span>
                 <span>{studentProgress.overall.completed} of {studentProgress.overall.total} Activities Done</span>
               </div>
-              <div className="w-full h-3.5 rounded-full progress-track overflow-hidden">
+              <div className="w-full h-3.5 rounded-full bg-[#FAF8FF] dark:bg-neutral-800 border border-[#D5D9E2] overflow-hidden">
                 <div
-                  className="h-full rounded-full progress-bar-a transition-all duration-500"
+                  className="h-full rounded-full bg-[#9677D9] transition-all duration-500"
                   style={{ width: `${studentProgress.overall.percentage}%` }}
                 />
               </div>
@@ -922,8 +922,8 @@ function ChannelDetailContent() {
 
             {/* Subject-Wise Progress Bars */}
             {Object.keys(studentProgress.bySubject).length > 0 && (
-              <div className="pt-3 border-t border-[var(--border-soft)] dark:border-neutral-800 space-y-3">
-                <span className="ui-eyebrow text-xs uppercase tracking-wider text-[var(--text-dark)]">
+              <div className="pt-3 border-t border-[#E2E5EB] dark:border-neutral-800 space-y-3">
+                <span className="ui-eyebrow text-xs uppercase tracking-wider text-[#111111]">
                   Subject Completion
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -933,16 +933,16 @@ function ChannelDetailContent() {
                       className="p-3.5 neo-card-secondary space-y-1.5"
                     >
                       <div className="flex justify-between text-xs font-bold">
-                        <span className="card-title-fredoka text-[var(--text-dark)] dark:text-white">{subj}</span>
-                        <span className="kpi-number text-[var(--primary)] dark:text-[var(--primary-light)]">{data.percentage}%</span>
+                        <span className="card-title-fredoka text-[#111111] dark:text-white">{subj}</span>
+                        <span className="kpi-number text-[#6B45B8] dark:text-primary-400">{data.percentage}%</span>
                       </div>
-                      <div className="w-full h-2.5 rounded-full progress-track overflow-hidden">
+                      <div className="w-full h-2.5 rounded-full bg-[#FAF8FF] dark:bg-neutral-800 border border-[#D5D9E2] overflow-hidden">
                         <div
-                          className="h-full rounded-full progress-bar-b transition-all duration-300"
+                          className="h-full rounded-full bg-[#9677D9] transition-all duration-300"
                           style={{ width: `${data.percentage}%` }}
                         />
                       </div>
-                      <span className="text-[10px] font-semibold text-[var(--text-body)] block text-right">
+                      <span className="text-[10px] font-semibold text-[#434343] block text-right">
                         {data.completed} / {data.total} completed
                       </span>
                     </div>
@@ -959,8 +959,8 @@ function ChannelDetailContent() {
         {!isSubscribed && (
           <section className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="section-heading-fredoka text-xl sm:text-2xl text-[var(--text-dark)] dark:text-white flex items-center gap-2">
-                <Play className="w-5 h-5 text-[var(--primary)] dark:text-[var(--primary-light)]" />
+              <h2 className="section-heading-fredoka text-xl sm:text-2xl text-[#111111] dark:text-white flex items-center gap-2">
+                <Play className="w-5 h-5 text-[#6B45B8] dark:text-primary-400" />
                 {demoSlides.length > 1 ? 'Teacher Demo Videos' : 'Teacher Demo Video'}
               </h2>
             </div>
@@ -1078,7 +1078,7 @@ function ChannelDetailContent() {
                                     setPlayingDemoVideoId(null);
                                   }}
                                   aria-label="Exit demo playback"
-                                  className="absolute top-3 right-3 z-30 p-1.5 rounded-lg bg-[var(--bg-deep)]/85 text-white border border-white/40 hover:bg-[var(--bg-deep)] cursor-pointer transition-colors"
+                                  className="absolute top-3 right-3 z-30 p-1.5 rounded-lg bg-[#111111]/85 text-white border border-white/40 hover:bg-[#111111] cursor-pointer transition-colors"
                                 >
                                   <X className="w-4 h-4" />
                                 </button>
@@ -1136,7 +1136,7 @@ function ChannelDetailContent() {
                                     className="w-full h-full object-cover pointer-events-none opacity-95"
                                   />
                                 ) : (
-                                  <div className="absolute inset-0 bg-gradient-to-tr from-[#1B0A45] via-[#2E1070] to-[#1B0A45]" />
+                                  <div className="absolute inset-0 bg-gradient-to-tr from-[#18102B] via-[#26164A] to-[#110B22]" />
                                 )}
 
                                 <div
@@ -1145,7 +1145,7 @@ function ChannelDetailContent() {
                                 />
 
                                 <div className="absolute top-3 left-3 z-10 max-w-[75%]">
-                                  <span className="inline-block px-3 py-1 rounded-lg bg-[var(--bg-deep)]/85 text-white text-xs font-extrabold border border-white/25 truncate max-w-full">
+                                  <span className="inline-block px-3 py-1 rounded-lg bg-[#111111]/85 text-white text-xs font-extrabold border border-white/25 truncate max-w-full">
                                     {demo.title}
                                   </span>
                                 </div>
@@ -1160,7 +1160,7 @@ function ChannelDetailContent() {
                                         setPlayingDemoVideoId(demo.id);
                                       }}
                                       aria-label={`Play demo video: ${demo.title}`}
-                                      className="pointer-events-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[image:var(--grad-button)] text-white border border-white/25 shadow-[0_8px_24px_var(--glow)] flex items-center justify-center transition-transform duration-200 group-hover:scale-105 cursor-pointer"
+                                      className="pointer-events-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#B08CFF] hover:bg-[#9677D9] text-[#111111] border border-[#8060CE] shadow-md flex items-center justify-center transition-transform duration-200 group-hover:scale-105 cursor-pointer"
                                     >
                                       <Play className="w-8 h-8 sm:w-9 sm:h-9 fill-current translate-x-0.5" />
                                     </button>
@@ -1183,7 +1183,7 @@ function ChannelDetailContent() {
                             triggerCardSwipeTo(safeDemoIdx - 1, 1);
                           }}
                           aria-label="Slide to previous demo video"
-                          className="hidden sm:flex items-center justify-center absolute left-3 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-full bg-white/95 hover:bg-[var(--card-tint-1)] text-[var(--text-dark)] border border-[var(--border-soft)] shadow-sm cursor-pointer transition-colors"
+                          className="hidden sm:flex items-center justify-center absolute left-3 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-full bg-white/95 hover:bg-[#EEE8FF] text-[#111111] border border-[#525866] shadow-sm cursor-pointer transition-colors"
                         >
                           <ChevronLeft className="w-4 h-4" />
                         </button>
@@ -1195,7 +1195,7 @@ function ChannelDetailContent() {
                             triggerCardSwipeTo(safeDemoIdx + 1, -1);
                           }}
                           aria-label="Slide to next demo video"
-                          className="hidden sm:flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-full bg-white/95 hover:bg-[var(--card-tint-1)] text-[var(--text-dark)] border border-[var(--border-soft)] shadow-sm cursor-pointer transition-colors"
+                          className="hidden sm:flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-full bg-white/95 hover:bg-[#EEE8FF] text-[#111111] border border-[#525866] shadow-sm cursor-pointer transition-colors"
                         >
                           <ChevronRight className="w-4 h-4" />
                         </button>
@@ -1209,7 +1209,7 @@ function ChannelDetailContent() {
                     <div
                       role="tablist"
                       aria-label="Demo video slides"
-                      className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[var(--border-soft)] shadow-sm"
+                      className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[#525866] shadow-sm"
                     >
                       {demoSlides.map((slide, idx) => {
                         const activeDotIdx = swipeExit ? swipeExit.targetIdx : safeDemoIdx;
@@ -1230,8 +1230,8 @@ function ChannelDetailContent() {
                               demoSlides.length <= 1 ? 'cursor-default' : 'cursor-pointer'
                             } ${
                               isCurrent
-                                ? 'bg-[var(--primary)] scale-125'
-                                : 'bg-[var(--border-soft)] hover:bg-[var(--primary-light)]'
+                                ? 'bg-[#6244A6] scale-125'
+                                : 'bg-[#D6CCF2] hover:bg-[#9677D9]'
                             }`}
                           />
                         );
@@ -1241,9 +1241,9 @@ function ChannelDetailContent() {
                 )}
               </>
             ) : (
-              <div className="neo-container overflow-hidden bg-white p-10 text-center text-[var(--text-body)] space-y-2">
-                <Video className="w-10 h-10 mx-auto text-[var(--primary)] opacity-70" />
-                <p className="text-sm font-semibold text-[var(--text-dark)]">
+              <div className="neo-container overflow-hidden bg-white p-10 text-center text-[#434343] space-y-2">
+                <Video className="w-10 h-10 mx-auto text-[#6B45B8] opacity-70" />
+                <p className="text-sm font-semibold text-[#111111]">
                   Teacher has not published a free demo video yet.
                 </p>
               </div>
@@ -1256,7 +1256,7 @@ function ChannelDetailContent() {
         {/* ======================================================================= */}
         {hasMultipleSubjects && (
           <div className="flex items-center gap-2 flex-wrap pt-2">
-            <span className="ui-eyebrow text-xs uppercase tracking-wider text-[var(--text-dark)] mr-1">
+            <span className="ui-eyebrow text-xs uppercase tracking-wider text-[#111111] mr-1">
               Filter Subject:
             </span>
             <button
@@ -1264,8 +1264,8 @@ function ChannelDetailContent() {
               onClick={() => setFilterSubject('all')}
               className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
                 filterSubject === 'all'
-                  ? 'bg-[image:var(--grad-button)] border-transparent text-white shadow-[0_6px_16px_-4px_var(--glow)]'
-                  : 'bg-white border-[var(--border-soft)] dark:bg-neutral-900 text-[var(--text-dark)] dark:text-neutral-300 hover:bg-[var(--input-bg)]'
+                  ? 'bg-[#111111] border-[#111111] text-white shadow-xs'
+                  : 'bg-white border-[#D5D9E2] dark:bg-neutral-900 text-[#111111] dark:text-neutral-300 hover:bg-[#FAF8FF]'
               }`}
             >
               All Subjects
@@ -1277,8 +1277,8 @@ function ChannelDetailContent() {
                 onClick={() => setFilterSubject(subj)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
                   filterSubject.toLowerCase() === subj.toLowerCase()
-                    ? 'bg-[image:var(--grad-button)] border-transparent text-white shadow-[0_6px_16px_-4px_var(--glow)]'
-                    : 'bg-white border-[var(--border-soft)] dark:bg-neutral-900 text-[var(--text-dark)] dark:text-neutral-300 hover:bg-[var(--input-bg)]'
+                    ? 'bg-[#111111] border-[#111111] text-white shadow-xs'
+                    : 'bg-white border-[#D5D9E2] dark:bg-neutral-900 text-[#111111] dark:text-neutral-300 hover:bg-[#FAF8FF]'
                 }`}
               >
                 {subj}
@@ -1293,7 +1293,7 @@ function ChannelDetailContent() {
             <div className="flex items-start gap-3">
               <Clock className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
               <div>
-                <h3 className="card-title-fredoka text-base text-[var(--text-dark)]">Subscription Expired</h3>
+                <h3 className="card-title-fredoka text-base text-[#111111]">Subscription Expired</h3>
                 <p className="text-xs font-medium text-amber-900 dark:text-amber-300 mt-0.5">
                   Your subscription to this channel expired{subscriptionStatus?.expiresAt ? ` on ${new Date(subscriptionStatus.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}. Paid lectures, quizzes, and homework are locked until renewed.
                 </p>
@@ -1315,11 +1315,11 @@ function ChannelDetailContent() {
         {/* ======================================================================= */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="section-heading-fredoka text-xl sm:text-2xl text-[var(--text-dark)] dark:text-white flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[var(--primary)] dark:text-[var(--primary-light)]" />
+            <h2 className="section-heading-fredoka text-xl sm:text-2xl text-[#111111] dark:text-white flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-[#6B45B8] dark:text-primary-400" />
               {isSubscribed ? <span>Curriculum Units &amp; Study <span className="funky">Material</span></span> : <span>Curriculum Units &amp; <span className="funky">Syllabus</span></span>}
             </h2>
-            <span className="text-xs font-bold text-[var(--text-body)]">
+            <span className="text-xs font-bold text-[#434343]">
               {filteredUnits.length} {filteredUnits.length === 1 ? 'Unit' : 'Units'}
             </span>
           </div>
@@ -1351,11 +1351,11 @@ function ChannelDetailContent() {
                       className="overflow-hidden"
                     >
                       {/* Unit Header */}
-                      <div className="p-5 sm:p-6 rounded-t-[13px] border-b border-[var(--border-soft)] dark:border-neutral-800 bg-white dark:bg-neutral-950/40">
+                      <div className="p-5 sm:p-6 rounded-t-[13px] border-b border-[#E2E5EB] dark:border-neutral-800 bg-white dark:bg-neutral-950/40">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                              <span className="ui-eyebrow text-xs uppercase tracking-wider text-[var(--primary)] dark:text-[var(--primary-light)]">
+                              <span className="ui-eyebrow text-xs uppercase tracking-wider text-[#6B45B8] dark:text-primary-400">
                                 Unit {unit.unit_number || uIdx + 1}
                               </span>
                               {unit.subject_name && (
@@ -1364,11 +1364,11 @@ function ChannelDetailContent() {
                                 </Badge>
                               )}
                             </div>
-                            <h3 className="card-title-fredoka text-lg sm:text-xl text-[var(--text-dark)] dark:text-white">
+                            <h3 className="card-title-fredoka text-lg sm:text-xl text-[#111111] dark:text-white">
                               {unit.title}
                             </h3>
                             {unit.description && (
-                              <p className="text-xs font-medium text-[var(--text-body)] dark:text-neutral-400">
+                              <p className="text-xs font-medium text-[#434343] dark:text-neutral-400">
                                 {unit.description}
                               </p>
                             )}
@@ -1378,11 +1378,11 @@ function ChannelDetailContent() {
                         {/* Topics inside unit */}
                         {unit.topics && unit.topics.length > 0 && (
                           <div className="flex flex-wrap items-center gap-1.5 pt-3">
-                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-dark)]">Topics:</span>
+                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">Topics:</span>
                             {unit.topics.map((t, tIdx) => (
                               <span
                                 key={t.id || tIdx}
-                                className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white dark:bg-neutral-800 text-[var(--text-dark)] dark:text-neutral-300 border border-[var(--border-soft)]"
+                                className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-300 border border-[#111111]/40"
                               >
                                 {t.title}
                               </span>
@@ -1402,30 +1402,30 @@ function ChannelDetailContent() {
                             <div
                               key={video.id}
                               onClick={() => handleContentVideoClick(video)}
-                              className={`flex items-center justify-between p-3.5 rounded-xl border border-[var(--border-soft)] transition-all cursor-pointer ${
+                              className={`flex items-center justify-between p-3.5 rounded-xl border border-[#525866] transition-all cursor-pointer ${
                                 canPlay
-                                  ? 'bg-white dark:bg-[#2A1068] hover:border-[var(--primary-light)] hover:shadow-sm'
-                                  : 'bg-white dark:bg-neutral-950/10 hover:bg-[var(--input-bg)]'
+                                  ? 'bg-white dark:bg-primary-950/10 hover:border-[#C7B5F5] hover:shadow-sm'
+                                  : 'bg-white dark:bg-neutral-950/10 hover:bg-[#FAF8FF]'
                               }`}
                             >
                               <div className="flex items-center gap-3 min-w-0">
                                 <div
-                                  className={`w-9 h-9 rounded-lg border border-[var(--border-soft)] flex items-center justify-center shrink-0 ${
+                                  className={`w-9 h-9 rounded-lg border border-[#E2E5EB] flex items-center justify-center shrink-0 ${
                                     isCompleted
                                       ? 'bg-emerald-500 text-white'
                                       : canPlay
-                                      ? 'bg-[var(--primary)] text-white'
-                                      : 'bg-neutral-200 dark:bg-neutral-800 text-[var(--text-dark)]'
+                                      ? 'bg-[#9677D9] text-white'
+                                      : 'bg-neutral-200 dark:bg-neutral-800 text-[#111111]'
                                   }`}
                                 >
                                   {isCompleted ? <Check className="w-5 h-5" /> : <Video className="w-4 h-4" />}
                                 </div>
                                 <div className="min-w-0">
-                                  <h4 className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-neutral-100 truncate">
+                                  <h4 className="card-title-fredoka text-sm text-[#111111] dark:text-neutral-100 truncate">
                                     {video.title}
                                   </h4>
                                   {video.duration_seconds && (
-                                    <span className="text-[11px] font-semibold text-[var(--text-body)]">
+                                    <span className="text-[11px] font-semibold text-[#434343]">
                                       {Math.floor(video.duration_seconds / 60)} mins
                                     </span>
                                   )}
@@ -1446,13 +1446,13 @@ function ChannelDetailContent() {
                                       Done
                                     </Badge>
                                   ) : (
-                                    <Badge variant="outline" className="text-xs text-[var(--primary)]">
+                                    <Badge variant="outline" className="text-xs text-[#6B45B8]">
                                       Watch Lesson
                                     </Badge>
                                   )
                                 ) : (
-                                  <Badge variant="outline" className="flex items-center gap-1 text-xs text-[var(--text-body)]">
-                                    <Lock className="w-3 h-3 text-[var(--text-body)]" />
+                                  <Badge variant="outline" className="flex items-center gap-1 text-xs text-[#434343]">
+                                    <Lock className="w-3 h-3 text-[#434343]" />
                                     🔒 Locked
                                   </Badge>
                                 )}
@@ -1469,23 +1469,23 @@ function ChannelDetailContent() {
                             <div
                               key={quiz.id}
                               onClick={() => handleInteractiveContentClick('quiz', quiz.id, unit.id)}
-                              className="flex items-center justify-between p-3.5 rounded-xl border border-[var(--border-soft)] bg-white dark:bg-amber-950/10 hover:border-[var(--primary)] hover:shadow-sm transition-all cursor-pointer"
+                              className="flex items-center justify-between p-3.5 rounded-xl border border-[#525866] bg-white dark:bg-amber-950/10 hover:border-[#7C5AC7] hover:shadow-sm transition-all cursor-pointer"
                             >
                               <div className="flex items-center gap-3">
                                 <div
-                                  className={`w-9 h-9 rounded-lg border border-[var(--border-soft)] flex items-center justify-center shrink-0 ${
+                                  className={`w-9 h-9 rounded-lg border border-[#E2E5EB] flex items-center justify-center shrink-0 ${
                                     isCompleted
                                       ? 'bg-emerald-500 text-white'
-                                      : 'bg-amber-400 text-[var(--text-dark)]'
+                                      : 'bg-amber-400 text-[#111111]'
                                   }`}
                                 >
                                   {isCompleted ? <Check className="w-5 h-5" /> : <HelpCircle className="w-4 h-4" />}
                                 </div>
                                 <div>
-                                  <h4 className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-neutral-100">
+                                  <h4 className="card-title-fredoka text-sm text-[#111111] dark:text-neutral-100">
                                     🧪 Interactive Quiz — {quiz.title}
                                   </h4>
-                                  <span className="text-[11px] font-semibold text-[var(--text-body)]">
+                                  <span className="text-[11px] font-semibold text-[#434343]">
                                     Total Marks: {quiz.total_marks} marks
                                   </span>
                                 </div>
@@ -1501,7 +1501,7 @@ function ChannelDetailContent() {
                                   </Badge>
                                 )
                               ) : (
-                                <Badge variant="outline" className="flex items-center gap-1 text-xs text-[var(--text-body)]">
+                                <Badge variant="outline" className="flex items-center gap-1 text-xs text-[#434343]">
                                   <Lock className="w-3 h-3" />
                                   🔒 Locked
                                 </Badge>
@@ -1518,24 +1518,24 @@ function ChannelDetailContent() {
                             <div
                               key={hw.id}
                               onClick={() => handleInteractiveContentClick('homework', hw.id, unit.id)}
-                              className="flex items-center justify-between p-3.5 rounded-xl border border-[var(--border-soft)] bg-white dark:bg-blue-950/10 hover:border-[var(--primary)] hover:shadow-sm transition-all cursor-pointer"
+                              className="flex items-center justify-between p-3.5 rounded-xl border border-[#525866] bg-white dark:bg-blue-950/10 hover:border-[#7C5AC7] hover:shadow-sm transition-all cursor-pointer"
                             >
                               <div className="flex items-center gap-3">
                                 <div
-                                  className={`w-9 h-9 rounded-lg border border-[var(--border-soft)] flex items-center justify-center shrink-0 ${
+                                  className={`w-9 h-9 rounded-lg border border-[#E2E5EB] flex items-center justify-center shrink-0 ${
                                     isCompleted
                                       ? 'bg-emerald-500 text-white'
-                                      : 'bg-[image:var(--grad-button)] text-white'
+                                      : 'bg-[#111111] text-white'
                                   }`}
                                 >
                                   {isCompleted ? <Check className="w-5 h-5" /> : <FileText className="w-4 h-4" />}
                                 </div>
                                 <div>
-                                  <h4 className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-neutral-100">
+                                  <h4 className="card-title-fredoka text-sm text-[#111111] dark:text-neutral-100">
                                     📝 Homework Assignment — {hw.title}
                                   </h4>
                                   {hw.due_date && (
-                                    <span className="text-[11px] font-semibold text-[var(--text-body)]">
+                                    <span className="text-[11px] font-semibold text-[#434343]">
                                       Due by: {hw.due_date}
                                     </span>
                                   )}
@@ -1547,12 +1547,12 @@ function ChannelDetailContent() {
                                     ✓ Completed
                                   </Badge>
                                 ) : (
-                                  <Badge variant="outline" className="text-xs text-[var(--primary)]">
+                                  <Badge variant="outline" className="text-xs text-[#6B45B8]">
                                     Open Task
                                   </Badge>
                                 )
                               ) : (
-                                <Badge variant="outline" className="flex items-center gap-1 text-xs text-[var(--text-body)]">
+                                <Badge variant="outline" className="flex items-center gap-1 text-xs text-[#434343]">
                                   <Lock className="w-3 h-3" />
                                   🔒 Locked
                                 </Badge>
@@ -1568,7 +1568,7 @@ function ChannelDetailContent() {
 
               {/* Merge / Fade Bottom Overlay with Expand Button */}
               {!isContentExpanded && filteredUnits.length > 1 ? (
-                <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[var(--page-bg)] dark:from-[var(--bg-deep)] via-[var(--page-bg)]/90 dark:via-[var(--bg-deep)]/90 to-transparent flex items-end justify-center pb-4 pointer-events-auto">
+                <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#EDEEF0] dark:from-neutral-950 via-[#EDEEF0]/90 dark:via-neutral-950/90 to-transparent flex items-end justify-center pb-4 pointer-events-auto">
                   <Button
                     variant="outline"
                     size="md"
@@ -1585,7 +1585,7 @@ function ChannelDetailContent() {
                     variant="ghost"
                     size="sm"
                     onClick={() => setIsContentExpanded(false)}
-                    className="text-xs text-[var(--text-body)] hover:text-[var(--text-dark)] dark:hover:text-white"
+                    className="text-xs text-[#434343] hover:text-[#111111] dark:hover:text-white"
                   >
                     <ChevronUp className="w-4 h-4 mr-1.5" />
                     Collapse Units
@@ -1595,7 +1595,7 @@ function ChannelDetailContent() {
             </div>
           ) : (
             <Card variant="secondary" className="p-12 text-center">
-              <p className="text-xs font-bold text-[var(--text-body)]">
+              <p className="text-xs font-bold text-[#434343]">
                 Teacher has not published units for this subject yet.
               </p>
             </Card>
@@ -1608,14 +1608,14 @@ function ChannelDetailContent() {
         <section className="p-6 neo-container space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[var(--card-tint-1)] dark:bg-[#3B1590] border border-[var(--border-soft)] text-[var(--text-dark)] dark:text-[var(--primary-light)] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-[#EEE8FF] dark:bg-primary-950/80 border-2 border-[#111111] text-[#111111] dark:text-primary-300 flex items-center justify-center">
                 <MessageSquare className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="card-title-fredoka text-lg sm:text-xl text-[var(--text-dark)] dark:text-white">
+                <h3 className="card-title-fredoka text-lg sm:text-xl text-[#111111] dark:text-white">
                   From Teacher
                 </h3>
-                <p className="font-subheading text-xs font-medium text-[var(--text-body)] dark:text-neutral-400">
+                <p className="font-subheading text-xs font-medium text-[#475569] dark:text-neutral-400">
                   Direct activities, concept instructions, and tasks assigned to you.
                 </p>
               </div>
@@ -1627,12 +1627,12 @@ function ChannelDetailContent() {
           </div>
 
           {teacherMessages.length === 0 ? (
-            <div className="p-8 rounded-2xl text-center bg-white dark:bg-neutral-950/40 border border-dashed border-[var(--border-soft)] dark:border-neutral-800 space-y-1">
-              <Clock className="w-6 h-6 text-[var(--text-dark)] mx-auto mb-1" />
-              <p className="card-title-fredoka text-xs text-[var(--text-dark)] dark:text-neutral-300">
+            <div className="p-8 rounded-2xl text-center bg-white dark:bg-neutral-950/40 border border-dashed border-[#525866] dark:border-neutral-800 space-y-1">
+              <Clock className="w-6 h-6 text-[#111111] mx-auto mb-1" />
+              <p className="card-title-fredoka text-xs text-[#111111] dark:text-neutral-300">
                 No active teacher instructions at the moment
               </p>
-              <p className="text-[11px] font-medium text-[var(--text-body)]">
+              <p className="text-[11px] font-medium text-[#434343]">
                 Activities sent by {channel.name} will appear here for you to review and mark as completed.
               </p>
             </div>
@@ -1644,34 +1644,34 @@ function ChannelDetailContent() {
                 return (
                   <div
                     key={msg.id}
-                    className={`p-4 rounded-xl border border-[var(--border-soft)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                    className={`p-4 rounded-xl border-2 border-[#111111] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                       isDone
                         ? 'bg-white dark:bg-emerald-950/10'
-                        : 'bg-white dark:bg-[#2A1068]'
+                        : 'bg-white dark:bg-primary-950/10'
                     }`}
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <h4 className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-white">
+                        <h4 className="card-title-fredoka text-sm text-[#111111] dark:text-white">
                           {msg.title}
                         </h4>
-                        <span className="text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-lg bg-[var(--card-tint-1)] border border-[var(--border-soft)] dark:bg-neutral-800 text-[var(--text-dark)] dark:text-neutral-300">
+                        <span className="text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-lg bg-[#EEE8FF] border border-[#111111] dark:bg-neutral-800 text-[#111111] dark:text-neutral-300">
                           {msg.action_type || 'Instruction'}
                         </span>
                       </div>
-                      <p className="text-xs font-medium text-[var(--text-body)] dark:text-neutral-400 leading-relaxed">
+                      <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 leading-relaxed">
                         {msg.content}
                       </p>
                     </div>
 
                     <div className="shrink-0 self-end sm:self-center">
                       {msg.action_type === 'message' ? (
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-800 text-[var(--text-dark)] dark:text-neutral-300 text-xs font-bold border border-[var(--border-soft)] dark:border-neutral-700">
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-800 text-[#111111] dark:text-neutral-300 text-xs font-bold border-2 border-[#111111] dark:border-neutral-700">
                           <MessageSquare className="w-4 h-4" />
                           Message
                         </div>
                       ) : isDone ? (
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 text-xs font-extrabold border border-[var(--border-soft)] dark:border-emerald-800">
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 text-xs font-extrabold border-2 border-[#111111] dark:border-emerald-800">
                           <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                           ✓ Task Done
                         </div>
@@ -1698,7 +1698,7 @@ function ChannelDetailContent() {
         {/* REVIEWS SECTION */}
         {/* ======================================================================= */}
         <section className="space-y-4">
-          <h2 className="section-heading-fredoka text-xl sm:text-2xl text-[var(--text-dark)] dark:text-white">
+          <h2 className="section-heading-fredoka text-xl sm:text-2xl text-[#111111] dark:text-white">
             Student <span className="funky">Reviews</span> ({reviews.length})
           </h2>
           {reviews.length > 0 ? (
@@ -1706,7 +1706,7 @@ function ChannelDetailContent() {
               {reviews.map((rev) => (
                 <Card key={rev.id} variant="secondary" className="p-5 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-white">
+                    <span className="card-title-fredoka text-sm text-[#111111] dark:text-white">
                       {rev.student_name || 'Enrolled Student'}
                     </span>
                     <div className="flex items-center gap-1 text-amber-600 font-extrabold text-xs">
@@ -1714,7 +1714,7 @@ function ChannelDetailContent() {
                       <span>{rev.rating.toFixed(1)}</span>
                     </div>
                   </div>
-                  <p className="text-xs font-medium text-[var(--text-body)] dark:text-neutral-400 leading-relaxed">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 leading-relaxed">
                     &ldquo;{rev.review_text}&rdquo;
                   </p>
                 </Card>
@@ -1722,7 +1722,7 @@ function ChannelDetailContent() {
             </div>
           ) : (
             <Card variant="secondary" className="p-6 text-center">
-              <p className="text-xs font-medium text-[var(--text-body)] dark:text-neutral-400">
+              <p className="text-xs font-medium text-[#434343] dark:text-neutral-400">
                 Reviews will appear here once students start learning.
               </p>
             </Card>
@@ -1737,19 +1737,19 @@ function ChannelDetailContent() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
           <div className="neo-container w-full max-w-xl flex flex-col overflow-hidden">
             {/* Header */}
-            <div className="px-6 py-5 rounded-t-[17px] border-b border-[var(--border-soft)] dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between">
+            <div className="px-6 py-5 rounded-t-[17px] border-b border-[#E2E5EB] dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between">
               <div>
                 <Badge variant="primary" className="text-[10px] uppercase font-bold tracking-wider mb-1">
                   Subscription / Package Options
                 </Badge>
-                <h3 className="card-title-fredoka text-xl text-[var(--text-dark)] dark:text-white">
+                <h3 className="card-title-fredoka text-xl text-[#111111] dark:text-white">
                   Unlock {channel.name}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsPackageModalOpen(false)}
-                className="p-1.5 rounded-xl border border-[var(--border-soft)] bg-white text-[var(--text-dark)] hover:bg-[var(--card-tint-1)] dark:hover:text-neutral-200 cursor-pointer"
+                className="p-1.5 rounded-xl border border-[#D5D9E2] bg-white text-[#111111] hover:bg-[#EEE8FF] dark:hover:text-neutral-200 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1764,17 +1764,17 @@ function ChannelDetailContent() {
                 </div>
               )}
 
-              <p className="text-xs font-medium text-[var(--text-body)] dark:text-neutral-400">
+              <p className="text-xs font-medium text-[#434343] dark:text-neutral-400">
                 Select your preferred learning plan. Choose full channel access, class-specific curriculum, or targeted subject mastery.
               </p>
 
               {/* Duration Selector Tabs with dynamic plan duration */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-[11px] ui-eyebrow text-[var(--text-dark)] uppercase tracking-wider block">
-                    Access Duration: <span className="text-[var(--primary)] dark:text-[var(--primary-light)] font-black">{selectedDuration === '1_month' ? '1 Month' : selectedDuration === '6_months' ? '6 Months' : '1 Year'}</span>
+                  <label className="text-[11px] ui-eyebrow text-[#111111] uppercase tracking-wider block">
+                    Access Duration: <span className="text-[#6B45B8] dark:text-primary-400 font-black">{selectedDuration === '1_month' ? '1 Month' : selectedDuration === '6_months' ? '6 Months' : '1 Year'}</span>
                   </label>
-                  <span className="text-[10px] text-[var(--text-body)] font-semibold">Calendar-based cycle</span>
+                  <span className="text-[10px] text-[#434343] font-semibold">Calendar-based cycle</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {(['1_month', '6_months', '12_months'] as SubscriptionDuration[]).map((dur) => (
@@ -1784,8 +1784,8 @@ function ChannelDetailContent() {
                       onClick={() => setSelectedDuration(dur)}
                       className={`py-2 px-3 rounded-xl border text-xs font-extrabold transition-all cursor-pointer ${
                         selectedDuration === dur
-                          ? 'bg-[image:var(--grad-button)] border-transparent text-white shadow-[0_6px_16px_-4px_var(--glow)]'
-                          : 'bg-white border-[var(--border-soft)] dark:bg-neutral-900 text-[var(--text-dark)] dark:text-neutral-300 hover:bg-[var(--input-bg)]'
+                          ? 'bg-[#111111] border-[#111111] text-white shadow-xs'
+                          : 'bg-white border-[#D5D9E2] dark:bg-neutral-900 text-[#111111] dark:text-neutral-300 hover:bg-[#FAF8FF]'
                       }`}
                     >
                       {dur === '1_month' ? '1 Month' : dur === '6_months' ? '6 Months' : '1 Year'}
@@ -1800,16 +1800,16 @@ function ChannelDetailContent() {
                   onClick={() => setSelectedScope('channel')}
                   className={`p-4 rounded-xl border transition-all cursor-pointer ${
                     selectedScope === 'channel'
-                      ? 'border-[var(--primary)] bg-[var(--card-tint-1)]/50 dark:bg-[#3B1590]/40 shadow-xs'
-                      : 'border-[var(--border-soft)] bg-white hover:bg-[var(--input-bg)]'
+                      ? 'border-[#8060CE] bg-[#FAF8FF] dark:bg-primary-950/30 shadow-xs'
+                      : 'border-[#525866] bg-white hover:bg-[#FAF8FF]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div
-                        className={`w-4 h-4 rounded-full border border-[var(--primary)] flex items-center justify-center ${
+                        className={`w-4 h-4 rounded-full border border-[#8060CE] flex items-center justify-center ${
                           selectedScope === 'channel'
-                            ? 'bg-[var(--primary)]'
+                            ? 'bg-[#9677D9]'
                             : 'bg-white'
                         }`}
                       >
@@ -1817,11 +1817,11 @@ function ChannelDetailContent() {
                           <div className="w-1.5 h-1.5 rounded-full bg-white" />
                         )}
                       </div>
-                      <span className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-white">
+                      <span className="card-title-fredoka text-sm text-[#111111] dark:text-white">
                         Entire Channel Subscription
                       </span>
                     </div>
-                    <span className="kpi-number text-base text-[var(--primary)] dark:text-[var(--primary-light)]">
+                    <span className="kpi-number text-base text-[#6B45B8] dark:text-primary-400">
                       ₹{(() => {
                         const p = monetizationPricing?.channelPricing;
                         if (!p) return '1,199';
@@ -1841,7 +1841,7 @@ function ChannelDetailContent() {
                       })()}
                     </span>
                   </div>
-                  <p className="text-xs font-medium text-[var(--text-body)] dark:text-neutral-400 mt-1 pl-6">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-1 pl-6">
                     Full access to all current and upcoming subjects, units, videos, and materials in this channel (includes 20% platform fee).
                   </p>
                 </div>
@@ -1851,16 +1851,16 @@ function ChannelDetailContent() {
                   onClick={() => setSelectedScope('subject')}
                   className={`p-4 rounded-xl border transition-all cursor-pointer ${
                     selectedScope === 'subject'
-                      ? 'border-[var(--primary)] bg-[var(--card-tint-1)]/50 dark:bg-[#3B1590]/40 shadow-xs'
-                      : 'border-[var(--border-soft)] bg-white hover:bg-[var(--input-bg)]'
+                      ? 'border-[#8060CE] bg-[#FAF8FF] dark:bg-primary-950/30 shadow-xs'
+                      : 'border-[#525866] bg-white hover:bg-[#FAF8FF]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div
-                        className={`w-4 h-4 rounded-full border border-[var(--primary)] flex items-center justify-center ${
+                        className={`w-4 h-4 rounded-full border border-[#8060CE] flex items-center justify-center ${
                           selectedScope === 'subject'
-                            ? 'bg-[var(--primary)]'
+                            ? 'bg-[#9677D9]'
                             : 'bg-white'
                         }`}
                       >
@@ -1868,11 +1868,11 @@ function ChannelDetailContent() {
                           <div className="w-1.5 h-1.5 rounded-full bg-white" />
                         )}
                       </div>
-                      <span className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-white">
+                      <span className="card-title-fredoka text-sm text-[#111111] dark:text-white">
                         Subject Subscription
                       </span>
                     </div>
-                    <span className="kpi-number text-base text-[var(--primary)] dark:text-[var(--primary-light)]">
+                    <span className="kpi-number text-base text-[#6B45B8] dark:text-primary-400">
                       ₹{(() => {
                         const match = monetizationPricing?.subjectPricing?.find((s) => s.subject_name === selectedSubject);
                         if (!match) return '599';
@@ -1892,14 +1892,14 @@ function ChannelDetailContent() {
                       })()}
                     </span>
                   </div>
-                  <p className="text-xs font-medium text-[var(--text-body)] dark:text-neutral-400 mt-1 pl-6">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-1 pl-6">
                     Targeted access to all units and lessons for a specific subject only.
                   </p>
 
                   {/* Subject selector when subject scope chosen */}
                   {selectedScope === 'subject' && monetizationPricing?.subjectPricing && monetizationPricing.subjectPricing.length > 0 && (
                     <div className="mt-3 pl-6" onClick={(e) => e.stopPropagation()}>
-                      <label className="text-[10px] ui-eyebrow text-[var(--text-dark)] uppercase tracking-wider block mb-1">
+                      <label className="text-[10px] ui-eyebrow text-[#111111] uppercase tracking-wider block mb-1">
                         Select Subject:
                       </label>
                       <select
@@ -1927,20 +1927,20 @@ function ChannelDetailContent() {
               )}
 
               {/* Razorpay Trust Badge */}
-              <div className="p-3 rounded-xl bg-white border border-[var(--border-soft)] dark:bg-neutral-800 text-[11px] text-[var(--text-dark)] dark:text-neutral-300 flex items-center justify-between gap-2">
+              <div className="p-3 rounded-xl bg-white border border-[#525866] dark:bg-neutral-800 text-[11px] text-[#111111] dark:text-neutral-300 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
                   <span className="font-bold">Secured by Razorpay • 256-bit SSL</span>
                 </div>
-                <span className="text-[10px] uppercase font-black tracking-wider px-1.5 py-0.5 rounded-md bg-[var(--card-tint-1)] border border-[var(--border-soft)] dark:bg-neutral-700 text-[var(--text-dark)] dark:text-neutral-300">
+                <span className="text-[10px] uppercase font-black tracking-wider px-1.5 py-0.5 rounded-md bg-[#EEE8FF] border border-[#DCD6EB] dark:bg-neutral-700 text-[#111111] dark:text-neutral-300">
                   Instant Activation
                 </span>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-4 rounded-b-[17px] border-t border-[var(--border-soft)] dark:border-neutral-800 bg-white dark:bg-neutral-950/30 flex items-center justify-between gap-3">
-              <span className="kpi-number text-xs text-[var(--text-dark)] dark:text-neutral-300">
+            <div className="px-6 py-4 rounded-b-[17px] border-t border-[#E2E5EB] dark:border-neutral-800 bg-white dark:bg-neutral-950/30 flex items-center justify-between gap-3">
+              <span className="kpi-number text-xs text-[#111111] dark:text-neutral-300">
                 Total: ₹{(currentPlanPricePaise / 100).toLocaleString('en-IN')}
               </span>
               <div className="flex items-center gap-2">
@@ -1981,7 +1981,7 @@ export default function ChannelDetailPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center dashboard-background">
-        <div className="w-12 h-12 rounded-full border-4 border-[var(--border-soft)] border-t-[var(--primary)] animate-spin" />
+        <div className="w-12 h-12 rounded-full border-4 border-[#9677D9] border-t-[#111111] animate-spin" />
       </div>
     }>
       <ChannelDetailContent />

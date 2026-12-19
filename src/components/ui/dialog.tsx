@@ -73,21 +73,21 @@ export function Dialog({
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden">
         <div
-          className="fixed inset-0 bg-[#1B0A45]/60 backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 bg-neutral-950/60 backdrop-blur-sm transition-opacity"
           onClick={handleClose}
         />
         <div
-          className={`relative w-full ${maxWidths[maxWidth]} max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col neo-container overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200`}
+          className={`relative w-full ${maxWidths[maxWidth]} max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col neo-container overflow-hidden dark:bg-neutral-900 dark:border-neutral-700 z-10 animate-in fade-in zoom-in-95 duration-200`}
           role="dialog"
           aria-modal="true"
         >
-          <div className="shrink-0 flex items-start justify-between gap-4 px-6 py-4 sm:px-6 sm:py-5 rounded-t-[17px] border-b border-[var(--border-soft)] bg-[var(--card-bg)] z-10">
+          <div className="shrink-0 flex items-start justify-between gap-4 px-6 py-4 sm:px-6 sm:py-5 rounded-t-[17px] border-b border-[#E2E5EB] dark:border-neutral-700 bg-white dark:bg-neutral-900 z-10">
             <div>
-              <h3 className="card-title-fredoka text-lg sm:text-xl text-[var(--text-dark)] leading-tight tracking-tight">
+              <h3 className="card-title-fredoka text-lg sm:text-xl text-[#111111] dark:text-white leading-tight tracking-tight">
                 {title}
               </h3>
               {description && (
-                <p className="page-body text-xs mt-1 leading-normal">
+                <p className="page-body text-xs dark:text-neutral-300 mt-1 leading-normal">
                   {description}
                 </p>
               )}
@@ -95,7 +95,7 @@ export function Dialog({
             <button
               type="button"
               onClick={handleClose}
-              className="shrink-0 rounded-xl border border-[var(--border-soft)] bg-[var(--card-bg)] hover:bg-[rgba(124,58,237,0.08)] hover:border-[var(--primary-light)] p-1.5 text-[var(--text-dark)] shadow-xs hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="shrink-0 rounded-xl border border-[#525866] bg-white hover:bg-[#F8F6FF] hover:border-[#7C5AC7] p-1.5 text-[#111111] shadow-xs hover:-translate-y-0.5 transition-all cursor-pointer"
               aria-label="Close dialog"
             >
               <X className="w-4 h-4 stroke-[2.5]" />
@@ -115,7 +115,7 @@ export function Dialog({
     <DialogContext.Provider value={{ open: isCurrentlyOpen, onClose: handleClose }}>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden">
         <div
-          className="fixed inset-0 bg-[#1B0A45]/60 backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 bg-neutral-950/60 backdrop-blur-sm transition-opacity"
           onClick={handleClose}
         />
         {children}
@@ -134,7 +134,7 @@ export function DialogContent({
   const ctx = useContext(DialogContext);
   return (
     <div
-      className={`relative w-full max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col neo-container overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200 ${className}`}
+      className={`relative w-full max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col neo-container overflow-hidden dark:bg-neutral-900 dark:border-neutral-700 z-10 animate-in fade-in zoom-in-95 duration-200 ${className}`}
       role="dialog"
       aria-modal="true"
     >
@@ -142,7 +142,7 @@ export function DialogContent({
         <button
           type="button"
           onClick={ctx.onClose}
-          className="absolute top-4 right-4 z-20 rounded-xl border border-[var(--border-soft)] bg-[var(--card-bg)] hover:bg-[rgba(124,58,237,0.08)] hover:border-[var(--primary-light)] p-1.5 text-[var(--text-dark)] shadow-xs hover:-translate-y-0.5 transition-all cursor-pointer"
+          className="absolute top-4 right-4 z-20 rounded-xl border border-[#525866] bg-white hover:bg-[#F8F6FF] hover:border-[#7C5AC7] p-1.5 text-[#111111] shadow-xs hover:-translate-y-0.5 transition-all cursor-pointer"
           aria-label="Close dialog"
         >
           <X className="w-4 h-4 stroke-[2.5]" />
@@ -161,7 +161,7 @@ export function DialogHeader({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`shrink-0 rounded-t-[17px] border-b border-[var(--border-soft)] z-10 ${className}`}>
+    <div className={`shrink-0 rounded-t-[17px] border-b border-[#E2E5EB] dark:border-neutral-700 z-10 ${className}`}>
       <div className="pr-10">{children}</div>
     </div>
   );
@@ -175,7 +175,7 @@ export function DialogTitle({
   children: React.ReactNode;
 }) {
   return (
-    <h3 className={`card-title-fredoka text-lg sm:text-xl text-[var(--text-dark)] leading-tight tracking-tight ${className}`}>
+    <h3 className={`card-title-fredoka text-lg sm:text-xl text-[#111111] dark:text-white leading-tight tracking-tight ${className}`}>
       {children}
     </h3>
   );
@@ -189,7 +189,7 @@ export function DialogDescription({
   children: React.ReactNode;
 }) {
   return (
-    <p className={`page-body text-xs mt-1 ${className}`}>
+    <p className={`page-body text-xs dark:text-neutral-300 mt-1 ${className}`}>
       {children}
     </p>
   );
@@ -203,7 +203,7 @@ export function DialogFooter({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`shrink-0 rounded-b-[17px] border-t border-[var(--border-soft)] ${className}`}>
+    <div className={`shrink-0 rounded-b-[17px] border-t border-[#E2E5EB] dark:border-neutral-700 ${className}`}>
       {children}
     </div>
   );

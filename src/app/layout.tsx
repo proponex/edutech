@@ -109,7 +109,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased min-h-screen bg-[var(--page-bg)] text-[var(--text-dark)] selection:bg-[#F3E8FF] selection:text-[#6D28D9]">
+      <body className="antialiased min-h-screen bg-[var(--background)] text-[var(--foreground)] selection:bg-primary-200 selection:text-primary-950">
         {children}
         <AuthModal />
       </body>

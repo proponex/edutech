@@ -166,7 +166,7 @@ export function ClassSelectorSection() {
   return (
     <section
       id="programs"
-      className="py-16 bg-[var(--card-bg)] dark:bg-[var(--bg-deep)] border-t border-[var(--border-soft)] transition-colors"
+      className="py-16 bg-white dark:bg-neutral-900 border-t border-[#EDE8F6] dark:border-white/10 transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Heading */}
@@ -174,10 +174,10 @@ export function ClassSelectorSection() {
           <Badge variant="secondary" className="mx-auto">
             Academic Curriculum
           </Badge>
-          <h2 className="text-[var(--text-dark)] dark:text-white">
-            Select Your Grade <span className="funky heading-accent-grad">Level</span>
+          <h2 className="text-[#111111] dark:text-white">
+            Select Your Grade <span className="funky">Level</span>
           </h2>
-          <p className="landing-subheading dark:text-white/75">
+          <p className="landing-subheading dark:text-neutral-300">
             Explore active disciplines, syllabus units, and learning roadmaps tailored for your class.
           </p>
         </div>
@@ -189,11 +189,11 @@ export function ClassSelectorSection() {
               Array.from({ length: 13 }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-11 rounded-xl bg-[var(--input-bg)] dark:bg-[#2A1068] border border-[var(--border-soft)] animate-pulse"
+                  className="h-11 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-[#EAE5F3] animate-pulse"
                 />
               ))
             ) : classes.length === 0 ? (
-              <p className="text-sm text-[var(--text-body)] dark:text-white/75 text-center py-4 col-span-full font-medium">
+              <p className="text-sm text-neutral-600 text-center py-4 col-span-full font-medium">
                 No active classes configured. Admin can activate classes in the Admin Portal.
               </p>
             ) : (
@@ -204,10 +204,10 @@ export function ClassSelectorSection() {
                     key={cls.id}
                     type="button"
                     onClick={() => handleClassClick(cls)}
-                    className={`py-2.5 px-1 sm:px-2 rounded-xl border text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1 text-center truncate ${
+                    className={`py-2.5 px-1 sm:px-2 rounded-xl border border-[#EAE5F3] text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1 text-center truncate ${
                       isSelected
-                        ? 'bg-[image:var(--grad-button)] text-white border-transparent shadow-[0_6px_16px_-4px_var(--glow)]'
-                        : 'bg-[var(--input-bg)] dark:bg-[#2A1068] text-[var(--text-dark)] dark:text-white/85 border-[var(--border-soft)] hover:bg-[var(--card-tint-1)] dark:hover:bg-[#3B1590]'
+                        ? 'bg-[#A394C5] text-[#111111] shadow-sm'
+                        : 'bg-[#F3F4F6] dark:bg-neutral-950 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] dark:border-white/10'
                     }`}
                     title={cls.name}
                   >
@@ -225,15 +225,15 @@ export function ClassSelectorSection() {
 
         {/* DYNAMIC PROGRAMS / SUBJECTS SECTION */}
         <div className="pt-4 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-soft)] pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#EDE8F6] dark:border-white/10 pb-6">
             <div>
-              <span className="landing-eyebrow text-xs uppercase tracking-wider text-[var(--primary)] dark:text-[var(--primary-light)]">
+              <span className="landing-eyebrow text-xs uppercase tracking-wider text-primary-700 dark:text-primary-400">
                 Grade Subjects & Catalog
               </span>
-              <h3 className="landing-card-title text-[var(--text-dark)] dark:text-white mt-1">
+              <h3 className="landing-card-title text-[#111111] dark:text-white mt-1">
                 {selectedClass ? `${selectedClass.name} Programs` : 'Class Programs'}
               </h3>
-              <p className="landing-body dark:text-white/75 mt-1">
+              <p className="landing-body dark:text-neutral-300 mt-1">
                 Curriculum subjects and syllabus units calibrated for{' '}
                 {selectedClass ? selectedClass.name : 'your grade'}.
               </p>
@@ -256,20 +256,20 @@ export function ClassSelectorSection() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="h-56 rounded-2xl bg-[var(--card-bg)] dark:bg-[#2A1068] border border-[var(--border-soft)] p-6 animate-pulse"
+                  className="h-56 rounded-2xl bg-white dark:bg-neutral-900 border border-[#EAE5F3] p-6 animate-pulse"
                 />
               ))}
             </div>
           ) : subjects.length === 0 ? (
             /* Empty State */
-            <div className="neo-container text-center py-14 px-6 bg-[var(--card-bg)] dark:bg-[#2A1068] max-w-2xl mx-auto space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[var(--card-tint-1)] dark:bg-[#3B1590] border border-[var(--border-soft)] shadow-sm flex items-center justify-center text-[var(--primary)] dark:text-[var(--primary-light)] mx-auto">
+            <div className="neo-container text-center py-14 px-6 bg-white dark:bg-neutral-950/60 max-w-2xl mx-auto space-y-4">
+              <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] dark:bg-neutral-800 border border-[#EAE5F3] shadow-sm flex items-center justify-center text-[#111111] dark:text-neutral-300 mx-auto">
                 <BookOpen className="w-6 h-6" />
               </div>
-              <h4 className="landing-card-title text-[var(--text-dark)] dark:text-white">
+              <h4 className="landing-card-title text-[#111111] dark:text-white">
                 No subjects currently listed for {selectedClass?.name}
               </h4>
-              <p className="landing-body dark:text-white/75 max-w-md mx-auto">
+              <p className="landing-body dark:text-neutral-300 max-w-md mx-auto">
                 The academic catalog for {selectedClass?.name} is being calibrated for the upcoming session.
                 Sign up today to receive notifications when curriculum modules are published.
               </p>
@@ -289,7 +289,7 @@ export function ClassSelectorSection() {
                   <CardContent className="p-6 sm:p-7 space-y-5">
                     {/* Header */}
                     <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-xl bg-[var(--card-tint-1)] dark:bg-[#3B1590] border border-[var(--border-soft)] shadow-sm flex items-center justify-center text-[var(--primary)] dark:text-[var(--primary-light)] group-hover:scale-105 transition-transform">
+                      <div className="w-10 h-10 rounded-xl bg-[#EEE8FF] dark:bg-primary-950/80 border border-[#EAE5F3] dark:border-primary-700 shadow-sm flex items-center justify-center text-[#111111] dark:text-primary-300 group-hover:scale-105 transition-transform">
                         <BookOpen className="w-5 h-5" />
                       </div>
                       <Badge variant="secondary" className="text-xs">
@@ -299,25 +299,25 @@ export function ClassSelectorSection() {
 
                     {/* Subject Title & Description */}
                     <div>
-                      <h4 className="landing-card-title text-[var(--text-dark)] dark:text-white">
+                      <h4 className="landing-card-title text-[#111111] dark:text-white">
                         {subj.name}
                       </h4>
-                      <p className="landing-body dark:text-white/75 mt-2 line-clamp-3">
+                      <p className="landing-body dark:text-neutral-300 mt-2 line-clamp-3">
                         {subj.description ||
                           `Comprehensive syllabus and tuition track for ${subj.name} in ${selectedClass?.name}.`}
                       </p>
                     </div>
 
                     {/* Units Badge & Preview */}
-                    <div className="pt-3 border-t border-[var(--border-soft)] space-y-2">
+                    <div className="pt-3 border-t border-[#EDE8F6] dark:border-white/10 space-y-2">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="flex items-center gap-1.5 font-bold text-[var(--text-dark)] dark:text-white">
-                          <Layers className="w-3.5 h-3.5 text-[var(--primary)]" />
+                        <span className="flex items-center gap-1.5 font-bold text-[#111111] dark:text-neutral-200">
+                          <Layers className="w-3.5 h-3.5 text-primary-600" />
                           {subj.units_count && subj.units_count > 0
                             ? `${subj.units_count} Syllabus Units`
                             : 'Standard Syllabus'}
                         </span>
-                        <span className="text-[11px] text-[var(--success)] font-extrabold uppercase tracking-wider flex items-center gap-1">
+                        <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-extrabold uppercase tracking-wider flex items-center gap-1">
                           <Check className="w-3 h-3" />
                           Active
                         </span>
@@ -328,14 +328,14 @@ export function ClassSelectorSection() {
                           {subj.syllabus_units.slice(0, 3).map((u) => (
                             <li
                               key={u.id}
-                              className="text-xs text-[var(--text-body)] dark:text-white/75 flex items-center gap-1.5 truncate font-medium"
+                              className="text-xs text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5 truncate font-medium"
                             >
-                              <span className="w-1.5 h-1.5 bg-[var(--primary)] dark:bg-[var(--primary-light)] shrink-0" />
+                              <span className="w-1.5 h-1.5 bg-[#111111] dark:bg-primary-400 shrink-0" />
                               <span className="truncate">{u.title}</span>
                             </li>
                           ))}
                           {subj.syllabus_units.length > 3 && (
-                            <li className="text-[11px] text-[var(--primary)] font-bold">
+                            <li className="text-[11px] text-neutral-500 font-bold">
                               + {subj.syllabus_units.length - 3} more units
                             </li>
                           )}

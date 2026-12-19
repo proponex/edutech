@@ -50,13 +50,13 @@ function formatDate(): string {
 // ─── Loading Skeleton ─────────────────────────────────────────────────────────
 function DashboardSkeleton() {
   return (
-    <div className="min-h-screen flex flex-col dashboard-background text-[var(--text-dark)] dark:text-white">
+    <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100">
       <Header />
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
         {/* Greeting skeleton */}
         <div className="space-y-2">
-          <div className="h-8 w-72 bg-white rounded-xl border border-[var(--border-soft)] animate-pulse" />
-          <div className="h-4 w-48 bg-white rounded-xl border border-[var(--border-soft)] animate-pulse" />
+          <div className="h-8 w-72 bg-white rounded-xl border-2 border-[#111111] animate-pulse" />
+          <div className="h-4 w-48 bg-white rounded-xl border-2 border-[#111111] animate-pulse" />
         </div>
         {/* Stats skeleton */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -65,7 +65,7 @@ function DashboardSkeleton() {
           ))}
         </div>
         {/* Channel cards skeleton */}
-        <div className="h-6 w-40 bg-white rounded-xl border border-[var(--border-soft)] animate-pulse" />
+        <div className="h-6 w-40 bg-white rounded-xl border-2 border-[#111111] animate-pulse" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {[1, 2, 3].map((i) => (
             <div key={i} className="h-64 neo-card-secondary animate-pulse" />
@@ -219,7 +219,7 @@ function TeacherDashboardContent() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col dashboard-background text-[var(--text-dark)] dark:text-white transition-colors">
+    <div className="min-h-screen flex flex-col dashboard-background text-[#111111] dark:text-neutral-100 transition-colors">
       <Header />
 
       {/* MAIN CONTENT AREA */}
@@ -232,19 +232,19 @@ function TeacherDashboardContent() {
           <div className="space-y-6 sm:space-y-8">
 
             {/* ── Welcome Greeting ────────────────────────────────────────────── */}
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-4 border-b border-[var(--border-soft)] dark:border-white/10">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-4 border-b border-[#E2E5EB] dark:border-neutral-800">
               <div>
-                <p className="ui-eyebrow text-xs uppercase tracking-widest text-[var(--primary)] dark:text-[var(--primary-light)] mb-1">
+                <p className="ui-eyebrow text-xs uppercase tracking-widest text-[#6B45B8] dark:text-primary-400 mb-1">
                   {formatDate()}
                 </p>
-                <h1 className="page-title-lilita text-3xl sm:text-4xl text-[var(--text-dark)] dark:text-white">
+                <h1 className="page-title-lilita text-3xl sm:text-4xl text-[#111111] dark:text-white">
                   {getGreeting()},{' '}
-                  <span className="text-[var(--primary)] dark:text-[var(--primary-light)]">
+                  <span className="text-[#6B45B8] dark:text-primary-400">
                     {profile?.name ?? profile?.full_name ?? profile?.username ?? 'Teacher'}
                   </span>
                   !
                 </h1>
-                <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)] dark:text-neutral-400 mt-1">
+                <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569] dark:text-neutral-400 mt-1">
                   Real-time curriculum delivery and enrolled subscriber summary.
                 </p>
               </div>
@@ -256,16 +256,16 @@ function TeacherDashboardContent() {
               {/* Card 1: Total Content */}
               <Card variant="secondary" className="relative p-5 sm:p-6 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="ui-eyebrow text-xs uppercase tracking-wider text-[var(--text-body)] dark:text-neutral-400">
+                  <span className="ui-eyebrow text-xs uppercase tracking-wider text-[#434343] dark:text-neutral-400">
                     Total Content
                   </span>
-                  <div className="w-10 h-10 bg-[image:var(--grad-pill)] rounded-xl border border-white/25 flex items-center justify-center shrink-0 shadow-[0_6px_16px_-4px_var(--glow)]">
+                  <div className="w-10 h-10 bg-[#111111] rounded-xl border border-[#111111] flex items-center justify-center shrink-0 shadow-xs">
                     <BookOpen className="w-5 h-5 text-white" />
                   </div>
                 </div>
                 <div>
                   <div className="flex items-end gap-2">
-                    <span className="kpi-number text-3xl sm:text-4xl text-[var(--text-dark)] dark:text-white">
+                    <span className="kpi-number text-3xl sm:text-4xl text-[#111111] dark:text-white">
                       {totalContent}
                     </span>
                     <span className="mb-1 flex items-center gap-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
@@ -273,7 +273,7 @@ function TeacherDashboardContent() {
                       Active
                     </span>
                   </div>
-                  <p className="text-xs font-medium text-[var(--text-body)] dark:text-neutral-400 mt-1">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-1">
                     Published videos, tests and homework.
                   </p>
                 </div>
@@ -282,16 +282,16 @@ function TeacherDashboardContent() {
               {/* Card 2: Students Enrolled */}
               <Card variant="secondary" className="relative p-5 sm:p-6 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="ui-eyebrow text-xs uppercase tracking-wider text-[var(--text-body)] dark:text-neutral-400">
+                  <span className="ui-eyebrow text-xs uppercase tracking-wider text-[#434343] dark:text-neutral-400">
                     Students Enrolled
                   </span>
-                  <div className="w-10 h-10 bg-[image:var(--grad-button)] rounded-xl border border-white/25 flex items-center justify-center shrink-0 shadow-[0_6px_16px_-4px_var(--glow)]">
+                  <div className="w-10 h-10 bg-[#9677D9] rounded-xl border border-[#7C5AC7] flex items-center justify-center shrink-0 shadow-xs">
                     <Users className="w-5 h-5 text-white" />
                   </div>
                 </div>
                 <div>
                   <div className="flex items-end gap-2">
-                    <span className="kpi-number text-3xl sm:text-4xl text-[var(--text-dark)] dark:text-white">
+                    <span className="kpi-number text-3xl sm:text-4xl text-[#111111] dark:text-white">
                       {studentsEnrolled}
                     </span>
                     <span className="mb-1 flex items-center gap-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
@@ -299,7 +299,7 @@ function TeacherDashboardContent() {
                       Live
                     </span>
                   </div>
-                  <p className="text-xs font-medium text-[var(--text-body)] dark:text-white/75 mt-1">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-1">
                     Current active subscribed students.
                   </p>
                 </div>
@@ -308,24 +308,24 @@ function TeacherDashboardContent() {
               {/* Card 3: Payment This Month */}
               <Card variant="secondary" className="relative p-5 sm:p-6 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="ui-eyebrow text-xs uppercase tracking-wider text-[var(--text-body)] dark:text-white/75">
+                  <span className="ui-eyebrow text-xs uppercase tracking-wider text-[#434343] dark:text-neutral-400">
                     Payment This Month
                   </span>
-                  <div className="w-10 h-10 bg-[image:var(--grad-pill)] rounded-xl border border-white/25 flex items-center justify-center shrink-0 shadow-[0_6px_16px_-4px_var(--glow)]">
+                  <div className="w-10 h-10 bg-[#111111] rounded-xl border border-[#111111] flex items-center justify-center shrink-0 shadow-xs">
                     <DollarSign className="w-5 h-5 text-white" />
                   </div>
                 </div>
                 <div>
                   <div className="flex items-end gap-2">
-                    <span className="kpi-number text-3xl sm:text-4xl text-[var(--text-dark)] dark:text-white">
+                    <span className="kpi-number text-3xl sm:text-4xl text-[#111111] dark:text-white">
                       ₹{thisMonthEarningsRupees.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
-                    <span className="mb-1 flex items-center gap-0.5 text-xs font-bold text-[var(--primary)] dark:text-[var(--primary-light)]">
+                    <span className="mb-1 flex items-center gap-0.5 text-xs font-bold text-[#6B45B8] dark:text-primary-400">
                       <TrendingUp className="w-3.5 h-3.5" />
                       Net
                     </span>
                   </div>
-                  <p className="text-xs font-medium text-[var(--text-body)] dark:text-white/75 mt-1">
+                  <p className="text-xs font-medium text-[#434343] dark:text-neutral-400 mt-1">
                     Your credited earnings this month.
                   </p>
                 </div>
@@ -336,10 +336,10 @@ function TeacherDashboardContent() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[var(--text-dark)] dark:text-white">
-                    Channel <span className="funky heading-accent-grad">Catalogs</span>
+                  <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[#111111] dark:text-white">
+                    Channel <span className="funky">Catalogs</span>
                   </h2>
-                  <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)] dark:text-white/75">
+                  <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569] dark:text-neutral-400">
                     Manage your curriculum channels, upload videos, tests, quizzes and assignments.
                   </p>
                 </div>
@@ -357,14 +357,14 @@ function TeacherDashboardContent() {
               {channels.length === 0 ? (
                 <Card className="neo-container py-14 text-center">
                   <CardContent className="flex flex-col items-center justify-center space-y-4 max-w-md mx-auto">
-                    <div className="w-14 h-14 bg-[var(--card-tint-1)] rounded-xl border border-[var(--border-soft)] flex items-center justify-center text-[var(--primary)] shadow-xs">
+                    <div className="w-14 h-14 bg-[#EEE8FF] rounded-xl border border-[#EAE5F3] flex items-center justify-center text-[#111111] shadow-xs">
                       <Tv className="w-7 h-7" />
                     </div>
                     <div className="space-y-1">
-                      <h3 className="card-title-fredoka text-xl text-[var(--text-dark)] dark:text-white">
+                      <h3 className="card-title-fredoka text-xl text-[#111111] dark:text-white">
                         No channels created yet
                       </h3>
-                      <p className="page-body text-xs dark:text-white/75">
+                      <p className="page-body text-xs dark:text-neutral-400">
                         Create your first channel to choose class grades, curriculum subjects, and start uploading video lessons, quizzes, and homework.
                       </p>
                     </div>
@@ -382,16 +382,16 @@ function TeacherDashboardContent() {
                     <Card
                       key={channel.id}
                       variant="secondary"
-                      className="overflow-hidden p-5 flex flex-col justify-between group hover:-translate-y-0.5 hover:border-[var(--primary-light)] hover:shadow-[0_14px_32px_var(--glow)] transition-[transform,box-shadow,border-color] duration-200"
+                      className="overflow-hidden p-5 flex flex-col justify-between group hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-8px_rgba(98,68,166,0.16)] transition-[transform,box-shadow] duration-150"
                     >
                       {/* Top Flush Accent Bar (matches Student Channel Card) */}
-                      <div className="h-2 -mx-5 -mt-5 mb-4 bg-[image:var(--grad-card)] border-b border-[var(--border-soft)]" />
+                      <div className="h-2 -mx-5 -mt-5 mb-4 bg-[#9677D9] border-b border-[#EDE8F6]" />
 
                       <CardContent className="p-0 space-y-3 flex-1">
                         {/* Header Row: Avatar + Active/Grade Status */}
                         <div className="flex items-start justify-between gap-2">
                           {channel.photo_url ? (
-                            <div className="relative w-12 h-12 overflow-hidden bg-[var(--card-bg)] shrink-0 rounded-xl border border-[var(--border-soft)] shadow-xs">
+                            <div className="relative w-12 h-12 overflow-hidden bg-white shrink-0 rounded-xl border border-[#E2E5EB] shadow-xs">
                               <Image
                                 src={channel.photo_url}
                                 alt={channel.name}
@@ -402,17 +402,17 @@ function TeacherDashboardContent() {
                               />
                             </div>
                           ) : (
-                            <div className="w-12 h-12 flex items-center justify-center ui-eyebrow text-lg shrink-0 rounded-xl border border-white/20 shadow-xs text-white bg-[image:var(--grad-pill)]">
+                            <div className="w-12 h-12 flex items-center justify-center ui-eyebrow text-lg shrink-0 rounded-xl border border-[#7C5AC7] shadow-xs text-white bg-[#9677D9]">
                               {channel.name.charAt(0).toUpperCase()}
                             </div>
                           )}
 
                           <div className="flex flex-col items-end gap-1 min-w-0">
-                            <Badge variant="neutral" className="text-[10px] shrink-0 !bg-[var(--card-bg)] text-[var(--text-dark)] border border-[var(--border-soft)]">
+                            <Badge variant="neutral" className="text-[10px] shrink-0 !bg-white text-[#111111] border border-[#D5D9E2]">
                               Active
                             </Badge>
                             {channel.classes && channel.classes.length > 0 && (
-                              <span className="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[var(--input-bg)] text-[var(--text-dark)] border border-[var(--border-soft)] truncate max-w-[140px]">
+                              <span className="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#FAF8FF] text-[#111111] border border-[#EAE5F3] truncate max-w-[140px]">
                                 {channel.classes.map((c) => c.name).join(', ')}
                               </span>
                             )}
@@ -421,7 +421,7 @@ function TeacherDashboardContent() {
 
                         {/* Channel name + description */}
                         <div className="space-y-1 min-w-0">
-                          <h3 className="card-title-fredoka text-base sm:text-lg text-[var(--text-dark)] group-hover:text-[var(--primary)] transition-colors truncate">
+                          <h3 className="card-title-fredoka text-base sm:text-lg text-[#111111] group-hover:text-[#6244A6] transition-colors truncate">
                             {channel.name}
                           </h3>
                           <p className="page-body text-xs line-clamp-2">
@@ -435,13 +435,13 @@ function TeacherDashboardContent() {
                             {channel.specializations.slice(0, 3).map((spec, i) => (
                               <span
                                 key={i}
-                                className="badge-verified px-2 py-0.5 rounded-lg text-[10px] font-bold border border-[var(--border-soft)]"
+                                className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-[#EEE8FF] text-[#111111] border border-[#111111]"
                               >
                                 {spec}
                               </span>
                             ))}
                             {channel.specializations.length > 3 && (
-                              <span className="text-[10px] font-bold text-[var(--text-body)]">
+                              <span className="text-[10px] font-bold text-[#434343]">
                                 +{channel.specializations.length - 3}
                               </span>
                             )}
@@ -449,17 +449,17 @@ function TeacherDashboardContent() {
                         )}
 
                         {/* Compact Inline Content Counts */}
-                        <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[var(--input-bg)] rounded-xl border border-[var(--border-soft)] text-[11px] font-bold text-[var(--text-dark)]">
+                        <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8FF] rounded-xl border border-[#111111]/25 text-[11px] font-bold text-[#111111]">
                           <span className="inline-flex items-center gap-1">
-                            <Video className="w-3.5 h-3.5 text-[var(--primary)]" />
+                            <Video className="w-3.5 h-3.5 text-[#6B45B8]" />
                             {channel.content_counts?.videos ?? 0} Videos
                           </span>
                           <span className="inline-flex items-center gap-1">
-                            <FileQuestion className="w-3.5 h-3.5 text-[var(--magenta)]" />
+                            <FileQuestion className="w-3.5 h-3.5 text-[#6B45B8]" />
                             {channel.content_counts?.quizzes ?? 0} Quizzes
                           </span>
                           <span className="inline-flex items-center gap-1">
-                            <FileText className="w-3.5 h-3.5 text-[var(--blue-soft)]" />
+                            <FileText className="w-3.5 h-3.5 text-[#6B45B8]" />
                             {channel.content_counts?.homework ?? 0} HW
                           </span>
                         </div>
@@ -517,7 +517,7 @@ export default function TeacherDashboardPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center dashboard-background">
-          <div className="w-10 h-10 rounded-full border-3 border-[var(--border-soft)] border-t-[var(--primary)] animate-spin" />
+          <div className="w-10 h-10 rounded-full border-3 border-[#E2E5EB] border-t-[#9677D9] animate-spin" />
         </div>
       }
     >

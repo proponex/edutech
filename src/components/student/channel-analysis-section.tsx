@@ -30,15 +30,15 @@ export function ChannelAnalysisSection({ subjects, onSelectSubject }: ChannelAna
     <section id="channel-analysis" className="w-full space-y-4 font-sans pb-2">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[var(--text-dark)] tracking-tight">
-            Channel <span className="funky heading-accent-grad">Analysis</span>
+          <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[#111111] tracking-tight">
+            Channel <span className="funky">Analysis</span>
           </h2>
-          <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)]">
+          <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569]">
             Subject-wise learning completion across your current and past enrolled channels.
           </p>
         </div>
 
-        <Badge variant="outline" className="text-xs font-extrabold bg-[var(--card-bg)] text-[var(--text-dark)] self-start sm:self-auto shadow-sm">
+        <Badge variant="outline" className="text-xs font-extrabold bg-white text-[#111111] self-start sm:self-auto shadow-sm">
           {summaryBadgeText}
         </Badge>
       </div>
@@ -46,11 +46,11 @@ export function ChannelAnalysisSection({ subjects, onSelectSubject }: ChannelAna
       <div className="neo-container overflow-hidden">
         {safeSubjects.length === 0 ? (
           <div className="p-8 sm:p-10 text-center space-y-3">
-            <div className="w-12 h-12 rounded-xl bg-[var(--card-tint-1)] border border-[var(--border-soft)] flex items-center justify-center mx-auto text-[var(--primary)]">
+            <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] border border-[#EAE5F3] flex items-center justify-center mx-auto text-[#111111]">
               <BookOpen className="w-6 h-6" />
             </div>
             <div className="space-y-1">
-              <h3 className="card-title-fredoka text-lg text-[var(--text-dark)]">
+              <h3 className="card-title-fredoka text-lg text-[#111111]">
                 No Enrolled or Past Channel Subjects Yet
               </h3>
               <p className="page-body text-xs sm:text-sm max-w-md mx-auto">
@@ -68,43 +68,42 @@ export function ChannelAnalysisSection({ subjects, onSelectSubject }: ChannelAna
         ) : (
           <div className="overflow-x-auto rounded-[14px]">
             {/* Table Header */}
-            <div className="grid grid-cols-12 px-6 py-3.5 bg-[var(--card-tint-1)]/60 border-b border-[var(--border-soft)] text-xs font-black uppercase tracking-wider text-[var(--text-dark)] min-w-[600px]">
+            <div className="grid grid-cols-12 px-6 py-3.5 bg-white border-b border-[#EDE8F6] text-xs font-black uppercase tracking-wider text-[#111111] min-w-[600px]">
               <div className="col-span-4 sm:col-span-3">Subject / Channel</div>
               <div className="col-span-6 sm:col-span-7 px-2">Progress</div>
               <div className="col-span-2 text-right">View</div>
             </div>
 
-            <div className="divide-y divide-[var(--border-soft)] min-w-[600px]">
+            <div className="divide-y-2 divide-[#111111]/15 min-w-[600px]">
               {safeSubjects.map((item, idx) => {
                 const isPast = item.enrollmentStatus === 'past';
-                const barClass = ['progress-bar-a', 'progress-bar-b', 'progress-bar-c'][idx % 3];
                 return (
                   <div
                     key={`${item.channelId}-${item.subjectName}-${idx}`}
-                    className="grid grid-cols-12 items-center px-6 py-4.5 bg-[var(--card-bg)] hover:bg-[var(--card-tint-1)]/40 transition-colors gap-2"
+                    className="grid grid-cols-12 items-center px-6 py-4.5 bg-white hover:bg-[#FAF8FF] transition-colors gap-2"
                   >
                     {/* Subject & Channel Info */}
                     <div className="col-span-4 sm:col-span-3 min-w-0 pr-2">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-[var(--card-tint-1)] text-[var(--primary)] border border-[var(--border-soft)] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#EEE8FF] text-[#111111] border border-[#EAE5F3] flex items-center justify-center shrink-0">
                           <BookOpen className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="card-title-fredoka text-sm sm:text-base text-[var(--text-dark)] block truncate">
+                            <span className="card-title-fredoka text-sm sm:text-base text-[#111111] block truncate">
                               {item.subjectName}
                             </span>
                             {isPast ? (
-                              <span className="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-[var(--border-soft)]">
+                              <span className="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-[#EAE5F3]">
                                 Past Enrolled
                               </span>
                             ) : (
-                              <span className="badge-verified text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded-md border border-[var(--border-soft)]">
+                              <span className="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded-md bg-[#EEE8FF] text-[#4F3589] border border-[#EAE5F3]">
                                 Active
                               </span>
                             )}
                           </div>
-                          <span className="text-[11px] text-[var(--text-body)] block truncate">
+                          <span className="text-[11px] text-[#434343] block truncate">
                             {item.channelName}
                           </span>
                         </div>
@@ -114,16 +113,16 @@ export function ChannelAnalysisSection({ subjects, onSelectSubject }: ChannelAna
                     {/* Progress Bar & Percentage */}
                     <div className="col-span-6 sm:col-span-7 px-2 space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-mono text-[var(--text-body)] font-semibold">
+                        <span className="font-mono text-[#434343] font-semibold">
                           {item.completedItems} / {item.totalItems} completed
                         </span>
-                        <span className="font-black text-sm text-[var(--text-dark)]">
+                        <span className="font-black text-sm text-[#111111]">
                           {item.percentage}%
                         </span>
                       </div>
-                      <div className="w-full h-3.5 progress-track rounded-full overflow-hidden border border-[var(--border-soft)]">
+                      <div className="w-full h-3.5 bg-[#F5F0FF] rounded-full overflow-hidden border border-[#EAE5F3]">
                         <div
-                          className={`h-full ${barClass} transition-all duration-500`}
+                          className="h-full bg-[#9677D9] transition-all duration-500"
                           style={{ width: `${Math.max(item.percentage, item.totalItems > 0 ? 3 : 0)}%` }}
                         />
                       </div>

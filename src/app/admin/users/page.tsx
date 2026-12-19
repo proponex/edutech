@@ -129,15 +129,15 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-8 font-sans">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[var(--border-soft)] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#EDE8F6] dark:border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)] text-xs ui-eyebrow tracking-wider bg-[var(--card-tint-1)] text-[var(--text-dark)] dark:bg-neutral-800 dark:text-white">
-              <ShieldCheck className="w-3.5 h-3.5 text-[var(--primary)]" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] text-xs ui-eyebrow tracking-wider bg-[#EEE8FF] text-[#111111] dark:bg-neutral-800 dark:text-white">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#744AC8]" />
               Tab 3 &bull; User Directory
             </span>
           </div>
-          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[var(--text-dark)] dark:text-white">
+          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
             User Management & Directories
           </h1>
           <p className="page-subheading text-xs sm:text-sm dark:text-neutral-400 mt-1">
@@ -166,7 +166,7 @@ export default function AdminUsersPage() {
           variant="secondary"
           onClick={() => handleRoleChange('student')}
           className={`cursor-pointer transition-all p-5 ${activeRole === 'student'
-              ? 'bg-[image:var(--grad-card)] border-[var(--primary)] dark:bg-[#3B1590] shadow-[0_6px_18px_-4px_var(--glow)]'
+              ? 'bg-[#EEE8FF] border-[#C7B5F5] dark:bg-neutral-800 shadow-[0_6px_18px_-4px_rgba(150,119,217,0.28)]'
               : ''
             }`}
         >
@@ -174,12 +174,12 @@ export default function AdminUsersPage() {
             <span className="ui-eyebrow text-xs tracking-wider text-neutral-600 dark:text-neutral-400">
               Total Students
             </span>
-            <div className="w-10 h-10 rounded-xl border border-[var(--border-soft)] bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-400 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl border border-[#EAE5F3] bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-400 flex items-center justify-center">
               <Users className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3">
-            <span className="kpi-number text-3xl text-[var(--text-dark)] dark:text-white tracking-tight">
+            <span className="kpi-number text-3xl text-[#111111] dark:text-white tracking-tight">
               {stats.totalStudents}
             </span>
             <p className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-1 font-medium">
@@ -193,7 +193,7 @@ export default function AdminUsersPage() {
           variant="secondary"
           onClick={() => handleRoleChange('teacher')}
           className={`cursor-pointer transition-all p-5 ${activeRole === 'teacher'
-              ? 'bg-[image:var(--grad-card)] border-[var(--primary)] dark:bg-[#3B1590] shadow-[0_6px_18px_-4px_var(--glow)]'
+              ? 'bg-[#EEE8FF] border-[#C7B5F5] dark:bg-neutral-800 shadow-[0_6px_18px_-4px_rgba(150,119,217,0.28)]'
               : ''
             }`}
         >
@@ -201,12 +201,12 @@ export default function AdminUsersPage() {
             <span className="ui-eyebrow text-xs tracking-wider text-neutral-600 dark:text-neutral-400">
               Total Teachers
             </span>
-            <div className="w-10 h-10 rounded-xl border border-[var(--border-soft)] bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl border border-[#EAE5F3] bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
               <GraduationCap className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3">
-            <span className="kpi-number text-3xl text-[var(--text-dark)] dark:text-white tracking-tight">
+            <span className="kpi-number text-3xl text-[#111111] dark:text-white tracking-tight">
               {stats.totalTeachers}
             </span>
             <p className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-1 font-medium">
@@ -220,7 +220,7 @@ export default function AdminUsersPage() {
           variant="secondary"
           onClick={() => handleRoleChange('parent')}
           className={`cursor-pointer transition-all p-5 ${activeRole === 'parent'
-              ? 'bg-[image:var(--grad-card)] border-[var(--primary)] dark:bg-[#3B1590] shadow-[0_6px_18px_-4px_var(--glow)]'
+              ? 'bg-[#EEE8FF] border-[#C7B5F5] dark:bg-neutral-800 shadow-[0_6px_18px_-4px_rgba(150,119,217,0.28)]'
               : ''
             }`}
         >
@@ -228,12 +228,12 @@ export default function AdminUsersPage() {
             <span className="ui-eyebrow text-xs tracking-wider text-neutral-600 dark:text-neutral-400">
               Total Parents
             </span>
-            <div className="w-10 h-10 rounded-xl border border-[var(--border-soft)] bg-[var(--card-tint-1)] dark:bg-[#3B1590] text-[var(--primary)] dark:text-[var(--primary-light)] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl border border-[#EAE5F3] bg-[#EEE8FF] dark:bg-purple-950/80 text-[#744AC8] dark:text-purple-400 flex items-center justify-center">
               <HeartHandshake className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3">
-            <span className="kpi-number text-3xl text-[var(--text-dark)] dark:text-white tracking-tight">
+            <span className="kpi-number text-3xl text-[#111111] dark:text-white tracking-tight">
               {stats.totalParents}
             </span>
             <p className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-1 font-medium">
@@ -249,9 +249,9 @@ export default function AdminUsersPage() {
           <button
             type="button"
             onClick={() => handleRoleChange('student')}
-            className={`px-5 py-2.5 rounded-xl border border-[var(--border-soft)] text-xs sm:text-sm nav-ui-action transition-all duration-150 flex items-center gap-2 cursor-pointer ${activeRole === 'student'
-                ? 'bg-[image:var(--grad-button)] text-white shadow-[0_6px_16px_-4px_var(--glow)]'
-                : 'bg-white dark:bg-neutral-900 text-[var(--text-dark)] dark:text-neutral-200 hover:bg-[var(--card-tint-1)] shadow-xs'
+            className={`px-5 py-2.5 rounded-xl border border-[#EAE5F3] text-xs sm:text-sm nav-ui-action transition-all duration-150 flex items-center gap-2 cursor-pointer ${activeRole === 'student'
+                ? 'bg-[#111111] text-white shadow-xs'
+                : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] shadow-xs'
               }`}
           >
             <Users className="w-4 h-4" />
@@ -261,9 +261,9 @@ export default function AdminUsersPage() {
           <button
             type="button"
             onClick={() => handleRoleChange('teacher')}
-            className={`px-5 py-2.5 rounded-xl border border-[var(--border-soft)] text-xs sm:text-sm nav-ui-action transition-all duration-150 flex items-center gap-2 cursor-pointer ${activeRole === 'teacher'
-                ? 'bg-[image:var(--grad-button)] text-white shadow-[0_6px_16px_-4px_var(--glow)]'
-                : 'bg-white dark:bg-neutral-900 text-[var(--text-dark)] dark:text-neutral-200 hover:bg-[var(--card-tint-1)] shadow-xs'
+            className={`px-5 py-2.5 rounded-xl border border-[#EAE5F3] text-xs sm:text-sm nav-ui-action transition-all duration-150 flex items-center gap-2 cursor-pointer ${activeRole === 'teacher'
+                ? 'bg-[#111111] text-white shadow-xs'
+                : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] shadow-xs'
               }`}
           >
             <GraduationCap className="w-4 h-4" />
@@ -273,9 +273,9 @@ export default function AdminUsersPage() {
           <button
             type="button"
             onClick={() => handleRoleChange('parent')}
-            className={`px-5 py-2.5 rounded-xl border border-[var(--border-soft)] text-xs sm:text-sm nav-ui-action transition-all duration-150 flex items-center gap-2 cursor-pointer ${activeRole === 'parent'
-                ? 'bg-[image:var(--grad-button)] text-white shadow-[0_6px_16px_-4px_var(--glow)]'
-                : 'bg-white dark:bg-neutral-900 text-[var(--text-dark)] dark:text-neutral-200 hover:bg-[var(--card-tint-1)] shadow-xs'
+            className={`px-5 py-2.5 rounded-xl border border-[#EAE5F3] text-xs sm:text-sm nav-ui-action transition-all duration-150 flex items-center gap-2 cursor-pointer ${activeRole === 'parent'
+                ? 'bg-[#111111] text-white shadow-xs'
+                : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] shadow-xs'
               }`}
           >
             <HeartHandshake className="w-4 h-4" />
@@ -286,7 +286,7 @@ export default function AdminUsersPage() {
         {/* Filter controls: Search and Status */}
         <div className="flex items-center gap-2.5 flex-1 max-w-md justify-end">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--text-dark)] dark:text-neutral-400 z-10" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#111111] dark:text-neutral-400 z-10" />
             <Input
               placeholder={`Search ${activeRole} by name, email, ID...`}
               value={search}
@@ -299,7 +299,7 @@ export default function AdminUsersPage() {
             {search && (
               <button
                 onClick={() => setSearch('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-dark)] hover:text-red-600 z-10"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#111111] hover:text-red-600 z-10"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -312,7 +312,7 @@ export default function AdminUsersPage() {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="neo-input h-9 text-xs px-2.5 text-[var(--text-dark)] dark:text-neutral-200"
+            className="neo-input h-9 text-xs px-2.5 text-[#111111] dark:text-neutral-200"
           >
             <option value="all">All Status</option>
             <option value="active">Active</option>
@@ -325,7 +325,7 @@ export default function AdminUsersPage() {
       <div className="neo-container overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-white dark:bg-neutral-800/80 border-b border-[var(--border-soft)] text-[var(--text-dark)] dark:text-neutral-200 uppercase font-extrabold tracking-wider text-[10px]">
+            <thead className="bg-white dark:bg-neutral-800/80 border-b border-[#EDE8F6] text-[#111111] dark:text-neutral-200 uppercase font-extrabold tracking-wider text-[10px]">
               <tr>
                 <th className="py-3.5 px-4">User</th>
                 <th className="py-3.5 px-4">Contact & ID</th>
@@ -340,7 +340,7 @@ export default function AdminUsersPage() {
                 <th className="py-3.5 px-4 text-center">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y-2 divide-[var(--border-soft)] dark:divide-white/10">
+            <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80">
               {users.length === 0 ? (
                 <tr>
                   <td colSpan={10} className="py-12 text-center text-neutral-500 font-bold">
@@ -356,11 +356,11 @@ export default function AdminUsersPage() {
                     {/* User profile */}
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 bg-[var(--card-tint-1)] dark:bg-neutral-800 rounded-lg border border-[var(--border-soft)] text-[var(--text-dark)] dark:text-white font-black flex items-center justify-center text-xs shrink-0">
+                        <div className="w-8 h-8 bg-[#EEE8FF] dark:bg-neutral-800 rounded-lg border border-[#EAE5F3] text-[#111111] dark:text-white font-black flex items-center justify-center text-xs shrink-0">
                           {u.name ? u.name.slice(0, 2).toUpperCase() : 'US'}
                         </div>
                         <div>
-                          <p className="font-bold text-[var(--text-dark)] dark:text-white">{u.name}</p>
+                          <p className="font-bold text-[#111111] dark:text-white">{u.name}</p>
                           <p className="text-[10px] text-neutral-500">{u.email}</p>
                         </div>
                       </div>
@@ -375,38 +375,38 @@ export default function AdminUsersPage() {
                     {/* Role-specific columns */}
                     {activeRole === 'student' && (
                       <td className="py-3 px-4">
-                        <span className="font-bold text-[var(--text-dark)] dark:text-neutral-200">
+                        <span className="font-bold text-[#111111] dark:text-neutral-200">
                           {u.subscriptions?.length || 0} channel(s)
                         </span>
                       </td>
                     )}
                     {activeRole === 'student' && (
-                      <td className="py-3 px-4 text-right font-black text-[var(--text-dark)] dark:text-white">
+                      <td className="py-3 px-4 text-right font-black text-[#111111] dark:text-white">
                         {formatRupees(u.totalSpentPaise || 0)}
                       </td>
                     )}
 
                     {activeRole === 'teacher' && (
                       <td className="py-3 px-4">
-                        <span className="font-bold text-[var(--text-dark)] dark:text-neutral-200">
+                        <span className="font-bold text-[#111111] dark:text-neutral-200">
                           {u.channels?.length || 0} channel(s)
                         </span>
                       </td>
                     )}
                     {activeRole === 'teacher' && (
-                      <td className="py-3 px-4 text-right font-black text-[var(--text-dark)] dark:text-white">
+                      <td className="py-3 px-4 text-right font-black text-[#111111] dark:text-white">
                         {formatRupees(u.earnings?.totalEarnings || 0)}
                       </td>
                     )}
                     {activeRole === 'teacher' && (
-                      <td className="py-3 px-4 text-right font-black text-[var(--primary)] dark:text-[var(--primary-light)]">
+                      <td className="py-3 px-4 text-right font-black text-[#744AC8] dark:text-[#C8B8F0]">
                         {formatRupees(u.earnings?.pendingEarnings || 0)}
                       </td>
                     )}
 
                     {activeRole === 'parent' && (
                       <td className="py-3 px-4">
-                        <span className="font-bold text-[var(--text-dark)] dark:text-neutral-200">
+                        <span className="font-bold text-[#111111] dark:text-neutral-200">
                           {u.linkedStudents?.length || 0} student(s)
                         </span>
                       </td>
@@ -424,12 +424,12 @@ export default function AdminUsersPage() {
                     {/* Status Badge */}
                     <td className="py-3 px-4">
                       {u.status === 'suspended' ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[var(--border-soft)] text-[10px] font-extrabold bg-rose-100 dark:bg-rose-950 text-rose-900 dark:text-rose-300">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#EAE5F3] text-[10px] font-extrabold bg-rose-100 dark:bg-rose-950 text-rose-900 dark:text-rose-300">
                           <UserX className="w-3 h-3" />
                           Suspended
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[var(--border-soft)] text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#EAE5F3] text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300">
                           <UserCheck className="w-3 h-3" />
                           Active
                         </span>
@@ -442,7 +442,7 @@ export default function AdminUsersPage() {
                         size="sm"
                         variant="ghost"
                         onClick={() => setSelectedUser(u)}
-                        className="h-8 px-2 text-xs text-[var(--text-dark)] dark:text-neutral-200"
+                        className="h-8 px-2 text-xs text-[#111111] dark:text-neutral-200"
                       >
                         <Eye className="w-4 h-4 mr-1" />
                         <span>Details</span>
@@ -457,7 +457,7 @@ export default function AdminUsersPage() {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="py-3 px-4 border-t border-[var(--border-soft)] dark:border-white/10 flex items-center justify-between">
+          <div className="py-3 px-4 border-t border-[#EDE8F6] dark:border-white/10 flex items-center justify-between">
             <span className="text-xs font-bold text-neutral-600 dark:text-neutral-400">
               Page {page} of {totalPages} &bull; Total {total} {activeRole}s
             </span>
@@ -493,11 +493,11 @@ export default function AdminUsersPage() {
           <div className="w-full max-w-lg neo-container p-6 sm:p-7 space-y-6">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-[var(--card-tint-1)] dark:bg-neutral-800 rounded-xl border border-[var(--border-soft)] text-[var(--text-dark)] dark:text-white font-black flex items-center justify-center text-base shrink-0">
+                <div className="w-12 h-12 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] text-[#111111] dark:text-white font-black flex items-center justify-center text-base shrink-0">
                   {selectedUser.name ? selectedUser.name.slice(0, 2).toUpperCase() : 'US'}
                 </div>
                 <div>
-                  <h3 className="card-title-fredoka text-lg tracking-tight text-[var(--text-dark)] dark:text-white">
+                  <h3 className="card-title-fredoka text-lg tracking-tight text-[#111111] dark:text-white">
                     {selectedUser.name}
                   </h3>
                   <p className="page-body text-xs dark:text-neutral-400 capitalize">{selectedUser.role} Profile &bull; {selectedUser.email}</p>
@@ -505,7 +505,7 @@ export default function AdminUsersPage() {
               </div>
               <button
                 onClick={() => setSelectedUser(null)}
-                className="p-1.5 rounded-lg text-[var(--text-dark)] dark:text-neutral-300 hover:bg-[var(--card-tint-1)]"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -516,18 +516,18 @@ export default function AdminUsersPage() {
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <span className="text-neutral-500 block text-[10px] font-extrabold uppercase">User ID</span>
-                  <span className="font-mono text-[var(--text-dark)] dark:text-white">{selectedUser.id}</span>
+                  <span className="font-mono text-[#111111] dark:text-white">{selectedUser.id}</span>
                 </div>
                 <div>
                   <span className="text-neutral-500 block text-[10px] font-extrabold uppercase">Phone Number</span>
-                  <span className="text-[var(--text-dark)] dark:text-white font-bold">{selectedUser.phone || 'Not Provided'}</span>
+                  <span className="text-[#111111] dark:text-white font-bold">{selectedUser.phone || 'Not Provided'}</span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--border-soft)] dark:border-white/10">
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#EDE8F6] dark:border-white/10">
                 <div>
                   <span className="text-neutral-500 block text-[10px] font-extrabold uppercase">Registration Date</span>
-                  <span className="text-[var(--text-dark)] dark:text-white font-bold">
+                  <span className="text-[#111111] dark:text-white font-bold">
                     {new Date(selectedUser.created_at).toLocaleDateString('en-IN', {
                       day: 'numeric',
                       month: 'long',
@@ -545,7 +545,7 @@ export default function AdminUsersPage() {
 
               {/* Student Extra Data */}
               {selectedUser.role === 'student' && (
-                <div className="pt-2 border-t border-[var(--border-soft)] dark:border-white/10">
+                <div className="pt-2 border-t border-[#EDE8F6] dark:border-white/10">
                   <span className="text-neutral-500 block text-[10px] font-extrabold uppercase mb-1">
                     Enrolled Channels & Subscriptions
                   </span>
@@ -563,29 +563,29 @@ export default function AdminUsersPage() {
                   ) : (
                     <span className="text-neutral-500">No active channel subscriptions.</span>
                   )}
-                  <div className="mt-2 pt-2 border-t border-[var(--border-soft)] flex justify-between font-bold">
+                  <div className="mt-2 pt-2 border-t border-[#EDE8F6] flex justify-between font-bold">
                     <span>Total Lifetime Spend:</span>
-                    <span className="text-[var(--text-dark)] dark:text-white">{formatRupees(selectedUser.totalSpentPaise || 0)}</span>
+                    <span className="text-[#111111] dark:text-white">{formatRupees(selectedUser.totalSpentPaise || 0)}</span>
                   </div>
                 </div>
               )}
 
               {/* Teacher Extra Data */}
               {selectedUser.role === 'teacher' && (
-                <div className="pt-2 border-t border-[var(--border-soft)] dark:border-white/10 space-y-2">
+                <div className="pt-2 border-t border-[#EDE8F6] dark:border-white/10 space-y-2">
                   <div className="flex justify-between">
                     <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Channels Owned:</span>
-                    <span className="font-bold text-[var(--text-dark)] dark:text-white">{selectedUser.channels?.length || 0}</span>
+                    <span className="font-bold text-[#111111] dark:text-white">{selectedUser.channels?.length || 0}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Teacher Earnings (Base Share):</span>
-                    <span className="font-bold text-[var(--text-dark)] dark:text-white">
+                    <span className="font-bold text-[#111111] dark:text-white">
                       {formatRupees(selectedUser.earnings?.totalEarnings || 0)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[var(--primary)] dark:text-[var(--primary-light)] font-bold">Remaining Pending Disbursal:</span>
-                    <span className="font-black text-[var(--primary)] dark:text-[var(--primary-light)]">
+                    <span className="text-[#744AC8] dark:text-[#C8B8F0] font-bold">Remaining Pending Disbursal:</span>
+                    <span className="font-black text-[#744AC8] dark:text-[#C8B8F0]">
                       {formatRupees(selectedUser.earnings?.pendingEarnings || 0)}
                     </span>
                   </div>
@@ -594,7 +594,7 @@ export default function AdminUsersPage() {
 
               {/* Parent Extra Data */}
               {selectedUser.role === 'parent' && (
-                <div className="pt-2 border-t border-[var(--border-soft)] dark:border-white/10">
+                <div className="pt-2 border-t border-[#EDE8F6] dark:border-white/10">
                   <span className="text-neutral-500 block text-[10px] font-extrabold uppercase mb-1">
                     Linked Student Accounts
                   </span>
@@ -615,7 +615,7 @@ export default function AdminUsersPage() {
             </div>
 
             {/* Actions: Toggle Status and Close */}
-            <div className="flex items-center justify-between pt-2 border-t border-[var(--border-soft)] dark:border-white/10">
+            <div className="flex items-center justify-between pt-2 border-t border-[#EDE8F6] dark:border-white/10">
               <Button
                 variant={selectedUser.status === 'suspended' ? 'default' : 'danger'}
                 size="sm"

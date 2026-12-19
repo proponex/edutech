@@ -234,17 +234,17 @@ export default function AdminPaymentsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[var(--border-soft)] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#EDE8F6] dark:border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)] bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300">
+            <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300">
               Razorpay Connected
             </span>
-            <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)] bg-[var(--card-tint-1)] text-[var(--text-dark)] dark:bg-neutral-800 dark:text-white">
+            <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111] dark:bg-neutral-800 dark:text-white">
               20% Platform Commission Active
             </span>
           </div>
-          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[var(--text-dark)] dark:text-white">
+          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
             Payment Analytics & Transactions
           </h1>
           <p className="page-subheading text-xs sm:text-sm dark:text-neutral-400 mt-1">
@@ -306,16 +306,16 @@ export default function AdminPaymentsPage() {
           value={`₹${platformCommissionRupees}`}
           subtitle={`Net: ₹${netPlatformRevenueRupees} after refunds`}
           icon={Percent}
-          iconColor="text-[var(--primary)] dark:text-[var(--primary-light)]"
-          iconBgColor="bg-[var(--card-tint-1)] dark:bg-[#2A1068]"
+          iconColor="text-[#744AC8] dark:text-[#C8B8F0]"
+          iconBgColor="bg-[#EEE8FF] dark:bg-neutral-800"
         />
         <StatCard
           title="Teacher Allocations (80%)"
           value={`₹${teacherEarningsRupees}`}
           subtitle="Educator earnings share"
           icon={Wallet}
-          iconColor="text-[var(--blue-soft)] dark:text-[#60A5FA]"
-          iconBgColor="bg-[var(--card-tint-1)] dark:bg-[#2A1068]"
+          iconColor="text-indigo-700 dark:text-indigo-400"
+          iconBgColor="bg-indigo-100 dark:bg-indigo-950/80"
         />
         <StatCard
           title="Active Paid Entitlements"
@@ -347,13 +347,13 @@ export default function AdminPaymentsPage() {
       {/* Filters & Search Bar */}
       <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
         <div className="relative w-full md:w-80">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-[var(--text-dark)] dark:text-neutral-400 z-10" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#111111] dark:text-neutral-400 z-10" />
           <input
             type="text"
             placeholder="Search student, teacher, order or ID..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="neo-input w-full pl-9 pr-3 py-2 text-xs text-[var(--text-dark)] dark:text-neutral-100"
+            className="neo-input w-full pl-9 pr-3 py-2 text-xs text-[#111111] dark:text-neutral-100"
           />
         </div>
 
@@ -365,7 +365,7 @@ export default function AdminPaymentsPage() {
           <select
             value={selectedScope}
             onChange={(e) => setSelectedScope(e.target.value)}
-            className="neo-input text-xs py-1.5 px-2.5 text-[var(--text-dark)] dark:text-neutral-100"
+            className="neo-input text-xs py-1.5 px-2.5 text-[#111111] dark:text-neutral-100"
           >
             <option value="all">All Levels</option>
             <option value="channel">Channel Only</option>
@@ -379,7 +379,7 @@ export default function AdminPaymentsPage() {
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="neo-input text-xs py-1.5 px-2.5 text-[var(--text-dark)] dark:text-neutral-100"
+            className="neo-input text-xs py-1.5 px-2.5 text-[#111111] dark:text-neutral-100"
           >
             <option value="all">All Statuses</option>
             <option value="captured">Captured</option>
@@ -391,24 +391,24 @@ export default function AdminPaymentsPage() {
 
       {/* Live Transactions Table */}
       <Card className="overflow-hidden">
-        <CardHeader className="pb-3 border-b border-[var(--border-soft)] dark:border-white/10 flex flex-row items-center justify-between">
+        <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10 flex flex-row items-center justify-between">
           <div>
             <CardTitle className="text-sm tracking-tight flex items-center gap-2">
-              <Receipt className="w-4 h-4 text-[var(--primary)]" />
+              <Receipt className="w-4 h-4 text-[#744AC8]" />
               <span>Financial Ledger & Paid Entitlements</span>
             </CardTitle>
             <CardDescription className="text-xs dark:text-neutral-400 mt-0.5">
               Live database records detailing student payments, educator allocations, 20% platform cut, and entitlement statuses.
             </CardDescription>
           </div>
-          <span className="text-xs text-[var(--text-dark)] dark:text-neutral-300 font-mono font-bold">
+          <span className="text-xs text-[#111111] dark:text-neutral-300 font-mono font-bold">
             {filteredTransactions.length} records found
           </span>
         </CardHeader>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-white dark:bg-neutral-900/60 text-[var(--text-dark)] dark:text-neutral-200 text-[11px] uppercase tracking-wider font-ui font-semibold border-b border-[var(--border-soft)]">
+              <thead className="bg-white dark:bg-neutral-900/60 text-[#111111] dark:text-neutral-200 text-[11px] uppercase tracking-wider font-ui font-semibold border-b border-[#EDE8F6]">
                 <tr>
                   <th className="py-3 px-3">Date</th>
                   <th className="py-3 px-3">Student</th>
@@ -423,7 +423,7 @@ export default function AdminPaymentsPage() {
                   <th className="py-3 px-3 text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y-2 divide-[var(--border-soft)] dark:divide-white/10">
+              <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80">
                 {loading ? (
                   Array.from({ length: 4 }).map((_, i) => (
                     <tr key={i} className="animate-pulse">
@@ -436,7 +436,7 @@ export default function AdminPaymentsPage() {
                   <tr>
                     <td colSpan={11} className="py-12 text-center text-neutral-500">
                       <Receipt className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                      <p className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-white">No transaction records match filter</p>
+                      <p className="card-title-fredoka text-sm text-[#111111] dark:text-white">No transaction records match filter</p>
                       <p className="page-body text-xs dark:text-neutral-400 mt-1">
                         Try adjusting search term, scope level, or status filters.
                       </p>
@@ -469,14 +469,14 @@ export default function AdminPaymentsPage() {
                     return (
                       <tr
                         key={tx.id}
-                        className="hover:bg-[var(--card-tint-1)]/40 dark:hover:bg-neutral-900/40 transition-colors"
+                        className="hover:bg-[#F3F4F6] dark:hover:bg-neutral-900/40 transition-colors"
                       >
                         <td className="py-3 px-3 text-neutral-600 dark:text-neutral-400 whitespace-nowrap text-xs font-medium">
                           {dateStr}
                         </td>
 
                         <td className="py-3 px-3">
-                          <p className="font-bold text-[var(--text-dark)] dark:text-white truncate max-w-[140px]">
+                          <p className="font-bold text-[#111111] dark:text-white truncate max-w-[140px]">
                             {tx.studentName}
                           </p>
                           <p className="text-[11px] text-neutral-500 font-mono truncate max-w-[140px]">
@@ -485,7 +485,7 @@ export default function AdminPaymentsPage() {
                         </td>
 
                         <td className="py-3 px-3">
-                          <p className="font-bold text-[var(--text-dark)] dark:text-neutral-200 truncate max-w-[120px]">
+                          <p className="font-bold text-[#111111] dark:text-neutral-200 truncate max-w-[120px]">
                             {tx.teacherName}
                           </p>
                         </td>
@@ -496,7 +496,7 @@ export default function AdminPaymentsPage() {
                               variant="outline"
                               className={`text-[9px] uppercase font-extrabold px-1.5 py-0 ${
                                 tx.scope === 'channel'
-                                  ? 'text-[var(--primary)] bg-[var(--card-tint-1)] dark:bg-[#3B1590]'
+                                  ? 'text-[#744AC8] bg-[#EEE8FF] dark:bg-purple-950/40'
                                   : tx.scope === 'subject'
                                   ? 'text-blue-800 bg-blue-50 dark:bg-blue-950/40'
                                   : 'text-emerald-800 bg-emerald-50 dark:bg-emerald-950/40'
@@ -504,21 +504,21 @@ export default function AdminPaymentsPage() {
                             >
                               {tx.scope}
                             </Badge>
-                            <span className="text-xs font-medium text-[var(--text-dark)] dark:text-neutral-200 truncate max-w-[120px]">
+                            <span className="text-xs font-medium text-[#111111] dark:text-neutral-200 truncate max-w-[120px]">
                               {tx.contentTitle}
                             </span>
                           </div>
                         </td>
 
-                        <td className="py-3 px-3 text-xs font-bold text-[var(--text-dark)] dark:text-neutral-300">
+                        <td className="py-3 px-3 text-xs font-bold text-[#111111] dark:text-neutral-300">
                           {durationLabel}
                         </td>
 
-                        <td className="py-3 px-3 font-black text-[var(--text-dark)] dark:text-white whitespace-nowrap">
+                        <td className="py-3 px-3 font-black text-[#111111] dark:text-white whitespace-nowrap">
                           ₹{grossRupees}
                         </td>
 
-                        <td className="py-3 px-3 font-bold text-[var(--primary)] dark:text-[var(--primary-light)] whitespace-nowrap">
+                        <td className="py-3 px-3 font-bold text-[#744AC8] dark:text-[#C8B8F0] whitespace-nowrap">
                           ₹{platformRupees}
                         </td>
 
@@ -558,7 +558,7 @@ export default function AdminPaymentsPage() {
                             className="h-7 w-7 p-0"
                             title="View Transaction Details"
                           >
-                            <Eye className="w-3.5 h-3.5 text-[var(--text-dark)] dark:text-neutral-300 hover:text-[var(--primary)]" />
+                            <Eye className="w-3.5 h-3.5 text-[#111111] dark:text-neutral-300 hover:text-[#744AC8]" />
                           </Button>
                         </td>
                       </tr>
@@ -577,17 +577,17 @@ export default function AdminPaymentsPage() {
           <div className="relative w-full max-w-2xl neo-container p-6 max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setSelectedTx(null)}
-              className="absolute top-4 right-4 rounded-lg text-[var(--text-dark)] dark:text-neutral-200 hover:bg-[var(--card-tint-1)] p-1.5"
+              className="absolute top-4 right-4 rounded-lg text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] p-1.5"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2.5 bg-[var(--card-tint-1)] dark:bg-neutral-800 rounded-xl border border-[var(--border-soft)] text-[var(--text-dark)] dark:text-white">
+              <div className="p-2.5 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] text-[#111111] dark:text-white">
                 <Receipt className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="card-title-fredoka text-lg tracking-tight text-[var(--text-dark)] dark:text-white">
+                <h3 className="card-title-fredoka text-lg tracking-tight text-[#111111] dark:text-white">
                   Transaction Audit & Financial Details
                 </h3>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 font-mono">
@@ -604,19 +604,19 @@ export default function AdminPaymentsPage() {
                 </span>
                 <div className="flex justify-between items-center text-sm pt-1">
                   <span className="text-neutral-600 dark:text-neutral-400">Gross Sale Amount:</span>
-                  <span className="font-black text-[var(--text-dark)] dark:text-white">
+                  <span className="font-black text-[#111111] dark:text-white">
                     ₹{(selectedTx.grossAmountPaise / 100).toFixed(2)}
                   </span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-[var(--primary)] dark:text-[var(--primary-light)] font-bold">
+                  <span className="text-[#744AC8] dark:text-[#C8B8F0] font-bold">
                     Platform Commission (20%):
                   </span>
-                  <span className="font-bold text-[var(--primary)] dark:text-[var(--primary-light)]">
+                  <span className="font-bold text-[#744AC8] dark:text-[#C8B8F0]">
                     ₹{(selectedTx.platformCommissionPaise / 100).toFixed(2)}
                   </span>
                 </div>
-                <div className="flex justify-between items-center text-sm border-t border-[var(--border-soft)] dark:border-white/10 pt-1.5">
+                <div className="flex justify-between items-center text-sm border-t border-[#EDE8F6] dark:border-white/10 pt-1.5">
                   <span className="text-emerald-700 dark:text-emerald-400 font-bold">
                     Educator Net Share (80%):
                   </span>
@@ -643,19 +643,19 @@ export default function AdminPaymentsPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-neutral-600 dark:text-neutral-400">Item Title:</span>
-                    <span className="font-bold text-[var(--text-dark)] dark:text-neutral-200 truncate max-w-[180px]">
+                    <span className="font-bold text-[#111111] dark:text-neutral-200 truncate max-w-[180px]">
                       {selectedTx.contentTitle}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-neutral-600 dark:text-neutral-400">Duration:</span>
-                    <span className="font-bold text-[var(--text-dark)] dark:text-neutral-300">
+                    <span className="font-bold text-[#111111] dark:text-neutral-300">
                       {selectedTx.duration.replace('_', ' ')}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-neutral-600 dark:text-neutral-400">Expiry Date:</span>
-                    <span className="font-mono font-semibold text-[var(--text-dark)] dark:text-neutral-300">
+                    <span className="font-mono font-semibold text-[#111111] dark:text-neutral-300">
                       {selectedTx.expiresAt
                         ? new Date(selectedTx.expiresAt).toLocaleDateString('en-IN', {
                             year: 'numeric',
@@ -671,24 +671,24 @@ export default function AdminPaymentsPage() {
 
             {/* Student & Teacher Identities */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-              <div className="p-3.5 rounded-xl border border-[var(--border-soft)] bg-white dark:bg-neutral-800 space-y-1">
+              <div className="p-3.5 rounded-xl border border-[#EAE5F3] bg-white dark:bg-neutral-800 space-y-1">
                 <span className="ui-eyebrow text-[11px] text-neutral-500 tracking-wider flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5" />
                   <span>Student Information</span>
                 </span>
-                <p className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-white pt-1">
+                <p className="card-title-fredoka text-sm text-[#111111] dark:text-white pt-1">
                   {selectedTx.studentName}
                 </p>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 font-mono">{selectedTx.studentEmail}</p>
                 <p className="text-[10px] text-neutral-500 font-mono">ID: {selectedTx.studentId}</p>
               </div>
 
-              <div className="p-3.5 rounded-xl border border-[var(--border-soft)] bg-white dark:bg-neutral-800 space-y-1">
+              <div className="p-3.5 rounded-xl border border-[#EAE5F3] bg-white dark:bg-neutral-800 space-y-1">
                 <span className="ui-eyebrow text-[11px] text-neutral-500 tracking-wider flex items-center gap-1.5">
                   <Wallet className="w-3.5 h-3.5" />
                   <span>Educator Payee</span>
                 </span>
-                <p className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-white pt-1">
+                <p className="card-title-fredoka text-sm text-[#111111] dark:text-white pt-1">
                   {selectedTx.teacherName}
                 </p>
                 <p className="text-[10px] text-neutral-500 font-mono">ID: {selectedTx.teacherId}</p>
@@ -696,22 +696,22 @@ export default function AdminPaymentsPage() {
             </div>
 
             {/* Payment Provider Identifiers */}
-            <div className="p-3.5 bg-white dark:bg-neutral-800/40 rounded-xl border border-[var(--border-soft)] text-xs font-mono space-y-1">
+            <div className="p-3.5 bg-white dark:bg-neutral-800/40 rounded-xl border border-[#EAE5F3] text-xs font-mono space-y-1">
               <div className="flex justify-between">
                 <span className="text-neutral-600 dark:text-neutral-400">Razorpay Payment ID:</span>
-                <span className="text-[var(--text-dark)] dark:text-white font-bold">{selectedTx.razorpayPaymentId || 'N/A'}</span>
+                <span className="text-[#111111] dark:text-white font-bold">{selectedTx.razorpayPaymentId || 'N/A'}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-neutral-600 dark:text-neutral-400">Razorpay Order ID:</span>
-                <span className="text-[var(--text-dark)] dark:text-neutral-300">{selectedTx.razorpayOrderId || 'N/A'}</span>
+                <span className="text-[#111111] dark:text-neutral-300">{selectedTx.razorpayOrderId || 'N/A'}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-neutral-600 dark:text-neutral-400">Internal Order ID:</span>
-                <span className="text-[var(--text-dark)] dark:text-neutral-300">{selectedTx.orderId}</span>
+                <span className="text-[#111111] dark:text-neutral-300">{selectedTx.orderId}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-neutral-600 dark:text-neutral-400">Recorded At:</span>
-                <span className="text-[var(--text-dark)] dark:text-neutral-300">{new Date(selectedTx.createdAt).toLocaleString('en-IN')}</span>
+                <span className="text-[#111111] dark:text-neutral-300">{new Date(selectedTx.createdAt).toLocaleString('en-IN')}</span>
               </div>
             </div>
 

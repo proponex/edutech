@@ -139,13 +139,13 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[var(--bg-deep)]/65 backdrop-blur-md animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md animate-in fade-in duration-150">
       <div className="neo-container w-full max-w-md flex flex-col animate-in zoom-in-95 duration-150 relative">
         {/* Close Button */}
         <button
           type="button"
           onClick={resetAll}
-          className="absolute right-4 top-4 p-1.5 rounded-xl border border-[var(--border-soft)] bg-[var(--card-bg)] text-[var(--text-dark)] hover:bg-[var(--card-tint-1)] shadow-sm transition-all z-10 cursor-pointer"
+          className="absolute right-4 top-4 p-1.5 rounded-xl border border-[#EAE5F3] bg-white text-[#111111] hover:bg-[#F8F6FF] shadow-sm transition-all z-10 cursor-pointer"
         >
           <X className="w-4 h-4 stroke-[2.5]" />
         </button>
@@ -155,17 +155,17 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
           {step === 'email' && (
             <div className="space-y-6">
               <div className="space-y-2 text-center">
-                <div className="w-12 h-12 rounded-xl bg-[var(--card-tint-1)] border border-[var(--border-soft)] text-[var(--primary)] flex items-center justify-center mx-auto shadow-sm">
-                  <KeyRound className="w-6 h-6 text-[var(--primary)]" />
+                <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] border border-[#EAE5F3] text-[#111111] flex items-center justify-center mx-auto shadow-sm">
+                  <KeyRound className="w-6 h-6 text-[#111111]" />
                 </div>
-                <h3 className="card-title-fredoka text-2xl text-[var(--text-dark)] tracking-tight">Reset Password</h3>
-                <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)] max-w-xs mx-auto">
+                <h3 className="card-title-fredoka text-2xl text-[#111111] tracking-tight">Reset Password</h3>
+                <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569] max-w-xs mx-auto">
                   Enter your registered email address to receive a 6-digit verification code.
                 </p>
               </div>
 
               {error && (
-                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 shadow-xs text-[var(--text-dark)] text-xs font-semibold flex items-center gap-2">
+                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 shadow-xs text-[#111111] text-xs font-semibold flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -173,7 +173,7 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
 
               <form onSubmit={handleRequestOtp} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="reset-email" className="block font-ui text-xs font-semibold uppercase tracking-wider text-[var(--text-dark)]">
+                  <label htmlFor="reset-email" className="block font-ui text-xs font-semibold uppercase tracking-wider text-[#111111]">
                     Email Address
                   </label>
                   <input
@@ -225,17 +225,17 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
           {step === 'new-password' && (
             <div className="space-y-6">
               <div className="space-y-2 text-center">
-                <div className="w-12 h-12 rounded-xl bg-[var(--card-tint-1)] border border-[var(--border-soft)] text-[var(--primary)] flex items-center justify-center mx-auto shadow-sm">
-                  <Lock className="w-6 h-6 text-[var(--primary)]" />
+                <div className="w-12 h-12 rounded-xl bg-[#EEE8FF] border border-[#EAE5F3] text-[#111111] flex items-center justify-center mx-auto shadow-sm">
+                  <Lock className="w-6 h-6 text-[#111111]" />
                 </div>
-                <h3 className="card-title-fredoka text-2xl text-[var(--text-dark)] tracking-tight">Create New Password</h3>
-                <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)] max-w-xs mx-auto">
+                <h3 className="card-title-fredoka text-2xl text-[#111111] tracking-tight">Create New Password</h3>
+                <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569] max-w-xs mx-auto">
                   Code verified. Set a strong password for your Prepnx account.
                 </p>
               </div>
 
               {error && (
-                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 shadow-xs text-[var(--text-dark)] text-xs font-semibold flex items-center gap-2">
+                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 shadow-xs text-[#111111] text-xs font-semibold flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -243,7 +243,7 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
 
               <form onSubmit={handleUpdatePassword} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="new-password" className="block font-ui text-xs font-semibold uppercase tracking-wider text-[var(--text-dark)]">
+                  <label htmlFor="new-password" className="block font-ui text-xs font-semibold uppercase tracking-wider text-[#111111]">
                     New Password
                   </label>
                   <div className="relative">
@@ -260,7 +260,7 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-3 p-1 text-[var(--text-body)] hover:text-[var(--primary)] transition-colors"
+                      className="absolute right-3 top-3 p-1 text-[#434343] hover:text-[#111111] transition-colors"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -268,7 +268,7 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="confirm-new-password" className="block font-ui text-xs font-semibold uppercase tracking-wider text-[var(--text-dark)]">
+                  <label htmlFor="confirm-new-password" className="block font-ui text-xs font-semibold uppercase tracking-wider text-[#111111]">
                     Confirm New Password
                   </label>
                   <input
@@ -304,12 +304,12 @@ export function ForgotPasswordModal({ isOpen, onClose, onSuccessLogin }: ForgotP
           {/* STEP 4: SUCCESS CONFIRMATION */}
           {step === 'done' && (
             <div className="space-y-6 text-center py-4">
-              <div className="w-14 h-14 rounded-xl bg-[#DCFCE7] border border-[var(--border-soft)] text-[#15803D] flex items-center justify-center mx-auto shadow-sm">
+              <div className="w-14 h-14 rounded-xl bg-emerald-100 border border-[#EAE5F3] text-emerald-700 flex items-center justify-center mx-auto shadow-sm">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <div className="space-y-2">
-                <h3 className="card-title-fredoka text-2xl text-[var(--text-dark)] tracking-tight">Password Reset!</h3>
-                <p className="font-subheading font-medium text-xs sm:text-sm text-[var(--text-body)] max-w-xs mx-auto">
+                <h3 className="card-title-fredoka text-2xl text-[#111111] tracking-tight">Password Reset!</h3>
+                <p className="font-subheading font-medium text-xs sm:text-sm text-[#475569] max-w-xs mx-auto">
                   {successMsg || 'Your password has been changed. You can now sign in with your new credentials.'}
                 </p>
               </div>

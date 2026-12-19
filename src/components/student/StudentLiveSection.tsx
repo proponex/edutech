@@ -51,29 +51,29 @@ function SessionCard({ session }: { session: LiveSession }) {
           session.status === 'live'
             ? 'bg-gradient-to-br from-red-950 to-red-900'
             : session.status === 'scheduled'
-            ? 'bg-gradient-to-br from-[#2E1070] to-[#6366F1]'
-            : 'bg-[var(--bg-deep)]'
+            ? 'bg-gradient-to-br from-blue-950 to-blue-900'
+            : 'bg-neutral-900 dark:bg-neutral-950'
         }`}>
           {session.status === 'live' && (
             <>
               <div className="absolute inset-0 flex items-center justify-center">
                 <Radio className="w-10 h-10 text-red-500/30" />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1B0A45]/70 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
             </>
           )}
           {isEnded && (
             <div className="absolute inset-0 flex items-center justify-center">
               {hasRecording ? (
-                <PlayCircle className="w-10 h-10 text-[var(--primary-light)]/60" />
+                <PlayCircle className="w-10 h-10 text-primary-400/40" />
               ) : (
-                <CheckCircle2 className="w-10 h-10 text-white/40" />
+                <CheckCircle2 className="w-10 h-10 text-neutral-600" />
               )}
             </div>
           )}
           {session.status === 'scheduled' && (
             <div className="absolute inset-0 flex items-center justify-center">
-              <Calendar className="w-10 h-10 text-white/30" />
+              <Calendar className="w-10 h-10 text-blue-500/30" />
             </div>
           )}
 
@@ -81,7 +81,7 @@ function SessionCard({ session }: { session: LiveSession }) {
           <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
             <LiveBadge status={session.status} />
             {hasRecording && (
-              <span className="inline-flex items-center gap-1 bg-[image:var(--grad-pill)] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 bg-primary-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
                 <PlayCircle className="w-2.5 h-2.5" />
                 REC
               </span>
@@ -91,7 +91,7 @@ function SessionCard({ session }: { session: LiveSession }) {
           {/* Viewer count for live sessions */}
           {isLive && (
             <div className="absolute top-2.5 right-2.5">
-              <span className="inline-flex items-center gap-1 bg-[#1B0A45]/75 text-white text-xs px-2 py-0.5 rounded-full backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1 bg-black/60 text-white text-xs px-2 py-0.5 rounded-full backdrop-blur-sm">
                 <Users className="w-3 h-3" />
                 {session.viewer_count}
               </span>
@@ -104,31 +104,31 @@ function SessionCard({ session }: { session: LiveSession }) {
           {/* Teacher & Channel */}
           <div className="flex items-center gap-2">
             {teacher?.photo_url ? (
-              <img src={teacher.photo_url} alt="" className="w-6 h-6 rounded-full object-cover ring-1 ring-[var(--magenta)]/40" />
+              <img src={teacher.photo_url} alt="" className="w-6 h-6 rounded-full object-cover ring-1 ring-primary-500/20" />
             ) : (
-              <div className="w-6 h-6 rounded-full bg-[var(--card-tint-1)] flex items-center justify-center text-[10px] font-bold text-[var(--primary)]">
+              <div className="w-6 h-6 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center text-[10px] font-bold text-primary-700 dark:text-primary-400">
                 {teacher?.name?.charAt(0) || 'T'}
               </div>
             )}
-            <span className="text-xs text-[var(--text-body)] truncate">
-              <span className="font-semibold text-[var(--text-dark)] dark:text-white">{teacher?.name || 'Teacher'}</span>
+            <span className="text-xs text-neutral-500 truncate">
+              <span className="font-semibold text-neutral-700 dark:text-neutral-300">{teacher?.name || 'Teacher'}</span>
               {channel?.name && <> · {channel.name}</>}
             </span>
           </div>
 
-          <h3 className="card-title-fredoka text-base text-[var(--text-dark)] dark:text-white leading-snug line-clamp-2">
+          <h3 className="card-title-fredoka text-base text-[#111111] dark:text-white leading-snug line-clamp-2">
             {session.title}
           </h3>
 
           <div className="flex items-center gap-2 flex-wrap">
             {session.subject_name && (
-              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[var(--card-tint-1)] dark:bg-[#2A1068] text-[var(--primary)] dark:text-[var(--primary-light)] flex items-center gap-0.5">
+              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 flex items-center gap-0.5">
                 <BookOpen className="w-2.5 h-2.5" />
                 {session.subject_name}
               </span>
             )}
             {session.status === 'scheduled' && session.scheduled_start_at && (
-              <span className="text-[10px] text-[var(--blue-soft)] dark:text-[#60A5FA] flex items-center gap-0.5">
+              <span className="text-[10px] text-blue-600 dark:text-blue-400 flex items-center gap-0.5">
                 <Clock className="w-2.5 h-2.5" />
                 {new Date(session.scheduled_start_at).toLocaleString(undefined, {
                   weekday: 'short', month: 'short', day: 'numeric',
@@ -137,7 +137,7 @@ function SessionCard({ session }: { session: LiveSession }) {
               </span>
             )}
             {session.status === 'ended' && session.ended_at && (
-              <span className="text-[10px] text-[var(--text-body)]/75 flex items-center gap-0.5">
+              <span className="text-[10px] text-neutral-400 flex items-center gap-0.5">
                 <Clock className="w-2.5 h-2.5" />
                 {new Date(session.ended_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
               </span>
@@ -149,11 +149,11 @@ function SessionCard({ session }: { session: LiveSession }) {
               size="sm"
               className={`w-full rounded-xl text-xs font-bold h-8 gap-1 ${
                 session.status === 'live'
-                  ? 'bg-[#EF4444] hover:bg-red-600 text-white'
+                  ? 'bg-red-500 hover:bg-red-600 text-white'
                   : session.status === 'scheduled'
-                  ? 'bg-[image:var(--grad-button)] text-white'
+                  ? 'bg-blue-500 hover:bg-blue-600 text-white'
                   : hasRecording
-                  ? 'bg-[image:var(--grad-button)] text-white'
+                  ? 'bg-primary-500 hover:bg-primary-600 text-white'
                   : ''
               }`}
               disabled={session.status === 'ended' && !hasRecording}
@@ -212,10 +212,10 @@ export function StudentLiveSection() {
   if (loading) {
     return (
       <div className="space-y-3">
-        <div className="h-5 w-32 rounded-lg bg-[var(--input-bg)] dark:bg-[#2A1068] border border-[var(--border-soft)] animate-pulse" />
+        <div className="h-5 w-32 rounded-lg bg-neutral-200 dark:bg-neutral-800 border border-[#EAE5F3] animate-pulse" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[1, 2].map((i) => (
-            <div key={i} className="h-52 rounded-2xl bg-[var(--card-bg)] dark:bg-[#2A1068] border border-[var(--border-soft)] animate-pulse" />
+            <div key={i} className="h-52 rounded-2xl bg-white dark:bg-neutral-900 border border-[#EAE5F3] animate-pulse" />
           ))}
         </div>
       </div>
@@ -231,10 +231,10 @@ export function StudentLiveSection() {
       {/* Live Now */}
       {liveSessions.length > 0 && (
         <div className="space-y-3">
-          <h2 className="section-heading-fredoka text-base uppercase tracking-wide text-[var(--text-dark)] dark:text-white flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#EF4444] animate-pulse" />
+          <h2 className="section-heading-fredoka text-base uppercase tracking-wide text-[#111111] dark:text-white flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
             Live Now
-            <span className="text-xs font-normal text-[var(--text-body)]">({liveSessions.length})</span>
+            <span className="text-xs font-normal text-neutral-500">({liveSessions.length})</span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
             {liveSessions.map((s) => <SessionCard key={s.id} session={s} />)}
@@ -245,8 +245,8 @@ export function StudentLiveSection() {
       {/* Scheduled */}
       {scheduledSessions.length > 0 && (
         <div className="space-y-3">
-          <h2 className="section-heading-fredoka text-base uppercase tracking-wide text-[var(--text-dark)] dark:text-white flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-[var(--blue-soft)]" />
+          <h2 className="section-heading-fredoka text-base uppercase tracking-wide text-[#111111] dark:text-white flex items-center gap-2">
+            <Calendar className="w-4 h-4 text-blue-500" />
             Upcoming Sessions
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
@@ -258,8 +258,8 @@ export function StudentLiveSection() {
       {/* Past with Recordings */}
       {endedSessions.length > 0 && (
         <div className="space-y-3">
-          <h2 className="section-heading-fredoka text-base uppercase tracking-wide text-[var(--text-dark)] dark:text-white flex items-center gap-2">
-            <PlayCircle className="w-4 h-4 text-[var(--primary)]" />
+          <h2 className="section-heading-fredoka text-base uppercase tracking-wide text-[#111111] dark:text-white flex items-center gap-2">
+            <PlayCircle className="w-4 h-4 text-primary-500" />
             Recent Recordings
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">

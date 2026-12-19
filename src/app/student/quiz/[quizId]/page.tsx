@@ -358,8 +358,8 @@ function QuizPageContent() {
   if (loading) {
     return (
       <div className="min-h-screen bg-transparent flex flex-col items-center justify-center space-y-4">
-        <div className="w-12 h-12 rounded-full border-4 border-[var(--border-soft)] border-t-[var(--primary)] animate-spin mx-auto" />
-        <p className="ui-eyebrow text-sm uppercase tracking-wider text-[var(--text-dark)] bg-[var(--card-bg)] px-5 py-2 rounded-xl border border-[var(--border-soft)] shadow-sm">Loading Quiz Experience...</p>
+        <div className="w-12 h-12 rounded-full border-4 border-[#9677D9] border-t-[#111111] animate-spin mx-auto" />
+        <p className="ui-eyebrow text-sm uppercase tracking-wider text-[#111111] bg-white px-5 py-2 rounded-xl border border-[#525866] shadow-sm">Loading Quiz Experience...</p>
       </div>
     );
   }
@@ -380,19 +380,19 @@ function QuizPageContent() {
     return (
       <div className="min-h-screen bg-transparent pb-20">
         {/* Header */}
-        <header className="sticky top-0 z-40 w-full pointer-events-none pt-[10px] px-[10px]">
-          <div
-            className={`pointer-events-auto relative mx-auto w-full bg-[image:var(--grad-nav)] backdrop-blur-md text-white border border-white/25 rounded-full transition-[box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-              isScrolled
-                ? 'shadow-[0_12px_32px_-8px_rgba(27,10,69,0.55)]'
-                : 'shadow-[0_6px_20px_-6px_rgba(27,10,69,0.4)]'
-            }`}
-          >
-            <NavbarWaveBackdrop />
+        <header
+          className={`fixed top-0 left-0 right-0 z-40 w-full bg-[#270A63] text-white border-b border-[#525866] transition-shadow duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+            isScrolled
+              ? 'shadow-[0_12px_32px_-8px_rgba(17,24,39,0.24)]'
+              : 'shadow-[0_6px_20px_-6px_rgba(17,24,39,0.16)]'
+          }`}
+        >
+          <div className="relative w-full">
+            <NavbarWaveBackdrop isRounded={false} />
             <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
               <button
                 onClick={() => router.push(quiz?.channel_id ? `/channels/${quiz.channel_id}` : '/student')}
-                className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-white/80 hover:text-white transition-colors cursor-pointer"
+                className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-[#EAE2F8] hover:text-white transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back to Channel
@@ -404,42 +404,43 @@ function QuizPageContent() {
             </div>
           </div>
         </header>
+        <div className="h-[65px] w-full shrink-0" aria-hidden="true" />
 
         <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-8">
           {/* Summary Card */}
-          <Card className="hero-grad-surface border-white/25 text-white shadow-[0_14px_32px_var(--glow)] overflow-hidden relative">
-            <div className="absolute top-0 right-0 p-8 opacity-15 pointer-events-none">
-              <Trophy className="w-48 h-48 text-[var(--gold)]" />
+          <Card className="bg-[#111111] border-[#27272A] text-white shadow-[0_12px_32px_-8px_rgba(98,68,166,0.24)] overflow-hidden relative">
+            <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
+              <Trophy className="w-48 h-48" />
             </div>
             <CardContent className="p-8 sm:p-10 relative z-10 flex flex-col items-center text-center space-y-6">
-              <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full border border-white/30 bg-white/15 text-white text-xs font-extrabold uppercase tracking-widest">
+              <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full border-2 border-[#A394C5] bg-[#1E1035] text-[#EEE8FF] text-xs font-extrabold uppercase tracking-widest">
                 Quiz Completed
               </div>
 
               <div>
                 <div className="kpi-number text-6xl sm:text-7xl text-white">
-                  {attempt.score} <span className="text-3xl sm:text-4xl text-white/75 font-bold">/ {attempt.total_marks}</span>
+                  {attempt.score} <span className="text-3xl sm:text-4xl text-[#A394C5] font-bold">/ {attempt.total_marks}</span>
                 </div>
-                <p className="mt-2 text-white/85 font-bold text-lg">
+                <p className="mt-2 text-[#EEE8FF] font-bold text-lg">
                   Total Score ({scorePercentage}%)
                 </p>
               </div>
 
               <div className="flex items-center gap-4 sm:gap-8 pt-4 w-full justify-center">
-                <div className="flex flex-col items-center p-4 rounded-xl bg-[var(--card-bg)] text-[var(--text-dark)] border border-[var(--border-soft)] shadow-sm min-w-[100px]">
-                  <CheckCircle2 className="w-6 h-6 text-[var(--success)] mb-1" />
+                <div className="flex flex-col items-center p-4 rounded-xl bg-white text-[#111111] border border-[#525866] shadow-sm min-w-[100px]">
+                  <CheckCircle2 className="w-6 h-6 text-emerald-600 mb-1" />
                   <span className="kpi-number text-2xl">{attempt.correct_count}</span>
-                  <span className="ui-eyebrow text-[11px] uppercase tracking-wider text-[var(--text-body)]">Correct</span>
+                  <span className="ui-eyebrow text-[11px] uppercase tracking-wider text-neutral-700">Correct</span>
                 </div>
-                <div className="flex flex-col items-center p-4 rounded-xl bg-[var(--card-bg)] text-[var(--text-dark)] border border-[var(--border-soft)] shadow-sm min-w-[100px]">
-                  <XCircle className="w-6 h-6 text-[#EF4444] mb-1" />
+                <div className="flex flex-col items-center p-4 rounded-xl bg-white text-[#111111] border border-[#525866] shadow-sm min-w-[100px]">
+                  <XCircle className="w-6 h-6 text-red-600 mb-1" />
                   <span className="kpi-number text-2xl">{attempt.wrong_count}</span>
-                  <span className="ui-eyebrow text-[11px] uppercase tracking-wider text-[var(--text-body)]">Wrong</span>
+                  <span className="ui-eyebrow text-[11px] uppercase tracking-wider text-neutral-700">Wrong</span>
                 </div>
-                <div className="flex flex-col items-center p-4 rounded-xl bg-[var(--card-bg)] text-[var(--text-dark)] border border-[var(--border-soft)] shadow-sm min-w-[100px]">
-                  <Target className="w-6 h-6 text-[var(--gold)] mb-1" />
+                <div className="flex flex-col items-center p-4 rounded-xl bg-white text-[#111111] border border-[#525866] shadow-sm min-w-[100px]">
+                  <Target className="w-6 h-6 text-amber-600 mb-1" />
                   <span className="kpi-number text-2xl">{attempt.score * 10}</span>
-                  <span className="ui-eyebrow text-[11px] uppercase tracking-wider text-[var(--text-body)]">Points</span>
+                  <span className="ui-eyebrow text-[11px] uppercase tracking-wider text-neutral-700">Points</span>
                 </div>
               </div>
             </CardContent>
@@ -447,7 +448,7 @@ function QuizPageContent() {
 
           {/* Detailed Review */}
           <div className="space-y-6">
-            <h3 className="card-title-fredoka text-2xl text-[var(--text-dark)] dark:text-white px-1">
+            <h3 className="card-title-fredoka text-2xl text-[#111111] dark:text-white px-1">
               Detailed Review
             </h3>
 
@@ -458,12 +459,12 @@ function QuizPageContent() {
 
               return (
                 <Card key={q.id} variant="secondary" className="overflow-hidden">
-                  <div className={`p-4 rounded-t-[10px] border-b-2 border-[var(--border-soft)] dark:border-white/25 ${isCorrect ? 'bg-emerald-50/70 dark:bg-emerald-950/20' : 'bg-red-50/70 dark:bg-red-950/20'} flex items-start justify-between gap-4`}>
+                  <div className={`p-4 rounded-t-[10px] border-b-2 border-[#111111] dark:border-white/25 ${isCorrect ? 'bg-emerald-50/70 dark:bg-emerald-950/20' : 'bg-red-50/70 dark:bg-red-950/20'} flex items-start justify-between gap-4`}>
                     <div className="flex items-center gap-3">
-                      <div className={`w-8 h-8 rounded-lg border-2 border-[var(--border-soft)] flex items-center justify-center shrink-0 ${isCorrect ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400' : 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-400'}`}>
+                      <div className={`w-8 h-8 rounded-lg border-2 border-[#111111] flex items-center justify-center shrink-0 ${isCorrect ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400' : 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-400'}`}>
                         {isCorrect ? <CheckCircle2 className="w-5 h-5" /> : <XCircle className="w-5 h-5" />}
                       </div>
-                      <h4 className="card-title-fredoka text-[var(--text-dark)] dark:text-white text-base">
+                      <h4 className="card-title-fredoka text-[#111111] dark:text-white text-base">
                         Question {idx + 1}
                       </h4>
                     </div>
@@ -482,7 +483,7 @@ function QuizPageContent() {
                         const isStudentChoice = studentOptId === opt.id;
                         const isActualCorrect = opt.is_correct;
 
-                        let optClass = "border-[var(--border-soft)]/40 dark:border-neutral-700 bg-[var(--input-bg)] dark:bg-neutral-950/50 text-neutral-700 dark:text-neutral-300";
+                        let optClass = "border-[#111111]/40 dark:border-neutral-700 bg-[#F3F4F6] dark:bg-neutral-950/50 text-neutral-700 dark:text-neutral-300";
                         let Icon = null;
 
                         if (isActualCorrect) {
@@ -520,17 +521,17 @@ function QuizPageContent() {
   return (
     <div className="fixed inset-0 z-[90] overflow-y-auto dashboard-background flex flex-col">
       {/* Sticky Locked Quiz Header (no exit/leave action until quiz is completed) */}
-      <header className="sticky top-0 z-40 w-full pointer-events-none pt-[10px] px-[10px]">
-        <div
-          className={`pointer-events-auto relative mx-auto w-full bg-[image:var(--grad-nav)] backdrop-blur-md text-white border border-white/25 rounded-full transition-[box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-            isScrolled
-              ? 'shadow-[0_12px_32px_-8px_rgba(27,10,69,0.55)]'
-              : 'shadow-[0_6px_20px_-6px_rgba(27,10,69,0.4)]'
-          }`}
-        >
-          <NavbarWaveBackdrop />
+      <header
+        className={`sticky top-0 z-40 w-full bg-[#270A63] text-white border-b border-[#525866] transition-shadow duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+          isScrolled
+            ? 'shadow-[0_12px_32px_-8px_rgba(17,24,39,0.24)]'
+            : 'shadow-[0_6px_20px_-6px_rgba(17,24,39,0.16)]'
+        }`}
+      >
+        <div className="relative w-full">
+          <NavbarWaveBackdrop isRounded={false} />
           <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-white/30 bg-white/15 text-white text-xs font-extrabold uppercase tracking-wider shrink-0">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border-2 border-[#111111] bg-[#1E1035] text-[#EEE8FF] text-xs font-extrabold uppercase tracking-wider shrink-0">
               <Lock className="w-3.5 h-3.5 stroke-[2.25]" />
               <span className="hidden sm:inline">Locked Mode</span>
             </div>
@@ -540,9 +541,9 @@ function QuizPageContent() {
             </div>
 
             {hasTimeLimit ? (
-              <div className={`flex items-center gap-2 px-3 py-1 rounded-xl border font-extrabold text-sm transition-colors shrink-0 ${isTimeRunningOut
-                ? 'bg-red-100 border-red-300 text-[#EF4444] animate-pulse'
-                : 'bg-white/15 border-white/30 text-white'
+              <div className={`flex items-center gap-2 px-3 py-1 rounded-xl border-2 border-[#111111] font-extrabold text-sm transition-colors shrink-0 ${isTimeRunningOut
+                ? 'bg-red-100 text-red-900 dark:bg-red-900/50 dark:text-red-300 animate-pulse'
+                : 'bg-[#EEE8FF] dark:bg-primary-900/40 text-[#111111] dark:text-primary-200'
                 }`}>
                 <Clock className="w-4 h-4 shrink-0" />
                 <span className="tabular-nums tracking-tight">{formatTime(timeLeft)}</span>
@@ -556,7 +557,7 @@ function QuizPageContent() {
           <div className="relative z-10 max-w-4xl mx-auto px-8 sm:px-10 pb-2">
             <div className="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
               <div
-                className="h-full progress-bar-b rounded-full transition-all duration-300"
+                className="h-full bg-[#B08CFF] rounded-full transition-all duration-300"
                 style={{ width: `${((currentQuestionIndex + 1) / quiz.questions.length) * 100}%` }}
               />
             </div>
@@ -566,7 +567,7 @@ function QuizPageContent() {
 
       {lockWarning && isQuizViewAccessible && (
         <div className="max-w-4xl w-full mx-auto px-4 sm:px-6 pt-4">
-          <div className="p-3 rounded-xl border border-amber-300 bg-amber-50 text-[var(--text-dark)] text-xs font-extrabold flex items-center gap-2 shadow-xs">
+          <div className="p-3 rounded-xl border border-amber-300 bg-amber-50 text-[#111111] text-xs font-extrabold flex items-center gap-2 shadow-xs">
             <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0" />
             <span>{lockWarning}</span>
           </div>
@@ -580,22 +581,22 @@ function QuizPageContent() {
           aria-label="Fullscreen Quiz Lock Required"
           className="fixed inset-0 z-[150] dashboard-background flex items-center justify-center p-4"
         >
-          <div className="neo-container w-full max-w-lg p-6 sm:p-8 space-y-6 text-center bg-[var(--card-bg)]">
-            <div className="w-16 h-16 rounded-2xl bg-[var(--card-tint-1)] border border-[var(--border-soft)] text-[var(--primary)] flex items-center justify-center mx-auto shadow-xs">
+          <div className="neo-container w-full max-w-lg p-6 sm:p-8 space-y-6 text-center bg-white">
+            <div className="w-16 h-16 rounded-2xl bg-[#EEE8FF] border border-[#EAE5F3] text-[#6244A6] flex items-center justify-center mx-auto shadow-xs">
               <Maximize2 className="w-8 h-8 stroke-[2.25]" />
             </div>
 
             <div className="space-y-2">
-              <span className="badge-verified inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-[var(--border-soft)]">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#EEE8FF] text-[#111111] border-2 border-[#111111]">
                 <Lock className="w-3.5 h-3.5" />
                 Fullscreen Exam Lock
               </span>
-              <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[var(--text-dark)] pt-1">
+              <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[#111111] pt-1">
                 {hasEnteredQuizMode
                   ? 'Return to Fullscreen to Continue'
                   : quiz.title}
               </h2>
-              <p className="font-subheading text-xs sm:text-sm font-medium text-[var(--text-body)] leading-relaxed">
+              <p className="font-subheading text-xs sm:text-sm font-medium text-[#475569] leading-relaxed">
                 {hasEnteredQuizMode
                   ? 'Fullscreen mode is mandatory while taking this quiz. Re-enter fullscreen to unlock your questions.'
                   : 'This quiz runs strictly in Fullscreen Mode. Once you begin, you cannot exit fullscreen or leave this page until you finish and submit the quiz.'}
@@ -603,34 +604,34 @@ function QuizPageContent() {
             </div>
 
             <div className="grid grid-cols-3 gap-2.5 text-xs">
-              <div className="p-3 rounded-xl border-2 border-[var(--border-soft)] bg-[var(--input-bg)]">
-                <span className="text-[10px] font-extrabold uppercase text-[var(--text-body)] block">
+              <div className="p-3 rounded-xl border-2 border-[#111111] bg-[#FAF8FF]">
+                <span className="text-[10px] font-extrabold uppercase text-[#434343] block">
                   Questions
                 </span>
-                <span className="kpi-number text-base text-[var(--text-dark)]">
+                <span className="kpi-number text-base text-[#111111]">
                   {quiz.questions.length}
                 </span>
               </div>
-              <div className="p-3 rounded-xl border-2 border-[var(--border-soft)] bg-[var(--input-bg)]">
-                <span className="text-[10px] font-extrabold uppercase text-[var(--text-body)] block">
+              <div className="p-3 rounded-xl border-2 border-[#111111] bg-[#FAF8FF]">
+                <span className="text-[10px] font-extrabold uppercase text-[#434343] block">
                   Total Marks
                 </span>
-                <span className="kpi-number text-base text-[var(--text-dark)]">
+                <span className="kpi-number text-base text-[#111111]">
                   {quiz.questions.reduce((sum: number, q: { marks?: number }) => sum + (q.marks || 1), 0)}
                 </span>
               </div>
-              <div className="p-3 rounded-xl border-2 border-[var(--border-soft)] bg-[var(--input-bg)]">
-                <span className="text-[10px] font-extrabold uppercase text-[var(--text-body)] block">
+              <div className="p-3 rounded-xl border-2 border-[#111111] bg-[#FAF8FF]">
+                <span className="text-[10px] font-extrabold uppercase text-[#434343] block">
                   Time Limit
                 </span>
-                <span className="kpi-number text-base text-[var(--text-dark)]">
+                <span className="kpi-number text-base text-[#111111]">
                   {hasTimeLimit ? `${quiz.time_limit_minutes}m` : 'Untimed'}
                 </span>
               </div>
             </div>
 
             {(lockWarning || exitAttemptCount > 0) && (
-              <div className="p-3 rounded-xl border-2 border-[var(--border-soft)] bg-amber-50 text-amber-950 text-xs font-bold flex items-center justify-center gap-2">
+              <div className="p-3 rounded-xl border-2 border-[#111111] bg-amber-50 text-amber-950 text-xs font-bold flex items-center justify-center gap-2">
                 <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0" />
                 <span>
                   {lockWarning || 'Complete and submit the quiz before exiting fullscreen.'}
@@ -660,8 +661,8 @@ function QuizPageContent() {
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col">
         {/* Question Card */}
         <Card className="neo-container flex-1 flex flex-col overflow-hidden">
-          <div className="p-6 rounded-t-[17px] border-b border-[var(--border-soft)] flex items-center justify-between bg-[image:var(--grad-card)]">
-            <h3 className="ui-eyebrow text-[var(--text-dark)] uppercase tracking-widest text-xs">
+          <div className="p-6 rounded-t-[17px] border-b border-[#E2E5EB] dark:border-white/25 flex items-center justify-between bg-white dark:bg-neutral-950/50">
+            <h3 className="ui-eyebrow text-[#111111] dark:text-neutral-200 uppercase tracking-widest text-xs">
               Question {currentQuestionIndex + 1} of {quiz.questions.length}
             </h3>
             <Badge variant="outline" className="font-bold">
@@ -670,7 +671,7 @@ function QuizPageContent() {
           </div>
 
           <CardContent className="p-6 sm:p-10 flex-1 flex flex-col">
-            <p className="text-lg sm:text-xl font-bold text-[var(--text-dark)] dark:text-white leading-relaxed mb-10">
+            <p className="text-lg sm:text-xl font-bold text-[#111111] dark:text-white leading-relaxed mb-10">
               {currentQuestion.question_text}
             </p>
 
@@ -683,17 +684,17 @@ function QuizPageContent() {
                     key={opt.id}
                     onClick={() => handleOptionSelect(currentQuestion.id, opt.id)}
                     className={`w-full flex items-center gap-4 p-4 sm:p-5 rounded-xl border text-left transition-all cursor-pointer ${isSelected
-                      ? 'border-[var(--primary)] bg-[var(--card-tint-1)] dark:bg-[#3B1590]/60 shadow-[0_6px_18px_-4px_var(--glow)]'
-                      : 'border-[var(--border-soft)] hover:border-[var(--primary-light)] bg-[var(--card-bg)] dark:bg-[#2A1068] hover:bg-[var(--card-tint-1)]/40'
+                      ? 'border-[#8060CE] bg-[#EEE8FF] dark:bg-primary-950/40 shadow-[0_4px_14px_-3px_rgba(128,96,206,0.22)]'
+                      : 'border-[#6B7280] dark:border-neutral-700 hover:border-[#7C5AC7] bg-white dark:bg-neutral-900 hover:bg-[#FAF8FF] dark:hover:bg-neutral-800'
                       }`}
                   >
                     <div className={`w-6 h-6 rounded-md shrink-0 border-2 flex items-center justify-center transition-colors ${isSelected
-                      ? 'border-transparent bg-[image:var(--grad-button)] text-white'
-                      : 'border-[var(--border-soft)] text-transparent'
+                      ? 'border-[#111111] bg-[#9677D9] text-white'
+                      : 'border-[#111111] dark:border-neutral-600 text-transparent'
                       }`}>
                       {isSelected && <div className="w-2.5 h-2.5 rounded-sm bg-white" />}
                     </div>
-                    <span className={`font-semibold sm:text-lg ${isSelected ? 'text-[var(--text-dark)] font-bold dark:text-white' : 'text-[var(--text-body)] dark:text-white/80'}`}>
+                    <span className={`font-semibold sm:text-lg ${isSelected ? 'text-[#111111] font-bold dark:text-primary-100' : 'text-[#434343] dark:text-neutral-300'}`}>
                       {opt.option_text}
                     </span>
                   </button>
@@ -740,17 +741,17 @@ function QuizPageContent() {
 
       {/* Submit Confirmation Modal */}
       {showConfirmSubmit && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--bg-deep)]/65 backdrop-blur-sm animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150">
           <div className="neo-container w-full max-w-md p-6 sm:p-8 space-y-6 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-[var(--card-tint-1)] border border-[var(--border-soft)] text-[var(--gold)] flex items-center justify-center mx-auto shadow-xs">
+            <div className="w-16 h-16 rounded-2xl bg-amber-100 dark:bg-amber-900/50 border border-amber-300 text-amber-700 dark:text-amber-400 flex items-center justify-center mx-auto shadow-xs">
               <AlertCircle className="w-8 h-8" />
             </div>
 
             <div>
-              <h3 className="card-title-fredoka text-2xl text-[var(--text-dark)] dark:text-white mb-2">
+              <h3 className="card-title-fredoka text-2xl text-[#111111] dark:text-white mb-2">
                 Ready to Submit?
               </h3>
-              <p className="page-body text-sm dark:text-white/75">
+              <p className="page-body text-sm dark:text-neutral-400">
                 You have answered {Object.keys(answers).length} out of {quiz.questions.length} questions. You won't be able to change your answers after submission.
               </p>
             </div>

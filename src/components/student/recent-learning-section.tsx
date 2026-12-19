@@ -19,13 +19,13 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
   return (
     <section className="w-full">
       <Card className="neo-container">
-        <div className="px-6 py-3 bg-[image:var(--grad-card)] border-b border-[var(--border-soft)] flex items-center justify-between">
+        <div className="px-6 py-3 bg-white dark:bg-primary-950/20 border-b border-[#EDE8F6] dark:border-white/25 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
             </span>
-            <span className="text-xs font-bold uppercase tracking-wider text-[var(--primary)] dark:text-[var(--primary-light)]">
+            <span className="text-xs font-bold uppercase tracking-wider text-primary-900 dark:text-primary-300">
               Recent Learning • Last Watched
             </span>
           </div>
@@ -56,7 +56,7 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
 
                 {/* Channel Name */}
                 <Link href={`/channels/${learning.channelId}`}>
-                  <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[var(--text-dark)] dark:text-white hover:text-[var(--primary)] dark:hover:text-[var(--primary-light)] transition-colors">
+                  <h2 className="section-heading-fredoka text-2xl sm:text-3xl text-[#111111] dark:text-white hover:text-[#6B45B8] dark:hover:text-primary-400 transition-colors">
                     {learning.channelName}
                   </h2>
                 </Link>
@@ -68,8 +68,8 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
               </div>
 
               {/* Teacher Details */}
-              <div className="flex items-center gap-3.5 p-3 rounded-xl bg-white dark:bg-neutral-900/80 border border-[var(--border-soft)] dark:border-white/25 w-fit">
-                <div className="relative w-11 h-11 rounded-lg overflow-hidden bg-[var(--card-tint-1)] dark:bg-[#2A1068] border border-[var(--border-soft)] dark:border-white/25 flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3.5 p-3 rounded-xl bg-white dark:bg-neutral-900/80 border border-[#EAE5F3] dark:border-white/25 w-fit">
+                <div className="relative w-11 h-11 rounded-lg overflow-hidden bg-[#EEE8FF] dark:bg-primary-950/80 border border-[#EAE5F3] dark:border-white/25 flex items-center justify-center shrink-0">
                   {learning.teacherPhotoUrl ? (
                     <Image
                       src={learning.teacherPhotoUrl}
@@ -80,7 +80,7 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
                       unoptimized
                     />
                   ) : (
-                    <User className="w-6 h-6 text-[var(--primary)] dark:text-[var(--primary-light)]" />
+                    <User className="w-6 h-6 text-primary-700 dark:text-primary-300" />
                   )}
                 </div>
                 <div className="min-w-0 pr-2">
@@ -101,7 +101,7 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
                   <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block">
                     Overall Learning
                   </span>
-                  <span className="kpi-number text-3xl sm:text-4xl text-[var(--text-dark)] dark:text-white">
+                  <span className="kpi-number text-3xl sm:text-4xl text-[#111111] dark:text-white">
                     {learning.overallPercentage}%
                   </span>
                 </div>
@@ -113,9 +113,9 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
               </div>
 
               {/* Progress Bar (calculated strictly from real completed content) */}
-              <div className="w-full h-3.5 rounded-full progress-track overflow-hidden p-0.5 border border-[var(--border-soft)] dark:border-white/25">
+              <div className="w-full h-3.5 rounded-full bg-[#FAF8FF] dark:bg-neutral-800 overflow-hidden p-0.5 border border-[#EAE5F3] dark:border-white/25">
                 <div
-                  className="h-full rounded-full progress-bar-a transition-all duration-700"
+                  className="h-full rounded-full bg-[#9677D9] transition-all duration-700"
                   style={{ width: `${Math.max(learning.overallPercentage, 3)}%` }}
                 />
               </div>
@@ -126,7 +126,7 @@ export function RecentLearningSection({ learning }: RecentLearningSectionProps) 
                   <Button
                     variant="primary"
                     size="lg"
-                    className="w-full font-bold shadow-md shadow-[0_6px_16px_-4px_var(--glow)] flex items-center justify-center gap-2 py-3"
+                    className="w-full font-bold shadow-md shadow-primary-500/20 flex items-center justify-center gap-2 py-3"
                   >
                     <PlayCircle className="w-5 h-5" />
                     Continue Watching

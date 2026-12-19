@@ -100,14 +100,14 @@ export default function AdminExamsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[var(--border-soft)] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#EDE8F6] dark:border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)] badge-verified">
+            <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111] dark:bg-purple-950/80 dark:text-purple-300">
               Assessment Management
             </span>
           </div>
-          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[var(--text-dark)] dark:text-white">
+          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
             Exam & Assessment Management
           </h1>
           <p className="page-subheading text-xs sm:text-sm dark:text-neutral-400 mt-1">
@@ -137,13 +137,13 @@ export default function AdminExamsPage() {
             className="flex flex-col sm:flex-row items-center justify-between gap-3"
           >
             <div className="relative w-full sm:w-80">
-              <Search className="w-4 h-4 text-[var(--text-dark)] dark:text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 z-10" />
+              <Search className="w-4 h-4 text-[#111111] dark:text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 z-10" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by exam title or subject..."
-                className="neo-input w-full pl-9 pr-3 py-2 text-xs text-[var(--text-dark)] dark:text-white"
+                className="neo-input w-full pl-9 pr-3 py-2 text-xs text-[#111111] dark:text-white"
               />
             </div>
 
@@ -158,7 +158,7 @@ export default function AdminExamsPage() {
                   setStatusFilter(e.target.value);
                   setPage(1);
                 }}
-                className="neo-input text-xs px-2.5 py-1.5 text-[var(--text-dark)] dark:text-white"
+                className="neo-input text-xs px-2.5 py-1.5 text-[#111111] dark:text-white"
               >
                 <option value="all">All States</option>
                 <option value="published">Published Only</option>
@@ -178,7 +178,7 @@ export default function AdminExamsPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-white dark:bg-neutral-900/80 border-b border-[var(--border-soft)] text-[var(--text-dark)] dark:text-neutral-200 font-extrabold uppercase tracking-wider text-[11px]">
+              <tr className="bg-white dark:bg-neutral-900/80 border-b border-[#EDE8F6] text-[#111111] dark:text-neutral-200 font-extrabold uppercase tracking-wider text-[11px]">
                 <th className="py-3.5 px-4">Exam / Quiz Title</th>
                 <th className="py-3.5 px-4">Subject</th>
                 <th className="py-3.5 px-4">Total Marks</th>
@@ -187,7 +187,7 @@ export default function AdminExamsPage() {
                 <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y-2 divide-[var(--border-soft)] dark:divide-white/10 text-neutral-800 dark:text-neutral-300">
+            <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80 text-neutral-800 dark:text-neutral-300">
               {loading ? (
                 Array.from({ length: 4 }).map((_, i) => (
                   <tr key={i} className="animate-pulse">
@@ -200,7 +200,7 @@ export default function AdminExamsPage() {
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-neutral-500">
                     <FileQuestion className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                    <p className="card-title-fredoka text-sm text-[var(--text-dark)] dark:text-white">No exams found</p>
+                    <p className="card-title-fredoka text-sm text-[#111111] dark:text-white">No exams found</p>
                     <p className="page-body text-xs dark:text-neutral-400 mt-1">Try resetting filters or search terms.</p>
                   </td>
                 </tr>
@@ -218,15 +218,15 @@ export default function AdminExamsPage() {
                   return (
                     <tr
                       key={exam.id}
-                      className="hover:bg-[var(--card-tint-1)]/40 dark:hover:bg-neutral-900/40 transition-colors"
+                      className="hover:bg-[#F3F4F6] dark:hover:bg-neutral-900/40 transition-colors"
                     >
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 bg-[var(--card-tint-1)] dark:bg-[#2A1068] rounded-lg border border-[var(--border-soft)] flex items-center justify-center text-[var(--primary)] dark:text-[var(--primary-light)] shrink-0">
+                          <div className="w-8 h-8 bg-[#EEE8FF] dark:bg-purple-950/80 rounded-lg border border-[#EAE5F3] flex items-center justify-center text-[#744AC8] dark:text-purple-300 shrink-0">
                             <FileQuestion className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
-                            <p className="font-bold text-[var(--text-dark)] dark:text-white truncate">
+                            <p className="font-bold text-[#111111] dark:text-white truncate">
                               {exam.title}
                             </p>
                             <p className="text-[11px] font-mono text-neutral-500 truncate">
@@ -237,13 +237,13 @@ export default function AdminExamsPage() {
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <span className="font-bold text-[var(--text-dark)] dark:text-neutral-200">
+                        <span className="font-bold text-[#111111] dark:text-neutral-200">
                           {exam.subject_name || 'General'}
                         </span>
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <span className="font-black text-[var(--text-dark)] dark:text-white">
+                        <span className="font-black text-[#111111] dark:text-white">
                           {exam.total_marks || 0} Marks
                         </span>
                       </td>
@@ -277,8 +277,8 @@ export default function AdminExamsPage() {
                             }}
                             className={`h-8 px-2.5 text-xs flex items-center gap-1 ${
                               isPublished
-                                ? 'text-neutral-700 hover:text-[var(--text-dark)] dark:hover:text-white'
-                                : 'text-[var(--primary)] hover:bg-[var(--card-tint-1)] dark:hover:bg-[#3B1590]/40'
+                                ? 'text-neutral-700 hover:text-[#111111] dark:hover:text-white'
+                                : 'text-[#744AC8] hover:bg-[#EEE8FF] dark:hover:bg-purple-950/30'
                             }`}
                           >
                             {isPublished ? (
@@ -304,7 +304,7 @@ export default function AdminExamsPage() {
         </div>
 
         {/* Pagination Footer */}
-        <div className="p-4 border-t border-[var(--border-soft)] dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+        <div className="p-4 border-t border-[#EDE8F6] dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
           <div className="font-semibold">
             Showing {exams.length > 0 ? (page - 1) * limit + 1 : 0} to{' '}
             {Math.min(page * limit, total)} of {total} exams
@@ -320,7 +320,7 @@ export default function AdminExamsPage() {
             >
               <ChevronLeft className="w-4 h-4" />
             </Button>
-            <span className="px-3 font-extrabold text-[var(--text-dark)] dark:text-neutral-200">
+            <span className="px-3 font-extrabold text-[#111111] dark:text-neutral-200">
               Page {page} of {totalPages}
             </span>
             <Button

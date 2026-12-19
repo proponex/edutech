@@ -97,7 +97,7 @@ export default function TeacherDetailPage({
     return (
       <div className="p-12 text-center text-neutral-500">
         <p className="font-bold">Teacher profile not found.</p>
-        <Link href="/admin/teachers" className="mt-4 inline-block font-extrabold text-[var(--primary)] hover:underline">
+        <Link href="/admin/teachers" className="mt-4 inline-block font-extrabold text-[#744AC8] hover:underline">
           Return to Teacher Directory
         </Link>
       </div>
@@ -109,7 +109,7 @@ export default function TeacherDetailPage({
   return (
     <div className="space-y-6">
       {/* Back button & Title Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[var(--border-soft)] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#EDE8F6] dark:border-white/10">
         <div className="flex items-center gap-3">
           <Link href="/admin/teachers">
             <Button size="sm" variant="outline" className="h-9 px-2.5">
@@ -118,12 +118,12 @@ export default function TeacherDetailPage({
           </Link>
           <div>
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)] badge-verified">
+              <span className="ui-eyebrow text-xs px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] bg-indigo-100 text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300">
                 Educator Profile
               </span>
               <StatusBadge status={teacher.status || 'active'} type="account" />
             </div>
-            <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[var(--text-dark)] dark:text-white">
+            <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
               {teacher.name || 'Educator Profile'}
             </h1>
             <p className="text-xs text-neutral-500 font-mono mt-0.5">ID: {teacher.id}</p>
@@ -160,12 +160,12 @@ export default function TeacherDetailPage({
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <Card variant="secondary">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-[var(--card-tint-1)] dark:bg-neutral-800 rounded-xl border border-[var(--border-soft)] flex items-center justify-center text-[var(--text-dark)] dark:text-white">
+            <div className="w-10 h-10 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] flex items-center justify-center text-[#111111] dark:text-white">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
               <p className="ui-eyebrow text-xs tracking-wider text-neutral-500">Channels / Courses</p>
-              <p className="kpi-number text-xl text-[var(--text-dark)] dark:text-white">
+              <p className="kpi-number text-xl text-[#111111] dark:text-white">
                 {teacher.channelsCount}
               </p>
             </div>
@@ -174,12 +174,12 @@ export default function TeacherDetailPage({
 
         <Card variant="secondary">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-100 dark:bg-blue-950/80 rounded-xl border border-[var(--border-soft)] flex items-center justify-center text-blue-700">
+            <div className="w-10 h-10 bg-blue-100 dark:bg-blue-950/80 rounded-xl border border-[#EAE5F3] flex items-center justify-center text-blue-700">
               <Users className="w-5 h-5" />
             </div>
             <div>
               <p className="ui-eyebrow text-xs tracking-wider text-neutral-500">Total Enrolled</p>
-              <p className="kpi-number text-xl text-[var(--text-dark)] dark:text-white">
+              <p className="kpi-number text-xl text-[#111111] dark:text-white">
                 {teacher.totalStudentsEnrolled}
               </p>
             </div>
@@ -188,12 +188,12 @@ export default function TeacherDetailPage({
 
         <Card variant="secondary">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/80 rounded-xl border border-[var(--border-soft)] flex items-center justify-center text-emerald-700">
+            <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/80 rounded-xl border border-[#EAE5F3] flex items-center justify-center text-emerald-700">
               <Video className="w-5 h-5" />
             </div>
             <div>
               <p className="ui-eyebrow text-xs tracking-wider text-neutral-500">Lessons / Videos</p>
-              <p className="kpi-number text-xl text-[var(--text-dark)] dark:text-white">
+              <p className="kpi-number text-xl text-[#111111] dark:text-white">
                 {teacher.totalVideosCount}
               </p>
             </div>
@@ -202,12 +202,12 @@ export default function TeacherDetailPage({
 
         <Card variant="secondary">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-[var(--card-tint-1)] dark:bg-[#2A1068] rounded-xl border border-[var(--border-soft)] flex items-center justify-center text-[var(--primary)] dark:text-[var(--primary-light)]">
+            <div className="w-10 h-10 bg-purple-100 dark:bg-purple-950/80 rounded-xl border border-[#EAE5F3] flex items-center justify-center text-[#744AC8]">
               <FileQuestion className="w-5 h-5" />
             </div>
             <div>
               <p className="ui-eyebrow text-xs tracking-wider text-neutral-500">Exams Created</p>
-              <p className="kpi-number text-xl text-[var(--text-dark)] dark:text-white">
+              <p className="kpi-number text-xl text-[#111111] dark:text-white">
                 {teacher.totalQuizzesCount}
               </p>
             </div>
@@ -220,23 +220,23 @@ export default function TeacherDetailPage({
         {/* Left Column: Personal Information */}
         <div className="space-y-6">
           <Card>
-            <CardHeader className="pb-3 border-b border-[var(--border-soft)] dark:border-white/10">
+            <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10">
               <CardTitle className="text-sm flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-[var(--primary)]" />
+                <GraduationCap className="w-4 h-4 text-[#744AC8]" />
                 Teacher Information
               </CardTitle>
             </CardHeader>
             <CardContent className="p-4 space-y-3 text-xs">
               <div>
                 <span className="ui-eyebrow text-neutral-500 tracking-wider text-[10px] block mb-0.5">Educator Name</span>
-                <span className="card-title-fredoka text-[var(--text-dark)] dark:text-white text-sm">
+                <span className="card-title-fredoka text-[#111111] dark:text-white text-sm">
                   {teacher.name || 'N/A'}
                 </span>
               </div>
 
               <div>
                 <span className="text-neutral-500 font-bold uppercase tracking-wider text-[10px] block mb-0.5">Email Address</span>
-                <div className="flex items-center gap-1.5 font-bold text-[var(--text-dark)] dark:text-neutral-200">
+                <div className="flex items-center gap-1.5 font-bold text-[#111111] dark:text-neutral-200">
                   <Mail className="w-3.5 h-3.5 text-neutral-500" />
                   <span>{teacher.email}</span>
                 </div>
@@ -244,7 +244,7 @@ export default function TeacherDetailPage({
 
               <div>
                 <span className="text-neutral-500 font-bold uppercase tracking-wider text-[10px] block mb-0.5">Contact Phone</span>
-                <div className="flex items-center gap-1.5 font-bold text-[var(--text-dark)] dark:text-neutral-200">
+                <div className="flex items-center gap-1.5 font-bold text-[#111111] dark:text-neutral-200">
                   <Phone className="w-3.5 h-3.5 text-neutral-500" />
                   <span>{teacher.phone || 'Not recorded'}</span>
                 </div>
@@ -272,7 +272,7 @@ export default function TeacherDetailPage({
                   <CreditCard className="w-4 h-4 text-amber-600" />
                   Teacher Earnings Ledger
                 </CardTitle>
-                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-[var(--border-soft)]">
+                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-[#EAE5F3]">
                   Coming Soon
                 </span>
               </div>
@@ -281,7 +281,7 @@ export default function TeacherDetailPage({
               <p className="page-body text-xs dark:text-neutral-400 leading-relaxed">
                 Platform commission split, gross course earnings, pending withdrawals, and payout receipts will be displayed here following Razorpay integration.
               </p>
-              <div className="pt-2 border-t border-[var(--border-soft)] dark:border-white/10 flex justify-between font-mono text-[11px] font-bold text-neutral-600 dark:text-neutral-400">
+              <div className="pt-2 border-t border-[#EDE8F6] dark:border-white/10 flex justify-between font-mono text-[11px] font-bold text-neutral-600 dark:text-neutral-400">
                 <span>Commission Rate:</span>
                 <span>Configured at Platform Level</span>
               </div>
@@ -292,18 +292,18 @@ export default function TeacherDetailPage({
         {/* Right Columns: Teacher's Created Channels */}
         <div className="lg:col-span-2 space-y-6">
           <Card>
-            <CardHeader className="pb-3 border-b border-[var(--border-soft)] dark:border-white/10">
+            <CardHeader className="pb-3 border-b border-[#EDE8F6] dark:border-white/10">
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle className="text-sm flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-[var(--primary)]" />
+                    <BookOpen className="w-4 h-4 text-[#744AC8]" />
                     Courses & Channels Created
                   </CardTitle>
                   <CardDescription className="text-xs">
                     Published educational channels owned by this teacher.
                   </CardDescription>
                 </div>
-                <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)] bg-[var(--card-tint-1)] dark:bg-neutral-800 text-[var(--text-dark)] dark:text-neutral-200">
+                <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200">
                   {teacher.channels.length} Courses
                 </span>
               </div>
@@ -323,7 +323,7 @@ export default function TeacherDetailPage({
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <p className="card-title-fredoka text-[var(--text-dark)] dark:text-white text-sm truncate">
+                          <p className="card-title-fredoka text-[#111111] dark:text-white text-sm truncate">
                             {ch.name}
                           </p>
                           <StatusBadge

@@ -276,17 +276,17 @@ export function QuizCreationModal({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl w-full p-0">
-        <DialogHeader className="p-6 pb-4 border-b border-[var(--border-soft)] dark:border-white/10 bg-white dark:bg-neutral-900">
+        <DialogHeader className="p-6 pb-4 border-b border-[#EDE8F6] dark:border-white/10 bg-white dark:bg-neutral-900">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 bg-[var(--card-tint-1)] rounded-xl border border-[var(--border-soft)] dark:bg-[#3B1590] text-[var(--text-dark)] dark:text-[var(--primary-light)] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 bg-[#EEE8FF] rounded-xl border border-[#EAE5F3] dark:bg-purple-950/60 text-[#111111] dark:text-purple-400 flex items-center justify-center shrink-0">
                 <FileQuestion className="w-5 h-5" />
               </div>
               <div>
-                <DialogTitle className="card-title-fredoka text-xl text-[var(--text-dark)] dark:text-white">
+                <DialogTitle className="card-title-fredoka text-xl text-[#111111] dark:text-white">
                   Create Interactive Quiz
                 </DialogTitle>
-                <p className="font-subheading text-xs font-medium text-[var(--text-body)]">
+                <p className="font-subheading text-xs font-medium text-[#475569]">
                   Build multi-choice assessments directly inside this unit
                 </p>
               </div>
@@ -295,7 +295,7 @@ export function QuizCreationModal({
               <Badge variant="outline" className="text-xs">
                 {questions.length} Questions
               </Badge>
-              <Badge variant="secondary" className="!bg-[var(--primary)] text-white border border-[var(--border-soft)] text-xs">
+              <Badge variant="secondary" className="!bg-[#9677D9] text-white border border-[#EAE5F3] text-xs">
                 {totalMarks} Marks
               </Badge>
             </div>
@@ -304,23 +304,23 @@ export function QuizCreationModal({
 
         <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
           {/* Inherited Academic Context Bar */}
-          <div className="flex flex-wrap items-center gap-2 p-3 bg-white dark:bg-emerald-950/30 rounded-xl border border-[var(--border-soft)] dark:border-emerald-900/40 text-xs font-bold text-[var(--text-dark)] dark:text-neutral-300">
+          <div className="flex flex-wrap items-center gap-2 p-3 bg-white dark:bg-emerald-950/30 rounded-xl border border-[#EAE5F3] dark:border-emerald-900/40 text-xs font-bold text-[#111111] dark:text-neutral-300">
             <GraduationCap className="w-4 h-4 text-emerald-700 shrink-0" />
             <Badge variant="secondary" className="text-xs font-bold">
               {className}
             </Badge>
-            <span className="text-[var(--text-body)]">•</span>
+            <span className="text-[#434343]">•</span>
             <Badge variant="success" className="text-xs font-bold">
               {subjectName}
             </Badge>
-            <span className="text-[var(--text-body)]">•</span>
-            <span className="card-title-fredoka text-[var(--text-dark)] dark:text-white truncate max-w-xs">
+            <span className="text-[#434343]">•</span>
+            <span className="card-title-fredoka text-[#111111] dark:text-white truncate max-w-xs">
               {unitTitle}
             </span>
           </div>
 
           {errorMsg && (
-            <div className="p-3.5 bg-red-50 dark:bg-red-950/30 rounded-xl border border-[var(--border-soft)] flex items-start gap-2.5 text-red-800 dark:text-red-400 text-xs font-bold">
+            <div className="p-3.5 bg-red-50 dark:bg-red-950/30 rounded-xl border border-[#EAE5F3] flex items-start gap-2.5 text-red-800 dark:text-red-400 text-xs font-bold">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="flex-1">{errorMsg}</div>
             </div>
@@ -329,7 +329,7 @@ export function QuizCreationModal({
           {/* Quiz Details */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2 space-y-1.5">
-              <Label htmlFor="quizTitle" className="text-xs font-ui font-semibold uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300">
+              <Label htmlFor="quizTitle" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
                 Quiz Title <span className="text-red-600">*</span>
               </Label>
               <Input
@@ -342,8 +342,8 @@ export function QuizCreationModal({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="quizTime" className="text-xs font-ui font-semibold uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300 flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[var(--text-dark)]" />
+              <Label htmlFor="quizTime" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#111111] dark:text-neutral-300 flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#111111]" />
                 Time Limit (Mins)
               </Label>
               <Input
@@ -359,7 +359,7 @@ export function QuizCreationModal({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="quizDesc" className="text-xs font-ui font-semibold uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300">
+            <Label htmlFor="quizDesc" className="text-xs font-ui font-semibold uppercase tracking-wider text-[#111111] dark:text-neutral-300">
               Instructions (Optional)
             </Label>
             <Textarea
@@ -375,7 +375,7 @@ export function QuizCreationModal({
           {/* Question Builder List */}
           <div className="space-y-4 pt-2">
             <div className="flex items-center justify-between">
-              <h3 className="card-title-fredoka text-base text-[var(--text-dark)] dark:text-white flex items-center gap-2">
+              <h3 className="card-title-fredoka text-base text-[#111111] dark:text-white flex items-center gap-2">
                 Questions Builder
               </h3>
               <Button
@@ -398,10 +398,10 @@ export function QuizCreationModal({
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="w-6 h-6 bg-[image:var(--grad-pill)] rounded-md text-white flex items-center justify-center text-xs kpi-number">
+                      <span className="w-6 h-6 bg-[#111111] text-white flex items-center justify-center text-xs kpi-number">
                         {qIdx + 1}
                       </span>
-                      <span className="text-xs ui-eyebrow uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300">
+                      <span className="text-xs ui-eyebrow uppercase tracking-wider text-[#111111] dark:text-neutral-300">
                         Question #{qIdx + 1}
                       </span>
                     </div>
@@ -411,7 +411,7 @@ export function QuizCreationModal({
                         type="button"
                         onClick={() => moveQuestion(qIdx, 'up')}
                         disabled={qIdx === 0}
-                        className="w-8 h-8 rounded-lg border border-[var(--border-soft)] bg-white text-[var(--text-dark)] hover:bg-[var(--card-tint-1)] disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                        className="w-8 h-8 rounded-lg border border-[#EAE5F3] bg-white text-[#111111] hover:bg-[#EEE8FF] disabled:opacity-30 flex items-center justify-center cursor-pointer"
                         title="Move Question Up"
                       >
                         <ArrowUp className="w-4 h-4 stroke-[2.5]" />
@@ -420,14 +420,14 @@ export function QuizCreationModal({
                         type="button"
                         onClick={() => moveQuestion(qIdx, 'down')}
                         disabled={qIdx === questions.length - 1}
-                        className="w-8 h-8 rounded-lg border border-[var(--border-soft)] bg-white text-[var(--text-dark)] hover:bg-[var(--card-tint-1)] disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                        className="w-8 h-8 rounded-lg border border-[#EAE5F3] bg-white text-[#111111] hover:bg-[#EEE8FF] disabled:opacity-30 flex items-center justify-center cursor-pointer"
                         title="Move Question Down"
                       >
                         <ArrowDown className="w-4 h-4 stroke-[2.5]" />
                       </button>
 
                       <div className="flex items-center gap-1.5 ml-2">
-                        <Label className="text-[11px] text-[var(--text-body)] font-bold">Marks:</Label>
+                        <Label className="text-[11px] text-[#434343] font-bold">Marks:</Label>
                         <Input
                           type="number"
                           min="1"
@@ -460,14 +460,14 @@ export function QuizCreationModal({
 
                   {/* Options */}
                   <div className="space-y-2 pt-1">
-                    <span className="text-[11px] font-bold text-[var(--text-body)] block">
+                    <span className="text-[11px] font-bold text-[#434343] block">
                       Options (Click radio to select correct answer):
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {q.options.map((opt, oIdx) => (
                         <div
                           key={oIdx}
-                          className={`flex items-center gap-2 p-2.5 rounded-xl border border-[var(--border-soft)] transition-all ${
+                          className={`flex items-center gap-2 p-2.5 rounded-xl border border-[#EAE5F3] transition-all ${
                             opt.is_correct
                               ? 'bg-emerald-50 dark:bg-emerald-950/30 shadow-xs text-emerald-950 dark:text-emerald-200'
                               : 'bg-white dark:bg-neutral-900'
@@ -490,7 +490,7 @@ export function QuizCreationModal({
                             <button
                               type="button"
                               onClick={() => removeOption(qIdx, oIdx)}
-                              className="text-[var(--text-body)] hover:text-red-600 p-1 cursor-pointer"
+                              className="text-[#434343] hover:text-red-600 p-1 cursor-pointer"
                             >
                               <Trash2 className="w-3 h-3" />
                             </button>
@@ -503,7 +503,7 @@ export function QuizCreationModal({
                       <button
                         type="button"
                         onClick={() => addOption(qIdx)}
-                        className="text-[11px] font-extrabold text-[var(--primary)] dark:text-[var(--primary-light)] hover:underline pt-1 inline-flex items-center gap-1 cursor-pointer"
+                        className="text-[11px] font-extrabold text-[#6B45B8] dark:text-purple-400 hover:underline pt-1 inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Plus className="w-3 h-3" /> Add another option
                       </button>
@@ -515,7 +515,7 @@ export function QuizCreationModal({
           </div>
         </div>
 
-        <DialogFooter className="p-6 pt-4 border-t border-[var(--border-soft)] dark:border-white/10 flex items-center justify-between sm:justify-between bg-white dark:bg-neutral-900">
+        <DialogFooter className="p-6 pt-4 border-t border-[#EDE8F6] dark:border-white/10 flex items-center justify-between sm:justify-between bg-white dark:bg-neutral-900">
           <Button
             type="button"
             variant="ghost"

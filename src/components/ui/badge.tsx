@@ -12,21 +12,21 @@ export function Badge({
 }: BadgeProps) {
   const variants = {
     primary:
-      'bg-[#EDE9FE] dark:bg-[#3B1590] text-[#6D28D9] dark:text-[#F3E8FF] border-[var(--border-soft)]',
+      'bg-primary-100 dark:bg-primary-950/80 text-primary-900 dark:text-primary-300 border-primary-300 dark:border-primary-800',
     secondary:
-      'bg-[var(--card-tint-1)] dark:bg-[#2E1070] text-[var(--text-dark)] border-[var(--border-soft)]',
+      'bg-secondary-100 dark:bg-secondary-950/80 text-secondary-900 dark:text-secondary-300 border-secondary-300 dark:border-secondary-800',
     accent:
-      'bg-[var(--card-tint-2)] dark:bg-[#701A75]/60 text-[#A21CAF] dark:text-[#FCE7F6] border-[#F472B6]/45',
+      'bg-accent-100 dark:bg-accent-950/80 text-accent-900 dark:text-accent-300 border-accent-300 dark:border-accent-800',
     neutral:
-      'bg-[#F3F4F6] dark:bg-[#220D56] text-[#6B7280] dark:text-white/80 border-[var(--border-soft)]',
+      'bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border-neutral-200 dark:border-neutral-700',
     success:
-      'bg-[#DCFCE7] dark:bg-[#15803D]/30 text-[#15803D] dark:text-[#86EFAC] border-[#22C55E]/40',
+      'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800',
     warning:
       'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800',
     error:
-      'bg-[#FEE2E2] dark:bg-[#991B1B]/35 text-[#DC2626] dark:text-[#FCA5A5] border-[#EF4444]/40',
+      'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-800',
     outline:
-      'bg-transparent text-[var(--text-body)] border-[var(--border-soft)]',
+      'bg-transparent text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700',
   };
 
   return (

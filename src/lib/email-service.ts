@@ -66,8 +66,8 @@ function getPrepnxEmailTemplate(title: string, contentHtml: string): string {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       margin: 0;
       padding: 0;
-      background-color: #F4F0FF;
-      color: #1B0A45;
+      background-color: #F8F6FF;
+      color: #1E1035;
       -webkit-font-smoothing: antialiased;
     }
     .wrapper {
@@ -76,11 +76,11 @@ function getPrepnxEmailTemplate(title: string, contentHtml: string): string {
       background: #FFFFFF;
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 10px 25px rgba(124, 58, 237, 0.12);
-      border: 1px solid #E4DBFF;
+      box-shadow: 0 10px 25px rgba(98, 68, 166, 0.08);
+      border: 1px solid #DCCFFF;
     }
     .header {
-      background: linear-gradient(135deg, #1B0A45 0%, #3B1590 50%, #6D28D9 100%);
+      background: linear-gradient(135deg, #1E1035 0%, #2A174E 50%, #3D1E6D 100%);
       padding: 32px 24px;
       text-align: center;
       color: #FFFFFF;
@@ -95,7 +95,7 @@ function getPrepnxEmailTemplate(title: string, contentHtml: string): string {
     .brand-sub {
       font-size: 11px;
       font-weight: 700;
-      color: #E4DBFF;
+      color: #DCCFFF;
       letter-spacing: 2px;
       text-transform: uppercase;
       margin-top: 4px;
@@ -104,8 +104,8 @@ function getPrepnxEmailTemplate(title: string, contentHtml: string): string {
       padding: 32px 28px;
     }
     .otp-box {
-      background: linear-gradient(135deg, #F4F0FF 0%, #EDE9FE 100%);
-      border: 2px dashed #7C3AED;
+      background: linear-gradient(135deg, #F8F6FF 0%, #EEE8FF 100%);
+      border: 2px dashed #6244A6;
       border-radius: 16px;
       padding: 24px;
       text-align: center;
@@ -116,24 +116,24 @@ function getPrepnxEmailTemplate(title: string, contentHtml: string): string {
       font-size: 38px;
       font-weight: 900;
       letter-spacing: 10px;
-      color: #1B0A45;
+      color: #1E1035;
       margin: 0;
     }
     .otp-label {
       font-size: 12px;
       font-weight: 700;
-      color: #7C3AED;
+      color: #6244A6;
       text-transform: uppercase;
       letter-spacing: 1px;
       margin-bottom: 8px;
     }
     .footer {
-      background-color: #F5F3FF;
-      border-top: 1px solid #EDE9FE;
+      background-color: #FAF8FF;
+      border-top: 1px solid #EEE8FF;
       padding: 20px 24px;
       text-align: center;
       font-size: 12px;
-      color: #4B5273;
+      color: #68647D;
     }
     .security-notice {
       background-color: #FFF9EB;
@@ -192,15 +192,15 @@ export async function sendOtpEmail({
   }
 
   const contentHtml = `
-    <h2 style="font-size: 20px; font-weight: 800; color: #1B0A45; margin-top: 0;">${greeting}</h2>
-    <p style="font-size: 14px; line-height: 1.6; color: #4B5273; margin: 12px 0;">${intro}</p>
+    <h2 style="font-size: 20px; font-weight: 800; color: #1E1035; margin-top: 0;">${greeting}</h2>
+    <p style="font-size: 14px; line-height: 1.6; color: #4B465C; margin: 12px 0;">${intro}</p>
     
     <div class="otp-box">
       <div class="otp-label">Verification Code</div>
       <div class="otp-code">${otp}</div>
     </div>
 
-    <p style="font-size: 13px; color: #4B5273; text-align: center; margin: 0;">
+    <p style="font-size: 13px; color: #68647D; text-align: center; margin: 0;">
       This code is single-use and will expire in <strong>5 minutes</strong>.
     </p>
   `;
@@ -264,12 +264,12 @@ export async function sendPasswordResetSuccessEmail({
   const subject = 'Your Prepnx Password Has Been Changed';
 
   const contentHtml = `
-    <h2 style="font-size: 20px; font-weight: 800; color: #1B0A45; margin-top: 0;">${greeting}</h2>
-    <p style="font-size: 14px; line-height: 1.6; color: #4B5273; margin: 12px 0;">
+    <h2 style="font-size: 20px; font-weight: 800; color: #1E1035; margin-top: 0;">${greeting}</h2>
+    <p style="font-size: 14px; line-height: 1.6; color: #4B465C; margin: 12px 0;">
       The password for your Prepnx account was successfully updated. You can now log in using your new password.
     </p>
     <p style="font-size: 13px; color: #DC2626; margin-top: 20px;">
-      If you did not make this change, please contact our support team immediately at <a href="mailto:support@edutech.internal" style="color: #7C3AED; font-weight: bold;">support@edutech.internal</a>.
+      If you did not make this change, please contact our support team immediately at <a href="mailto:support@edutech.internal" style="color: #6244A6; font-weight: bold;">support@edutech.internal</a>.
     </p>
   `;
 

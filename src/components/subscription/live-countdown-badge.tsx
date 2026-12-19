@@ -35,18 +35,18 @@ export function LiveCountdownBadge({
     const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`);
     return (
       <div className={`inline-flex items-center gap-1.5 font-mono text-xs ${className}`}>
-        <div className="flex items-center gap-1 bg-[var(--bg-deep)] text-white px-2.5 py-1 rounded-xl shadow-xs border border-white/25">
-          <Clock className="w-3.5 h-3.5 text-[var(--border-soft)] mr-1 animate-pulse" />
+        <div className="flex items-center gap-1 bg-[#1E1035] text-white px-2.5 py-1 rounded-xl shadow-xs border border-[#3B2569]">
+          <Clock className="w-3.5 h-3.5 text-[#DCCFFF] mr-1 animate-pulse" />
           <div className="flex items-baseline gap-1 font-bold">
-            <span className="text-white">{pad(countdown.days)}<span className="text-[10px] text-[var(--border-soft)] ml-0.5">d</span></span>
-            <span className="text-[var(--border-soft)]">:</span>
-            <span className="text-white">{pad(countdown.hours)}<span className="text-[10px] text-[var(--border-soft)] ml-0.5">h</span></span>
-            <span className="text-[var(--border-soft)]">:</span>
-            <span className="text-white">{pad(countdown.minutes)}<span className="text-[10px] text-[var(--border-soft)] ml-0.5">m</span></span>
-            <span className="text-[var(--border-soft)]">:</span>
+            <span className="text-white">{pad(countdown.days)}<span className="text-[10px] text-[#DCCFFF] ml-0.5">d</span></span>
+            <span className="text-[#DCCFFF]">:</span>
+            <span className="text-white">{pad(countdown.hours)}<span className="text-[10px] text-[#DCCFFF] ml-0.5">h</span></span>
+            <span className="text-[#DCCFFF]">:</span>
+            <span className="text-white">{pad(countdown.minutes)}<span className="text-[10px] text-[#DCCFFF] ml-0.5">m</span></span>
+            <span className="text-[#DCCFFF]">:</span>
             <span className="text-emerald-400 font-extrabold">{pad(countdown.seconds)}<span className="text-[10px] text-emerald-300 ml-0.5">s</span></span>
           </div>
-          <span className="text-[10px] text-[var(--border-soft)] font-medium ml-1">left</span>
+          <span className="text-[10px] text-[#DCCFFF] font-medium ml-1">left</span>
         </div>
       </div>
     );
@@ -81,7 +81,7 @@ export function LiveCountdownBadge({
         className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
           countdown.isExpiringSoon
             ? 'bg-amber-50 text-amber-800 border border-amber-200'
-            : 'bg-[var(--card-tint-1)] text-[var(--primary)] border border-[var(--border-soft)]'
+            : 'bg-[#EEE8FF] text-[#6244A6] border border-[#DCCFFF]'
         } ${className}`}
       >
         {showIcon && (
@@ -103,14 +103,14 @@ export function LiveCountdownBadge({
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-all ${
         countdown.isExpiringSoon
           ? 'bg-amber-50 text-amber-800 border border-amber-200'
-          : 'bg-[var(--card-tint-1)] text-[var(--primary)] border border-[var(--border-soft)]'
+          : 'bg-[#EEE8FF] text-[#6244A6] border border-[#DCCFFF]'
       } ${className}`}
       title={`Exact countdown: ${countdown.formatted}`}
     >
       {showIcon && (
         <Clock
           className={`w-3.5 h-3.5 shrink-0 ${
-            countdown.isExpiringSoon ? 'text-amber-600' : 'text-[var(--primary)]'
+            countdown.isExpiringSoon ? 'text-amber-600' : 'text-[#6244A6]'
           }`}
         />
       )}

@@ -312,15 +312,15 @@ export default function AdminIncomeDashboard() {
   return (
     <div className="space-y-8 font-sans">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[var(--border-soft)] dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#EDE8F6] dark:border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[var(--border-soft)] text-xs ui-eyebrow tracking-wider bg-[var(--card-tint-1)] text-[var(--text-dark)] dark:bg-neutral-800 dark:text-white">
-              <ShieldCheck className="w-3.5 h-3.5 text-[var(--primary)]" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#EAE5F3] text-xs ui-eyebrow tracking-wider bg-[#EEE8FF] text-[#111111] dark:bg-neutral-800 dark:text-white">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#744AC8]" />
               Tab 1 &bull; Financial Overview
             </span>
           </div>
-          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[var(--text-dark)] dark:text-white">
+          <h1 className="page-title-lilita text-2xl sm:text-3xl tracking-tight text-[#111111] dark:text-white">
             Income & Financial Ledger
           </h1>
           <p className="page-subheading text-xs sm:text-sm dark:text-neutral-400 mt-1">
@@ -351,7 +351,7 @@ export default function AdminIncomeDashboard() {
           </div>
           <button
             onClick={() => setPayoutSuccessMsg(null)}
-            className="text-emerald-800 hover:text-[var(--text-dark)] dark:hover:text-white"
+            className="text-emerald-800 hover:text-[#111111] dark:hover:text-white"
           >
             <X className="w-4 h-4" />
           </button>
@@ -367,12 +367,12 @@ export default function AdminIncomeDashboard() {
               <span className="ui-eyebrow text-xs tracking-wider text-neutral-600 dark:text-neutral-400">
                 Card 1 &bull; Total Income
               </span>
-              <div className="w-10 h-10 bg-[var(--card-tint-1)] dark:bg-neutral-800 rounded-xl border border-[var(--border-soft)] text-[var(--text-dark)] dark:text-white flex items-center justify-center">
+              <div className="w-10 h-10 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] text-[#111111] dark:text-white flex items-center justify-center">
                 <Wallet className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-4">
-              <span className="kpi-number text-2xl sm:text-3xl text-[var(--text-dark)] dark:text-white tracking-tight">
+              <span className="kpi-number text-2xl sm:text-3xl text-[#111111] dark:text-white tracking-tight">
                 {loading ? '...' : formatRupees(data?.totalIncomePaise || 0)}
               </span>
               <p className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-1 font-medium">
@@ -389,16 +389,16 @@ export default function AdminIncomeDashboard() {
               <span className="ui-eyebrow text-xs tracking-wider text-neutral-600 dark:text-neutral-400">
                 Card 2 &bull; Total Platform Income
               </span>
-              <div className="w-10 h-10 bg-[var(--card-tint-1)] dark:bg-neutral-800 rounded-xl border border-[var(--border-soft)] flex items-center justify-center text-[var(--primary)] dark:text-[var(--primary-light)]">
+              <div className="w-10 h-10 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] flex items-center justify-center text-[#744AC8] dark:text-[#C8B8F0]">
                 <TrendingUp className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-4">
-              <span className="kpi-number text-2xl sm:text-3xl text-[var(--primary)] dark:text-[var(--primary-light)] tracking-tight">
+              <span className="kpi-number text-2xl sm:text-3xl text-[#744AC8] dark:text-[#C8B8F0] tracking-tight">
                 {loading ? '...' : formatRupees(data?.totalPlatformIncomePaise || 0)}
               </span>
               <div className="flex items-center gap-1.5 mt-1">
-                <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border border-[var(--border-soft)] bg-[var(--card-tint-1)] text-[var(--text-dark)]">
+                <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border border-[#EAE5F3] bg-[#EEE8FF] text-[#111111]">
                   20% Surcharge
                 </span>
                 <span className="text-[11px] text-neutral-600 dark:text-neutral-400">Platform earnings retained</span>
@@ -414,7 +414,7 @@ export default function AdminIncomeDashboard() {
               <span className="ui-eyebrow text-xs tracking-wider text-amber-800 dark:text-amber-400">
                 Card 3 &bull; Pending Money
               </span>
-              <div className="w-10 h-10 bg-amber-100 dark:bg-amber-950/80 rounded-xl border border-[var(--border-soft)] flex items-center justify-center text-amber-800 dark:text-amber-400">
+              <div className="w-10 h-10 bg-amber-100 dark:bg-amber-950/80 rounded-xl border border-[#EAE5F3] flex items-center justify-center text-amber-800 dark:text-amber-400">
                 <Clock className="w-5 h-5" />
               </div>
             </div>
@@ -436,12 +436,12 @@ export default function AdminIncomeDashboard() {
               <span className="ui-eyebrow text-xs tracking-wider text-neutral-600 dark:text-neutral-400">
                 Card 4 &bull; Paid Teacher Cost
               </span>
-              <div className="w-10 h-10 bg-emerald-100 dark:bg-neutral-800 rounded-xl border border-[var(--border-soft)] text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+              <div className="w-10 h-10 bg-emerald-100 dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-4">
-              <span className="kpi-number text-2xl sm:text-3xl text-[var(--text-dark)] dark:text-white tracking-tight">
+              <span className="kpi-number text-2xl sm:text-3xl text-[#111111] dark:text-white tracking-tight">
                 {loading ? '...' : formatRupees(data?.paidTeacherCostPaise || 0)}
               </span>
               <p className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-1 font-medium">
@@ -458,10 +458,10 @@ export default function AdminIncomeDashboard() {
           <button
             type="button"
             onClick={() => setActiveTab('transactions')}
-            className={`px-5 py-2.5 rounded-xl border border-[var(--border-soft)] text-xs sm:text-sm nav-ui-action transition-all duration-150 flex items-center gap-2 cursor-pointer ${
+            className={`px-5 py-2.5 rounded-xl border border-[#EAE5F3] text-xs sm:text-sm nav-ui-action transition-all duration-150 flex items-center gap-2 cursor-pointer ${
               activeTab === 'transactions'
-                ? 'bg-[image:var(--grad-button)] text-white border-transparent shadow-[0_6px_16px_-4px_var(--glow)]'
-                : 'bg-[var(--card-bg)] dark:bg-[#2A1068] text-[var(--text-dark)] dark:text-white hover:bg-[var(--card-tint-1)] shadow-xs'
+                ? 'bg-[#111111] text-white shadow-xs'
+                : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] shadow-xs'
             }`}
           >
             <CreditCard className="w-4 h-4" />
@@ -469,8 +469,8 @@ export default function AdminIncomeDashboard() {
             <span
               className={`text-[10px] px-2 py-0.5 rounded-md border font-extrabold ${
                 activeTab === 'transactions'
-                  ? 'bg-white/20 text-white border-white/25'
-                  : 'badge-verified border-[var(--border-soft)]'
+                  ? 'bg-[#9677D9] text-white border-white/20'
+                  : 'bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 border-[#EAE5F3]'
               }`}
             >
               {data?.transactions.length || 0}
@@ -480,10 +480,10 @@ export default function AdminIncomeDashboard() {
           <button
             type="button"
             onClick={() => setActiveTab('pending')}
-            className={`px-5 py-2.5 rounded-xl border border-[var(--border-soft)] text-xs sm:text-sm nav-ui-action transition-all duration-150 flex items-center gap-2 cursor-pointer ${
+            className={`px-5 py-2.5 rounded-xl border border-[#EAE5F3] text-xs sm:text-sm nav-ui-action transition-all duration-150 flex items-center gap-2 cursor-pointer ${
               activeTab === 'pending'
-                ? 'bg-[image:var(--grad-button)] text-white border-transparent shadow-[0_6px_16px_-4px_var(--glow)]'
-                : 'bg-[var(--card-bg)] dark:bg-[#2A1068] text-[var(--text-dark)] dark:text-white hover:bg-[var(--card-tint-1)] shadow-xs'
+                ? 'bg-[#111111] text-white shadow-xs'
+                : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] shadow-xs'
             }`}
           >
             <Clock className="w-4 h-4" />
@@ -491,8 +491,8 @@ export default function AdminIncomeDashboard() {
             <span
               className={`text-[10px] px-2 py-0.5 rounded-md border font-extrabold ${
                 activeTab === 'pending'
-                  ? 'bg-white/20 text-white border-white/25'
-                  : 'badge-verified border-[var(--border-soft)]'
+                  ? 'bg-[#9677D9] text-white border-white/20'
+                  : 'bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 border-[#EAE5F3]'
               }`}
             >
               {data?.pendingPayments.filter((p) => p.remainingPendingAmountPaise > 0).length || 0}
@@ -502,10 +502,10 @@ export default function AdminIncomeDashboard() {
           <button
             type="button"
             onClick={() => setActiveTab('withdrawals')}
-            className={`px-5 py-2.5 rounded-xl border border-[var(--border-soft)] text-xs sm:text-sm nav-ui-action transition-all duration-150 flex items-center gap-2 cursor-pointer ${
+            className={`px-5 py-2.5 rounded-xl border border-[#EAE5F3] text-xs sm:text-sm nav-ui-action transition-all duration-150 flex items-center gap-2 cursor-pointer ${
               activeTab === 'withdrawals'
-                ? 'bg-[image:var(--grad-button)] text-white border-transparent shadow-[0_6px_16px_-4px_var(--glow)]'
-                : 'bg-[var(--card-bg)] dark:bg-[#2A1068] text-[var(--text-dark)] dark:text-white hover:bg-[var(--card-tint-1)] shadow-xs'
+                ? 'bg-[#111111] text-white shadow-xs'
+                : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF] shadow-xs'
             }`}
           >
             <ArrowDownCircle className="w-4 h-4" />
@@ -513,8 +513,8 @@ export default function AdminIncomeDashboard() {
             <span
               className={`text-[10px] px-2 py-0.5 rounded-md border font-extrabold ${
                 activeTab === 'withdrawals'
-                  ? 'bg-white/20 text-white border-white/25'
-                  : 'badge-verified border-[var(--border-soft)]'
+                  ? 'bg-[#9677D9] text-white border-white/20'
+                  : 'bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 border-[#EAE5F3]'
               }`}
             >
               {withdrawals.filter((w) => w.status === 'pending' || w.status === 'processing').length}
@@ -529,7 +529,7 @@ export default function AdminIncomeDashboard() {
           {/* Search bar and counter */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-dark)] dark:text-neutral-400 z-10" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#111111] dark:text-neutral-400 z-10" />
               <Input
                 placeholder="Search by student, teacher, txn ID, payment ID, channel..."
                 value={searchQuery}
@@ -542,7 +542,7 @@ export default function AdminIncomeDashboard() {
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-dark)] hover:text-red-600 z-10"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#111111] hover:text-red-600 z-10"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -558,7 +558,7 @@ export default function AdminIncomeDashboard() {
           <div className="neo-container overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-white dark:bg-neutral-800/80 border-b border-[var(--border-soft)] text-[var(--text-dark)] dark:text-neutral-200 uppercase font-extrabold tracking-wider text-[10px]">
+                <thead className="bg-white dark:bg-neutral-800/80 border-b border-[#EDE8F6] text-[#111111] dark:text-neutral-200 uppercase font-extrabold tracking-wider text-[10px]">
                   <tr>
                     <th className="py-3.5 px-4">Transaction / Razorpay ID</th>
                     <th className="py-3.5 px-4">Student</th>
@@ -572,7 +572,7 @@ export default function AdminIncomeDashboard() {
                     <th className="py-3.5 px-4 text-center">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y-2 divide-[var(--border-soft)] dark:divide-white/10">
+                <tbody className="divide-y-2 divide-[#111111]/10 dark:divide-neutral-800/80">
                   {currentTransactions.length === 0 ? (
                     <tr>
                       <td colSpan={10} className="py-12 text-center text-neutral-500 font-bold">
@@ -583,17 +583,17 @@ export default function AdminIncomeDashboard() {
                     currentTransactions.map((tx) => (
                       <tr
                         key={tx.id}
-                        className="hover:bg-[var(--card-tint-1)]/40 dark:hover:bg-[#3B1590]/40 transition-colors"
+                        className="hover:bg-[#F3F4F6] dark:hover:bg-neutral-800/40 transition-colors"
                       >
                         {/* Transaction & Razorpay IDs */}
                         <td className="py-3 px-4 font-mono">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-bold text-[var(--text-dark)] dark:text-white truncate max-w-[120px]">
+                            <span className="font-bold text-[#111111] dark:text-white truncate max-w-[120px]">
                               {tx.razorpayPaymentId || tx.transactionId.slice(0, 12)}
                             </span>
                             <button
                               onClick={() => handleCopy(tx.razorpayPaymentId || tx.transactionId, tx.id)}
-                              className="text-neutral-500 hover:text-[var(--text-dark)] dark:hover:text-neutral-200 p-0.5 cursor-pointer"
+                              className="text-neutral-500 hover:text-[#111111] dark:hover:text-neutral-200 p-0.5 cursor-pointer"
                               title="Copy ID"
                             >
                               {copiedId === tx.id ? (
@@ -610,30 +610,30 @@ export default function AdminIncomeDashboard() {
 
                         {/* Student */}
                         <td className="py-3 px-4">
-                          <p className="font-bold text-[var(--text-dark)] dark:text-white">{tx.studentName}</p>
+                          <p className="font-bold text-[#111111] dark:text-white">{tx.studentName}</p>
                           <p className="text-[10px] text-neutral-500 truncate max-w-[140px]">{tx.studentEmail}</p>
                         </td>
 
                         {/* Teacher & Channel */}
                         <td className="py-3 px-4">
-                          <p className="font-bold text-[var(--text-dark)] dark:text-white">{tx.teacherName}</p>
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[var(--card-tint-1)] dark:bg-neutral-800 text-[var(--text-dark)] dark:text-neutral-200 border border-[var(--border-soft)] truncate inline-block max-w-[140px]">
+                          <p className="font-bold text-[#111111] dark:text-white">{tx.teacherName}</p>
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 border border-[#EAE5F3] truncate inline-block max-w-[140px]">
                             {tx.channelName}
                           </span>
                         </td>
 
                         {/* Total Amount Paid by Student */}
-                        <td className="py-3 px-4 text-right font-black text-[var(--text-dark)] dark:text-white">
+                        <td className="py-3 px-4 text-right font-black text-[#111111] dark:text-white">
                           {formatRupees(tx.totalAmountPaise)}
                         </td>
 
                         {/* Platform Fee */}
-                        <td className="py-3 px-4 text-right font-bold text-[var(--primary)] dark:text-[var(--primary-light)]">
+                        <td className="py-3 px-4 text-right font-bold text-[#744AC8] dark:text-[#C8B8F0]">
                           {formatRupees(tx.platformFeePaise)}
                         </td>
 
                         {/* Teacher Earning */}
-                        <td className="py-3 px-4 text-right font-bold text-[var(--text-dark)] dark:text-white">
+                        <td className="py-3 px-4 text-right font-bold text-[#111111] dark:text-white">
                           {formatRupees(tx.teacherEarningPaise)}
                         </td>
 
@@ -649,12 +649,12 @@ export default function AdminIncomeDashboard() {
                         {/* Payment Status */}
                         <td className="py-3 px-4">
                           {tx.paymentStatus === 'captured' ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[var(--border-soft)] text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-300">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#EAE5F3] text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-300">
                               <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                               Captured
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[var(--border-soft)] text-[10px] font-extrabold bg-rose-100 dark:bg-rose-950/80 text-rose-900 dark:text-rose-300">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#EAE5F3] text-[10px] font-extrabold bg-rose-100 dark:bg-rose-950/80 text-rose-900 dark:text-rose-300">
                               <AlertCircle className="w-3 h-3" />
                               {tx.paymentStatus}
                             </span>
@@ -664,12 +664,12 @@ export default function AdminIncomeDashboard() {
                         {/* Teacher Payout Status */}
                         <td className="py-3 px-4">
                           {tx.teacherPayoutStatus === 'paid_out' ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[var(--border-soft)] text-[10px] font-extrabold bg-[var(--card-tint-1)] dark:bg-neutral-800 text-[var(--text-dark)] dark:text-neutral-200">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#EAE5F3] text-[10px] font-extrabold bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200">
                               <CheckCircle2 className="w-3 h-3" />
                               Paid Out
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[var(--border-soft)] text-[10px] font-extrabold bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#EAE5F3] text-[10px] font-extrabold bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300">
                               <Clock className="w-3 h-3 text-amber-700" />
                               Pending
                             </span>
@@ -680,7 +680,7 @@ export default function AdminIncomeDashboard() {
                         <td className="py-3 px-4 text-center">
                           <button
                             onClick={() => setSelectedTx(tx)}
-                            className="p-1.5 rounded-lg border border-[var(--border-soft)] text-[var(--text-dark)] dark:text-neutral-300 hover:bg-[var(--card-tint-1)] transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg border border-[#EAE5F3] text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] transition-colors cursor-pointer"
                             title="View Transaction Details"
                           >
                             <Eye className="w-4 h-4" />
@@ -695,7 +695,7 @@ export default function AdminIncomeDashboard() {
 
             {/* Pagination Controls */}
             {totalTxPages > 1 && (
-              <div className="py-3 px-4 border-t border-[var(--border-soft)] dark:border-white/10 flex items-center justify-between">
+              <div className="py-3 px-4 border-t border-[#EDE8F6] dark:border-white/10 flex items-center justify-between">
                 <span className="text-xs font-bold text-neutral-600 dark:text-neutral-400">
                   Page {txPage} of {totalTxPages}
                 </span>
@@ -732,14 +732,14 @@ export default function AdminIncomeDashboard() {
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="section-heading-fredoka text-lg tracking-tight text-[var(--text-dark)] dark:text-white">
+              <h2 className="section-heading-fredoka text-lg tracking-tight text-[#111111] dark:text-white">
                 Teacher Payout Disbursements
               </h2>
               <p className="page-subheading text-xs dark:text-neutral-400">
                 Grouped educator balances awaiting external bank or UPI settlement.
               </p>
             </div>
-            <span className="text-xs font-extrabold px-3 py-1 bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 rounded-xl border border-[var(--border-soft)]">
+            <span className="text-xs font-extrabold px-3 py-1 bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 rounded-xl border border-[#EAE5F3]">
               Total Pending: {formatRupees(data?.pendingMoneyPaise || 0)}
             </span>
           </div>
@@ -767,20 +767,20 @@ export default function AdminIncomeDashboard() {
                       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                         {/* Teacher Profile & Contact */}
                         <div className="flex items-start gap-4">
-                          <div className="w-12 h-12 bg-[var(--card-tint-1)] dark:bg-neutral-800 rounded-xl border border-[var(--border-soft)] flex items-center justify-center font-black text-base text-[var(--text-dark)] dark:text-white shrink-0">
+                          <div className="w-12 h-12 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] flex items-center justify-center font-black text-base text-[#111111] dark:text-white shrink-0">
                             {teacher.teacherName.slice(0, 2).toUpperCase()}
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
-                              <h3 className="card-title-fredoka text-base tracking-tight text-[var(--text-dark)] dark:text-white">
+                              <h3 className="card-title-fredoka text-base tracking-tight text-[#111111] dark:text-white">
                                 {teacher.teacherName}
                               </h3>
                               {hasPending ? (
-                                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 border border-[var(--border-soft)]">
+                                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 border border-[#EAE5F3]">
                                   Payout Due
                                 </span>
                               ) : (
-                                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 border border-[var(--border-soft)]">
+                                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 border border-[#EAE5F3]">
                                   All Settled
                                 </span>
                               )}
@@ -788,7 +788,7 @@ export default function AdminIncomeDashboard() {
                             <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
                               {teacher.teacherEmail} {teacher.teacherPhone ? `• ${teacher.teacherPhone}` : ''}
                             </p>
-                            <p className="text-xs font-bold text-[var(--primary)] dark:text-[var(--primary-light)] mt-1">
+                            <p className="text-xs font-bold text-[#744AC8] dark:text-[#C8B8F0] mt-1">
                               Channel: {teacher.channelName}
                             </p>
                           </div>
@@ -800,7 +800,7 @@ export default function AdminIncomeDashboard() {
                             <span className="text-[10px] font-extrabold uppercase text-neutral-500 block">
                               Total Sales
                             </span>
-                            <span className="text-xs font-bold text-[var(--text-dark)] dark:text-neutral-200">
+                            <span className="text-xs font-bold text-[#111111] dark:text-neutral-200">
                               {teacher.totalSuccessfulPaymentsCount} student(s)
                             </span>
                           </div>
@@ -808,7 +808,7 @@ export default function AdminIncomeDashboard() {
                             <span className="text-[10px] font-extrabold uppercase text-neutral-500 block">
                               Total Earned
                             </span>
-                            <span className="text-xs font-bold text-[var(--text-dark)] dark:text-white">
+                            <span className="text-xs font-bold text-[#111111] dark:text-white">
                               {formatRupees(teacher.totalTeacherEarningsPaise)}
                             </span>
                           </div>
@@ -816,7 +816,7 @@ export default function AdminIncomeDashboard() {
                             <span className="text-[10px] font-extrabold uppercase text-neutral-500 block">
                               Already Paid
                             </span>
-                            <span className="text-xs font-bold text-[var(--text-dark)] dark:text-neutral-200">
+                            <span className="text-xs font-bold text-[#111111] dark:text-neutral-200">
                               {formatRupees(teacher.alreadyPaidAmountPaise)}
                             </span>
                           </div>
@@ -845,7 +845,7 @@ export default function AdminIncomeDashboard() {
                           <button
                             type="button"
                             onClick={() => openEditBankModal(teacher)}
-                            className="text-[11px] font-extrabold text-[var(--text-dark)] dark:text-neutral-300 hover:text-[var(--primary)] flex items-center justify-center gap-1 py-1 cursor-pointer"
+                            className="text-[11px] font-extrabold text-[#111111] dark:text-neutral-300 hover:text-[#744AC8] flex items-center justify-center gap-1 py-1 cursor-pointer"
                           >
                             <Edit className="w-3 h-3" />
                             <span>Update Bank / UPI Details</span>
@@ -854,7 +854,7 @@ export default function AdminIncomeDashboard() {
                       </div>
 
                       {/* Bank & UPI Details Box */}
-                      <div className="mt-5 pt-4 border-t border-[var(--border-soft)] dark:border-white/10">
+                      <div className="mt-5 pt-4 border-t border-[#EDE8F6] dark:border-white/10">
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 flex items-center gap-1.5">
                             <Building className="w-3.5 h-3.5" />
@@ -863,7 +863,7 @@ export default function AdminIncomeDashboard() {
                           <button
                             type="button"
                             onClick={() => toggleAccountMask(teacher.teacherId)}
-                            className="text-[11px] font-extrabold text-[var(--primary)] dark:text-[var(--primary-light)] hover:underline flex items-center gap-1 cursor-pointer"
+                            className="text-[11px] font-extrabold text-[#744AC8] dark:text-[#C8B8F0] hover:underline flex items-center gap-1 cursor-pointer"
                           >
                             {isUnmasked ? (
                               <>
@@ -879,34 +879,34 @@ export default function AdminIncomeDashboard() {
                           </button>
                         </div>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs bg-white dark:bg-neutral-800/40 p-3 rounded-xl border border-[var(--border-soft)]">
+                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs bg-white dark:bg-neutral-800/40 p-3 rounded-xl border border-[#EAE5F3]">
                           <div>
                             <span className="text-[10px] text-neutral-500 block font-bold uppercase">Account Holder</span>
-                            <span className="font-bold text-[var(--text-dark)] dark:text-neutral-200 truncate block">
+                            <span className="font-bold text-[#111111] dark:text-neutral-200 truncate block">
                               {teacher.bankDetails.accountHolderName || teacher.teacherName}
                             </span>
                           </div>
                           <div>
                             <span className="text-[10px] text-neutral-500 block font-bold uppercase">Bank Name</span>
-                            <span className="font-bold text-[var(--text-dark)] dark:text-neutral-200 truncate block">
+                            <span className="font-bold text-[#111111] dark:text-neutral-200 truncate block">
                               {teacher.bankDetails.bankName || 'Not Provided'}
                             </span>
                           </div>
                           <div>
                             <span className="text-[10px] text-neutral-500 block font-bold uppercase">Account Number</span>
-                            <span className="font-mono font-bold text-[var(--text-dark)] dark:text-neutral-200 truncate block">
+                            <span className="font-mono font-bold text-[#111111] dark:text-neutral-200 truncate block">
                               {maskAccountNumber(teacher.bankDetails.accountNumber, isUnmasked)}
                             </span>
                           </div>
                           <div>
                             <span className="text-[10px] text-neutral-500 block font-bold uppercase">IFSC Code</span>
-                            <span className="font-mono font-bold text-[var(--text-dark)] dark:text-neutral-200 truncate block">
+                            <span className="font-mono font-bold text-[#111111] dark:text-neutral-200 truncate block">
                               {teacher.bankDetails.ifscCode || 'Not Provided'}
                             </span>
                           </div>
                           <div>
                             <span className="text-[10px] text-neutral-500 block font-bold uppercase">UPI ID</span>
-                            <span className="font-bold text-[var(--text-dark)] dark:text-neutral-200 truncate block">
+                            <span className="font-bold text-[#111111] dark:text-neutral-200 truncate block">
                               {teacher.bankDetails.upiId || 'Not Provided'}
                             </span>
                           </div>
@@ -926,7 +926,7 @@ export default function AdminIncomeDashboard() {
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="section-heading-fredoka text-lg tracking-tight text-[var(--text-dark)] dark:text-white">
+              <h2 className="section-heading-fredoka text-lg tracking-tight text-[#111111] dark:text-white">
                 Teacher Withdrawal Requests
               </h2>
               <p className="page-subheading text-xs dark:text-neutral-400">
@@ -941,10 +941,10 @@ export default function AdminIncomeDashboard() {
                   key={st}
                   type="button"
                   onClick={() => setWithdrawalFilterStatus(st)}
-                  className={`px-3 py-1.5 rounded-xl border border-[var(--border-soft)] text-xs nav-ui-action capitalize transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl border border-[#EAE5F3] text-xs nav-ui-action capitalize transition-all cursor-pointer ${
                     withdrawalFilterStatus === st
-                      ? 'bg-[image:var(--grad-button)] text-white border-transparent shadow-[0_6px_16px_-4px_var(--glow)]'
-                      : 'bg-[var(--card-bg)] dark:bg-[#2A1068] text-[var(--text-dark)] dark:text-white hover:bg-[var(--card-tint-1)]'
+                      ? 'bg-[#111111] text-white shadow-xs'
+                      : 'bg-white dark:bg-neutral-900 text-[#111111] dark:text-neutral-200 hover:bg-[#EEE8FF]'
                   }`}
                 >
                   {st}
@@ -963,10 +963,10 @@ export default function AdminIncomeDashboard() {
             if (filteredWithdrawals.length === 0) {
               return (
                 <Card className="p-12 text-center">
-                  <div className="w-12 h-12 bg-[var(--card-tint-1)] dark:bg-neutral-800 rounded-xl border border-[var(--border-soft)] flex items-center justify-center mx-auto text-[var(--text-dark)] dark:text-white mb-3">
+                  <div className="w-12 h-12 bg-[#EEE8FF] dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] flex items-center justify-center mx-auto text-[#111111] dark:text-white mb-3">
                     <ArrowDownCircle className="w-6 h-6" />
                   </div>
-                  <h3 className="card-title-fredoka text-sm tracking-tight text-[var(--text-dark)] dark:text-white">
+                  <h3 className="card-title-fredoka text-sm tracking-tight text-[#111111] dark:text-white">
                     No withdrawal requests in this view
                   </h3>
                   <p className="page-body text-xs dark:text-neutral-400 mt-1">
@@ -988,26 +988,26 @@ export default function AdminIncomeDashboard() {
                     >
                       <CardContent className="p-5 sm:p-6 space-y-4">
                         {/* Top Row: Teacher Details & Status Badge */}
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--border-soft)] dark:border-white/10">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#EDE8F6] dark:border-white/10">
                           <div className="flex items-center gap-3">
                             {item.teacher?.photo_url ? (
                               <img
                                 src={item.teacher.photo_url}
                                 alt={item.teacher.name}
-                                className="w-11 h-11 object-cover rounded-xl border border-[var(--border-soft)] shrink-0"
+                                className="w-11 h-11 object-cover rounded-xl border border-[#EAE5F3] shrink-0"
                               />
                             ) : (
-                              <div className="w-11 h-11 bg-[var(--card-tint-1)] dark:bg-neutral-800 text-[var(--text-dark)] dark:text-white font-black flex items-center justify-center shrink-0 rounded-xl border border-[var(--border-soft)]">
+                              <div className="w-11 h-11 bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white font-black flex items-center justify-center shrink-0 rounded-xl border border-[#EAE5F3]">
                                 {item.teacher?.name?.charAt(0).toUpperCase() || 'T'}
                               </div>
                             )}
 
                             <div>
                               <div className="flex items-center gap-2">
-                                <h3 className="card-title-fredoka text-base tracking-tight text-[var(--text-dark)] dark:text-white">
+                                <h3 className="card-title-fredoka text-base tracking-tight text-[#111111] dark:text-white">
                                   {item.teacher?.name || 'Educator'}
                                 </h3>
-                                <span className="font-mono text-[10px] px-2 py-0.5 rounded-md border border-[var(--border-soft)] bg-[var(--card-tint-1)] dark:bg-neutral-800 text-[var(--text-dark)] dark:text-neutral-200 font-bold">
+                                <span className="font-mono text-[10px] px-2 py-0.5 rounded-md border border-[#EAE5F3] bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-neutral-200 font-bold">
                                   ID: {item.teacher_id.slice(0, 8)}
                                 </span>
                               </div>
@@ -1015,7 +1015,7 @@ export default function AdminIncomeDashboard() {
                                 {item.teacher?.email && <span>{item.teacher.email}</span>}
                                 {item.teacher?.phone && <span>• {item.teacher.phone}</span>}
                                 {item.channel?.name && (
-                                  <span className="font-bold text-[var(--primary)] dark:text-[var(--primary-light)]">
+                                  <span className="font-bold text-[#744AC8] dark:text-[#C8B8F0]">
                                     • Channel: {item.channel.name}
                                   </span>
                                 )}
@@ -1026,22 +1026,22 @@ export default function AdminIncomeDashboard() {
                           {/* Status Badge */}
                           <div className="shrink-0 self-start sm:self-center">
                             {item.status === 'completed' ? (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[var(--border-soft)] text-xs font-extrabold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300">
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#EAE5F3] text-xs font-extrabold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300">
                                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                                 Completed
                               </span>
                             ) : item.status === 'processing' ? (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[var(--border-soft)] text-xs font-extrabold bg-blue-100 dark:bg-blue-950/60 text-blue-900 dark:text-blue-300">
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#EAE5F3] text-xs font-extrabold bg-blue-100 dark:bg-blue-950/60 text-blue-900 dark:text-blue-300">
                                 <RefreshCw className="w-3.5 h-3.5 text-blue-700 animate-spin" />
                                 Processing
                               </span>
                             ) : item.status === 'rejected' ? (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[var(--border-soft)] text-xs font-extrabold bg-rose-100 dark:bg-rose-950/60 text-rose-900 dark:text-rose-300">
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#EAE5F3] text-xs font-extrabold bg-rose-100 dark:bg-rose-950/60 text-rose-900 dark:text-rose-300">
                                 <AlertCircle className="w-3.5 h-3.5 text-rose-700" />
                                 Rejected
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[var(--border-soft)] text-xs font-extrabold bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300">
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#EAE5F3] text-xs font-extrabold bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300">
                                 <Clock className="w-3.5 h-3.5 text-amber-700" />
                                 Pending Review
                               </span>
@@ -1055,7 +1055,7 @@ export default function AdminIncomeDashboard() {
                             <span className="text-[10px] uppercase font-extrabold text-neutral-500 block">
                               Requested Amount
                             </span>
-                            <span className="kpi-number text-lg text-[var(--primary)] dark:text-[var(--primary-light)] mt-0.5 block">
+                            <span className="kpi-number text-lg text-[#744AC8] dark:text-[#C8B8F0] mt-0.5 block">
                               ₹{reqRupees.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                             </span>
                             <span className="text-[10px] text-neutral-500 font-semibold">
@@ -1068,13 +1068,13 @@ export default function AdminIncomeDashboard() {
                               Payout Destination ({item.payment_method === 'gpay_number' ? 'GPay Number' : 'UPI ID'})
                             </span>
                             <div className="flex items-center gap-2 mt-1">
-                              <span className="font-mono font-bold text-sm text-[var(--text-dark)] dark:text-white">
+                              <span className="font-mono font-bold text-sm text-[#111111] dark:text-white">
                                 {item.payment_address}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => handleCopy(item.payment_address || item.upi_id || item.gpay_number || "", item.id)}
-                                className="p-1 text-neutral-500 hover:text-[var(--text-dark)] cursor-pointer"
+                                className="p-1 text-neutral-500 hover:text-[#111111] cursor-pointer"
                                 title="Copy payout destination"
                               >
                                 {copiedId === item.id ? (
@@ -1100,7 +1100,7 @@ export default function AdminIncomeDashboard() {
                                 <button
                                   type="button"
                                   onClick={() => setQrModalUrl(item.qr_code_url || null)}
-                                  className="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-extrabold bg-[var(--card-tint-1)] dark:bg-[#2A1068] text-[var(--primary)] dark:text-white rounded-lg border border-[var(--border-soft)] hover:bg-[var(--border-soft)] transition-colors cursor-pointer"
+                                  className="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-extrabold bg-[#EEE8FF] dark:bg-neutral-800 text-[#111111] dark:text-white rounded-lg border border-[#EAE5F3] hover:bg-[#DDD0FF] transition-colors cursor-pointer"
                                 >
                                   <QrCode className="w-3.5 h-3.5" />
                                   View QR Scanner
@@ -1122,7 +1122,7 @@ export default function AdminIncomeDashboard() {
                         {item.status === 'completed' && item.utr_reference && (
                           <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border-2 border-emerald-600 text-xs flex flex-wrap items-center justify-between gap-2">
                             <span className="text-emerald-900 dark:text-emerald-200">
-                              <strong>Payment Reference / UTR:</strong> <code className="font-mono font-bold bg-white dark:bg-neutral-900 px-2 py-0.5 rounded-md border border-[var(--border-soft)]">{item.utr_reference}</code>
+                              <strong>Payment Reference / UTR:</strong> <code className="font-mono font-bold bg-white dark:bg-neutral-900 px-2 py-0.5 rounded-md border border-[#EAE5F3]">{item.utr_reference}</code>
                             </span>
                             {item.completed_at && (
                               <span className="text-emerald-800 dark:text-emerald-300 text-[11px] font-semibold">
@@ -1215,27 +1215,27 @@ export default function AdminIncomeDashboard() {
           <div className="w-full max-w-lg neo-container p-6 sm:p-7 space-y-6">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--primary)] dark:text-[var(--primary-light)] block">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#744AC8] dark:text-[#C8B8F0] block">
                   Disbursement Confirmation
                 </span>
-                <h3 className="card-title-fredoka text-xl tracking-tight text-[var(--text-dark)] dark:text-white mt-0.5">
+                <h3 className="card-title-fredoka text-xl tracking-tight text-[#111111] dark:text-white mt-0.5">
                   Confirm Payout to {payoutModalTeacher.teacherName}
                 </h3>
               </div>
               <button
                 onClick={() => setPayoutModalTeacher(null)}
-                className="p-1.5 rounded-lg text-[var(--text-dark)] dark:text-neutral-300 hover:bg-[var(--card-tint-1)] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Payout Amount Highlight */}
-            <div className="p-4 bg-white dark:bg-neutral-800 rounded-xl border border-[var(--border-soft)] text-center">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300 block">
+            <div className="p-4 bg-white dark:bg-neutral-800 rounded-xl border border-[#EAE5F3] text-center">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 block">
                 Total Payout Amount
               </span>
-              <span className="kpi-number text-3xl text-[var(--text-dark)] dark:text-white mt-1 block tracking-tight">
+              <span className="kpi-number text-3xl text-[#111111] dark:text-white mt-1 block tracking-tight">
                 {formatRupees(payoutModalTeacher.remainingPendingAmountPaise)}
               </span>
               <span className="text-[11px] text-neutral-700 dark:text-neutral-400 mt-1 block font-bold">
@@ -1248,21 +1248,21 @@ export default function AdminIncomeDashboard() {
               <span className="text-[10px] font-extrabold uppercase text-neutral-500 block mb-1">
                 Settlement Destination
               </span>
-              <p className="text-[var(--text-dark)] dark:text-neutral-300">
+              <p className="text-[#111111] dark:text-neutral-300">
                 <strong>Recipient:</strong> {payoutModalTeacher.bankDetails.accountHolderName || payoutModalTeacher.teacherName}
               </p>
               {payoutModalTeacher.bankDetails.bankName && (
-                <p className="text-[var(--text-dark)] dark:text-neutral-300">
+                <p className="text-[#111111] dark:text-neutral-300">
                   <strong>Bank:</strong> {payoutModalTeacher.bankDetails.bankName}
                 </p>
               )}
               {payoutModalTeacher.bankDetails.accountNumber && (
-                <p className="text-[var(--text-dark)] dark:text-neutral-300 font-mono">
+                <p className="text-[#111111] dark:text-neutral-300 font-mono">
                   <strong>A/C:</strong> {payoutModalTeacher.bankDetails.accountNumber} ({payoutModalTeacher.bankDetails.ifscCode})
                 </p>
               )}
               {payoutModalTeacher.bankDetails.upiId && (
-                <p className="text-[var(--text-dark)] dark:text-neutral-300">
+                <p className="text-[#111111] dark:text-neutral-300">
                   <strong>UPI:</strong> {payoutModalTeacher.bankDetails.upiId}
                 </p>
               )}
@@ -1271,7 +1271,7 @@ export default function AdminIncomeDashboard() {
             {/* Form Fields: UTR, Method, Notes */}
             <div className="space-y-4">
               <div>
-                <label className="block ui-eyebrow text-xs tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">
+                <label className="block ui-eyebrow text-xs tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                   Bank UTR / Payment Reference Number <span className="text-rose-500">*</span>
                 </label>
                 <Input
@@ -1288,13 +1288,13 @@ export default function AdminIncomeDashboard() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block ui-eyebrow text-xs tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">
+                  <label className="block ui-eyebrow text-xs tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                     Transfer Method
                   </label>
                   <select
                     value={payoutMethod}
                     onChange={(e) => setPayoutMethod(e.target.value)}
-                    className="neo-input w-full h-10 text-xs px-3 text-[var(--text-dark)] dark:text-white"
+                    className="neo-input w-full h-10 text-xs px-3 text-[#111111] dark:text-white"
                   >
                     <option value="bank_transfer">Bank Transfer (NEFT/RTGS)</option>
                     <option value="imps">IMPS Instant</option>
@@ -1304,7 +1304,7 @@ export default function AdminIncomeDashboard() {
                 </div>
 
                 <div>
-                  <label className="block ui-eyebrow text-xs tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">
+                  <label className="block ui-eyebrow text-xs tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                     Internal Notes (Optional)
                   </label>
                   <Input
@@ -1325,7 +1325,7 @@ export default function AdminIncomeDashboard() {
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--border-soft)] dark:border-white/10">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#EDE8F6] dark:border-white/10">
               <Button
                 variant="outline"
                 size="sm"
@@ -1358,14 +1358,14 @@ export default function AdminIncomeDashboard() {
                 <span className="ui-eyebrow text-[10px] tracking-wider text-neutral-500 block">
                   Educator Banking Profile
                 </span>
-                <h3 className="card-title-fredoka text-lg tracking-tight text-[var(--text-dark)] dark:text-white mt-0.5">
+                <h3 className="card-title-fredoka text-lg tracking-tight text-[#111111] dark:text-white mt-0.5">
                   Update Payout Details
                 </h3>
                 <p className="page-body text-xs dark:text-neutral-400">{editBankTeacher.teacherName}</p>
               </div>
               <button
                 onClick={() => setEditBankTeacher(null)}
-                className="p-1.5 rounded-lg text-[var(--text-dark)] dark:text-neutral-300 hover:bg-[var(--card-tint-1)] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1373,7 +1373,7 @@ export default function AdminIncomeDashboard() {
 
             <div className="space-y-3.5 text-xs">
               <div>
-                <label className="block ui-eyebrow tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">Account Holder Name</label>
+                <label className="block ui-eyebrow tracking-wider text-[#111111] dark:text-neutral-300 mb-1">Account Holder Name</label>
                 <Input
                   value={bankHolderName}
                   onChange={(e) => setBankHolderName(e.target.value)}
@@ -1383,7 +1383,7 @@ export default function AdminIncomeDashboard() {
               </div>
 
               <div>
-                <label className="block ui-eyebrow tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">Bank Name</label>
+                <label className="block ui-eyebrow tracking-wider text-[#111111] dark:text-neutral-300 mb-1">Bank Name</label>
                 <Input
                   value={bankName}
                   onChange={(e) => setBankName(e.target.value)}
@@ -1393,7 +1393,7 @@ export default function AdminIncomeDashboard() {
               </div>
 
               <div>
-                <label className="block ui-eyebrow tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">Account Number</label>
+                <label className="block ui-eyebrow tracking-wider text-[#111111] dark:text-neutral-300 mb-1">Account Number</label>
                 <Input
                   value={bankAccountNum}
                   onChange={(e) => setBankAccountNum(e.target.value)}
@@ -1403,7 +1403,7 @@ export default function AdminIncomeDashboard() {
               </div>
 
               <div>
-                <label className="block ui-eyebrow tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">IFSC Code</label>
+                <label className="block ui-eyebrow tracking-wider text-[#111111] dark:text-neutral-300 mb-1">IFSC Code</label>
                 <Input
                   value={bankIfsc}
                   onChange={(e) => setBankIfsc(e.target.value.toUpperCase())}
@@ -1413,7 +1413,7 @@ export default function AdminIncomeDashboard() {
               </div>
 
               <div>
-                <label className="block ui-eyebrow tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">UPI ID (Optional)</label>
+                <label className="block ui-eyebrow tracking-wider text-[#111111] dark:text-neutral-300 mb-1">UPI ID (Optional)</label>
                 <Input
                   value={bankUpiId}
                   onChange={(e) => setBankUpiId(e.target.value)}
@@ -1423,7 +1423,7 @@ export default function AdminIncomeDashboard() {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[var(--border-soft)] dark:border-white/10">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#EDE8F6] dark:border-white/10">
               <Button
                 variant="outline"
                 size="sm"
@@ -1452,10 +1452,10 @@ export default function AdminIncomeDashboard() {
           <div className="w-full max-w-lg neo-container p-6 sm:p-7 space-y-5">
             <div className="flex items-start justify-between">
               <div>
-                <span className="ui-eyebrow text-[10px] tracking-wider text-[var(--primary)] dark:text-[var(--primary-light)] block">
+                <span className="ui-eyebrow text-[10px] tracking-wider text-[#744AC8] dark:text-[#C8B8F0] block">
                   Withdrawal Request Settlement
                 </span>
-                <h3 className="card-title-fredoka text-xl tracking-tight text-[var(--text-dark)] dark:text-white mt-0.5">
+                <h3 className="card-title-fredoka text-xl tracking-tight text-[#111111] dark:text-white mt-0.5">
                   {withdrawalActionModal.type === 'completed'
                     ? 'Confirm Payout Completion'
                     : 'Reject Withdrawal Request'}
@@ -1463,7 +1463,7 @@ export default function AdminIncomeDashboard() {
               </div>
               <button
                 onClick={() => setWithdrawalActionModal(null)}
-                className="p-1.5 rounded-lg text-[var(--text-dark)] dark:text-neutral-300 hover:bg-[var(--card-tint-1)] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1473,19 +1473,19 @@ export default function AdminIncomeDashboard() {
             <div className="p-4 neo-card-secondary text-xs space-y-1.5">
               <div className="flex justify-between">
                 <span className="text-neutral-500 font-semibold">Teacher:</span>
-                <span className="font-bold text-[var(--text-dark)] dark:text-white">
+                <span className="font-bold text-[#111111] dark:text-white">
                   {withdrawalActionModal.request.teacher?.name} ({withdrawalActionModal.request.teacher_id.slice(0, 8)})
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-neutral-500 font-semibold">Requested Amount:</span>
-                <span className="font-black text-[var(--primary)] dark:text-[var(--primary-light)] text-sm">
+                <span className="font-black text-[#744AC8] dark:text-[#C8B8F0] text-sm">
                   ₹{(withdrawalActionModal.request.amount_rupees || withdrawalActionModal.request.amount_paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-neutral-500 font-semibold">Destination:</span>
-                <span className="font-mono font-bold text-[var(--text-dark)] dark:text-white">
+                <span className="font-mono font-bold text-[#111111] dark:text-white">
                   {withdrawalActionModal.request.payment_address} ({withdrawalActionModal.request.payment_method === 'gpay_number' ? 'GPay' : 'UPI'})
                 </span>
               </div>
@@ -1500,7 +1500,7 @@ export default function AdminIncomeDashboard() {
             {withdrawalActionModal.type === 'completed' ? (
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                     Bank UTR / Transaction Reference Number <span className="text-rose-500">*</span>
                   </label>
                   <Input
@@ -1516,7 +1516,7 @@ export default function AdminIncomeDashboard() {
                 </div>
 
                 <div>
-                  <label className="block ui-eyebrow text-xs tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">
+                  <label className="block ui-eyebrow text-xs tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                     Internal Notes (Optional)
                   </label>
                   <Input
@@ -1530,7 +1530,7 @@ export default function AdminIncomeDashboard() {
             ) : (
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[var(--text-dark)] dark:text-neutral-300 mb-1">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#111111] dark:text-neutral-300 mb-1">
                     Reason for Rejection <span className="text-rose-500">*</span>
                   </label>
                   <textarea
@@ -1548,7 +1548,7 @@ export default function AdminIncomeDashboard() {
               </div>
             )}
 
-            <div className="flex justify-end gap-3 pt-2 border-t border-[var(--border-soft)] dark:border-white/10">
+            <div className="flex justify-end gap-3 pt-2 border-t border-[#EDE8F6] dark:border-white/10">
               <Button
                 variant="outline"
                 size="sm"
@@ -1582,19 +1582,19 @@ export default function AdminIncomeDashboard() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="neo-container p-6 max-w-sm w-full space-y-4 text-center">
             <div className="flex items-center justify-between">
-              <h3 className="card-title-fredoka text-sm tracking-tight text-[var(--text-dark)] dark:text-white">
+              <h3 className="card-title-fredoka text-sm tracking-tight text-[#111111] dark:text-white">
                 Teacher QR Code
               </h3>
               <button
                 type="button"
                 onClick={() => setQrModalUrl(null)}
-                className="p-1.5 rounded-lg text-[var(--text-dark)] dark:text-neutral-300 hover:bg-[var(--card-tint-1)] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="relative w-64 h-64 mx-auto overflow-hidden rounded-2xl border border-[var(--border-soft)] bg-white p-2">
+            <div className="relative w-64 h-64 mx-auto overflow-hidden rounded-2xl border border-[#EAE5F3] bg-white p-2">
               <img
                 src={qrModalUrl}
                 alt="Teacher QR Code"
@@ -1623,13 +1623,13 @@ export default function AdminIncomeDashboard() {
                 <span className="ui-eyebrow text-[10px] tracking-wider text-neutral-500 block">
                   Withdrawal Record
                 </span>
-                <h3 className="card-title-fredoka text-lg tracking-tight text-[var(--text-dark)] dark:text-white mt-0.5">
+                <h3 className="card-title-fredoka text-lg tracking-tight text-[#111111] dark:text-white mt-0.5">
                   Request #{selectedWithdrawal.id.slice(0, 14)}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedWithdrawal(null)}
-                className="p-1.5 rounded-lg text-[var(--text-dark)] dark:text-neutral-300 hover:bg-[var(--card-tint-1)] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1639,32 +1639,32 @@ export default function AdminIncomeDashboard() {
               <div className="p-3.5 neo-card-secondary space-y-2">
                 <div className="flex justify-between">
                   <span className="text-neutral-500 font-semibold">Teacher:</span>
-                  <span className="font-bold text-[var(--text-dark)] dark:text-white">{selectedWithdrawal.teacher?.name}</span>
+                  <span className="font-bold text-[#111111] dark:text-white">{selectedWithdrawal.teacher?.name}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-neutral-500 font-semibold">Teacher ID:</span>
-                  <span className="font-mono text-[var(--text-dark)] dark:text-white">{selectedWithdrawal.teacher_id}</span>
+                  <span className="font-mono text-[#111111] dark:text-white">{selectedWithdrawal.teacher_id}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-neutral-500 font-semibold">Channel:</span>
-                  <span className="text-[var(--text-dark)] dark:text-white">{selectedWithdrawal.channel?.name || 'N/A'}</span>
+                  <span className="text-[#111111] dark:text-white">{selectedWithdrawal.channel?.name || 'N/A'}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-neutral-500 font-semibold">Email &amp; Phone:</span>
-                  <span className="text-[var(--text-dark)] dark:text-white">{selectedWithdrawal.teacher?.email} • {selectedWithdrawal.teacher?.phone || 'N/A'}</span>
+                  <span className="text-[#111111] dark:text-white">{selectedWithdrawal.teacher?.email} • {selectedWithdrawal.teacher?.phone || 'N/A'}</span>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3 p-3.5 neo-card-secondary">
                 <div>
                   <span className="ui-eyebrow text-[10px] text-neutral-500 block">Requested</span>
-                  <span className="kpi-number text-base text-[var(--primary)] dark:text-[var(--primary-light)]">
+                  <span className="kpi-number text-base text-[#744AC8] dark:text-[#C8B8F0]">
                     ₹{(selectedWithdrawal.amount_rupees || selectedWithdrawal.amount_paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </span>
                 </div>
                 <div>
                   <span className="text-[10px] text-neutral-500 uppercase font-extrabold block">Status</span>
-                  <span className="text-sm font-bold capitalize text-[var(--text-dark)] dark:text-white">
+                  <span className="text-sm font-bold capitalize text-[#111111] dark:text-white">
                     {selectedWithdrawal.status}
                   </span>
                 </div>
@@ -1673,11 +1673,11 @@ export default function AdminIncomeDashboard() {
               <div className="space-y-1.5 px-1">
                 <div className="flex justify-between">
                   <span className="text-neutral-500 font-semibold">Payout Method:</span>
-                  <span className="font-bold text-[var(--text-dark)] dark:text-white capitalize">{selectedWithdrawal.payment_method.replace('_', ' ')}</span>
+                  <span className="font-bold text-[#111111] dark:text-white capitalize">{selectedWithdrawal.payment_method.replace('_', ' ')}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-neutral-500 font-semibold">Destination:</span>
-                  <span className="font-mono font-bold text-[var(--text-dark)] dark:text-white">{selectedWithdrawal.payment_address}</span>
+                  <span className="font-mono font-bold text-[#111111] dark:text-white">{selectedWithdrawal.payment_address}</span>
                 </div>
                 {selectedWithdrawal.utr_reference && (
                   <div className="flex justify-between">
@@ -1721,13 +1721,13 @@ export default function AdminIncomeDashboard() {
                 <span className="ui-eyebrow text-[10px] tracking-wider text-neutral-500 block">
                   Authoritative Transaction Record
                 </span>
-                <h3 className="card-title-fredoka text-lg tracking-tight text-[var(--text-dark)] dark:text-white mt-0.5">
+                <h3 className="card-title-fredoka text-lg tracking-tight text-[#111111] dark:text-white mt-0.5">
                   Transaction #{selectedTx.transactionId.slice(0, 14)}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedTx(null)}
-                className="p-1.5 rounded-lg text-[var(--text-dark)] dark:text-neutral-300 hover:bg-[var(--card-tint-1)] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#111111] dark:text-neutral-300 hover:bg-[#EEE8FF] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1737,25 +1737,25 @@ export default function AdminIncomeDashboard() {
               <div className="p-3.5 neo-card-secondary space-y-2">
                 <div className="flex justify-between">
                   <span className="text-neutral-500 font-semibold">Razorpay Payment ID:</span>
-                  <span className="font-mono font-bold text-[var(--text-dark)] dark:text-white">
+                  <span className="font-mono font-bold text-[#111111] dark:text-white">
                     {selectedTx.razorpayPaymentId || 'N/A'}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-neutral-500 font-semibold">Razorpay Order ID:</span>
-                  <span className="font-mono text-[var(--text-dark)] dark:text-white">
+                  <span className="font-mono text-[#111111] dark:text-white">
                     {selectedTx.razorpayOrderId || 'N/A'}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-neutral-500 font-semibold">Student Name & ID:</span>
-                  <span className="font-bold text-[var(--text-dark)] dark:text-white">
+                  <span className="font-bold text-[#111111] dark:text-white">
                     {selectedTx.studentName} ({selectedTx.studentId?.slice(0, 8)})
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-neutral-500 font-semibold">Educator & Channel:</span>
-                  <span className="font-bold text-[var(--text-dark)] dark:text-white">
+                  <span className="font-bold text-[#111111] dark:text-white">
                     {selectedTx.teacherName} &bull; {selectedTx.channelName}
                   </span>
                 </div>
@@ -1765,19 +1765,19 @@ export default function AdminIncomeDashboard() {
               <div className="grid grid-cols-3 gap-2 p-3.5 neo-card-secondary text-center">
                 <div>
                   <span className="ui-eyebrow text-[10px] text-neutral-500 block">Total Paid</span>
-                  <span className="kpi-number text-sm text-[var(--text-dark)] dark:text-white">
+                  <span className="kpi-number text-sm text-[#111111] dark:text-white">
                     {formatRupees(selectedTx.totalAmountPaise)}
                   </span>
                 </div>
                 <div>
-                  <span className="ui-eyebrow text-[10px] text-[var(--primary)] dark:text-[var(--primary-light)] block">Platform Fee</span>
-                  <span className="kpi-number text-sm text-[var(--primary)] dark:text-[var(--primary-light)]">
+                  <span className="ui-eyebrow text-[10px] text-[#744AC8] dark:text-[#C8B8F0] block">Platform Fee</span>
+                  <span className="kpi-number text-sm text-[#744AC8] dark:text-[#C8B8F0]">
                     {formatRupees(selectedTx.platformFeePaise)}
                   </span>
                 </div>
                 <div>
                   <span className="ui-eyebrow text-[10px] text-neutral-700 dark:text-neutral-300 block">Teacher Earning</span>
-                  <span className="kpi-number text-sm text-[var(--text-dark)] dark:text-white">
+                  <span className="kpi-number text-sm text-[#111111] dark:text-white">
                     {formatRupees(selectedTx.teacherEarningPaise)}
                   </span>
                 </div>
@@ -1785,11 +1785,11 @@ export default function AdminIncomeDashboard() {
 
               <div className="flex justify-between items-center px-1">
                 <span className="text-neutral-500 font-semibold">Payment Status:</span>
-                <span className="font-extrabold text-[var(--primary)] dark:text-[var(--primary-light)] uppercase">{selectedTx.paymentStatus}</span>
+                <span className="font-extrabold text-[#744AC8] dark:text-[#C8B8F0] uppercase">{selectedTx.paymentStatus}</span>
               </div>
               <div className="flex justify-between items-center px-1">
                 <span className="text-neutral-500 font-semibold">Educator Payout:</span>
-                <span className="font-bold text-[var(--text-dark)] dark:text-white capitalize">
+                <span className="font-bold text-[#111111] dark:text-white capitalize">
                   {selectedTx.teacherPayoutStatus.replace('_', ' ')}
                 </span>
               </div>
