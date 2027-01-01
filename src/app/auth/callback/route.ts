@@ -46,9 +46,20 @@ export async function GET(request: NextRequest) {
     // Check authoritative existing profile in backend
     const { data: profile } = await serviceClient
       .from('profiles')
-      .select('id, role, onboarding_completed, created_at')
+      .select('id, role, status, onboarding_completed, created_at')
       .eq('id', user.id)
       .maybeSingle();
+
+    if (profile?.status === 'suspended') {
+      const redirectUrl = new URL('/', request.url);
+      redirectUrl.searchParams.set('auth_error', 'Your account has been suspended. Please contact support.');
+      return clearRoleCookie(NextResponse.redirect(redirectUrl));
+    }
+
+    // Preserve admin accounts unconditionally without touching student rows or onboarding state
+    if (profile?.role === 'admin') {
+      return clearRoleCookie(NextResponse.redirect(new URL('/admin', request.url)));
+    }
 
     const metaName =
       user.user_metadata?.full_name ||
@@ -91,7 +102,7 @@ export async function GET(request: NextRequest) {
           onboarding_completed: false,
           auth_provider: 'google',
           photo_url: avatarUrl,
-          status: 'active',
+          status: profile?.status || 'active',
           updated_at: nowIso,
           created_at: profile?.created_at || nowIso,
         },

@@ -1,0 +1,27 @@
+# Never copy secrets, VCS history, caches, or non-runtime assets into Docker images
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+.github
+.next
+node_modules
+out
+build
+coverage
+docs
+tests
+supabase
+scratch
+scripts
+agent
+.agents
+.claude
+.gemini
+~
+*.md
+*.log
+*.tsbuildinfo
+.DS_Store
+.withdrawal_requests_fallback.json

@@ -2,8 +2,17 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { requireStudent } from '@/lib/student-auth';
 import { formatDurationLabel } from '@/lib/duration-utils';
+import { extractReadStateFromMetadata, isNotificationRead } from '@/lib/notifications-shared';
+import { clampInt, isValidUuid } from '@/lib/validation';
 
 export const dynamic = 'force-dynamic';
+
+const NO_STORE_HEADERS = {
+  'Cache-Control': 'no-store, no-cache, must-revalidate, private',
+  Pragma: 'no-cache',
+  Expires: '0',
+};
+const READ_METADATA_PREFIX = 'student_notifications';
 
 export interface NotificationItem {
   id: string;
@@ -21,30 +30,21 @@ export async function GET(req: NextRequest) {
   try {
     const auth = await requireStudent();
     if (!auth.authorized) {
-      return NextResponse.json(
-        {
-          success: true,
-          notifications: [],
-          page: 1,
-          limit: 10,
-          total: 0,
-          totalPages: 1,
-          unreadCount: 0,
-        },
-        {
-          headers: {
-            'Cache-Control': 'no-store, no-cache, must-revalidate, private',
-          },
-        }
-      );
+      return auth.response;
     }
 
     const userId = auth.user.id;
     const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    const readState = extractReadStateFromMetadata(user?.user_metadata, READ_METADATA_PREFIX);
+    const readAtMs = readState.readAt ? new Date(readState.readAt).getTime() : null;
+    const readIdsSet = new Set(readState.readIds || []);
 
     const searchParams = req.nextUrl.searchParams;
-    const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
-    const limit = Math.max(1, parseInt(searchParams.get('limit') || '10', 10));
+    const page = clampInt(searchParams.get('page'), 1, 1000, 1);
+    const limit = clampInt(searchParams.get('limit'), 1, 50, 10);
 
     // 1. Fetch user's active, unexpired channel subscriptions for isolated filtering
     const nowIso = new Date().toISOString();
@@ -284,50 +284,20 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // 8. System Milestone / Platform Updates
-    const systemMilestones: NotificationItem[] = [
-      {
-        id: 'sys-welcome',
-        type: 'system',
-        icon: '🎉',
-        title: 'Welcome to Prepnx Student Portal',
-        message: 'Explore your curated academic curriculum, chapter notes, and expert tutor channels.',
-        created_at: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
-        link: '/student',
-        tag: 'Onboarding',
-        is_read: false,
-      },
-      {
-        id: 'sys-analytics',
-        type: 'system',
-        icon: '📊',
-        title: 'Real-Time Academic Analysis Active',
-        message: 'Your syllabus completion, test scores, and chapter progress are automatically calculated.',
-        created_at: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
-        link: '/student?tab=analysis',
-        tag: 'Analytics',
-        is_read: false,
-      },
-      {
-        id: 'sys-28days',
-        type: 'subscription',
-        icon: '⏱️',
-        title: 'Independent Channel Access System',
-        message: 'Enjoy fair channel and subject-wise billing. Early renewals always extend from your current expiration date.',
-        created_at: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-        link: '/student/payments',
-        tag: 'Billing',
-        is_read: false,
-      },
-    ];
-
-    const allNotifications = [...collected, ...systemMilestones];
-
-    // Deduplicate by ID
+    // Deduplicate by ID and apply persisted read state
     const uniqueMap = new Map<string, NotificationItem>();
-    for (const item of allNotifications) {
+    for (const item of collected) {
       if (!uniqueMap.has(item.id)) {
-        uniqueMap.set(item.id, item);
+        uniqueMap.set(item.id, {
+          ...item,
+          is_read: isNotificationRead(
+            item.id,
+            item.created_at,
+            item.is_read,
+            Number.isNaN(readAtMs as number) ? null : readAtMs,
+            readIdsSet
+          ),
+        });
       }
     }
 
@@ -352,24 +322,13 @@ export async function GET(req: NextRequest) {
         totalPages,
         unreadCount,
       },
-      {
-        headers: {
-          'Cache-Control': 'no-store, no-cache, must-revalidate, private',
-          Pragma: 'no-cache',
-          Expires: '0',
-        },
-      }
+      { headers: NO_STORE_HEADERS }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('[API student notifications error]:', error);
     return NextResponse.json(
-      { error: error?.message || 'Failed to retrieve student notifications.' },
-      {
-        status: 500,
-        headers: {
-          'Cache-Control': 'no-store, no-cache, must-revalidate, private',
-        },
-      }
+      { error: 'Failed to retrieve student notifications.' },
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }
@@ -379,26 +338,72 @@ export async function POST(req: NextRequest) {
     const auth = await requireStudent();
     if (!auth.authorized) return auth.response;
 
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user || user.id !== auth.user.id) {
+      return NextResponse.json(
+        { error: 'Unauthorized: Student session mismatch.' },
+        { status: 401, headers: NO_STORE_HEADERS }
+      );
+    }
+
     const body = await req.json().catch(() => ({}));
-    const { action } = body;
+    const action = body?.action === 'mark_read' ? 'mark_read' : 'mark_all_read';
+    const notificationId =
+      typeof body?.notificationId === 'string' ? body.notificationId.trim().slice(0, 120) : '';
+    const existing = extractReadStateFromMetadata(user.user_metadata, READ_METADATA_PREFIX);
+    const nowIso = new Date().toISOString();
+
+    if (action === 'mark_read' && notificationId) {
+      const nextReadIds = Array.from(new Set([...(existing.readIds || []), notificationId])).slice(-200);
+      const tasks: PromiseLike<unknown>[] = [
+        supabase.auth.updateUser({
+          data: {
+            student_notifications_read_ids: nextReadIds,
+          },
+        }),
+      ];
+      if (isValidUuid(notificationId)) {
+        tasks.push(
+          supabase
+            .from('notifications')
+            .update({ is_read: true })
+            .eq('id', notificationId)
+            .eq('user_id', auth.user.id)
+        );
+      }
+      await Promise.allSettled(tasks);
+
+      return NextResponse.json(
+        { success: true, action: 'mark_read', notificationId, timestamp: nowIso },
+        { headers: NO_STORE_HEADERS }
+      );
+    }
+
+    await Promise.allSettled([
+      supabase.auth.updateUser({
+        data: {
+          student_notifications_read_at: nowIso,
+          student_notifications_read_ids: [],
+        },
+      }),
+      supabase
+        .from('notifications')
+        .update({ is_read: true })
+        .eq('user_id', auth.user.id),
+    ]);
 
     return NextResponse.json(
-      {
-        success: true,
-        action: action || 'mark_all_read',
-        unreadCount: 0,
-        timestamp: new Date().toISOString(),
-      },
-      {
-        headers: {
-          'Cache-Control': 'no-store, no-cache, must-revalidate, private',
-        },
-      }
+      { success: true, action: 'mark_all_read', unreadCount: 0, timestamp: nowIso },
+      { headers: NO_STORE_HEADERS }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
+    console.error('[API student notifications POST error]:', error);
     return NextResponse.json(
-      { error: error?.message || 'Failed to update notification state.' },
-      { status: 500 }
+      { error: 'Failed to update notification state.' },
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }

@@ -1,17 +1,36 @@
 import { NextResponse } from 'next/server';
 import { createClient, createServiceClient } from '@/lib/supabase/server';
-import { verifyOtp, createPasswordResetToken } from '@/lib/otp-service';
+import { verifyOtp, createPasswordResetTokenAsync } from '@/lib/otp-service';
+import { checkRateLimit } from '@/lib/rate-limit';
+import { getClientIp, isValidEmail, isValidUuid, sanitizeText } from '@/lib/validation';
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const ip = getClientIp(request);
+    const rate = checkRateLimit({
+      key: `verify-otp:ip:${ip}`,
+      maxRequests: 20,
+      windowMs: 15 * 60 * 1000,
+    });
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: `Too many verification attempts. Please wait ${rate.retryAfterSeconds} seconds.` },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
+      );
+    }
+
+    const body = await request.json().catch(() => ({}));
     const { email, otp, purpose } = body;
 
-    if (!email || !otp || !purpose) {
+    if (!isValidEmail(email) || typeof otp !== 'string' || !otp.trim() || !purpose) {
       return NextResponse.json(
         { error: 'Email, verification code, and purpose are required.' },
         { status: 400 }
       );
+    }
+
+    if (!['signup', 'password_reset', 'email_verification'].includes(purpose)) {
+      return NextResponse.json({ error: 'Invalid verification purpose.' }, { status: 400 });
     }
 
     const normalizedEmail = email.toLowerCase().trim();
@@ -48,7 +67,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'Account not found.' }, { status: 404 });
       }
 
-      const resetToken = createPasswordResetToken(profile.id, normalizedEmail);
+      const resetToken = await createPasswordResetTokenAsync(profile.id, normalizedEmail);
 
       return NextResponse.json({
         success: true,
@@ -60,22 +79,16 @@ export async function POST(request: Request) {
     // 3. PURPOSE: SIGNUP (CREATE AUTHENTICATED USER WITH EXPLICIT ROLE OR REDIRECT TO ONBOARDING)
     if (purpose === 'signup') {
       const password = (payload.password as string) || '';
-      const name = (payload.name as string) || normalizedEmail.split('@')[0];
+      const name = sanitizeText(payload.name, 120) || normalizedEmail.split('@')[0];
       const explicitRole =
         typeof payload.role === 'string' && ['student', 'teacher', 'parent'].includes(payload.role)
           ? (payload.role as 'student' | 'teacher' | 'parent')
           : null;
-      const phone = typeof payload.phone === 'string' && payload.phone.trim() ? payload.phone.trim() : null;
-      const parentPhone =
-        typeof payload.parentPhone === 'string' && payload.parentPhone.trim()
-          ? payload.parentPhone.trim()
-          : null;
-      const classId = typeof payload.classId === 'string' && payload.classId.trim() ? payload.classId.trim() : null;
-      const boardId = typeof payload.boardId === 'string' && payload.boardId.trim() ? payload.boardId.trim() : null;
-      const preferredLanguage =
-        typeof payload.preferredLanguage === 'string' && payload.preferredLanguage.trim()
-          ? payload.preferredLanguage.trim()
-          : null;
+      const phone = sanitizeText(payload.phone, 24) || null;
+      const parentPhone = sanitizeText(payload.parentPhone, 24) || null;
+      const classId = isValidUuid(payload.classId) ? payload.classId.trim() : null;
+      const boardId = isValidUuid(payload.boardId) ? payload.boardId.trim() : null;
+      const preferredLanguage = sanitizeText(payload.preferredLanguage, 40) || null;
 
       if (!password) {
         return NextResponse.json(

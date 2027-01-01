@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireStudent } from '@/lib/parent-auth';
+import { requireStudent } from '@/lib/student-auth';
 import { createClient } from '@/lib/supabase/server';
+import { checkRateLimit } from '@/lib/rate-limit';
+import { isValidUuid, sanitizeText } from '@/lib/validation';
 
 // GET /api/live/chat/[sessionId] — load recent chat messages
 export async function GET(
@@ -12,6 +14,9 @@ export async function GET(
 
   try {
     const { sessionId } = await params;
+    if (!isValidUuid(sessionId)) {
+      return NextResponse.json({ error: 'Invalid session ID.' }, { status: 400 });
+    }
     const supabase = await createClient();
 
     // Fetch recent messages — RLS ensures only subscribed students can read
@@ -48,16 +53,27 @@ export async function POST(
 
   try {
     const { sessionId } = await params;
-    const body = await request.json().catch(() => ({}));
-    const { message } = body;
-
-    if (!message?.trim()) {
-      return NextResponse.json({ error: 'Message cannot be empty.' }, { status: 400 });
+    if (!isValidUuid(sessionId)) {
+      return NextResponse.json({ error: 'Invalid session ID.' }, { status: 400 });
     }
 
-    const trimmed = message.trim();
-    if (trimmed.length > 500) {
-      return NextResponse.json({ error: 'Message too long (max 500 characters).' }, { status: 400 });
+    const rate = checkRateLimit({
+      key: `live-chat:${auth.user.id}:${sessionId}`,
+      maxRequests: 20,
+      windowMs: 60 * 1000,
+    });
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: 'You are sending messages too quickly. Please wait a moment.' },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
+      );
+    }
+
+    const body = await request.json().catch(() => ({}));
+    const trimmed = sanitizeText(body?.message, 500);
+
+    if (!trimmed) {
+      return NextResponse.json({ error: 'Message cannot be empty.' }, { status: 400 });
     }
 
     const supabase = await createClient();

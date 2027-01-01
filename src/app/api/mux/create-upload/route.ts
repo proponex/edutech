@@ -20,16 +20,23 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 2. Verify user is a teacher
+    // 2. Verify user is an active, onboarded teacher
     const { data: profile } = await supabase
       .from('profiles')
-      .select('role')
+      .select('role, status, onboarding_completed')
       .eq('id', user.id)
       .single();
 
-    if (!profile || profile.role !== 'teacher') {
+    if (!profile || profile.status === 'suspended' || profile.role !== 'teacher') {
       return NextResponse.json(
         { error: 'Only teachers can upload videos.' },
+        { status: 403 }
+      );
+    }
+
+    if (profile.onboarding_completed === false) {
+      return NextResponse.json(
+        { error: 'Please complete account onboarding first.' },
         { status: 403 }
       );
     }
@@ -75,8 +82,12 @@ export async function POST(request: NextRequest) {
     }
 
     // 5. Create Mux Direct Upload with passthrough metadata linking back to our DB video_id
+    const configuredOrigin =
+      process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+      request.headers.get('origin')?.trim() ||
+      '*';
     const upload = await mux.video.uploads.create({
-      cors_origin: '*',
+      cors_origin: configuredOrigin,
       new_asset_settings: {
         playback_policy: ['public'],
         passthrough: video_id,
@@ -114,7 +125,7 @@ export async function POST(request: NextRequest) {
   } catch (err: unknown) {
     console.error('[MUX] Error creating direct upload:', err);
     return NextResponse.json(
-      { error: (err as Error).message || 'Failed to create upload session.' },
+      { error: 'Failed to create upload session.' },
       { status: 500 }
     );
   }

@@ -1,22 +1,36 @@
 import { NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase/server';
 import { createAndSendOtp } from '@/lib/otp-service';
+import { checkRateLimit } from '@/lib/rate-limit';
+import { getClientIp, isValidEmail, sanitizeText } from '@/lib/validation';
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const ip = getClientIp(request);
+    const rate = checkRateLimit({
+      key: `send-otp:ip:${ip}`,
+      maxRequests: 10,
+      windowMs: 15 * 60 * 1000,
+    });
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          error: `Too many verification requests. Please wait ${rate.retryAfterSeconds} seconds and try again.`,
+          resendAvailableIn: rate.retryAfterSeconds,
+        },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
+      );
+    }
+
+    const body = await request.json().catch(() => ({}));
     const { email, name, role, password, phone, parentPhone, classId, boardId, subjects, preferredLanguage } = body;
     const purpose = body.purpose || body.type;
 
-    if (!email || typeof email !== 'string') {
+    if (!isValidEmail(email)) {
       return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
     }
 
     const normalizedEmail = email.toLowerCase().trim();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(normalizedEmail)) {
-      return NextResponse.json({ error: 'Please enter a valid email format.' }, { status: 400 });
-    }
 
     if (!purpose || !['signup', 'password_reset', 'email_verification'].includes(purpose)) {
       return NextResponse.json({ error: 'Invalid verification purpose.' }, { status: 400 });
@@ -24,24 +38,22 @@ export async function POST(request: Request) {
 
     const supabase = createServiceClient();
 
-    // 1. SIGNUP VALIDATION & DUPLICATE CHECK
+    // 1. SIGNUP VALIDATION & DUPLICATE CHECK (avoid leaking explicit accountExists flag)
     if (purpose === 'signup') {
-      if (!password || password.length < 6) {
-        return NextResponse.json({ error: 'Password must be at least 6 characters long.' }, { status: 400 });
+      if (typeof password !== 'string' || password.length < 6 || password.length > 128) {
+        return NextResponse.json({ error: 'Password must be between 6 and 128 characters.' }, { status: 400 });
       }
 
-      // Check if an account with this email already exists
       const { data: existingProfile } = await supabase
         .from('profiles')
-        .select('id, email, role')
+        .select('id')
         .eq('email', normalizedEmail)
         .maybeSingle();
 
       if (existingProfile) {
         return NextResponse.json(
           {
-            error: 'An account with this email address already exists. Please sign in or use Google.',
-            accountExists: true,
+            error: 'Unable to start registration with this email. Try signing in or using Google.',
           },
           { status: 409 }
         );
@@ -76,15 +88,17 @@ export async function POST(request: Request) {
       email: normalizedEmail,
       purpose,
       payload: {
-        name: name || undefined,
+        name: sanitizeText(name, 120) || undefined,
         role: explicitRole,
         password: password || undefined,
-        phone: phone || undefined,
-        parentPhone: parentPhone || undefined,
-        classId: classId || undefined,
-        boardId: boardId || undefined,
-        subjects: Array.isArray(subjects) ? subjects : undefined,
-        preferredLanguage: preferredLanguage || undefined,
+        phone: sanitizeText(phone, 24) || undefined,
+        parentPhone: sanitizeText(parentPhone, 24) || undefined,
+        classId: sanitizeText(classId, 64) || undefined,
+        boardId: sanitizeText(boardId, 64) || undefined,
+        subjects: Array.isArray(subjects)
+          ? subjects.filter((s): s is string => typeof s === 'string').slice(0, 20).map((s) => sanitizeText(s, 80))
+          : undefined,
+        preferredLanguage: sanitizeText(preferredLanguage, 40) || undefined,
       },
     });
 
@@ -99,7 +113,7 @@ export async function POST(request: Request) {
       success: true,
       resendAvailableIn: otpResult.resendAvailableIn,
       message: otpResult.message,
-      simulated: otpResult.simulated,
+      ...(process.env.NODE_ENV !== 'production' ? { simulated: otpResult.simulated } : {}),
     });
   } catch (error) {
     console.error('[API Send OTP Error]:', error);

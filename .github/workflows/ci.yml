@@ -1,0 +1,83 @@
+name: CI Quality Gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, Typecheck, Test, Build & SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4 # Pin to reviewed commit SHA before production rollout
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Unit & security regression tests
+        run: npx tsx --test tests/*.test.ts
+
+      - name: Validate migration safety markers
+        run: |
+          node -e "
+            const fs = require('fs');
+            const path = require('path');
+            const dir = 'supabase/migrations';
+            const files = fs.readdirSync(dir).filter(f => f.endsWith('.sql')).sort();
+            if (files.length === 0) throw new Error('No migrations found');
+            const latest = fs.readFileSync(path.join(dir, '20270101_security_hardening_rls.sql'), 'utf8');
+            if (!latest.includes('BEGIN;') || !latest.includes('COMMIT;')) {
+              throw new Error('Hardening migration missing transaction wrapper');
+            }
+            if (!latest.includes('Subscribers can read chat messages')) {
+              throw new Error('Hardening migration missing drop for legacy live_chat policy');
+            }
+            if (!latest.includes('mux_stream_key')) {
+              throw new Error('Hardening migration missing mux_stream_key column revoke');
+            }
+            console.log('Validated', files.length, 'migration files.');
+          "
+
+      - name: Production build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+          NEXT_PUBLIC_RAZORPAY_KEY_ID: rzp_test_ci_placeholder
+        run: npm run build
+
+      - name: Generate CycloneDX SBOM
+        run: npx --yes @cyclonedx/cyclonedx-npm --output-file sbom.json --omit dev
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: edutech-sbom
+          path: sbom.json
+          retention-days: 30
+
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=high

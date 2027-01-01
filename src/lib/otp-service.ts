@@ -395,7 +395,8 @@ export async function verifyOtp({
       .select('id')
       .maybeSingle();
 
-    if (!consumeErr && consumed === null && record.verifiedAt) {
+    if (!consumeErr && consumed === null) {
+      memoryStore.otps.delete(memKey);
       return {
         valid: false,
         error: 'This code has already been used. Please request a new code.',
@@ -455,6 +456,42 @@ export function createPasswordResetToken(userId: string, email: string): string 
   return rawToken;
 }
 
+export async function createPasswordResetTokenAsync(userId: string, email: string): Promise<string> {
+  const rawToken = crypto.randomBytes(32).toString('hex');
+  const tokenHash = hashValue(rawToken);
+  const now = Date.now();
+  const expiresAt = now + 15 * 60 * 1000; // 15 mins
+
+  const resetRecord: StoredResetToken = {
+    id: crypto.randomUUID(),
+    userId,
+    email: email.toLowerCase().trim(),
+    tokenHash,
+    expiresAt,
+    usedAt: null,
+  };
+
+  memoryStore.resetTokens.set(tokenHash, resetRecord);
+
+  try {
+    const supabase = createServiceClient();
+    const { error } = await supabase.from('password_reset_tokens').insert({
+      id: resetRecord.id,
+      user_id: userId,
+      email: resetRecord.email,
+      token_hash: tokenHash,
+      expires_at: new Date(expiresAt).toISOString(),
+    });
+    if (error) {
+      console.warn('[OtpService] Failed to persist password reset token:', error.message);
+    }
+  } catch {
+    // Memory fallback for environments without migration
+  }
+
+  return rawToken;
+}
+
 export async function verifyPasswordResetToken(
   email: string,
   rawToken: string
@@ -504,16 +541,27 @@ export async function verifyPasswordResetToken(
     return { valid: false, error: 'Reset token has expired. Please initiate a new password reset.' };
   }
 
-  // Invalidate
-  record.usedAt = now;
-  memoryStore.resetTokens.delete(tokenHash);
-
+  // Atomic single-use consumption in DB before succeeding
   try {
     const supabase = createServiceClient();
-    await supabase.from('password_reset_tokens').update({ used_at: new Date().toISOString() }).eq('id', record.id);
+    const { data: consumed, error: consumeErr } = await supabase
+      .from('password_reset_tokens')
+      .update({ used_at: new Date().toISOString() })
+      .eq('id', record.id)
+      .is('used_at', null)
+      .select('id')
+      .maybeSingle();
+
+    if (!consumeErr && consumed === null) {
+      memoryStore.resetTokens.delete(tokenHash);
+      return { valid: false, error: 'Reset token has already been used. Please initiate a new password reset.' };
+    }
   } catch {
-    // ignore
+    // ignore if table not present
   }
+
+  record.usedAt = now;
+  memoryStore.resetTokens.delete(tokenHash);
 
   return { valid: true, userId: record.userId };
 }

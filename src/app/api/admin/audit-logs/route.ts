@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/admin-auth';
 import { AdminService } from '@/lib/admin-service';
+import { clampInt } from '@/lib/validation';
 
 export async function GET(request: NextRequest) {
   const auth = await requireAdmin();
@@ -9,15 +10,15 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const entityType = searchParams.get('entityType') || undefined;
-    const page = parseInt(searchParams.get('page') || '1', 10);
-    const limit = parseInt(searchParams.get('limit') || '20', 10);
+    const page = clampInt(searchParams.get('page'), 1, 10_000, 1);
+    const limit = clampInt(searchParams.get('limit'), 1, 100, 20);
 
     const result = await AdminService.getAuditLogs({ entityType, page, limit });
     return NextResponse.json(result);
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('[API /api/admin/audit-logs] Error:', error);
     return NextResponse.json(
-      { error: error?.message || 'Failed to fetch audit logs' },
+      { error: 'Failed to fetch audit logs.' },
       { status: 500 }
     );
   }

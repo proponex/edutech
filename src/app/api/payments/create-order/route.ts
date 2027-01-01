@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireStudent } from '@/lib/student-auth';
 import { PaymentService } from '@/lib/payment-service';
+import { isValidUuid } from '@/lib/validation';
 
 export async function POST(req: NextRequest) {
   const auth = await requireStudent();
@@ -21,9 +22,16 @@ export async function POST(req: NextRequest) {
       unit_id,
     } = body;
 
-    if (!item_type || !item_id) {
+    if (!item_type || !isValidUuid(item_id)) {
       return NextResponse.json(
-        { error: 'Missing required parameters: item_type and item_id are mandatory.' },
+        { error: 'Missing or invalid parameters: item_type and valid UUID item_id are mandatory.' },
+        { status: 400 }
+      );
+    }
+
+    if (unit_id && !isValidUuid(unit_id)) {
+      return NextResponse.json(
+        { error: 'Invalid unit_id format.' },
         { status: 400 }
       );
     }

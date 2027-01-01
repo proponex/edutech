@@ -19,7 +19,7 @@ export async function GET() {
   } catch (err: unknown) {
     console.error('[API admin/issues GET Error]:', err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Failed to load reported issues.' },
+      { error: 'Failed to load reported issues.' },
       { status: 500 }
     );
   }
@@ -61,10 +61,10 @@ export async function PATCH(req: NextRequest) {
     });
   } catch (err: unknown) {
     console.error('[API admin/issues PATCH Error]:', err);
-    const message = err instanceof Error ? err.message : 'Failed to update issue status.';
+    const isNotFound = err instanceof Error && err.message.includes('not found');
     return NextResponse.json(
-      { error: message },
-      { status: message.includes('not found') ? 404 : 500 }
+      { error: isNotFound ? 'Issue report not found.' : 'Failed to update issue status.' },
+      { status: isNotFound ? 404 : 500 }
     );
   }
 }
@@ -92,7 +92,7 @@ export async function DELETE(req: NextRequest) {
   } catch (err: unknown) {
     console.error('[API admin/issues DELETE Error]:', err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Failed to delete issue report.' },
+      { error: 'Failed to delete issue report.' },
       { status: 500 }
     );
   }

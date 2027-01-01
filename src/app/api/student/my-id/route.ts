@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { requireStudent } from '@/lib/parent-auth';
+import { requireStudent } from '@/lib/student-auth';
 import { StudentIdService } from '@/lib/student-id-service';
 
 export const dynamic = 'force-dynamic';
@@ -23,10 +23,10 @@ export async function GET() {
         },
       }
     );
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('[GET /api/student/my-id Error]:', err);
     return NextResponse.json(
-      { error: err?.message || 'Failed to retrieve Student ID.' },
+      { error: 'Failed to retrieve Student ID.' },
       {
         status: 500,
         headers: {

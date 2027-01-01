@@ -1,0 +1,41 @@
+# Production container hardening configuration.
+# Deploy behind a TLS-terminating reverse proxy (e.g., Caddy, Nginx, or cloud load balancer).
+services:
+  web:
+    image: ${EDUTECH_IMAGE:-ghcr.io/proponex/edutech:latest}
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - /etc/edutech/production.env
+    environment:
+      NODE_ENV: production
+      HOSTNAME: "0.0.0.0"
+      PORT: "3000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid,nodev
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    stop_grace_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1024M
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

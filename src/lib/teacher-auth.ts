@@ -46,7 +46,7 @@ export async function requireTeacher(): Promise<TeacherAuthResult> {
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('id, name, email, role')
+      .select('id, name, email, role, status, onboarding_completed')
       .eq('id', user.id)
       .single();
 
@@ -60,11 +60,31 @@ export async function requireTeacher(): Promise<TeacherAuthResult> {
       };
     }
 
+    if (profile.status === 'suspended') {
+      return {
+        authorized: false,
+        response: NextResponse.json(
+          { error: 'Forbidden: This account has been suspended.' },
+          { status: 403 }
+        ),
+      };
+    }
+
     if (profile.role !== 'teacher') {
       return {
         authorized: false,
         response: NextResponse.json(
           { error: 'Forbidden: Access restricted to teacher accounts.' },
+          { status: 403 }
+        ),
+      };
+    }
+
+    if (profile.onboarding_completed === false) {
+      return {
+        authorized: false,
+        response: NextResponse.json(
+          { error: 'Forbidden: Please complete account onboarding first.' },
           { status: 403 }
         ),
       };
@@ -84,10 +104,11 @@ export async function requireTeacher(): Promise<TeacherAuthResult> {
       },
     };
   } catch (err: unknown) {
+    console.error('[requireTeacher] Auth check failure:', err);
     return {
       authorized: false,
       response: NextResponse.json(
-        { error: 'Authentication verification failed: ' + ((err as Error)?.message || 'Server error') },
+        { error: 'Unable to verify teacher session.' },
         { status: 500 }
       ),
     };

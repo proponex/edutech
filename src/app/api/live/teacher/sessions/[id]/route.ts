@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireTeacher } from '@/lib/teacher-auth';
 import { createServiceClient } from '@/lib/supabase/server';
+import { isValidUuid, sanitizeText } from '@/lib/validation';
 import Mux from '@mux/mux-node';
 
 const mux = new Mux({
@@ -18,6 +19,9 @@ export async function GET(
 
   try {
     const { id } = await params;
+    if (!isValidUuid(id)) {
+      return NextResponse.json({ error: 'Invalid session ID.' }, { status: 400 });
+    }
     const serviceClient = createServiceClient();
 
     const { data: session, error } = await serviceClient
@@ -51,6 +55,9 @@ export async function PATCH(
 
   try {
     const { id } = await params;
+    if (!isValidUuid(id)) {
+      return NextResponse.json({ error: 'Invalid session ID.' }, { status: 400 });
+    }
     const body = await request.json().catch(() => ({}));
 
     // Only allow safe fields to be patched
@@ -58,6 +65,13 @@ export async function PATCH(
     const updates: Record<string, unknown> = {};
     for (const key of allowed) {
       if (key in body) updates[key] = body[key];
+    }
+
+    if (typeof updates.title === 'string') updates.title = sanitizeText(updates.title, 200);
+    if (typeof updates.description === 'string') updates.description = sanitizeText(updates.description, 2000);
+    if (typeof updates.subject_name === 'string') updates.subject_name = sanitizeText(updates.subject_name, 120);
+    if (updates.unit_id !== undefined && updates.unit_id !== null && !isValidUuid(updates.unit_id)) {
+      return NextResponse.json({ error: 'Invalid unit_id.' }, { status: 400 });
     }
 
     if (Object.keys(updates).length === 0) {
@@ -69,12 +83,28 @@ export async function PATCH(
     // Verify ownership first
     const { data: existing } = await serviceClient
       .from('live_sessions')
-      .select('id, teacher_id, status')
+      .select('id, teacher_id, channel_id, status')
       .eq('id', id)
       .single();
 
     if (!existing || existing.teacher_id !== auth.user.id) {
       return NextResponse.json({ error: 'Session not found or access denied.' }, { status: 404 });
+    }
+
+    // Prevent cross-channel unit_id linking
+    if (typeof updates.unit_id === 'string') {
+      const { data: unit } = await serviceClient
+        .from('units')
+        .select('id, channel_id')
+        .eq('id', updates.unit_id)
+        .maybeSingle();
+
+      if (!unit || unit.channel_id !== existing.channel_id) {
+        return NextResponse.json(
+          { error: 'Forbidden: unit_id does not belong to this session channel.' },
+          { status: 403 }
+        );
+      }
     }
 
     const { data: session, error } = await serviceClient
@@ -107,6 +137,9 @@ export async function DELETE(
 
   try {
     const { id } = await params;
+    if (!isValidUuid(id)) {
+      return NextResponse.json({ error: 'Invalid session ID.' }, { status: 400 });
+    }
     const serviceClient = createServiceClient();
 
     const { data: existing } = await serviceClient

@@ -1,0 +1,70 @@
+name: Production Deploy (Protected)
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Immutable commit SHA or approved release tag (must match staging)"
+        required: true
+        type: string
+      release_version:
+        description: "Release version label (e.g., v1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy-production:
+    name: Deploy to Production (Requires Approval)
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    # GitHub Environment MUST enforce required reviewers and protected branches
+    environment: production
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required production configuration
+        env:
+          PROD_HEALTH_URL: ${{ vars.PROD_HEALTH_URL }}
+          DEPLOY_WEBHOOK_URL: ${{ secrets.PROD_DEPLOY_WEBHOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_WEBHOOK_URL" ] || [ -z "$PROD_HEALTH_URL" ]; then
+            echo "ERROR: Configure PROD_DEPLOY_WEBHOOK_URL secret and PROD_HEALTH_URL variable in the 'production' GitHub Environment."
+            exit 1
+          fi
+
+      - name: Trigger production deployment (immutable SHA/tag)
+        env:
+          DEPLOY_WEBHOOK_URL: ${{ secrets.PROD_DEPLOY_WEBHOOK_URL }}
+          DEPLOY_TOKEN: ${{ secrets.PROD_DEPLOY_TOKEN }}
+          IMAGE_TAG: ${{ inputs.image_tag }}
+          RELEASE_VERSION: ${{ inputs.release_version }}
+        run: |
+          curl -fsS -X POST "$DEPLOY_WEBHOOK_URL" \
+            -H "Authorization: Bearer $DEPLOY_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"image_tag\":\"$IMAGE_TAG\",\"release_version\":\"$RELEASE_VERSION\",\"environment\":\"production\"}"
+
+      - name: Verify production health endpoint
+        env:
+          PROD_HEALTH_URL: ${{ vars.PROD_HEALTH_URL }}
+        run: |
+          for i in $(seq 1 18); do
+            if curl -fsS "$PROD_HEALTH_URL"; then
+              echo "Production healthcheck passed for $RELEASE_VERSION."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Production healthcheck failed — initiate docs/deployment/ROLLBACK_GUIDE.md."
+          exit 1

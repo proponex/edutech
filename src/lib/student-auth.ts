@@ -46,7 +46,7 @@ export async function requireStudent(): Promise<StudentAuthResult> {
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('id, name, email, role, onboarding_completed')
+      .select('id, name, email, role, status, onboarding_completed')
       .eq('id', user.id)
       .single();
 
@@ -55,6 +55,16 @@ export async function requireStudent(): Promise<StudentAuthResult> {
         authorized: false,
         response: NextResponse.json(
           { error: 'User profile not found.' },
+          { status: 403 }
+        ),
+      };
+    }
+
+    if (profile.status === 'suspended') {
+      return {
+        authorized: false,
+        response: NextResponse.json(
+          { error: 'Forbidden: This account has been suspended.' },
           { status: 403 }
         ),
       };
@@ -95,11 +105,12 @@ export async function requireStudent(): Promise<StudentAuthResult> {
         role: profile.role,
       },
     };
-  } catch (err: any) {
+  } catch (err: unknown) {
+    console.error('[requireStudent] Auth check failure:', err);
     return {
       authorized: false,
       response: NextResponse.json(
-        { error: 'Authentication service failure: ' + (err?.message || 'Unknown error') },
+        { error: 'Unable to verify student session.' },
         { status: 500 }
       ),
     };

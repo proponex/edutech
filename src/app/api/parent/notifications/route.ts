@@ -67,10 +67,7 @@ export async function GET(req: NextRequest) {
   } catch (error: unknown) {
     console.error('[API parent notifications GET error]:', error);
     return NextResponse.json(
-      {
-        error:
-          (error as Error)?.message || 'Failed to retrieve parent notifications.',
-      },
+      { error: 'Failed to retrieve parent notifications.' },
       { status: 500, headers: NO_STORE_HEADERS }
     );
   }
@@ -144,10 +141,7 @@ export async function POST(req: NextRequest) {
   } catch (error: unknown) {
     console.error('[API parent notifications POST error]:', error);
     return NextResponse.json(
-      {
-        error:
-          (error as Error)?.message || 'Failed to update parent notification state.',
-      },
+      { error: 'Failed to update parent notification state.' },
       { status: 500, headers: NO_STORE_HEADERS }
     );
   }

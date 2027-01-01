@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireStudent } from '@/lib/parent-auth';
+import { requireStudent } from '@/lib/student-auth';
 import { createClient, createServiceClient } from '@/lib/supabase/server';
+import { isValidUuid } from '@/lib/validation';
 
 // GET /api/live/student/sessions/[id] — get a single session for viewing (no stream key)
 export async function GET(
@@ -12,6 +13,9 @@ export async function GET(
 
   try {
     const { id } = await params;
+    if (!isValidUuid(id)) {
+      return NextResponse.json({ error: 'Invalid session ID.' }, { status: 400 });
+    }
     const supabase = await createClient();
 
     // RLS enforces subscription check — we explicitly never select mux_stream_key

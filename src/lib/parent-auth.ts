@@ -46,7 +46,7 @@ export async function requireParent(): Promise<UserAuthResult> {
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('id, name, email, role')
+      .select('id, name, email, role, status, onboarding_completed')
       .eq('id', user.id)
       .single();
 
@@ -55,6 +55,16 @@ export async function requireParent(): Promise<UserAuthResult> {
         authorized: false,
         response: NextResponse.json(
           { error: 'Parent profile not found.' },
+          { status: 403 }
+        ),
+      };
+    }
+
+    if (profile.status === 'suspended') {
+      return {
+        authorized: false,
+        response: NextResponse.json(
+          { error: 'Forbidden: This account has been suspended.' },
           { status: 403 }
         ),
       };
@@ -70,6 +80,16 @@ export async function requireParent(): Promise<UserAuthResult> {
       };
     }
 
+    if (profile.onboarding_completed === false) {
+      return {
+        authorized: false,
+        response: NextResponse.json(
+          { error: 'Forbidden: Please complete account onboarding first.' },
+          { status: 403 }
+        ),
+      };
+    }
+
     return {
       authorized: true,
       user: {
@@ -78,11 +98,12 @@ export async function requireParent(): Promise<UserAuthResult> {
       },
       profile,
     };
-  } catch (err: any) {
+  } catch (err: unknown) {
+    console.error('[requireParent] Auth check failure:', err);
     return {
       authorized: false,
       response: NextResponse.json(
-        { error: 'Authentication verification failed: ' + (err?.message || 'Server error') },
+        { error: 'Unable to verify parent session.' },
         { status: 500 }
       ),
     };
@@ -90,68 +111,6 @@ export async function requireParent(): Promise<UserAuthResult> {
 }
 
 /**
- * Validates that the incoming request has a valid Supabase user session
- * and that the user possesses the 'student' role.
+ * Re-export canonical requireStudent guard so all routes enforce onboarding & suspension checks.
  */
-export async function requireStudent(): Promise<UserAuthResult> {
-  try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-
-    if (userError || !user) {
-      return {
-        authorized: false,
-        response: NextResponse.json(
-          { error: 'Unauthorized: Please sign in to your student account.' },
-          { status: 401 }
-        ),
-      };
-    }
-
-    const { data: profile, error: profileError } = await supabase
-      .from('profiles')
-      .select('id, name, email, role')
-      .eq('id', user.id)
-      .single();
-
-    if (profileError || !profile) {
-      return {
-        authorized: false,
-        response: NextResponse.json(
-          { error: 'Student profile not found.' },
-          { status: 403 }
-        ),
-      };
-    }
-
-    if (profile.role !== 'student') {
-      return {
-        authorized: false,
-        response: NextResponse.json(
-          { error: 'Forbidden: Access restricted to student accounts.' },
-          { status: 403 }
-        ),
-      };
-    }
-
-    return {
-      authorized: true,
-      user: {
-        id: user.id,
-        email: user.email,
-      },
-      profile,
-    };
-  } catch (err: any) {
-    return {
-      authorized: false,
-      response: NextResponse.json(
-        { error: 'Authentication verification failed: ' + (err?.message || 'Server error') },
-        { status: 500 }
-      ),
-    };
-  }
-}
+export { requireStudent } from '@/lib/student-auth';

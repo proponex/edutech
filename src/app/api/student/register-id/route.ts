@@ -19,7 +19,7 @@ export async function POST() {
 
     const { data: profile } = await supabase
       .from('profiles')
-      .select('role')
+      .select('role, status, onboarding_completed')
       .eq('id', user.id)
       .maybeSingle();
 
@@ -30,13 +30,20 @@ export async function POST() {
       );
     }
 
+    if (profile.status === 'suspended' || profile.onboarding_completed === false) {
+      return NextResponse.json(
+        { error: 'Forbidden: Complete onboarding with an active account first.' },
+        { status: 403 }
+      );
+    }
+
     // Bind strictly to authenticated user ID; ignore any client-submitted userId
     const studentIdCode = await StudentIdService.getOrAssignStudentId(user.id);
     return NextResponse.json({ success: true, student_id_code: studentIdCode });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('[POST /api/student/register-id Error]:', err);
     return NextResponse.json(
-      { error: err?.message || 'Failed to assign Student ID.' },
+      { error: 'Failed to assign Student ID.' },
       { status: 500 }
     );
   }

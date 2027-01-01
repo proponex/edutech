@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/admin-auth';
 import { AdminService } from '@/lib/admin-service';
+import { clampInt } from '@/lib/validation';
 
 export async function GET(request: NextRequest) {
   const auth = await requireAdmin();
@@ -8,17 +9,17 @@ export async function GET(request: NextRequest) {
 
   try {
     const { searchParams } = new URL(request.url);
-    const search = searchParams.get('search') || undefined;
+    const search = searchParams.get('search')?.slice(0, 100) || undefined;
     const status = searchParams.get('status') || undefined;
-    const page = parseInt(searchParams.get('page') || '1', 10);
-    const limit = parseInt(searchParams.get('limit') || '10', 10);
+    const page = clampInt(searchParams.get('page'), 1, 10_000, 1);
+    const limit = clampInt(searchParams.get('limit'), 1, 100, 10);
 
     const result = await AdminService.getExams({ search, status, page, limit });
     return NextResponse.json(result);
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('[API /api/admin/exams] Error:', error);
     return NextResponse.json(
-      { error: error?.message || 'Failed to fetch exams' },
+      { error: 'Failed to fetch exams.' },
       { status: 500 }
     );
   }

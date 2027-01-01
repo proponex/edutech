@@ -74,10 +74,7 @@ export async function GET(req: NextRequest) {
   } catch (error: unknown) {
     console.error('[API teacher notifications GET error]:', error);
     return NextResponse.json(
-      {
-        error:
-          (error as Error)?.message || 'Failed to retrieve teacher notifications.',
-      },
+      { error: 'Failed to retrieve teacher notifications.' },
       { status: 500, headers: NO_STORE_HEADERS }
     );
   }
@@ -174,10 +171,7 @@ export async function POST(req: NextRequest) {
   } catch (error: unknown) {
     console.error('[API teacher notifications POST error]:', error);
     return NextResponse.json(
-      {
-        error:
-          (error as Error)?.message || 'Failed to update teacher notification state.',
-      },
+      { error: 'Failed to update teacher notification state.' },
       { status: 500, headers: NO_STORE_HEADERS }
     );
   }

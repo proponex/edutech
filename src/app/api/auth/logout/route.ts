@@ -53,10 +53,10 @@ export async function POST(req: NextRequest) {
     });
 
     return response;
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('[Logout API Error]:', err);
     return NextResponse.json(
-      { error: err?.message || 'Failed to logout.' },
+      { error: 'Failed to logout.' },
       { status: 500 }
     );
   }

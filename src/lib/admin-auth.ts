@@ -46,7 +46,7 @@ export async function requireAdmin(): Promise<AdminAuthResult> {
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('id, name, email, role')
+      .select('id, name, email, role, status')
       .eq('id', user.id)
       .single();
 
@@ -55,6 +55,16 @@ export async function requireAdmin(): Promise<AdminAuthResult> {
         authorized: false,
         response: NextResponse.json(
           { error: 'Forbidden: Administrator privileges required' },
+          { status: 403 }
+        ),
+      };
+    }
+
+    if (profile.status === 'suspended') {
+      return {
+        authorized: false,
+        response: NextResponse.json(
+          { error: 'Forbidden: Administrator account is suspended' },
           { status: 403 }
         ),
       };
@@ -69,10 +79,11 @@ export async function requireAdmin(): Promise<AdminAuthResult> {
       profile,
     };
   } catch (err: unknown) {
+    console.error('[requireAdmin] Auth check failure:', err);
     return {
       authorized: false,
       response: NextResponse.json(
-        { error: 'Internal Auth Check Failure: ' + (err instanceof Error ? err.message : 'Unknown') },
+        { error: 'Unable to verify administrative session.' },
         { status: 500 }
       ),
     };

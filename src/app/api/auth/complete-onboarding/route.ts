@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient, createServiceClient } from '@/lib/supabase/server';
+import { isValidUuid, sanitizeText } from '@/lib/validation';
 
 export async function POST(request: Request) {
   try {
@@ -15,8 +16,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
-    const { name, role, phone, parentPhone, classId, boardId, subjects, preferredLanguage } = body;
+    const body = await request.json().catch(() => ({}));
+    const { name, role, phone, parentPhone, classId, boardId, preferredLanguage } = body;
 
     if (!role || !['student', 'teacher', 'parent'].includes(role)) {
       return NextResponse.json(
@@ -25,22 +26,43 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!name || typeof name !== 'string' || name.trim().length === 0) {
+    const cleanName = sanitizeText(name, 120);
+    if (cleanName.length === 0) {
       return NextResponse.json(
         { error: 'Please provide your full name.' },
         { status: 400 }
       );
     }
 
+    const cleanPhone = sanitizeText(phone, 24) || null;
+    const cleanParentPhone = sanitizeText(parentPhone, 24) || null;
+    const cleanLanguage = sanitizeText(preferredLanguage, 40) || null;
+
+    if (classId && !isValidUuid(classId)) {
+      return NextResponse.json({ error: 'Invalid class selection.' }, { status: 400 });
+    }
+    if (boardId && !isValidUuid(boardId)) {
+      return NextResponse.json({ error: 'Invalid board selection.' }, { status: 400 });
+    }
+    const cleanClassId = role === 'student' && classId ? classId.trim() : null;
+    const cleanBoardId = role === 'student' && boardId ? boardId.trim() : null;
+
     const serviceClient = createServiceClient();
     const nowIso = new Date().toISOString();
 
-    // Security check: Check existing profile to prevent unauthorized role switching
+    // Security check: Check existing profile to prevent unauthorized role switching or reactivating suspended accounts
     const { data: existingProfile } = await serviceClient
       .from('profiles')
-      .select('id, role, onboarding_completed')
+      .select('id, role, status, onboarding_completed')
       .eq('id', user.id)
       .maybeSingle();
+
+    if (existingProfile?.status === 'suspended') {
+      return NextResponse.json(
+        { error: 'This account has been suspended. Please contact support.' },
+        { status: 403 }
+      );
+    }
 
     // Security check: Preserve admin accounts unconditionally & prevent unauthorized role switching
     if (existingProfile && existingProfile.role === 'admin') {
@@ -78,15 +100,15 @@ export async function POST(request: Request) {
     const { error: profileUpsertError } = await serviceClient.from('profiles').upsert(
       {
         id: user.id,
-        name: name.trim(),
+        name: cleanName,
         email: user.email,
         role,
-        phone: phone || null,
-        parent_phone: parentPhone || null,
-        class_id: classId || null,
-        board_id: boardId || null,
-        preferred_language: preferredLanguage || null,
-        status: 'active',
+        phone: cleanPhone,
+        parent_phone: cleanParentPhone,
+        class_id: cleanClassId,
+        board_id: cleanBoardId,
+        preferred_language: role === 'student' ? cleanLanguage : null,
+        status: existingProfile?.status || 'active',
         onboarding_completed: true,
         auth_provider: user.app_metadata?.provider || 'email',
         photo_url: photoUrl,
@@ -118,13 +140,13 @@ export async function POST(request: Request) {
       const { error } = await serviceClient.from('students').upsert(
         {
           id: user.id,
-          name: name.trim(),
+          name: cleanName,
           email: user.email,
-          phone: phone || null,
-          parent_phone: parentPhone || null,
-          class_id: classId || null,
-          board_id: boardId || null,
-          preferred_language: preferredLanguage || null,
+          phone: cleanPhone,
+          parent_phone: cleanParentPhone,
+          class_id: cleanClassId,
+          board_id: cleanBoardId,
+          preferred_language: cleanLanguage,
           photo_url: photoUrl,
           status: 'active',
           updated_at: nowIso,
@@ -146,9 +168,9 @@ export async function POST(request: Request) {
       const { error } = await serviceClient.from('teachers').upsert(
         {
           id: user.id,
-          name: name.trim(),
+          name: cleanName,
           email: user.email,
-          phone: phone || null,
+          phone: cleanPhone,
           photo_url: photoUrl,
           status: 'active',
           updated_at: nowIso,
@@ -170,9 +192,9 @@ export async function POST(request: Request) {
       const { error } = await serviceClient.from('parents').upsert(
         {
           id: user.id,
-          name: name.trim(),
+          name: cleanName,
           email: user.email,
-          phone: phone || null,
+          phone: cleanPhone,
           photo_url: photoUrl,
           status: 'active',
           updated_at: nowIso,
@@ -195,7 +217,7 @@ export async function POST(request: Request) {
     try {
       await serviceClient.auth.admin.updateUserById(user.id, {
         user_metadata: {
-          name: name.trim(),
+          name: cleanName,
           role,
         },
       });
